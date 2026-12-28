@@ -77,7 +77,9 @@ impl Graphics {
         // First, so that there is room for the next
         *kept = None;
         let gpu = Gpu::open(GpuOptions::default())?;
-        let card = Card::new(&gpu, SceneSizes::from_settings(&shared.get::<Settings>().viewport))?;
+        let settings = shared.get::<Settings>();
+        gpu.set_wait_after_submit(settings.viewport.Viewport_GPU_Wait_After_Submit);
+        let card = Card::new(&gpu, SceneSizes::from_settings(&settings.viewport))?;
         Ok(kept.insert(use_card(shared, card)).clone())
     }
 
@@ -89,6 +91,7 @@ impl Graphics {
 
 /// A texture that arrives changes the pictures of all who draw with it, and no change of a scene tells them
 fn use_card(shared: &Shared, card: Arc<Card>) -> Arc<Card> {
+    card.gpu.set_wait_after_submit(shared.get::<Settings>().viewport.Viewport_GPU_Wait_After_Submit);
     let viewports = Arc::downgrade(&shared.get::<Viewports>());
     card.resources.textures.wake_with(move || {
         if let Some(viewports) = viewports.upgrade() {

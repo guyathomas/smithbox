@@ -554,6 +554,55 @@ fn it_opens_and_draws_when_something_changes() {
 }
 
 #[test]
+fn gpu_diagnostics_follow_live_preferences_and_allow_shutdown() {
+    let Some(gpu) = gpu() else { return };
+    let host = host();
+    let graphics = host.shared.get::<Graphics>();
+    let change = |enabled| {
+        host.shared.update(|settings: &mut Settings| settings.viewport.Viewport_GPU_Wait_After_Submit = enabled);
+        host.emit(sb_contract::Event::SettingsChanged(sb_contract::event::SettingsChanged {
+            keys: vec!["Viewport_GPU_Wait_After_Submit".to_owned()],
+        }));
+    };
+    change(true);
+    let installed = card(&gpu);
+    graphics.set(&host.shared, installed.clone());
+    assert!(gpu.wait_after_submit());
+    let what = ViewportOptions { editor: "map", game: ProjectType::ER, grids: None, lights: Default::default() };
+    let (id, stage) = open(&host, what, |stage| boxes(stage, Options::default()).0).unwrap();
+    for enabled in [false, true] {
+        change(enabled);
+        let end = Instant::now() + Duration::from_secs(5);
+        while gpu.wait_after_submit() != enabled {
+            assert!(Instant::now() < end, "the diagnostic switch did not follow the preference");
+            std::thread::yield_now();
+        }
+        assert!(Arc::ptr_eq(&stage.card, &installed));
+    }
+
+    let pictures = Arc::new(Pictures(Mutex::default(), Default::default()));
+    let viewport = host.shared.get::<Viewports>().get(id).unwrap();
+    let connection = viewport.connect(pictures.clone());
+    assert!(connection.request(sb_render::presenter::protocol::FrameRequest {
+        size: SIZE,
+        pictures: 2,
+        ..Default::default()
+    }));
+    let end = Instant::now() + Duration::from_secs(60);
+    let mut count = pictures.0.lock();
+    while *count == 0 {
+        assert!(!pictures.1.wait_until(&mut count, end).timed_out(), "no picture came");
+    }
+    drop(count);
+    drop(viewport);
+    close(&host, id);
+    while stage.viewport.is_open() {
+        assert!(Instant::now() < end, "the viewport did not close");
+        std::thread::sleep(Duration::from_millis(5));
+    }
+}
+
+#[test]
 fn a_lost_card_ends_the_viewport_and_another_is_opened() {
     let Some(gpu) = gpu() else { return };
     gpu.take_errors();

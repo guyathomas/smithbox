@@ -169,7 +169,7 @@ impl ScenePipeline {
     }
 
     /// Draws `scene` into `output`, which has the [format of pictures](crate::presenter::TARGET_FORMAT) and the size of the
-    /// view. False without memory for it: `output` is then as it was.
+    /// view. False if there was no memory or the graphics card refused the work.
     pub fn draw(&mut self, scene: &RenderScene, input: &FrameInput, output: &TextureView) -> bool {
         let begun = Instant::now();
         let mut frame = Frame::new(input);
@@ -221,7 +221,9 @@ impl ScenePipeline {
             self.effects.ran.push("FXAA");
         }
         self.draw_overlay(&mut encoder, &groups, output);
-        resources.gpu.queue.submit([encoder.finish()]);
+        if resources.gpu.submit("drawing the scene and its effects", encoder.finish()).is_none() {
+            return false;
+        }
         let (scene, overlay) = (self.scene_list.times(), self.overlay_list.times());
         self.depth = frame.depth;
         self.times = FrameTimes {
@@ -280,7 +282,7 @@ impl ScenePipeline {
             lists.iter().for_each(|list| list.record(&mut pass, &groups, Part::All));
         }
         picking.copy(&mut encoder);
-        gpu.queue.submit([encoder.finish()]);
+        gpu.submit("picking a scene object", encoder.finish())?;
         let (buffer, range) = picking.bytes();
         let (entity, depth) = picking::nearest(&read_buffer(gpu, buffer, range).ok()?)?;
         Some(Picked { selects: scene.picked(entity, scene.moment()), depth })

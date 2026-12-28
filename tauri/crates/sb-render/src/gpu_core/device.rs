@@ -1,8 +1,9 @@
 use std::sync::{Arc, OnceLock};
 
 use parking_lot::Mutex;
-use sb_core::app_host::crash::guarded;
 use wgpu::{Backend, Backends, DeviceType, DownlevelFlags, Features, InstanceFlags, Limits};
+
+use super::submission::Submissions;
 
 /// What the 3D view can't do without. The C# asks for more: 16-bit storage and 64-bit integers, which only its own shaders
 /// needed.
@@ -78,6 +79,7 @@ pub struct Gpu {
     pub queue: wgpu::Queue,
     pub info: wgpu::AdapterInfo,
     problems: Arc<Problems>,
+    pub(super) submissions: Submissions,
     /// Larger buffers can't be made
     #[cfg(test)]
     pub(crate) largest_buffer: std::sync::atomic::AtomicU64,
@@ -171,6 +173,7 @@ impl Gpu {
             queue,
             info,
             problems,
+            submissions: Submissions::default(),
             #[cfg(test)]
             largest_buffer: u64::MAX.into(),
             #[cfg(test)]
@@ -204,19 +207,15 @@ impl Gpu {
         self.problems.report(error);
     }
 
-    /// Waits until everything submitted so far is done. False if the card is gone. Use it instead of `device.poll`, which
-    /// panics then.
+    /// Waits until everything submitted so far is done. False if the card is gone or this worker is shutting down.
+    /// Use it instead of `device.poll`, which can panic on device loss.
     pub fn wait(&self) -> bool {
-        self.poll(wgpu::PollType::wait_indefinitely())
+        self.wait_complete(None)
     }
 
     /// As [`Gpu::wait`], for one submission. Other threads can go on submitting.
     pub fn wait_for(&self, submission: wgpu::SubmissionIndex) -> bool {
-        self.poll(wgpu::PollType::Wait { submission_index: Some(submission), timeout: None })
-    }
-
-    fn poll(&self, what: wgpu::PollType) -> bool {
-        matches!(guarded(|| self.device.poll(what)), Some(Ok(_)))
+        self.wait_complete(Some(submission))
     }
 
     /// Makes a buffer, or `None` when there is no memory for it.

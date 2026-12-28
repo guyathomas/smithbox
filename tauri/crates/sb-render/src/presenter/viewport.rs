@@ -3,6 +3,7 @@
 
 use std::collections::VecDeque;
 use std::io;
+use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::Arc;
 use std::thread::{self, JoinHandle};
@@ -15,7 +16,7 @@ use super::pictures::{Converter, Copier, Layout, Readback, Target};
 use super::protocol::{Camera, FrameRequest, Header, InputEvent, PixelFormat};
 use super::ViewportId;
 use crate::capture::{self, CaptureRequest, Captured, Job, PendingCapture, Readiness};
-use crate::gpu_core::Gpu;
+use crate::gpu_core::{stop_waits_on_close, Gpu};
 use crate::scene_pipeline::SnapDepthRequest;
 
 /// After this long without movement comes the final picture
@@ -63,7 +64,7 @@ pub trait Scene: Send {
         let output = capture::output(gpu, request.size)?;
         let mut encoder = gpu.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("capture") });
         self.draw(&mut encoder, &output, request.size);
-        if gpu.queue.submit([encoder.finish()]).is_none() {
+        if gpu.submit("rendering a snapshot", encoder.finish()).is_none() {
             return Err(sb_contract::AppError::internal("The snapshot did not render"));
         }
         capture::read(gpu, &output, None)
@@ -107,6 +108,8 @@ pub struct Viewport {
 struct Mailbox {
     state: Mutex<State>,
     wake: Condvar,
+    /// Signal GPU workers before taking the mailbox lock to finish closing.
+    closing: Arc<AtomicBool>,
 }
 
 #[derive(Default)]
@@ -212,6 +215,7 @@ impl Viewport {
         let name = |what| thread::Builder::new().name(format!("viewport {} {what}", id.0));
         let (drawing_gpu, mailbox) = (gpu.clone(), shared.clone());
         let drawing = name("draw").spawn(move || {
+            stop_waits_on_close(&mailbox.closing);
             guarded(|| draw(drawing_gpu));
             // After a panic the page is told by the end of its connection
             mailbox.close();
@@ -219,6 +223,7 @@ impl Viewport {
         let mut viewport = Self { id, shared, threads: vec![drawing] };
         let mailbox = viewport.shared.clone();
         let sending = name("send").spawn(move || {
+            stop_waits_on_close(&mailbox.closing);
             guarded(|| send(&gpu, &mailbox, &sending, &give_back));
             mailbox.close();
         })?;
@@ -324,6 +329,7 @@ fn join(events: &mut Vec<InputEvent>, more: Vec<InputEvent>) {
 
 impl Mailbox {
     fn close(&self) {
+        self.closing.store(true, Relaxed);
         let mut state = self.state.lock();
         state.closed = true;
         state.captures.clear();
@@ -462,7 +468,7 @@ impl Drawing {
         let camera = self.scene.draw(&mut encoder, &target.view, size);
         let layout = self.copier.copy(&mut encoder, target, format, &mut readback);
         // There is no submission when a command is wrong, or the card is lost
-        let submission = self.gpu.queue.submit([encoder.finish()]);
+        let submission = self.gpu.submit("copying the viewport picture", encoder.finish());
         if submission.is_none() {
             // Which of the two it is, wgpu may only say when it is asked
             let _ = self.gpu.device.poll(wgpu::PollType::Poll);

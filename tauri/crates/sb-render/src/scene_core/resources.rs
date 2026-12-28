@@ -167,7 +167,7 @@ impl SceneResources {
             for pool in changed {
                 pool.update(&mut encoder);
             }
-            self.gpu.queue.submit([encoder.finish()]);
+            self.gpu.submit("updating the scene buffers", encoder.finish());
         }
         let texture_version = self.textures.update();
         SharedGroups {

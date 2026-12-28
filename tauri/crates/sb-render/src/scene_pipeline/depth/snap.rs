@@ -203,7 +203,8 @@ impl SnapDepthRequest {
         let reduction = Reduction::new(resources, "SnapDepth", count, map.rectangles.len())
             .map_err(|e| AppError::internal(e.to_string()))?;
         reduction.dispatch(resources, &mut encoder, &depth, &map.rectangles, [count as u32 * 16, 16, 1]);
-        gpu.queue.submit([encoder.finish()]);
+        gpu.submit("drawing snap depth", encoder.finish())
+            .ok_or_else(|| AppError::internal("The graphics card could not draw snap depth"))?;
         let bytes =
             read_buffer(gpu, &reduction.result, 0..count as u64 * 4).map_err(|e| AppError::internal(e.to_string()))?;
         Ok(self.planes(&map, &bytes))

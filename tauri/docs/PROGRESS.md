@@ -185,6 +185,12 @@ All 33 Param list tests passed in Chromium. See G156 for the checks with real fi
 Each map view draws the optional placement orb at the camera's placement distance. The wall painting
 cursor uses the configured hover color. G157 covers camera movement and captures without helpers.
 
+## GPU Crash Diagnostics
+
+[GPU Crash Diagnostics](formats/renderer-viewport-host.md) waits after each named submission when enabled
+and identifies the failing step in the log. Turning the setting off releases the diagnostic wait. Closing a view
+also signals its workers to stop polling without stopping the other views on the same device.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

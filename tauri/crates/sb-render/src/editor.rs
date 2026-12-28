@@ -23,7 +23,7 @@ use crate::collision::with_collision;
 use crate::flver_model::{reload_models_using, ModelLoader};
 use crate::presenter::ViewportId;
 use crate::resources::{Load, LoadSettings, Loaders, Resources};
-use crate::viewport_host::{self, Card, Graphics, Stage, ViewportHandle, ViewportOptions, ViewportOwner};
+use crate::viewport_host::{self, Card, Stage, ViewportHandle, ViewportOptions, ViewportOwner};
 
 /// A single set of resource workers and texture pools for a project on the current graphics card.
 pub struct Assets {
@@ -37,7 +37,7 @@ pub struct Assets {
 impl Assets {
     pub fn acquire(cx: &TaskContext) -> Result<Arc<Self>> {
         let host = cx.host();
-        let card = host.shared.get::<Graphics>().card(&host.shared)?;
+        let card = viewport_host::drawing_card(host)?;
         let (project, existing) = cx.read(|project| {
             let existing = live_assets(project);
             Ok((project.parts.get::<ProjectModel>()?.clone(), existing))

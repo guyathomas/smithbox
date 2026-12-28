@@ -33,6 +33,13 @@ decides that by editor in the constructor of `VulkanViewport`, here each editor 
 gives another card. Then the page opens its viewport again. What an editor has loaded for the old card is dead: compare the `Card` with
 `Arc::ptr_eq`.
 
+**GPU Crash Diagnostics** in the viewport rendering preferences applies to the current card and its replacement. It is off
+by default. With it on, each renderer thread waits for its submission before another can submit work to that card. A failure
+in `Smithbox.log` names the step, such as uploading geometry, drawing the scene or reading back the picture. A step covers
+one command buffer and may include several shader passes. Turn the switch off after reproducing a problem because waiting
+slows rendering. Closing a viewport or project interrupts the waits on its own workers, including snapshot readback and
+frame delivery. Other views using the same card continue to render.
+
 ## When a picture is drawn
 
 The C# draws all the time. Here only if the page can take a picture and something is new: the camera, the box, a change of the scene, a
