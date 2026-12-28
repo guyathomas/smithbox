@@ -364,6 +364,12 @@ An extra occurrence of an untouched name remains in place. A new conflicting
 material, partial removal or external change to an edited entry stops the save.
 All 11 merge tests and 17 save tests passed in the focused run. See W47.
 
+## Talk-script saves
+
+ESD checks the complete set of scripts from the last successful load or save.
+A new non-script member is kept. External script changes leave the file untouched
+and the edit available to retry. All 16 merge tests passed in isolation. See W49.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
