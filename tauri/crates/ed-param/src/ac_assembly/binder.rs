@@ -151,9 +151,12 @@ pub fn pending_file(project: &Project) -> Result<Option<PendingFile>> {
     let written: Vec<_> = changes.iter().map(|change| (change.id, change.new.clone())).collect();
     let access = Access::new(project)?;
     let job = PendingFile::new(FILE, vec![doc], vec![access.path.clone()], move |files| {
+        // Only a full retry can record the saved designs for subsequent edits and Undo.
+        let review = files.files().review_write(std::slice::from_ref(&access.path))?;
         let (mut binder, compression) = access.read(files.files().fs())?;
         replace(&mut binder.files, &changes, &access.words)?;
-        files.write(&access.path, &compress_for_save(binder.to_bytes()?, compression, &access.text)?)?;
+        let bytes = compress_for_save(binder.to_bytes()?, compression, &access.text)?;
+        files.write_reviewed(review, &[(&access.path, &bytes)])?;
         tracing::info!("{}", access.words.format("PARAM_AcAssembly_Saved", &[&access.path.as_str()]));
         Ok(())
     });

@@ -715,6 +715,36 @@ fn saving_only_the_designs() {
     assert_eq!(world.saved().len(), 9);
 }
 
+#[test]
+fn a_held_design_save_retries_in_the_editor_and_undo_restores_the_binder() {
+    use sb_project::vfs::{ProjectFiles, WriteCheck};
+
+    let world = World::showing(800);
+    // This row already points to 800. Only the design binder is dirty.
+    world.tool("create", json!({ "row": world.row(800), "template": 1200, "id": "800" })).unwrap();
+    world.rename(1200, "Changed").unwrap();
+    let original = entries(&world.file(&format!("game/{BINDER}")).unwrap());
+    let files = world.read(|p| p.parts.get::<ProjectFiles>().unwrap().clone());
+    files.before_checked_write(|_, check| {
+        assert!(matches!(check, WriteCheck::Edit));
+        Err(AppError::new(ErrorCode::Held, "Review the design binder"))
+    });
+    let report = ParamEditor.save(&world.cx(), SaveScope::All).unwrap();
+    assert_eq!(report.failed[0].error.code, ErrorCode::Held);
+    assert!(world.file(&format!("project/{BINDER}")).is_none());
+    assert_eq!(world.unsaved(), ["asmparam.designbnd.dcx"]);
+
+    files.before_write(|_| Ok(()));
+    assert_eq!(world.task("save").unwrap()["saved"], json!(["asmparam.designbnd.dcx"]));
+    assert_eq!(world.saved().len(), original.len() + 1);
+    assert!(world.unsaved().is_empty());
+    world.history("undo");
+    world.history("undo");
+    assert_eq!(world.unsaved(), ["asmparam.designbnd.dcx"]);
+    assert_eq!(ParamEditor.save(&world.cx(), SaveScope::All).unwrap().saved, ["asmparam.designbnd.dcx"]);
+    assert_eq!(world.saved(), original);
+}
+
 /// As the C# does it; also when no param is unsaved.
 #[test]
 fn saving_with_the_params() {

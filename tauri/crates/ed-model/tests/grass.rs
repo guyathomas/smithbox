@@ -89,6 +89,27 @@ fn build_undo_publish_and_rebuild_keep_object_identity() {
 }
 
 #[test]
+fn a_held_grass_addition_is_recorded_on_retry_and_can_be_edited_again() {
+    let (w, id) = loaded();
+    build(&w, args(&page(&w, id), 0.75)).unwrap();
+    w.expect_held_save(FILE);
+    assert!(w.is_unsaved(id));
+    assert_eq!(page(&w, id)["created"], true);
+    assert!(!w.folder.join("project").join(FILE).exists());
+
+    assert_eq!(w.save(SaveScope::All).saved, [FILE]);
+    assert!(!w.is_unsaved(id));
+    assert_eq!(page(&w, id)["created"], false);
+    build(&w, args(&page(&w, id), 1.5)).unwrap();
+    assert_eq!(w.save(SaveScope::All).saved, [FILE]);
+    let binder = Bnd4::from_bytes(&w.saved(FILE)).unwrap();
+    assert_eq!(binder.files.len(), 2);
+    let saved = Grass::from_bytes(&binder.files[1].bytes).unwrap();
+    assert_eq!(saved, file(&w, id).unwrap().1);
+    assert!(saved.vertices.iter().all(|v| v.grass_densities[1] == 1.5));
+}
+
+#[test]
 fn invalid_and_stale_builds_do_not_dirty_the_model() {
     let (w, id) = loaded();
     let p = page(&w, id);

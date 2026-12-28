@@ -314,6 +314,9 @@ Smithbox checks for new IDs and changes to resource lists before writing. Dark S
 keeps unrelated table rows. FX shows separate tools for effect resources and viewport resources.
 The 19 FX merge tests and the three focused Chromium workflows passed.
 
+AC Assembly, Model and Animation also repeat the original save or export after
+approval. Tests check design undo, grass and collision edits, and the animation work folder.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

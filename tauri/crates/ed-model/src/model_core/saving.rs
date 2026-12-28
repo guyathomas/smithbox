@@ -84,7 +84,8 @@ fn pending_file(source: &Arc<Source>, container: &ModelContainer, models: Vec<Mo
     paths.extend(collisions.paths());
     let write = move |files: &SaveFiles, completed: &mut HashSet<DocId>| match (form, &models[..]) {
         (FileForm::Loose, [model]) => {
-            files.write(&path, &model.flver_bytes(&source, path.as_str())?)?;
+            let review = files.files().review_write(std::slice::from_ref(&path))?;
+            files.write_reviewed(review, &[(&path, &model.flver_bytes(&source, path.as_str())?)])?;
             model.note_meshes();
             Ok(())
         }
@@ -232,7 +233,7 @@ fn write_binder(
     completed: &mut HashSet<DocId>,
 ) -> Result<()> {
     let reading = Reading::new(source.game(), &source.settings)?;
-    let read = ModelBinder::read(files.files().fs(), path, &reading)
+    let (read, review) = ModelBinder::read_for_save(files, path, &reading)
         .map_err(|error| source.failed("MODEL_Data_Failed_To_Read_Binder_File", path.as_str(), error))?;
     let mut binder =
         read.filter(|binder| !binder.files().is_empty()).ok_or_else(|| binder::missing(path, &source.text))?;
@@ -262,7 +263,7 @@ fn write_binder(
     }
     let Entries { errors, done, count, .. } = entries;
     if count > 0 {
-        binder.write(files, path)?;
+        binder.write_reviewed(files, path, review)?;
         embedded.into_iter().for_each(crate::collision::save::Note::written);
         done.into_iter().for_each(|note| note());
     }

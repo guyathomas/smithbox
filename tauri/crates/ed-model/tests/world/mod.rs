@@ -215,6 +215,20 @@ impl World {
         ModelEditor.save(&self.cx(), scope).unwrap()
     }
 
+    /// Simulate a Game File Check that must be approved by repeating the model save.
+    pub fn expect_held_save(&self, path: &'static str) {
+        let files = self.read(|p| p.parts.get::<ProjectFiles>().unwrap().clone());
+        files.before_checked_write(move |given, check| {
+            assert_eq!(given[0].0.relative(), path);
+            assert!(matches!(check, sb_project::vfs::WriteCheck::Edit));
+            Err(AppError::new(ErrorCode::Held, "Review this model save"))
+        });
+        let report = self.save(SaveScope::All);
+        assert!(report.saved.is_empty());
+        assert_eq!(report.failed[0].error.code, ErrorCode::Held);
+        files.before_write(|_| Ok(()));
+    }
+
     /// A file of the project.
     pub fn saved(&self, path: &str) -> Vec<u8> {
         fs::read(self.folder.join("project").join(path)).unwrap()

@@ -277,6 +277,46 @@ fn keys_of_the_first_version_are_read() {
 }
 
 #[test]
+fn a_held_animation_export_keeps_undo_until_the_complete_export_is_retried() {
+    use sb_contract::AppError;
+    use sb_project::vfs::WriteCheck;
+
+    let world = world();
+    let path = "project/chr/c2050.anibnd.dcx";
+    let before = world.disk(path);
+    let clip = world.clip("a000_003001");
+    world.get("animation/clip/rename", json!({ "clip": clip, "name": "a000_004001" }));
+    let files = world.read(|project, _| project.parts.get::<ProjectModel>().unwrap().files.clone());
+    files.before_checked_write(|_, check| {
+        assert!(matches!(check, WriteCheck::Edit));
+        Err(AppError::new(ErrorCode::Held, "Review this animation export"))
+    });
+    let held = world.get("animation/export", Json::Null);
+    assert_eq!(held["failures"], json!(["Review this animation export"]));
+    assert_eq!(held["binders"], json!([]));
+    assert_eq!(world.disk(path), before);
+    assert_eq!(state(&world)["deleted"], json!(["a000_003001"]));
+    assert_eq!(entry(&world, "a000_004001")["unexported"], true);
+    undo(&world);
+    assert_eq!(world.clip("a000_003001"), clip);
+    assert_eq!(entry(&world, "a000_004001"), Json::Null);
+    redo(&world);
+
+    files.before_write(|_| Ok(()));
+    let exported = world.get("animation/export", Json::Null);
+    assert_eq!(exported["failures"], json!([]));
+    assert_eq!(exported["binders"], json!(["/chr/c2050.anibnd.dcx"]));
+    assert_ne!(world.disk(path), before);
+    assert!(world.read(|project, _| project.steps(HISTORY).undo.is_empty()));
+    assert!(!world.is_unsaved());
+    world.reload();
+    world.open("c2050");
+    assert_eq!(state(&world)["deleted"], json!([]));
+    assert_eq!(entry(&world, "a000_003001"), Json::Null);
+    assert_eq!(entry(&world, "a000_004001")["unexported"], false);
+}
+
+#[test]
 fn an_export_keeps_the_work_of_a_file_that_fails() {
     let world = world();
     add_keys(&world, "a000_003001");

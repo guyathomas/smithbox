@@ -7,7 +7,7 @@ use sb_contract::{AppError, ProjectType, Result};
 use sb_edit::SaveFiles;
 use sb_io::SoulsFile;
 use sb_project::project_model::{containers_game, read_options};
-use sb_project::vfs::{FileSystem, VfsPath};
+use sb_project::vfs::{FileSystem, VfsPath, WriteReview};
 use sb_settings::Settings;
 
 use super::flver0::ModelFile;
@@ -157,15 +157,30 @@ impl ModelBinder {
         }
     }
 
-    /// Writes it to the project, both files of a split one.
-    pub fn write(&self, files: &SaveFiles, path: &VfsPath) -> Result<()> {
+    /// Capture both halves before a read-modify-write. A held save must run through the editor
+    /// again so that it records the new sidecar names, mesh sources and collision hashes.
+    pub(crate) fn read_for_save(
+        files: &SaveFiles,
+        path: &VfsPath,
+        reading: &Reading,
+    ) -> Result<(Option<Self>, WriteReview)> {
+        let review = files.files().review_write(&written_paths(path)?)?;
+        Ok((Self::read(files.files().fs(), path, reading)?, review))
+    }
+
+    /// Writes to the reviewed destinations together, including both files of a split binder.
+    pub(crate) fn write_reviewed(&self, files: &SaveFiles, path: &VfsPath, review: WriteReview) -> Result<()> {
         let (header, data) = match &self.binder {
-            AnyBinder::Bnd3(binder) => return files.write(path, &sb_containers::write_file(binder, self.compression)?),
-            AnyBinder::Bnd4(binder) => return files.write(path, &sb_containers::write_file(binder, self.compression)?),
+            AnyBinder::Bnd3(binder) => {
+                return files.write_reviewed(review, &[(path, &sb_containers::write_file(binder, self.compression)?)])
+            }
+            AnyBinder::Bnd4(binder) => {
+                return files.write_reviewed(review, &[(path, &sb_containers::write_file(binder, self.compression)?)])
+            }
             AnyBinder::Bxf3(binder) => binder.write()?,
             AnyBinder::Bxf4(binder) => binder.write()?,
         };
-        files.write_pair((path, &header), (&data_path(path)?, &data))
+        files.write_reviewed(review, &[(path, &header), (&data_path(path)?, &data)])
     }
 }
 
