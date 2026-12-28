@@ -18,14 +18,14 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-flver-geometry | Written, compared with the C# byte by byte, not read by anyone else yet | `src/flver_geometry`, with a report in [renderer-flver-geometry.md](../formats/renderer-flver-geometry.md) |
 | renderer-flver-materials | Written, compared with the C#, not read by anyone else yet | `src/flver_materials` and `src/flver_model.rs`, with a report in [renderer-flver-materials.md](../formats/renderer-flver-materials.md) |
 | renderer-lighting | Written, compared with the C#, not read by anyone else yet | `src/lighting`, with a report in [renderer-lighting.md](../formats/renderer-lighting.md) |
-| renderer-shadows-depth | Written, compared with the C#, not read by anyone else yet | `src/shadows_depth`, with a report in [renderer-shadows-depth.md](../formats/renderer-shadows-depth.md) |
-| renderer-post-tonemap | Written, compared with the C# picture by picture, not read by anyone else yet | `src/post_tonemap` and the end of `src/scene_pipeline`, with a report in [renderer-post-tonemap.md](../formats/renderer-post-tonemap.md) |
-| renderer-post-screenspace | Written, compared with the C# picture by picture, not read by anyone else yet | `src/post_screenspace`, with a report in [renderer-post-screenspace.md](../formats/renderer-post-screenspace.md) |
-| renderer-fog | Written, compared with the C# picture by picture, not read by anyone else yet | `src/fog`, with a report in [renderer-fog.md](../formats/renderer-fog.md) |
-| renderer-fx | Written, compared with the C# picture by picture, not read by anyone else yet | `src/particles`, with a report in [renderer-fx.md](../formats/renderer-fx.md) |
-| renderer-collision-navmesh | Written, compared with the C# byte for byte, not read by anyone else yet | `src/collision`, and `nav_volume` in sb-hkgeom, with a report in [renderer-collision-navmesh.md](../formats/renderer-collision-navmesh.md) |
-| renderer-animation | Written, compared with the C# to the bit, not read by anyone else yet | `src/animation.rs`, with a report in [renderer-animation.md](../formats/renderer-animation.md) |
-| renderer-preview-capture | Written, not read by anyone else yet | `src/previews` and `src/viewport_host/capture.rs`, with a report in [renderer-preview-capture.md](../formats/renderer-preview-capture.md) |
+| renderer-shadows-depth | Depth projection, snapping and icon visibility tests | `src/scene_pipeline/depth`, see [renderer-shadows-depth.md](../formats/renderer-shadows-depth.md) |
+| renderer-post-tonemap | Exposure, colour grading and presentation tests | `src/scene_pipeline/post` and `src/scene_pipeline/tone_map.rs`, see [renderer-post-tonemap.md](../formats/renderer-post-tonemap.md) |
+| renderer-post-screenspace | Occlusion, reflection, shaft and temporal history tests | `src/scene_pipeline/post/screen_space`, see [renderer-post-screenspace.md](../formats/renderer-post-screenspace.md) |
+| renderer-fog | Distance, volumetric and local fog tests | `src/scene_pipeline/fog` and `src/debug_primitives/fog.rs`, see [renderer-fog.md](../formats/renderer-fog.md) |
+| renderer-fx | Particle layout and rendered effect tests | `src/fx`, see [renderer-fx.md](../formats/renderer-fx.md) |
+| renderer-collision-navmesh | Collision colours, navigation gates and volume tests | `src/collision`, see [renderer-collision-navmesh.md](../formats/renderer-collision-navmesh.md) |
+| renderer-animation | C# playback sessions and GPU skinning tests | `src/animation`, see [renderer-animation.md](../formats/renderer-animation.md) |
+| renderer-preview-capture | Snapshot and thumbnail tests | `src/preview`, `src/capture` and `src/viewport_host/host.rs`, see [renderer-preview-capture.md](../formats/renderer-preview-capture.md) |
 | renderer-shaders-flver-base, renderer-shaders-flver-surfaces | Written, compared with the C# picture by picture, not read by anyone else yet | `src/flver_shaders`, with a report in [renderer-shaders-flver.md](../formats/renderer-shaders-flver.md) |
 | renderer-mesh-proxies | Written, compared with the C#, not read by anyone else yet | `src/mesh_proxies`, with a report in [renderer-mesh-proxies.md](../formats/renderer-mesh-proxies.md) |
 | renderer-debug-primitives | Written, compared with the C#, not read by anyone else yet | `src/debug_primitives`, with a report in [renderer-debug-primitives.md](../formats/renderer-debug-primitives.md) |
@@ -33,22 +33,20 @@ are in [map-renderer-2.md](../map-renderer-2.md) §9, and how a viewport works i
 | renderer-viewport-host | Written, tested with a software graphics card, not read by anyone else yet | `src/viewport_host`, with a report in [renderer-viewport-host.md](../formats/renderer-viewport-host.md) |
 | renderer-viewport-ui | Written, tested with a software graphics card and in Chromium, not read by anyone else yet | `src/viewport_ui` and `ui/src/lib/viewport/panels`, with a report in [renderer-viewport-ui.md](../formats/renderer-viewport-ui.md) |
 
-Nothing in the program shows a 3D view yet.
+This inventory predates editor integration. The Map, Model and animation editors now use the shared viewport.
 
 ## The next steps
 
-1. **The measurement on Windows.** `Smithbox-Frame-Speed` (a download of `tauri.yml`, which is started by hand) turns a scene of 4,000
-   objects and writes `Smithbox-Frame-Speed.txt` beside itself. The maintainer runs it and sends that file back. It decides two
-   things:
-   - At least 45 pictures a second at 1080p while turning, and at most 35 ms more delay than the C#: then the way pictures reach the
-     page stays. If not, `renderer-native-surface` is needed on that system. The packages above don't change with it.
+1. **The measurement on Windows.** Follow the [W13 and W20 instructions](../packages/renderer-native-surface.md)
+   to run `Smithbox-Frame-Speed` on DX12 and Vulkan. Keep both `Smithbox-Frame-Speed.txt` reports.
+   - `1080p delivery` passes with at least 45 delivered fps while turning and at most 35 ms of added median delay
+     against a matching C# run. Only a confirmed failure on a physical PC triggers `renderer-native-surface` for
+     that platform. An unverified result explains which evidence is missing.
    - How large the table of textures may be. 32,768 is what the C# has. If "Tables of textures" shows that a pass costs too
      much, make `TableSizes` smaller.
 
-   "Fast enough" answers the first. "Many textures in one draw" must say right. If not, the card reads the wrong
-   texture out of the table, and `TexturePools.wgsl` has to change before any material is written. Compare also how dragging feels in
-   both programs, at a display scale of 100% and at another.
-2. The rest of §9 of the map. The first editor with a viewport can be written now.
+   "Many textures in one draw" must say right. Investigate an indexing failure in `TexturePools.wgsl` before interpreting
+   the performance numbers. Compare how dragging feels in both programs at a display scale of 100% and at another.
 
 ## Never tried
 
@@ -92,7 +90,8 @@ Nothing in the program shows a 3D view yet.
 
 ## For the maintainer to verify
 
-- On Windows: `Smithbox-Frame-Speed` runs to the end, says "Fast enough: yes" and "Many textures in one draw: right". If not, see step 1.
+- On Windows, `Smithbox-Frame-Speed` runs to the end with a passing 1080p result and a correct many-texture draw.
+  For failures or incomplete results, follow the report's reason and step 1 above.
 - On Windows: dragging in that window with the right and the left button feels as in the C# program, also at a display scale other than 100%.
 - With real game files, once textures can be seen: the sides of a cube map of Bloodborne, Dark Souls 3 or Sekiro fit together, also in its
   smaller levels.

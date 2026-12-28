@@ -5,7 +5,10 @@ Start here. This page is for somebody who knows nothing of the work so far; ever
 The goal is the whole of Smithbox (about 690,000 lines of C# besides the format libraries) rewritten in Rust with a web interface on Tauri 3,
 with no .NET at the end. The C# application in `src/` stays unchanged as the reference for behaviour. Everything new is in `tauri/`.
 
-215 of 262 packages are implemented. The Map and Model Editors render game lighting. The nine merge packages are in place. See [the remaining work](plan-remaining.md) and [the checks on real hardware and game files](PROGRESS/to-verify.md).
+The baseline at 39e08f1bc includes 206 of 262 packages. This checkout combines additional editor tools, 3D previews,
+merge workflows, integrations and portable packaging. See [local integration](PROGRESS.md#local-integration)
+for test coverage, [remaining work](plan-remaining.md) for what still needs attention and
+[the manual checks](PROGRESS/to-verify.md) for real game data and hardware.
 
 ## Read in this order
 
@@ -33,15 +36,10 @@ with no .NET at the end. The C# application in `src/` stays unchanged as the ref
 
 ## What comes next
 
-[plan-remaining.md](plan-remaining.md) has the order of what is left. In short:
-
-1. **The maintainer's first tests** ([To verify](PROGRESS.md#to-verify-by-the-maintainer)), when results come in. A fault in reading games,
-   Oodle or saving (G1 to G4, O1, O2) goes before everything else. The speed of the 3D view (W13) decides whether
-   `renderer-native-surface` is needed.
-2. **The rest of wave 5**: the tools of the Map and Model Editor in 3D, then the 3D views of the other editors.
-3. **Wave 6**: the running game, the MCP server, game ports and the release.
-
-No branch is unfinished.
+1. Finish the integrated checks on the current revision. Keep the [progress record](PROGRESS.md) separate from what has landed upstream.
+2. Investigate failures against real data or Oodle as results arrive, especially G1 to G4 and O1 to O2.
+3. Use W13 to decide whether a native surface is required. Software Vulkan can verify rendering logic and cannot measure a user's GPU.
+4. Follow [the remaining work](plan-remaining.md) through native verification. Keep unavailable game actions disabled.
 
 ## The plan
 
@@ -78,9 +76,10 @@ merge each of them at exactly the commit it named. Two that are fine alone can f
 
 ### A build for the maintainer
 
-`tauri.yml` is started by hand on GitHub (Actions, "Run workflow", branch main). Its job "Windows program" leaves the download
-`Smithbox-Tauri`, a folder that runs on Windows; the same run executes the tests there. For the newer games the maintainer puts the game's own
-Oodle DLL (`oo2core_6_win64.dll` or `oo2core_8_win64.dll`) beside the program, or lets it find the game's.
+The manual **Tauri** workflow in GitHub Actions builds and tests packages for Windows x86-64,
+Linux x86-64 and Apple silicon macOS. It keeps the extracted Windows folder as `Smithbox-Tauri`.
+The [packaging instructions](../packaging/README.md) list artifact names, decoder sources and local checks.
+For games that need Oodle, point Smithbox at the installed game or supply its own library. Never put a game library in a release.
 
 ## Bugs in the C# application, for the maintainer to decide on
 
