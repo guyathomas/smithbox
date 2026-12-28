@@ -194,6 +194,11 @@ companion in sync. An independent project copy must block a conflicting save.
 For G184, try undoing a script edit after another program changes the same binder. Check the
 saved contents, comment markers and the list of unsaved files. All 41 bank tests passed.
 
+## Map and Param recovery
+
+Use G185 to check which files the recovery folder contains. The map generator and Param tests
+covered mixed sets of edited and untouched files, including retries after a failed save.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -47,6 +47,7 @@ pub(crate) use loading::remove_dead;
 pub use loading::{load_map, load_maps, LoadOptions, LoadProgress, MapLoads, MapWriteClaim};
 pub use navigate::navigate;
 pub use open_map::{NewEntity, OpenFile, OpenMap, Placed};
+pub(crate) use saving::include_unmodified;
 pub use saving::{save_maps, MissingName, SaveError};
 pub use selection::select;
 pub use services::{HeldMaps, TaskMaps};

@@ -1155,6 +1155,30 @@ fn a_bank_that_cannot_save_leaves_its_file_unsaved() {
 // ---- Saving ----
 
 #[test]
+fn recovery_copies_only_the_modified_map_even_when_a_normal_save_forces_every_file() {
+    let world = World::small();
+    world.open(A);
+    world.open(B);
+    let before = world.written(ProjectType::ER, A);
+    world.settings(|settings| settings.MapEditor_Allow_Unmodified_Save = true);
+    world.rename(A, "first", "recovered");
+    let folder = world.folder.join("recovery");
+    world.read(|project| {
+        project.parts.get::<sb_project::vfs::ProjectFiles>().unwrap().redirect_writes(&folder).unwrap();
+    });
+    let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
+    assert!(report.failed.is_empty());
+    assert_eq!(report.saved, [A]);
+    assert_eq!(world.written(ProjectType::ER, A), before);
+    assert!(!folder.join(map_path(ProjectType::ER, B)).exists());
+    let data = fs::read(folder.join(map_path(ProjectType::ER, A))).unwrap();
+    let data = if dcx::is_dcx(&data) { dcx::decompress(&data).unwrap().0 } else { data };
+    let saved = read_map(ProjectType::ER, &data);
+    let names: Vec<_> = sb_maps::read::entries(saved.regions()).map(|entry| entry.name().to_owned()).collect();
+    assert_eq!(names, ["recovered", "second"]);
+}
+
+#[test]
 fn a_save_writes_what_is_unsaved() {
     let world = World::small();
     let (first, second) = (world.open(A), world.open(B));

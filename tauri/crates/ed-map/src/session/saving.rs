@@ -139,6 +139,13 @@ fn pending_files(project: &Project, names: Option<&[String]>, outcome: &Arc<Outc
     Ok(files)
 }
 
+/// A forced save is a user request. During recovery it could replace a
+/// newer file with an unchanged copy from memory, including a generator param.
+pub(crate) fn include_unmodified(project: &Project) -> bool {
+    project.shared.get::<Settings>().map_editor.MapEditor_Allow_Unmodified_Save
+        && !project.parts.get::<sb_project::vfs::ProjectFiles>().is_ok_and(|files| files.writes_redirected())
+}
+
 fn files_of(
     project: &Project,
     map: &OpenMap,
@@ -147,7 +154,7 @@ fn files_of(
 ) -> Vec<PendingFile> {
     let words = project.shared.get::<Localization>();
     let documents = project.documents();
-    let is_always = project.shared.get::<Settings>().map_editor.MapEditor_Allow_Unmodified_Save;
+    let is_always = include_unmodified(project);
     let is_due = |doc: &DocId| is_always || documents.is_unsaved(*doc);
     if !map.docs().any(|doc| is_due(&doc)) {
         tracing::info!("{}", words.format("EDITOR_Data_Skip_File_Save", &[&map.name()]));

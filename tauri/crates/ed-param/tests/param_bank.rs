@@ -487,6 +487,23 @@ fn hook(world: &World, run: impl Fn(&str) -> Result<()> + Send + Sync + 'static)
 }
 
 #[test]
+fn recovery_leaves_unchanged_param_binders_out_even_for_forced_saves() {
+    let world = world_of("er_project", |settings| settings.ParamEditor_Allow_Unmodified_Save = true);
+    world.load().unwrap();
+    world.change("SeActivationRangeParam");
+    let path = "project/regulation.bin";
+    let before = bytes_of(&world, path);
+    let recovered = world.folder.join("recovery");
+    world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().redirect_writes(&recovered).unwrap());
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    assert!(recovered.join("regulation.bin").is_file());
+    assert!(!recovered.join("param/systemparam/systemparam.parambnd.dcx").exists());
+    assert_eq!(bytes_of(&world, path), before);
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
 fn a_save_that_fails_leaves_the_files_and_the_marks() {
     let world = world_of("er_project", |settings| settings.ParamEditor_Row_Name_Strip_ER = true);
     world.load().unwrap();
