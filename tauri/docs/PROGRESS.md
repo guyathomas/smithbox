@@ -388,6 +388,12 @@ Material saves review the destination before reading its members and check it ag
 before publication. If a second writer gets there first, retrying keeps their
 untouched entries. All 12 merge tests and 17 saving tests passed. See W47.
 
+## Script binder IDs after save
+
+The ESD Editor reads the encoded binder before recording its new script set.
+This accounts for binders that omit numeric IDs. For W49, add and undo a script
+in a binder without IDs, saving after each step.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
