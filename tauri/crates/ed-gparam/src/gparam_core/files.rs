@@ -78,6 +78,8 @@ impl GparamFiles {
 pub(super) struct Loaded {
     pub compression: DcxType,
     pub member: Option<Member>,
+    /// Exact bytes of the loose GPARAM or selected binder member when opened or last saved.
+    pub stored: Arc<[u8]>,
     /// As the game has it.
     pub vanilla: Option<Arc<Gparam>>,
 }
@@ -154,10 +156,10 @@ impl Reader {
     pub fn read_vanilla(&self, file: &FileEntry) -> Result<Option<Gparam>> {
         let vanilla = self.model.files.vanilla();
         let read = vanilla.exists(&file.path).then(|| self.read_from(vanilla, file)).transpose()?;
-        Ok(read.map(|(gparam, _, _)| gparam))
+        Ok(read.map(|(gparam, _)| gparam))
     }
 
-    fn read_from(&self, fs: &dyn FileSystem, file: &FileEntry) -> Result<(Gparam, DcxType, Option<Member>)> {
+    fn read_from(&self, fs: &dyn FileSystem, file: &FileEntry) -> Result<(Gparam, Loaded)> {
         let failed = |key: &str, path: &str, error: AppError| self.failed(key, path, error);
         let path = file.path.as_str();
         let is_binder = is_binder(file);
@@ -170,17 +172,21 @@ impl Reader {
         if !is_binder {
             let read = sb_containers::read_file_with(&data, &self.options);
             return read
-                .map(|(data, compression)| (data, compression, None))
+                .map(|(gparam, compression)| {
+                    (gparam, Loaded { compression, member: None, stored: data, vanilla: None })
+                })
                 .map_err(|error| failed(unreadable, path, error.into()));
         }
-        let (binder, _) = self.read_binder(file, &data)?;
+        let (mut binder, _) = self.read_binder(file, &data)?;
         // C# shows an empty file then, without a word
         let Some(entry) = find_entry(&binder, &file.name) else {
             return Err(AppError::invalid(self.words.format("EDITOR_Data_Failed_Locate_Internal_File", &[&file.name]))
                 .with_details(path));
         };
         let (data, compression) = self.read_member(&binder.files[entry])?;
-        Ok((data, compression, Some(Member::of(&binder, entry))))
+        let member = Some(Member::of(&binder, entry));
+        let stored = std::mem::take(&mut binder.files[entry].bytes).into();
+        Ok((data, Loaded { compression, member, stored, vanilla: None }))
     }
 
     pub(super) fn read_member(&self, entry: &BinderFile) -> Result<(Gparam, DcxType)> {
@@ -204,13 +210,13 @@ impl Reader {
     /// The file, and what the game has in its place.
     fn load(&self, file: &FileEntry) -> Result<(Gparam, Loaded)> {
         let files = &self.model.files;
-        let (gparam, compression, member) = self.read_from(files.fs(), file)?;
+        let (gparam, loaded) = self.read_from(files.fs(), file)?;
         // Loose files in the game's folder can come before its archives, but not for the comparison
         let vanilla = match files.fs().source(&file.path) == files.vanilla().source(&file.path) {
             true => Some(gparam.clone()),
             false => self.read_vanilla(file).inspect_err(|error| tracing::error!("{error}")).ok().flatten(),
         };
-        Ok((gparam, Loaded { compression, member, vanilla: vanilla.map(Arc::new) }))
+        Ok((gparam, Loaded { vanilla: vanilla.map(Arc::new), ..loaded }))
     }
 }
 
@@ -349,7 +355,7 @@ pub(crate) fn detached(cx: &TaskContext, gparam: Gparam) -> Result<(Project, Doc
         is_added: false,
     };
     let id = project.open_doc(DocKey::new(EDITOR, file.path.as_str()), UnsavedRule::AnyEdit)?;
-    let origin = Loaded { compression: DcxType::None, member: None, vanilla: None };
+    let origin = Loaded { compression: DcxType::None, member: None, stored: Arc::default(), vanilla: None };
     let doc = GparamDoc::new(&project, id, file.into(), gparam, origin)?;
     let mut files = GparamFiles::default();
     files.insert(doc);

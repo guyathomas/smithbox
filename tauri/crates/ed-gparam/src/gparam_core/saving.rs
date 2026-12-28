@@ -1,5 +1,5 @@
 use std::sync::atomic::Ordering::Relaxed;
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use sb_containers::DcxType;
 use sb_contract::{AppError, DocId, Project, Result};
@@ -41,14 +41,29 @@ pub fn pending_files(project: &Project, which: Which) -> Result<Vec<PendingFile>
             gparam: doc.to_gparam(),
             compression: doc.origin.compression,
             member: doc.origin.member.clone(),
+            stored: doc.origin.stored.clone(),
             reader: Reader::new(project)?,
             words: project.shared.get::<Localization>(),
         };
         let path = doc.file.path.clone();
-        pending.push(
-            PendingFile::new(path.as_str(), vec![doc.id], vec![path.clone()], move |files| save.write(files))
-                .on_saved(ed_map::scene::rendering::invalidate),
-        );
+        let id = doc.id;
+        let previous = save.stored.clone();
+        let written = Arc::new(OnceLock::new());
+        let output = written.clone();
+        let job = PendingFile::new(path.as_str(), vec![id], vec![path.clone()], move |files| {
+            let bytes = save.write(files)?;
+            written.set(bytes).map_err(|_| AppError::internal("The GPARAM file was saved twice"))
+        });
+        pending.push(job.on_saved(move |project| {
+            let doc = project.parts.get_mut::<GparamFiles>().ok().and_then(|files| files.doc_mut(id));
+            // A command could have changed the live document while the snapshot was written.
+            if let Some(doc) = doc.filter(|doc| Arc::ptr_eq(&doc.origin.stored, &previous)) {
+                if let Some(bytes) = output.get() {
+                    doc.origin.stored = bytes.clone();
+                }
+            }
+            ed_map::scene::rendering::invalidate(project);
+        }));
     }
     Ok(pending)
 }
@@ -58,21 +73,27 @@ struct Save {
     gparam: Gparam,
     compression: DcxType,
     member: Option<Member>,
+    stored: Arc<[u8]>,
     reader: Reader,
     words: Arc<Localization>,
 }
 
 impl Save {
-    fn write(self, files: &SaveFiles) -> Result<()> {
+    fn check(&self, current: &[u8], intended: &[u8]) -> Result<()> {
+        if current != self.stored.as_ref() && current != intended {
+            return Err(AppError::conflict(self.words.format("GPARAM_Save_Changed", &[&self.file.path.as_str()])));
+        }
+        Ok(())
+    }
+
+    fn write(self, files: &SaveFiles) -> Result<Arc<[u8]>> {
         let path = &self.file.path;
         let is_binder = is_binder(&self.file);
         let gone = match is_binder {
             true => "EDITOR_Data_Failed_Locate_Container",
             false => "EDITOR_Data_Failed_Locate_External_File",
         };
-        // A binder save reuses the other members read below. Do not replace
-        // a newer revision with those older members after rebuilding it.
-        let review = is_binder.then(|| files.files().review_write(std::slice::from_ref(path))).transpose()?;
+        let review = files.files().review_write(std::slice::from_ref(path))?;
         let fs = files.files().fs();
         // C# doesn't write one that was deleted in the meantime either
         let current = fs
@@ -81,9 +102,11 @@ impl Save {
         check_counts(&self.gparam, &self.words)?;
         let plain = self.gparam.to_bytes()?;
         let data = self.compress(plain, self.compression)?;
-        let Some(review) = review else {
-            return files.write(path, &data);
-        };
+        if !is_binder {
+            self.check(&current, &data)?;
+            files.write_reviewed(review, &[(path, &data)])?;
+            return Ok(data.into());
+        }
 
         let (mut binder, compression) = self.reader.read_binder(&self.file, &current)?;
         let name = &self.file.name;
@@ -97,6 +120,10 @@ impl Save {
         if !is_gparam(&binder.files[entry]) {
             self.reader.read_member(&binder.files[entry])?;
         }
+        // Repacking tools can leave an empty, named GPARAM slot for the editor to fill.
+        if !binder.files[entry].bytes.is_empty() {
+            self.check(&binder.files[entry].bytes, &data)?;
+        }
         // The one that was loaded, and copies of it. C# replaces every file with its name before the extension
         let old = std::mem::take(&mut binder.files[entry].bytes);
         for copy in binder.files.iter_mut().filter(|file| !old.is_empty() && is_named(file, name) && file.bytes == old)
@@ -104,8 +131,9 @@ impl Save {
             copy.bytes.clone_from(&data);
         }
         binder.files[entry].bytes = data;
-        let data = self.compress(binder.to_bytes()?, compression)?;
-        files.write_reviewed(review, &[(path, &data)])
+        let archive = self.compress(binder.to_bytes()?, compression)?;
+        files.write_reviewed(review, &[(path, &archive)])?;
+        Ok(std::mem::take(&mut binder.files[entry].bytes).into())
     }
 
     fn compress(&self, plain: Vec<u8>, compression: DcxType) -> Result<Vec<u8>> {

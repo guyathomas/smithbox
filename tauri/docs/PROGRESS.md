@@ -108,6 +108,11 @@ Check that the surviving graph stays editable. A focused Rust test covers this s
 For W52 merge two states that use transitions and variables, then close and reopen the project.
 Check the destination of each transition and the variables used in bindings.
 
+## Copy As in GPARAM
+
+For W46 save a loose GPARAM and a legacy binder, then repeat with an external change.
+A new file created by another program after Copy As opens must survive the copy attempt.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
