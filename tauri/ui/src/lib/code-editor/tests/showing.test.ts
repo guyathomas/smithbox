@@ -325,7 +325,7 @@ test('two editors have nothing in common', async () => {
   expect(second.oncommit).toHaveBeenCalledOnce()
 })
 
-test('taken down it leaves nothing behind', async () => {
+test('taken down it leaves nothing behind', async ({ onTestFinished }) => {
   const added = new Map<string, number>()
   const count = (by: number) => (type: string) => void added.set(type, (added.get(type) ?? 0) + by)
   const spies = [window, document].flatMap((target) => [
@@ -339,6 +339,10 @@ test('taken down it leaves nothing behind', async () => {
     }),
   ])
   const ended = vi.spyOn(Worker.prototype, 'terminate')
+  onTestFinished(() => {
+    vi.useRealTimers()
+    for (const spy of [...spies, ended]) spy.mockRestore()
+  })
   const hover = vi.fn(() => null)
   const page = await open({
     doc: doc('foo foo'),
@@ -360,13 +364,21 @@ test('taken down it leaves nothing behind', async () => {
   await page.screen.getByRole('button', { name: 'CODE_Find_Regex_TT' }).click()
   // WebKit can skip buttons in the Tab order. The regex must reach the field to start the worker.
   await page.screen.getByRole('textbox', { name: 'CODE_Find_Hint' }).fill('(a+)+$')
+  // The earlier clicks can legitimately show a tooltip. Control only the final two hover delays.
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+  hover.mockClear()
+  await page.hover(5)
+  vi.advanceTimersByTime(350)
+  expect(hover).toHaveBeenCalledOnce()
+  hover.mockClear()
   await page.hover(1)
+  vi.advanceTimersByTime(349)
+  expect(hover).not.toHaveBeenCalled()
   await page.set({ mounted: false })
   expect([...added]).toEqual(before)
   expect(ended).toHaveBeenCalled()
-  await new Promise((resolve) => setTimeout(resolve, 450))
+  vi.advanceTimersByTime(450)
   expect(hover).not.toHaveBeenCalled()
-  for (const spy of [...spies, ended]) spy.mockRestore()
 })
 
 test('it works without the settings of the program', async () => {

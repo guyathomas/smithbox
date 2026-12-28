@@ -74,9 +74,15 @@ test('a press on Cancel gives the text up', async () => {
 test('a value that follows every key keeps caret and undo', async () => {
   const box = await openBox({ oninput: (text) => void box.set({ value: text }) })
   await box.click(3)
-  await keys('ab')
-  await expect.element(box.text).toHaveTextContent('oneab')
-  expect(box.shown()).toBe('on|eab'.replace('|', '').concat('|'))
+  // A slow browser can pause between keys long enough to start a second undo group.
+  vi.useFakeTimers({ toFake: ['Date'] })
+  try {
+    await keys('ab')
+    await expect.element(box.text).toHaveTextContent('oneab')
+    expect(box.shown()).toBe('oneab|')
+  } finally {
+    vi.useRealTimers()
+  }
   await box.press('Other')
   expect(box.oncommit).toHaveBeenCalledExactlyOnceWith('oneab', { id: 1 })
   await box.click(0)
