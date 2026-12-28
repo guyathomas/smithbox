@@ -13,6 +13,7 @@ use sb_contract::{Host, Registry, Shared};
 /// Registers all crates. A new one gets a line here.
 pub fn register(r: &mut Registry) {
     sb_contract::register(r);
+    r.module("sb-release/updater", sb_release::updater::register);
     sb_settings::register(r);
     sb_project::register(r);
     sb_edit::register(r);

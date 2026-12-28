@@ -1,0 +1,8 @@
+vgmstream e74334a13007655b5812af1f4b5880dbb11516dfc0a114d3cffe2dd09dc4fe1b https://codeload.github.com/vgmstream/vgmstream/tar.gz/d9875b1fff307e4759dfb85e49e3d5e6fb196f7c
+ffmpeg 6e374ed621e48faa40639307dff48ba6fe574a509977956d2cce9669b7cc27e9 https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/refs/tags/n9.0.2
+mpg123 31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee https://downloads.sourceforge.net/mpg123/mpg123-1.33.7.tar.bz2
+ogg e6a3581e2e09679ae3bce702dcc1f310207bad69600abce3e741214bb749e370 https://codeload.github.com/xiph/ogg/tar.gz/fa80aae9d50096160f2b56ada35527d7aee3f746
+vorbis a9323a23ef91e087504152764e3e50a845daf2b469713455689ff6bdc60d3514 https://codeload.github.com/xiph/vorbis/tar.gz/2eac96b03ff67953354cb0a649c08aa3a23267ef
+speex 4b44d4f2b38a370a2d98a78329fefc56a0cf93d1c1be70029217baae6628feea https://downloads.xiph.org/releases/speex/speex-1.2.1.tar.gz
+celt-0061 a991dff4a9e0772ede0881d81cdc7ac559148c2194885cbdd534fe4af43779da https://downloads.xiph.org/releases/celt/celt-0.6.1.tar.gz
+celt-0110 c94d4d34f5a2caa1574b1a94869202cacd959b55f643a8bafe0660008acad9c3 https://downloads.xiph.org/releases/celt/celt-0.11.0.tar.gz

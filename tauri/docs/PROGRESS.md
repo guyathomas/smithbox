@@ -6,7 +6,7 @@ how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
 **Current progress**
 
-This revision includes implementations for 255 of 262 packages. Native and installed-game checks are tracked separately.
+This revision includes implementations for 256 of 262 packages. Native and installed-game checks are tracked separately.
 
 **Next:** [plan-remaining.md](plan-remaining.md) has what is left, in order. The maintainer's checks on Windows come later and hold up nothing
 (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
@@ -24,7 +24,7 @@ This revision includes implementations for 255 of 262 packages. Native and insta
 | 3 | Editor backends, param tools, first viewport | 59 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 66 of 66 | |
 | 5 | Everything with a viewport, map and model tools | 36 of 36 | |
-| 6 | Merges, running game, servers, game ports, release | 18 of 25 | |
+| 6 | Merges, running game, servers, game ports, release | 19 of 25 | |
 
 ## Wave 1
 
@@ -129,6 +129,12 @@ these changes in the running app.
 The map scene resolves [enemy generators](packages/map-ds2-generators.md) to their character models and
 placements. G149 covers table edits and undo in a real project.
 
+## Portable builds and update checks
+
+[Portable builds](packages/core-updater-release.md) include the desktop application, assets, MCP bridge and
+audio decoder. Help checks for a compatible release, verifies its digest and installs into a new folder beside
+the current one. W56 covers installation, playback and client checks on each host. Publication is a separate step.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
@@ -144,7 +150,7 @@ selection order when duplicating blocks. The original time limits and C# parity 
 
 ## Still to integrate
 
-Release packaging is tracked separately.
+Five Windows reloaders remain unavailable. A native surface depends on the hardware measurements in W13.
 Windows live reloads remain unavailable. The decision on a native viewport depends on W13.
 
 ## To verify by the maintainer

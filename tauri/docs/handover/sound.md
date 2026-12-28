@@ -27,11 +27,14 @@ early, and the sound plays, so the button should also cancel the task. It belong
 
 ## What other packages have to know
 
-- **core-updater-release:** without `vgmstream-cli.exe` (r2168, ISC licence) nothing plays, and only wem files can be exported. It
-  isn't in the repository, because the root `.gitignore` has `*.exe`. The folders `vgmstream`, `Assets/SOUND` and `Assets/TAE` aren't
-  in the package that `tauri.yml` makes. On Linux the program needs libasound2.
-- **script-tae-effects-combo, script-cutscene-viewport:** there is one player for a project, and a new sound ends the one before.
-  Playing several at once at given times isn't there. The `Decoder` and `AudioOutput` in `ed_sound::backend` can be used for that.
+- [Portable builds](../packages/core-updater-release.md) include `Assets/SOUND`, `Assets/TAE` and the r2168 decoder
+  under `vgmstream` beside the program. The build fetches the Windows and Linux decoder archives and builds the
+  Apple silicon decoder from pinned sources. For a local development build, supply `vgmstream-cli.exe` and its DLLs
+  on Windows or `vgmstream-cli` on Linux and macOS. Without the decoder, playback and decoded exports are unavailable.
+  Raw WEM export still works. Linux also needs libasound2.
+- The Time Act and Cutscene viewports create independent players with `ed_sound::backend::Player::voice`.
+  They share the decoder and output. Time Act plays up to eight overlapping event sounds. Cutscenes can play
+  twelve plus a separate subtitle voice. See [cutscene playback](../packages/script-cutscene-viewport.md).
 - **core-mcp-tools-data:** `sound/search` and `sound/find` are tasks. The first one reads files for some seconds.
 
 ## Traps

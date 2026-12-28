@@ -1,0 +1,25 @@
+{
+  "Entries": [
+    { "Key": "SHELL_Release_Check", "Text": "Check for updates" },
+    { "Key": "SHELL_Release_Title", "Text": "Smithbox updates" },
+    { "Key": "SHELL_Release_Checking", "Text": "Checking GitHub for a new version…" },
+    { "Key": "SHELL_Release_Current", "Text": "Smithbox {0} is up to date." },
+    { "Key": "SHELL_Release_Available", "Text": "Smithbox {0} is available. You’re using {1}." },
+    { "Key": "SHELL_Release_Unavailable", "Text": "The latest release is {0}. It has no package for this edition and platform." },
+    { "Key": "SHELL_Release_NoChecksum", "Text": "GitHub hasn’t provided a SHA-256 checksum for {0}. Installation is unavailable." },
+    { "Key": "SHELL_Release_Package", "Text": "{0} · {1} MiB" },
+    { "Key": "SHELL_Release_Install", "Text": "Choose folder and install…" },
+    { "Key": "SHELL_Release_Hint", "Text": "Choose a parent folder. Smithbox will check the download and install the update in a new subfolder. Your current installation stays in place." },
+    { "Key": "SHELL_Release_Pick", "Text": "Choose where to install this Smithbox update" },
+    { "Key": "SHELL_Release_Installing", "Text": "Downloading and verifying the package…" },
+    { "Key": "SHELL_Release_Extracting", "Text": "Preparing the new folder…" },
+    { "Key": "SHELL_Release_Installed", "Text": "Installed Smithbox {0}" },
+    { "Key": "SHELL_Release_After", "Text": "Close this version and start Smithbox from the new folder." },
+    { "Key": "SHELL_Release_Open", "Text": "Open folder" },
+    { "Key": "SHELL_Release_Releases", "Text": "Release notes" },
+    { "Key": "SHELL_Release_Cancel", "Text": "Cancel download" },
+    { "Key": "SHELL_Release_Cancelled", "Text": "The update was cancelled." },
+    { "Key": "SHELL_Release_Checksum", "Text": "SHA-256" },
+    { "Key": "SHELL_Release_Retry", "Text": "Check again" }
+  ]
+}

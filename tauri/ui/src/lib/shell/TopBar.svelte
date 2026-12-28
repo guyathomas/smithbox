@@ -8,6 +8,7 @@
   import LogLine from './LogLine.svelte'
   import Notice from './Notice.svelte'
   import ProjectSwitcher from './ProjectSwitcher.svelte'
+  import Updates from './Updates.svelte'
   import { report } from './report'
   import { activeContext, redo, saveAll, saveCurrent, settings, shell, undo } from './state.svelte'
   import { keyText } from './shortcuts.svelte'
@@ -155,10 +156,12 @@
     }))
   }
 
+  let updates = $state(false)
   const link = (key: string) => () => void platform.openLink(t(key)).catch(report)
   const help = (): MenuItem[] => [
     { label: t('HELP_Action_Go_To_Wiki'), tip: t('HELP_Action_Go_To_Wiki_TT'), onselect: link('HELP_Wiki_Link') },
     { label: t('HELP_Action_Go_To_Github'), tip: t('HELP_Action_Go_To_Github_TT'), onselect: link('HELP_Github_Link') },
+    { label: t('SHELL_Release_Check'), onselect: () => (updates = true) },
     ...(shell.crashLogs
       ? [
           {
@@ -195,6 +198,10 @@
   </div>
   <TaskStatus />
 </header>
+
+{#if updates}
+  <Updates bind:open={updates} />
+{/if}
 
 <style>
   .bar {

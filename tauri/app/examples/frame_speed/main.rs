@@ -11,6 +11,9 @@
 // Closing the console that Windows opens would end the program before it has saved anything
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[cfg(missing_frame_speed_page)]
+compile_error!("Build the Frame Speed UI first with `pnpm --dir ui build:e2e` in tauri/.");
+
 mod commands;
 mod mixed;
 #[path = "../../src/commands.rs"]

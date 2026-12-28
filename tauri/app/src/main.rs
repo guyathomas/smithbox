@@ -1,5 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+#[cfg(all(feature = "built-page", missing_desktop_page))]
+compile_error!("Build the desktop UI first with `pnpm --dir ui build` in tauri/.");
+
 mod commands;
 #[cfg(target_os = "macos")]
 mod menu;
@@ -30,6 +33,7 @@ fn main() {
     }
 
     let shared = Shared::default();
+    sb_release::updater::provide(&shared, sb_release::github::GitHub);
     sb_settings::load_all(&shared);
     let host = headless::host(shared);
     let page = Arc::new(commands::Page::default());
