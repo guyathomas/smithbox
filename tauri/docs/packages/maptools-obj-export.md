@@ -1,37 +1,47 @@
-# maptools-obj-export: map parts as an OBJ
+# Map Extraction
 
-Crate `ed-maptools`, module `obj_export`, and `ui/src/editors/map/obj-export/`: the tool Map Extraction. C#:
-`Tools/Data Transfer/{MapExtractionTool,MapObjExporter}.cs`.
+The Map Editor writes selected models to Wavefront OBJ with a companion MTL and optional textures.
+Selecting a folder or map includes the parts inside it. Selecting a part as well only exports it once.
 
-## Where
+The Tools panel has one Map Extraction entry. Both `map/extraction` and `map/obj-export` open it.
+The panel in `ui/src/editors/map/obj-export` uses the existing `MapEditor_MapExtraction_*` settings.
+Each view keeps its own progress, cancellation and export report.
 
-- `parts.rs` finds the selected parts and the files of their models. A selected map or folder stands for what is in it.
-- `obj.rs` writes the text of the OBJ, `mtl_text` in `mod.rs` that of the MTL.
-- `textures.rs` looks for the textures and writes them into `Textures`.
-- `map/obj-export/run` is a task that takes its options from the settings `MapEditor_MapExtraction_*`.
+## Saving
 
-## For other packages
+- `map/extract/selection` returns the selected object IDs and the destination after filename cleanup.
+  The confirmation dialog shows this path and asks whether to create new files, replace existing files or cancel.
+- `map/extract/export` verifies the selection and path before starting. Only an explicit replacement request allows an overwrite.
+  The original `map/obj-export/selected` and `map/obj-export/run` commands remain available to callers.
+  The latter can only create new files in an existing directory.
+- `ed-maptools/src/extraction/output.rs` stages the OBJ, MTL and textures together on the destination volume.
+  Cancellation discards the staged work. Publication checks each target and refuses symbolic links.
+  An interrupted replacement restores previous files and retains backups if a restore fails.
+  Files outside the exported set, including other files in `Textures`, stay in place.
 
-`sb_render::resources::StoredFiles` reads a model or textures out of any container without a graphics card, and
-`containers_by_name` says where the name of a texture says it is.
+## Geometry and materials
 
-## Different on purpose
+`obj_export/parts.rs` locates the selected models. The export uses live viewport transforms,
+FLVER data and texture sources when available. It can reopen the exact binder entry if the CPU mesh
+has been released. Hidden or unloaded models can also be read directly from project files using
+`sb_render::resources::StoredFiles`.
 
-- C# exports what the viewport has loaded. Here the models are read from their files, so nothing has to be drawn. The textures are looked for
-  where the viewport gets them: beside the model, by their names, and in the index of textures. The settings that keep the viewport from
-  loading textures don't matter.
-- "Centre at Origin" takes the box around the vertices, not the one around the boxes of the models, which is larger for turned ones.
-- What was skipped and what went wrong is listed below the result, not only in the log.
-- Lines end with a line feed on every system.
-- `map_d` is written when a texture is transparent, also if it was first written for another slot.
-- Without the data of the Material Editor (Elden Ring and newer with that editor turned off) only textures that the FLVER names itself are found.
+Centre at Origin uses the combined viewport bounds when all parts have them. Otherwise it uses the
+transformed vertices of all exported parts. `extraction/wavefront.rs` streams the geometry and
+writes material references with line feeds on all platforms. It shares vertex and normal transforms
+with the parity adapter in `obj_export/obj.rs`.
 
-## Tested
+Texture lookup checks the displayed source, model containers, common textures, locations inferred
+from texture names and the project index. Material Editor definitions supply additional texture names
+when available. PNG export checks decoded alpha and writes `map_d` for transparent albedo maps.
+DDS export preserves source data. Skipped parts and conversion warnings appear in the report.
 
-`tests/obj_export.rs`: the text of a made-up model that is placed four times, against the C# code
-(`parity-app/Generators/MaptoolsObjExport.cs`), and exports of a made-up project with textures of two assets. `obj-export.test.ts` tests the page,
-`e2e/map-obj-export.spec.ts` an export from opening the project to the files.
+## Verification
 
-## To check with real files
+The references are `Tools/Data Transfer/MapExtractionTool.cs` and `MapObjExporter.cs`.
+`tests/obj.rs` covers a loaded selection. `tests/obj_export.rs` compares output with
+`parity-app/Generators/MaptoolsObjExport.cs` and tests a file-backed project with textures.
+The output unit tests cover concurrency, cancellation, conflicts, rollback and symbolic links.
+`obj-export.test.ts` exercises the panel and `e2e/map-obj-export.spec.ts` checks the files it writes.
 
-G91 in [what is to verify](../PROGRESS/to-verify.md).
+Real-file verification is tracked as G91 in [what is to verify](../PROGRESS/to-verify.md).

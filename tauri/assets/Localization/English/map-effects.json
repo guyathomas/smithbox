@@ -1,0 +1,28 @@
+{
+  "Entries": [
+    { "Key": "MAP_Effects_Title", "Text": "Effects" },
+    { "Key": "MAP_Effects_Display", "Text": "Display effects" },
+    { "Key": "MAP_Effects_Disabled", "Text": "Enable the FX Editor for this project to play effects." },
+    { "Key": "MAP_Effects_Pause", "Text": "Pause" },
+    { "Key": "MAP_Effects_Play", "Text": "Play" },
+    { "Key": "MAP_Effects_Start", "Text": "Start" },
+    { "Key": "MAP_Effects_Stop", "Text": "Stop" },
+    { "Key": "MAP_Effects_Restart", "Text": "Restart" },
+    { "Key": "MAP_Effects_Speed", "Text": "Playback speed" },
+    { "Key": "MAP_Effects_Sfx", "Text": "SFX" },
+    { "Key": "MAP_Effects_WindSfx", "Text": "Wind SFX" },
+    { "Key": "MAP_Effects_MessageSfx", "Text": "Message sign" },
+    { "Key": "MAP_Effects_Assets", "Text": "Asset effects" },
+    { "Key": "MAP_Effects_Objects", "Text": "Object effects" },
+    { "Key": "MAP_Effects_Selected", "Text": "Selected only" },
+    { "Key": "MAP_Effects_Distance", "Text": "Max distance" },
+    { "Key": "MAP_Effects_Count", "Text": "Max effects" },
+    { "Key": "MAP_Effects_Stopped", "Text": "Playback stopped." },
+    { "Key": "MAP_Effects_Status", "Text": "{0} sources, {1} playing, {2} particles" },
+    { "Key": "MAP_Effects_Empty", "Text": "No matching effect sources in the loaded maps." },
+    { "Key": "MAP_Effects_Missing", "Text": "{0} missing from the FX bank" },
+    { "Key": "MAP_Effects_Unreadable", "Text": "Could not read {0} models for effect placement." },
+    { "Key": "MAP_Effects_Row", "Text": "Row {0}" },
+    { "Key": "MAP_Effects_Dummy", "Text": "Dummy {0}" }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "Entries": [
+    { "Key": "MAP_Overlay_Radii", "Text": "Enemy detection ranges" },
+    { "Key": "MAP_Overlay_SelectEnemy", "Text": "Select an enemy with an NPC think parameter to see its range." },
+    { "Key": "MAP_Overlay_Sight", "Text": "Sight" },
+    { "Key": "MAP_Overlay_Listen", "Text": "Hearing" },
+    { "Key": "MAP_Overlay_Smell", "Text": "Smell" },
+    { "Key": "MAP_Overlay_Range", "Text": "{0} selected · {1}–{2} m" },
+    { "Key": "MAP_Overlay_Clear", "Text": "Clear spheres ({0})" },
+    { "Key": "MAP_Overlay_Outlines", "Text": "Show tile outlines" },
+    { "Key": "MAP_Overlay_Quick", "Text": "Quick view" },
+    { "Key": "MAP_Overlay_ShowProperties", "Text": "Show selected properties at the cursor" },
+    { "Key": "MAP_Overlay_Property", "Text": "Property {0}" },
+    { "Key": "MAP_Overlay_Remove", "Text": "Remove" },
+    { "Key": "MAP_Overlay_Add", "Text": "Add property" },
+    { "Key": "MAP_Overlay_Reset", "Text": "Reset list" },
+    { "Key": "MAP_Overlay_Compass", "Text": "Compass" },
+    { "Key": "MAP_Overlay_ShowCompass", "Text": "Show compass" },
+    { "Key": "MAP_Overlay_CompassSize", "Text": "Size (px)" },
+    { "Key": "MAP_Overlay_CompassOffset", "Text": "Margin (px)" },
+    { "Key": "MAP_Overlay_CompassNorthOffset", "Text": "North offset (°)" },
+    { "Key": "MAP_Overlay_Volume", "Text": "Flight volumes" },
+    { "Key": "MAP_Overlay_Slice", "Text": "Slice flight volumes" },
+    { "Key": "MAP_Overlay_Height", "Text": "Plane height" },
+    { "Key": "MAP_Overlay_Extent", "Text": "Heights from {0} to {1} m" },
+    { "Key": "MAP_Overlay_Camera", "Text": "Use camera height" },
+    { "Key": "MAP_Overlay_Cross", "Text": "Show cross section" },
+    { "Key": "MAP_Overlay_ShowRuler", "Text": "Resume measuring" },
+    { "Key": "MAP_Overlay_PointSize", "Text": "Point radius (m)" }
+  ]
+}

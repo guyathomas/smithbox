@@ -1,5 +1,8 @@
 {
   "Entries": [
+    { "Key": "MAPLST_Save_All", "Text": "Save all ({0})" },
+    { "Key": "MAPLST_Revert_All", "Text": "Revert all ({0})" },
+    { "Key": "MAPLST_Add_Blank_Line", "Text": "Add Blank Line" },
     { "Key": "MAPLST_Add_Blank", "Text": "Add Without Hash" },
     { "Key": "MAPLST_Add_Blank_TT", "Text": "Adds the path with a hash of 0, without searching. The game may not find it." },
     { "Key": "MAPLST_Add_Comment", "Text": "Add Comment" },

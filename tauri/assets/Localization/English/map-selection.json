@@ -1,0 +1,236 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Select_Title",
+      "Text": "Viewport Selection"
+    },
+    {
+      "Key": "MAP_Select_Groups",
+      "Text": "Viewport Groups"
+    },
+    {
+      "Key": "MAP_Select_Type",
+      "Text": "Select the same types"
+    },
+    {
+      "Key": "MAP_Select_Model",
+      "Text": "Select the same models"
+    },
+    {
+      "Key": "MAP_Select_Ceremony",
+      "Text": "Select the same ceremony"
+    },
+    {
+      "Key": "MAP_Select_ReferencedCollision",
+      "Text": "Select referenced collision"
+    },
+    {
+      "Key": "MAP_Select_ReferencingParts",
+      "Text": "Select referencing parts"
+    },
+    {
+      "Key": "MAP_Select_Commands",
+      "Text": "Select by conditions"
+    },
+    {
+      "Key": "MAP_Select_All",
+      "Text": "Match all conditions"
+    },
+    {
+      "Key": "MAP_Select_Any",
+      "Text": "Match any condition"
+    },
+    {
+      "Key": "MAP_Select_Example",
+      "Text": "Use name:guard or prop:EntityID > 100. Start a condition with ! to exclude matches. A blank name matches any named entry."
+    },
+    {
+      "Key": "MAP_Select_Condition",
+      "Text": "Condition {0}"
+    },
+    {
+      "Key": "MAP_Select_Add",
+      "Text": "Add condition"
+    },
+    {
+      "Key": "MAP_Select_Select",
+      "Text": "Select"
+    },
+    {
+      "Key": "MAP_Select_Selected",
+      "Text": "{0} selected"
+    },
+    {
+      "Key": "MAP_Select_Box",
+      "Text": "Box selection"
+    },
+    {
+      "Key": "MAP_Select_BoxHint",
+      "Text": "Hold Alt and drag in the viewport to select visible objects in the box."
+    },
+    {
+      "Key": "MAP_Select_Enabled",
+      "Text": "Enable box selection"
+    },
+    {
+      "Key": "MAP_Select_Frame",
+      "Text": "Frame selection"
+    },
+    {
+      "Key": "MAP_Select_Tint",
+      "Text": "Selection tint"
+    },
+    {
+      "Key": "MAP_Select_Outline",
+      "Text": "Selection outline"
+    },
+    {
+      "Key": "MAP_Select_Grid",
+      "Text": "Adjust to grid"
+    },
+    {
+      "Key": "MAP_Select_Target",
+      "Text": "Target grid"
+    },
+    {
+      "Key": "MAP_Select_Primary",
+      "Text": "Primary"
+    },
+    {
+      "Key": "MAP_Select_Secondary",
+      "Text": "Secondary"
+    },
+    {
+      "Key": "MAP_Select_Tertiary",
+      "Text": "Tertiary"
+    },
+    {
+      "Key": "MAP_Select_Position",
+      "Text": "Position"
+    },
+    {
+      "Key": "MAP_Select_Rotation",
+      "Text": "Rotation"
+    },
+    {
+      "Key": "MAP_Select_Floor",
+      "Text": "Floor axis"
+    },
+    {
+      "Key": "MAP_Select_SectionSize",
+      "Text": "Grid spacing"
+    },
+    {
+      "Key": "MAP_Select_Invalid",
+      "Text": "Enter a positive, finite number."
+    },
+    {
+      "Key": "MAP_Select_Apply",
+      "Text": "Snap selection"
+    },
+    {
+      "Key": "MAP_Select_Name",
+      "Text": "Group name"
+    },
+    {
+      "Key": "MAP_Select_Filter",
+      "Text": "Filter groups"
+    },
+    {
+      "Key": "MAP_Select_Missing",
+      "Text": "Missing members"
+    },
+    {
+      "Key": "MAP_Select_Copy",
+      "Text": "Copy name"
+    },
+    {
+      "Key": "MAP_Select_Confirm",
+      "Text": "Delete {0}?"
+    },
+    {
+      "Key": "MAP_Select_Keep",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "MAP_Select_Delete",
+      "Text": "Delete"
+    },
+    {
+      "Key": "MAP_Select_Developer",
+      "Text": "Developer names"
+    },
+    {
+      "Key": "MAP_Select_Warn",
+      "Text": "This applies developer names by file index. If you edited or reordered this map, names may be assigned to the wrong objects. References will be updated. Continue?"
+    },
+    {
+      "Key": "MAP_Select_Japanese",
+      "Text": "Apply Japanese names"
+    },
+    {
+      "Key": "MAP_Select_English",
+      "Text": "Apply English names"
+    },
+    {
+      "Key": "MAP_Select_MapPiece",
+      "Text": "Map pieces"
+    },
+    {
+      "Key": "MAP_Select_Asset",
+      "Text": "Assets"
+    },
+    {
+      "Key": "MAP_Select_Object",
+      "Text": "Objects"
+    },
+    {
+      "Key": "MAP_Select_Enemy",
+      "Text": "Enemies"
+    },
+    {
+      "Key": "MAP_Select_Player",
+      "Text": "Players"
+    },
+    {
+      "Key": "MAP_Select_Collision",
+      "Text": "Collision"
+    },
+    {
+      "Key": "MAP_Select_Light",
+      "Text": "Lights"
+    },
+    {
+      "Key": "MAP_Select_Region",
+      "Text": "Regions"
+    },
+    {
+      "Key": "MAP_Select_New",
+      "Text": "Untitled"
+    },
+    {
+      "Key": "MAP_Select_Menu",
+      "Text": "Selection tools"
+    },
+    {
+      "Key": "MAP_Select_Tweak",
+      "Text": "Configure placement"
+    },
+    {
+      "Key": "MAP_Select_GroupTitle",
+      "Text": "{0} ({1})"
+    },
+    {
+      "Key": "MAP_Select_Exact",
+      "Text": "Exact"
+    },
+    {
+      "Key": "MAP_Select_Clear",
+      "Text": "Clear"
+    },
+    {
+      "Key": "MAP_Select_SelectedMap",
+      "Text": "Only objects in {0} are included."
+    }
+  ]
+}

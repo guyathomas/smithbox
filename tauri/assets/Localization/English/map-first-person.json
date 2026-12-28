@@ -1,0 +1,8 @@
+{
+  "Entries": [
+    { "Key": "MAP_Walk_Low", "Text": "Low detail" },
+    { "Key": "MAP_Walk_High", "Text": "High detail" },
+    { "Key": "MAP_Walk_Invalid_Point", "Text": "Enter a finite coordinate." },
+    { "Key": "MAP_Walk_Mouse_Denied", "Text": "This window could not capture the mouse. Click in the viewport to try again, or leave first person." }
+  ]
+}

@@ -20,14 +20,14 @@ visual-model-search-massedit.
 | `map/search` | The results. A click selects the object, or loads its map first |
 | `map/mass-edit/find` (task), `map/mass-edit/state`, `map/mass-edit/clear` | What an edit is for |
 | `map/mass-edit/plan` | Works out the changes without making them |
-| `map/mass-edit/apply`, `map/mass-edit/delete` (tasks) | Makes them |
+| `map/mass-edit/apply`, `map/mass-edit/delete` (tasks) | Apply a reviewed plan or delete the matches. Pass the exact `unloaded` list shown in the confirmation. An empty list allows only undoable changes. |
 | `map/mass-edit/matches`, `map/mass-edit/changes`, `map/mass-edit/skips` | What was found, what changes, and what is left out for one reason |
 
 ## For other packages
 
 - `ed_map::session::ViewData` keeps something for each view of the Map Editor, and drops it with the view.
-- `hold_closed` keeps maps from being loaded while a task writes their files. Each tool that writes a map that isn't loaded has to use it:
-  else a load shows the old contents, and the next save brings them back.
+- `MapWriteClaim` keeps closed maps from being loaded while the task writes their files. Both mass edit tools check
+  the approved file list before claiming it. A map closed while the task runs is skipped if it was outside that list.
 - `searchValue`, `searchField` and `searchMaps` of `find.ts` open the tool with something filled in.
 - `World::with` of the tests of `ed-map` takes the commands of another crate.
 
@@ -38,11 +38,17 @@ visual-model-search-massedit.
 - "Search" in the menu of a field looks through all loaded maps when the view shows none. It isn't there for a list.
 - Several maps can be added to the map filter at once, and none is in it twice.
 - Deleting always asks, and names the maps that aren't loaded.
+- Both tools recheck the map, view, object ID, type, name and proposed fields under the edit lock. A missing live
+  object cannot be replaced by a same-name entry in a saved file. A unique saved entry can move within its list.
+  For duplicate names, a write also requires the same number of entries of that type and name, the original
+  position and matching reviewed fields. Navigating to a result still uses the C# name fallback.
 
 ## Tests
 
 `cargo test -p ed-maptools`, `pnpm vitest run src/editors/map/query`, and `e2e/map-query-massedit.spec.ts`: a search in all maps, a jump to
-a result, the same value from the menu of a field, an edit of a loaded and two other maps, and undo. The engine is compared with the C# in `sb-maps`.
+a result, the same value from the menu of a field, an edit of a loaded and two other maps, and undo.
+The Rust tests also close maps before and during a write and rename a live target while a file is being saved.
+`cargo test -p sb-maps --test query_core` covers saved duplicates and C# comparisons.
 
 ## To check with real files
 

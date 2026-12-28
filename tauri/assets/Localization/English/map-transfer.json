@@ -1,0 +1,88 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Transfer_PickDestination",
+      "Text": "Choose the destination map and texture binders"
+    },
+    {
+      "Key": "MAP_Transfer_PickDestination_TT",
+      "Text": "By default, Transfer uses the current map. Turn this on to pick a loaded destination and review individual textures and binders before copying."
+    },
+    {
+      "Key": "MAP_Transfer_Target",
+      "Text": "Destination map"
+    },
+    {
+      "Key": "MAP_Transfer_SearchTextures",
+      "Text": "Filter textures, materials and uses"
+    },
+    {
+      "Key": "MAP_Transfer_Source",
+      "Text": "Source of {0}"
+    },
+    {
+      "Key": "MAP_Transfer_NoTextures",
+      "Text": "Choose one or more missing textures and a destination binder."
+    },
+    {
+      "Key": "MAP_Transfer_Back",
+      "Text": "Back"
+    },
+    {
+      "Key": "MAP_Transfer_Review",
+      "Text": "Review transfer"
+    },
+    {
+      "Key": "MAP_Transfer_Apply",
+      "Text": "Apply transfer"
+    },
+    {
+      "Key": "MAP_Transfer_Assign",
+      "Text": "Assign this model to {0} selected map pieces"
+    },
+    {
+      "Key": "MAP_Transfer_Preview",
+      "Text": "Review model {0}"
+    },
+    {
+      "Key": "MAP_Transfer_Free",
+      "Text": "First available number"
+    },
+    {
+      "Key": "MAP_Transfer_Filter",
+      "Text": "Filter by part or model"
+    },
+    {
+      "Key": "MAP_Transfer_Writes",
+      "Text": "The destination is {0}. New files are written to the project immediately. You can undo changes to map objects."
+    },
+    {
+      "Key": "MAP_Transfer_Copies",
+      "Text": "Copy {0} parts and write {1} new map piece files."
+    },
+    {
+      "Key": "MAP_Transfer_SaveImages",
+      "Text": "Copy {0} textures, including available low detail versions, into {1} selected binders."
+    },
+    {
+      "Key": "MAP_Transfer_Images",
+      "Text": "Added {0} textures and {1} low detail versions. Saved {2} binders."
+    },
+    {
+      "Key": "MAP_Transfer_Skipped",
+      "Text": "Already present in this map — {0}"
+    },
+    {
+      "Key": "MAP_Transfer_Dirty",
+      "Text": "The following binders have unsaved edits in the Texture Editor. Saving transferred textures will also save those edits in each affected binder."
+    },
+    {
+      "Key": "MAP_Transfer_Partial",
+      "Text": "The map transfer finished. Copying textures stopped. Review the files above before retrying the texture step."
+    },
+    {
+      "Key": "MAP_Transfer_Unsaved",
+      "Text": "Some texture files could not be saved. Review the pending changes in the Texture Editor."
+    }
+  ]
+}

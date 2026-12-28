@@ -1,0 +1,13 @@
+{
+  "Entries": [
+    { "Key": "MAP_Dressing", "Text": "Grass, EDGE points and walls" },
+    { "Key": "MAP_Dressing_Grass", "Text": "Show grass" },
+    { "Key": "MAP_Dressing_Density", "Text": "Grass density" },
+    { "Key": "MAP_Dressing_Edge", "Text": "Show EDGE points" },
+    { "Key": "MAP_Dressing_Points", "Text": "Point size" },
+    { "Key": "MAP_Dressing_Radius", "Text": "Segment radius" },
+    { "Key": "MAP_Dressing_Walls", "Text": "Show Sekiro walls" },
+    { "Key": "MAP_Dressing_Cells", "Text": "Show wall cells" },
+    { "Key": "MAP_Dressing_NoJump", "Text": "Show no-jump areas" }
+  ]
+}
