@@ -7,6 +7,7 @@
   import { liveSettings } from '$lib/settings'
   import { openTool, shell, useView } from '$lib/shell'
   import { editorViewport, Labels, Viewport, ViewportStatus } from '$lib/viewport/panels'
+  import { collisionColor, rigColor } from '$lib/viewport/panels/colors'
   import type { ModelPicture, ViewportState } from '../../../bindings/ed-model/scene'
   import { isOf, run, sharedOf } from './shared.svelte'
 
@@ -31,14 +32,16 @@
               key.startsWith('ModelEditor_TextureLoad_') ||
               key === 'ModelEditor_ModelLoad_Parts' ||
               key === 'Viewport_Enable_Model_Masks' ||
-              key.startsWith('GFX_') ||
-              key.startsWith('Viewport_Collision_') ||
+              (key.startsWith('GFX_') && !rigColor(key)) ||
+              (key.startsWith('Viewport_Collision_') && !collisionColor(key)) ||
               key === 'Viewport_Enable_Texturing',
           )
         )
           return 'reload'
         return event.keys.some(
           (key) =>
+            rigColor(key) ||
+            collisionColor(key) ||
             key.startsWith('ModelEditor_') ||
             key.startsWith('Viewport_Map_') ||
             key.startsWith('Viewport_GI_') ||

@@ -163,9 +163,9 @@ impl DrawnObject {
     }
 
     #[cfg(test)]
-    pub fn marker_position(&self) -> sb_io::Vector3 {
+    pub fn marker_look(&self) -> sb_render::debug_primitives::PrimitiveLook {
         let Proxy::Marker(proxy) = &self.proxy else { panic!("expected a marker") };
-        proxy.look().world.translation()
+        proxy.look()
     }
 
     fn collision(
@@ -205,6 +205,7 @@ impl DrawnObject {
 #[derive(Default)]
 pub(super) struct Drawn {
     pub doc: Option<DocId>,
+    colors: Weak<Settings>,
     loading: Loading,
     pub editor: Option<Arc<crate::collision::Session>>,
     pub show_collision: bool,
@@ -230,6 +231,10 @@ pub(super) struct Drawn {
     moved: Option<Weak<Flver2>>,
     collision: Option<Weak<sb_havok::HavokDocument>>,
     triangles: u32,
+}
+
+fn layer_color(settings: &Settings, collision: &Collision) -> [u8; 4] {
+    collision_color(&settings.viewport, &collision.name, collision.binder.as_deref().unwrap_or(""), false)
 }
 
 fn failed(error: impl std::fmt::Display) -> AppError {
@@ -323,12 +328,7 @@ impl Drawn {
         }
         if let Some((id, collision)) = &snapshot.collision {
             if let Some(document) = &collision.document {
-                let color = collision_color(
-                    &settings.viewport,
-                    &collision.name,
-                    collision.binder.as_deref().unwrap_or(""),
-                    false,
-                );
+                let color = layer_color(settings, collision);
                 let translucent = transparent(&settings.viewport, scene.stage.options.game);
                 let resource = CollisionResource::from_document(
                     &scene.assets.card.resources,
@@ -444,7 +444,13 @@ impl Drawn {
             .reduce(BoundingBox::combine)
     }
 
-    pub fn apply(&mut self, snapshot: &Snapshot, settings: &Settings, visibility: ViewportState) -> ModelPicture {
+    pub fn apply(&mut self, snapshot: &Snapshot, settings: &Arc<Settings>, visibility: ViewportState) -> ModelPicture {
+        let colors = Arc::downgrade(settings);
+        let recolor = !self.colors.ptr_eq(&colors);
+        self.colors = colors;
+        let markers = recolor.then(|| {
+            [Marker::Bone, Marker::Dummy].map(|marker| marker.look(&settings.viewport, &settings.graphics).look)
+        });
         self.editor.clone_from(&snapshot.editor);
         self.edge.clone_from(&snapshot.edge);
         self.show_collision = snapshot.loading.collisions
@@ -500,6 +506,11 @@ impl Drawn {
             object.selected = chosen;
             match &object.proxy {
                 Proxy::Mesh(proxy) => {
+                    if recolor && object.kind == ObjectKind::Collision {
+                        if let Some((_, collision)) = &snapshot.collision {
+                            proxy.recolor_collision(0, layer_color(display_settings, collision));
+                        }
+                    }
                     if changed {
                         proxy.change(|look| {
                             look.visible = visible;
@@ -511,6 +522,9 @@ impl Drawn {
                     }
                 }
                 Proxy::Marker(proxy) => {
+                    if let Some([bone, dummy]) = &markers {
+                        proxy.recolor(if object.kind == ObjectKind::Dummy { dummy } else { bone });
+                    }
                     if changed {
                         proxy.change(|look| {
                             look.visible = visible;

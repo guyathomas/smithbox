@@ -6,6 +6,7 @@
   import { liveSettings } from '$lib/settings'
   import { openTool, shell, useView } from '$lib/shell'
   import { editorViewport, Labels, Viewport, ViewportStatus } from '$lib/viewport/panels'
+  import { mapColor } from '$lib/viewport/panels/colors'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import type { FrameScope, MapPicture, PresetView } from '../../../bindings/ed-map/scene'
   import { mountRecorder, releaseRecorder } from '../recording/recorder.svelte'
@@ -86,8 +87,7 @@
         if (
           event.keys.some(
             (key) =>
-              key.startsWith('GFX_') ||
-              key.startsWith('Viewport_Collision_') ||
+              ((key.startsWith('GFX_') || key.startsWith('Viewport_Collision_')) && !mapColor(key)) ||
               key.startsWith('Viewport_Navmesh_') ||
               key === 'Viewport_Enable_Texturing' ||
               key === 'Viewport_Enable_Model_Masks' ||
@@ -101,6 +101,7 @@
           return 'reload'
         return event.keys.some(
           (key) =>
+            mapColor(key) ||
             key.startsWith('MapEditor_') ||
             key.startsWith('Viewport_Map_') ||
             key.startsWith('Viewport_GI_') ||

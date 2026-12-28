@@ -170,6 +170,34 @@ test('placement and framing follow the last canvas used, and closing it returns 
   expect(shared.activeViewport[0]).toBeUndefined()
 })
 
+test('map layer and marker colors update the same scene, and pipeline changes still reload it', async () => {
+  await setup()
+  await expect.element(pieces()).toBeVisible()
+  const syncs = () => sent('map/viewport/sync')
+  const change = async (keys: string[], reload = false) => {
+    const before = syncs().length
+    program.mock.emit({ kind: 'settings-changed', keys })
+    await vi.waitFor(() => expect(syncs()).toHaveLength(before + 1))
+    expect(syncs().at(-1)).toEqual({ viewport: 7, reload })
+  }
+  for (const key of [
+    'Viewport_Collision_Color',
+    'Viewport_High_Collision_Color',
+    'Viewport_FallProtection_Collision_Color',
+    'Viewport_Connect_Collision_Color',
+    'Viewport_Sphere_Region_Highlight_Color',
+    'Viewport_Region_Selection_Fill_Alpha',
+    'Viewport_Spot_Light_Highlight_Color',
+    'GFX_Renderable_LightProbeSphere_BaseColor',
+    'GFX_Renderable_Default_Wireframe_Alpha',
+  ])
+    await change([key])
+  await change(['Viewport_Collision_Color', 'Viewport_Collision_Opacity'], true)
+  expect(sent('map/viewport/open')).toEqual([{ view: 0 }])
+  expect(sent('viewport/release')).toEqual([])
+  expect(sent('map/viewport/frame')).toEqual([])
+})
+
 test('the active map overlay names the destination of edits, with its alias when available', async () => {
   settings.Viewport_DisplayActiveMap = true
   let active: string | null = 'm10_00_00_00'

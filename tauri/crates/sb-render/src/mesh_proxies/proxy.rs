@@ -100,6 +100,19 @@ impl MeshProxy {
         true
     }
 
+    /// Change a live collision layer without replacing its geometry or refreshing unaffected proxies.
+    pub fn recolor_collision(&self, source: usize, color: [u8; 4]) {
+        {
+            let mut state = self.shared.state.lock();
+            let Some(source) = state.sources.get_mut(source) else { return };
+            if source.look.collision_color == Some(color) {
+                return;
+            }
+            source.look.collision_color = Some(color);
+        }
+        self.refresh();
+    }
+
     /// Draws it anew after something has changed that it was given, such as its [pose](super::MeshPose)
     pub fn refresh(&self) {
         self.shared.request_refresh();

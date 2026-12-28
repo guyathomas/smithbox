@@ -301,6 +301,12 @@ project. The helper preserves the original regulation file without adding a seco
 A link waits for both the requested view and its selection. A later selection,
 project switch or visit to Settings cancels a pending request. See G172 and G173.
 
+## Collision and rig colors during edits
+
+Map collision batches remember which layer supplies their color. The hit filter and
+painted faces retain their own colors. Changes to collision and marker settings apply
+to the current scene and sculpting previews. See G174 and G175.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

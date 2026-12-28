@@ -81,7 +81,7 @@ impl Bench {
     }
 
     fn marker(&self, object: u32) -> Vector3 {
-        self.scene.drawn.read().objects[&object].marker_position()
+        self.scene.drawn.read().objects[&object].marker_look().world.translation()
     }
 
     fn target(&mut self) -> Transform {
@@ -246,6 +246,34 @@ fn meshes_are_moved_and_drawn_anew() {
     assert_eq!(bench.sync(false)["meshes"], 3);
     bench.world.edit(|project| project.undo(history(0)));
     assert_eq!(bench.sync(false)["meshes"], 2);
+}
+
+#[test]
+fn recoloring_the_rig_preserves_the_selected_marker_and_the_uploaded_model() {
+    let Some(mut bench) = Bench::new() else { return };
+    let bone = bench.objects(ObjectKind::Node)[2];
+    let dummy = bench.objects(ObjectKind::Dummy)[1];
+    let mesh = bench.objects(ObjectKind::Mesh)[0];
+    bench.select(&[bone]);
+    let before = bench.scene.drawn.read().objects[&mesh].mesh_proxy();
+    let positions = [bone, dummy].map(|id| bench.marker(id));
+    bench.world.host.shared.update(|settings: &mut Settings| {
+        settings.graphics.GFX_Renderable_Default_Wireframe_Alpha = 100.;
+        let view = &mut settings.viewport;
+        view.Viewport_Bone_Marker_Base_Color = sb_settings::Vector3::new(1., 0., 1.);
+        view.Viewport_Bone_Marker_Highlight_Color = sb_settings::Vector3::new(0., 1., 0.);
+        view.Viewport_Dummy_Polygon_Base_Color = sb_settings::Vector3::new(0., 0., 1.);
+    });
+    bench.sync(false);
+    let drawn = bench.scene.drawn.read();
+    assert!(Arc::ptr_eq(&before, &drawn.objects[&mesh].mesh_proxy()));
+    let [node, point] = [bone, dummy].map(|id| drawn.objects[&id].marker_look());
+    assert_eq!([node.world.translation(), point.world.translation()], positions);
+    assert!(node.selected);
+    assert!(!point.selected);
+    assert_eq!(node.material.color, [255, 0, 255, 255]);
+    assert_eq!(node.highlight, [0, 255, 0, 255]);
+    assert_eq!(point.material.color, [0, 0, 255, 255]);
 }
 
 #[test]

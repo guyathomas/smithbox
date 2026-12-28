@@ -148,6 +148,8 @@ test('selection, wardrobe and resource changes invalidate only the relevant view
     ),
   ).toBe(false)
   expect(check({ kind: 'settings-changed', keys: ['Viewport_Enable_Texturing'] }, undefined)).toBe('reload')
+  expect(check({ kind: 'settings-changed', keys: ['GFX_Renderable_Default_Wireframe_Alpha'] }, undefined)).toBe(true)
+  expect(check({ kind: 'settings-changed', keys: ['Viewport_Dummy_Polygon_Base_Color'] }, undefined)).toBe(true)
   for (const group of ['Characters', 'Objects', 'Parts']) {
     expect(check({ kind: 'settings-changed', keys: [`ModelEditor_ModelLoad_${group}`] }, undefined)).toBe('reload')
   }

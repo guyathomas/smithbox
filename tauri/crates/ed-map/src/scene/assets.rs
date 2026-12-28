@@ -13,7 +13,7 @@ use sb_render::flver_model::ModelResource;
 use sb_render::mesh_proxies::{MeshPart, MeshSource};
 use sb_render::resources::{AccessLevel, Kind, Kinds, LoadOptions};
 use sb_settings::settings::HavokCollisionType;
-use sb_settings::{RenderFilter, Settings};
+use sb_settings::{RenderFilter, Settings, ViewportSettings};
 
 use super::snapshot::{Fog, MapObjects, Object, Snapshot};
 use super::{failed, Scene};
@@ -43,6 +43,15 @@ impl PartialEq for Asset {
 impl Asset {
     pub fn is_model(&self) -> bool {
         self.kind == Kind::Model
+    }
+
+    pub fn collision_color(&self, config: &ViewportSettings) -> Option<[u8; 4]> {
+        if self.kind != Kind::Collision {
+            return None;
+        }
+        let path = self.descriptor.virtual_path.as_deref().unwrap_or_default();
+        let file = path.rsplit('/').next().unwrap_or_default();
+        Some(collision_color(config, file, path, self.connect))
     }
 
     fn new(kind: Kind, descriptor: ResourceDescriptor) -> Self {
@@ -270,11 +279,9 @@ impl Requests {
         let config = &settings.viewport;
         for (key, asset) in self.edited {
             cx.check()?;
+            let color = asset.collision_color(config);
             let Some(doc) = asset.doc else { continue };
-            let loaded = if asset.kind == Kind::Collision {
-                let path = asset.descriptor.virtual_path.as_deref().unwrap_or_default();
-                let file = path.rsplit('/').next().unwrap_or_default();
-                let color = collision_color(config, file, path, asset.connect);
+            let loaded = if let Some(color) = color {
                 CollisionResource::from_document(card, doc, AccessLevel::Drawing, color, transparent(config, game))
                     .map_err(failed)?
                     .parts

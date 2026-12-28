@@ -266,7 +266,7 @@ fn instance_data(
     let is_model = part.is_model();
     let tint = match part.kind {
         PartKind::Model { .. } => look.tint,
-        PartKind::Collision => look.collision_color,
+        PartKind::Collision => look.collision_tint(source),
         _ => None,
     };
     let mut data = InstanceData {

@@ -60,12 +60,22 @@ impl Default for MeshLook {
     }
 }
 
+impl MeshLook {
+    /// A hit filter applies to the whole part. Otherwise each collision layer
+    /// can override the color baked into its own shared mesh.
+    pub(super) fn collision_tint(&self, source: &SourceLook) -> Option<[f32; 4]> {
+        self.collision_color.or_else(|| source.collision_color.map(|color| color.map(|x| f32::from(x) / 255.0)))
+    }
+}
+
 /// What only one of an object's models has, such as the armor of a character
 #[derive(Clone)]
 pub struct SourceLook {
     /// Where it is in the object, such as a weapon in a hand. It comes before [`MeshLook::world`].
     pub attach: Matrix4x4,
     pub visible: bool,
+    /// The current color of this collision layer, independent of visibility and selection.
+    pub collision_color: Option<[u8; 4]>,
     pub filter: ModelFilter,
     /// Moves it. Without one it stands as it was made.
     pub pose: Option<Arc<dyn MeshPose>>,
@@ -73,8 +83,29 @@ pub struct SourceLook {
 
 impl Default for SourceLook {
     fn default() -> Self {
-        Self { attach: Matrix4x4::IDENTITY, visible: true, filter: ModelFilter::default(), pose: None }
+        Self {
+            attach: Matrix4x4::IDENTITY,
+            visible: true,
+            collision_color: None,
+            filter: ModelFilter::default(),
+            pose: None,
+        }
     }
+}
+
+#[test]
+fn collision_colors_keep_each_layer_until_the_hit_filter_overrides_them() {
+    let mut look = MeshLook { selected: true, ..Default::default() };
+    let low = SourceLook { collision_color: Some([0, 255, 0, 255]), ..Default::default() };
+    let high = SourceLook { collision_color: Some([255, 0, 255, 255]), ..Default::default() };
+    assert_eq!(look.collision_tint(&SourceLook::default()), None);
+    assert_eq!(look.collision_tint(&low), Some([0., 1., 0., 1.]));
+    assert_eq!(look.collision_tint(&high), Some([1., 0., 1., 1.]));
+    look.collision_color = Some([0.1, 0.2, 0.3, 0.4]);
+    assert_eq!(look.collision_tint(&low), look.collision_color);
+    assert_eq!(look.collision_tint(&high), look.collision_color);
+    look.collision_color = None;
+    assert_eq!(look.collision_tint(&high), Some([1., 0., 1., 1.]));
 }
 
 /// Which meshes of a model are there

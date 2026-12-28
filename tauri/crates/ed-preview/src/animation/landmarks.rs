@@ -91,21 +91,31 @@ impl Landmarks {
         world: Matrix4x4,
         nodes: bool,
         dummies: bool,
-        viewport: &ViewportSettings,
+        settings: &Settings,
     ) {
+        let viewport = &settings.viewport;
         let (node_size, dummy_size) = marker_sizes(viewport);
+        let [node, dummy] = [Marker::Bone, Marker::Dummy].map(|marker| marker.look(viewport, &settings.graphics).look);
         for point in &self.0 {
-            let (visible, shape) = if point.dummy { (dummies, dummy_size) } else { (nodes, node_size) };
+            let (visible, shape, colors) =
+                if point.dummy { (dummies, dummy_size, &dummy) } else { (nodes, node_size, &node) };
             let old = point.proxy.look();
             if !visible && !old.visible {
                 continue;
             }
             let bone = point.node.and_then(|i| animator?.nodes().get(i));
             let posed = bone.map_or(point.rest, |bone| point.local * *bone) * world;
-            if old.visible != visible || old.world != posed || old.shape != shape {
+            if old.visible != visible
+                || old.world != posed
+                || old.shape != shape
+                || old.material.color != colors.material.color
+                || old.highlight != colors.highlight
+            {
                 point.proxy.change(|l| {
                     l.visible = visible;
                     l.shape = shape;
+                    l.material.color = colors.material.color;
+                    l.highlight = colors.highlight;
                     l.world = posed
                 });
             }

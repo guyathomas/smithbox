@@ -16,6 +16,8 @@ The **Collision layers** menu follows the game format, even before a map is load
 - `set_overlay` replaces the named layer's geometry, markers and projected labels. Pass `Overlay::default()` to remove it.
 - `set_display_groups`, `set_display_mask`, `set_draw_groups` and `set_visible` change what is shown while the document remains editable through the normal map actions.
 - Applying a filter or preset in the viewport updates the existing editor settings. The region subtype filter is local to the scene.
+- Changes to collision and marker colors update the visible scene in place. Each collision layer keeps its own color. A hit filter overrides those colors until disabled. Selection, draw groups and hidden layers remain in effect.
+- Unsaved sculpted collision also follows the layer color. This updates the preview without reapplying the brush stroke. Painted faces and other fixed-color overlays keep their own colors.
 - `scene/backdrop/source.rs` resolves the MSB flags for casting, receiving and shadow-only parts, including explicit overrides. Changing the shadow setting updates proxy, grass and prefab drawing while retaining the geometry.
 
 In Game mode, [map lighting](map-lighting.md) resolves the light for each viewport. The

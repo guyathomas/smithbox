@@ -15,6 +15,7 @@ use sb_settings::Settings;
 use sb_viewport::{DisplayGroups, DisplayMask, Ray, ViewportCamera};
 
 use super::{failed, MapLabel, Scene};
+use crate::havok_banks::Layer as CollisionLayer;
 use crate::session;
 
 /// Retained by the gizmo until mouse-up. A new selection must not inherit
@@ -376,12 +377,48 @@ pub struct Overlay {
     pub markers: Vec<(Marker, Matrix4x4)>,
     pub lines: Vec<(Vector3, Vector3, [u8; 4])>,
     pub triangles: Vec<([Vector3; 3], [u8; 4])>,
+    /// A sculpted collision preview follows its layer's live color. Painted materials keep their own.
+    pub collision: Option<(CollisionLayer, Vec<[Vector3; 3]>)>,
     pub labels: Vec<(Vector3, String)>,
 }
 
+enum OverlayColor {
+    Fixed,
+    Marker(Marker),
+    Collision(CollisionLayer),
+}
+
 pub(super) struct Layer {
-    _objects: Vec<PrimitiveProxy>,
+    objects: Vec<(PrimitiveProxy, OverlayColor)>,
     pub labels: Vec<MapLabel>,
+}
+
+fn layer_color(settings: &Settings, layer: CollisionLayer) -> [u8; 4] {
+    let cfg = &settings.viewport;
+    let color = match layer {
+        CollisionLayer::Low => cfg.Viewport_Collision_Color,
+        CollisionLayer::High => cfg.Viewport_High_Collision_Color,
+        CollisionLayer::FallProtection => cfg.Viewport_FallProtection_Collision_Color,
+    };
+    [color.x as u8, color.y as u8, color.z as u8, 255]
+}
+
+impl Layer {
+    pub(super) fn recolor(&self, settings: &Settings) {
+        for (proxy, color) in &self.objects {
+            let look = match color {
+                OverlayColor::Fixed => continue,
+                OverlayColor::Marker(marker) => marker.look(&settings.viewport, &settings.graphics).look,
+                OverlayColor::Collision(layer) => PrimitiveLook::new(layer_color(settings, *layer)),
+            };
+            proxy.recolor(&look);
+        }
+    }
+
+    #[cfg(test)]
+    pub(super) fn colors(&self) -> Vec<[u8; 4]> {
+        self.objects.iter().map(|(proxy, _)| proxy.look().material.color).collect()
+    }
 }
 
 fn marker_proxy(scene: &Scene, settings: &Settings, marker: Marker, world: Matrix4x4) -> Result<PrimitiveProxy> {
@@ -418,14 +455,14 @@ pub fn set_overlay(project: &Project, view: u32, owner: &str, overlay: Overlay) 
     let mut objects = Vec::new();
     let labels = overlay.labels.into_iter().map(|(pos, text)| MapLabel::new(pos, text, false)).collect::<Vec<_>>();
     for (marker, world) in overlay.markers {
-        objects.push(marker_proxy(&scene, &settings, marker, world)?);
+        objects.push((marker_proxy(&scene, &settings, marker, world)?, OverlayColor::Marker(marker)));
     }
-    let mut add = |color: [u8; 4], shape: Shape, front: bool| -> Result<()> {
+    let mut add = |color: [u8; 4], shape: Shape, front: bool, source: OverlayColor| -> Result<()> {
         let primitive = Primitive::new(&stage.card.resources, &shape).map_err(failed)?;
         let order = if color[3] < 255 { DrawOrder::Transparent } else { DrawOrder::Opaque };
         let look = PrimitiveLook { order, can_be_clicked: false, ..PrimitiveLook::new(color) };
         let destination = if front { &stage.overlay } else { &stage.scene };
-        objects.push(PrimitiveProxy::new(destination, &primitive, look));
+        objects.push((PrimitiveProxy::new(destination, &primitive, look), source));
         Ok(())
     };
     for (front, edges) in [(false, overlay.lines), (true, overlay.front_lines)] {
@@ -434,7 +471,7 @@ pub fn set_overlay(project: &Project, view: u32, owner: &str, overlay: Overlay) 
             lines.entry(color).or_default().push([a, b]);
         }
         for (color, set) in lines {
-            add(color, Shape::lines(set), front)?;
+            add(color, Shape::lines(set), front, OverlayColor::Fixed)?;
         }
     }
     let mut faces = BTreeMap::<_, Vec<_>>::new();
@@ -442,7 +479,10 @@ pub fn set_overlay(project: &Project, view: u32, owner: &str, overlay: Overlay) 
         faces.entry(color).or_default().push(triangle);
     }
     for (color, set) in faces {
-        add(color, Shape::triangles(set), false)?;
+        add(color, Shape::triangles(set), false, OverlayColor::Fixed)?;
+    }
+    if let Some((layer, triangles)) = overlay.collision.filter(|(_, faces)| !faces.is_empty()) {
+        add(layer_color(&settings, layer), Shape::triangles(triangles), false, OverlayColor::Collision(layer))?;
     }
     if !objects.is_empty() {
         stage.card.resources.geometry.flush();
@@ -452,7 +492,7 @@ pub fn set_overlay(project: &Project, view: u32, owner: &str, overlay: Overlay) 
     if objects.is_empty() && labels.is_empty() {
         overlays.remove(owner);
     } else {
-        overlays.insert(owner.to_owned(), Layer { _objects: objects, labels });
+        overlays.insert(owner.to_owned(), Layer { objects, labels });
     }
     drop(overlays);
     if changed {

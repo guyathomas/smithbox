@@ -114,6 +114,28 @@ test('a view has a viewport as long as its panel is open', async () => {
   expect(viewports).toEqual({})
 })
 
+test('collision and marker colors refresh the existing model without a geometry reload', async () => {
+  await setup()
+  await expect.element(quick('MODEL_Framework_Filter_Mesh')).toBeVisible()
+  const syncs = () => sent('model/viewport/sync')
+  for (const key of [
+    'Viewport_High_Collision_Color',
+    'Viewport_Collision_Color',
+    'Viewport_Bone_Marker_Base_Color',
+    'Viewport_Dummy_Polygon_Highlight_Color',
+    'GFX_Renderable_Default_Wireframe_Alpha',
+  ]) {
+    const before = syncs().length
+    program.mock.emit({ kind: 'settings-changed', keys: [key] })
+    await vi.waitFor(() => expect(syncs()).toHaveLength(before + 1))
+    expect(syncs().at(-1)).toEqual({ viewport: 7, reload: false })
+  }
+  program.mock.emit({ kind: 'settings-changed', keys: ['Viewport_Collision_Color', 'Viewport_Collision_Opacity'] })
+  await vi.waitFor(() => expect(syncs().at(-1)).toEqual({ viewport: 7, reload: true }))
+  expect(sent('model/viewport/open')).toHaveLength(1)
+  expect(sent('viewport/release')).toEqual([])
+})
+
 test('material edits settle together, saves refresh immediately, and closed views stay closed', async () => {
   const { screen } = await setup()
   await expect.element(quick('MODEL_Framework_Filter_Mesh')).toBeVisible()

@@ -8,7 +8,7 @@ The Rendering panel shares its Status, Resolved Values and Debug visibility pref
 
 `ed-model/src/scene` builds a viewport from the active editor view. The FLVER is the live document, so edits show up before a save. The mesh proxies, bone markers, dummies and available HKX collision share selection and visibility with the object tree. A frame can use either the entire model or the bounds of the current selection. The sidebar's camera, grid and resource tools follow the active view.
 
-Bone and dummy labels use their respective viewport base colors, including when selected. The renderer identifies each label by kind so a bone with a numeric name keeps its bone color. Changing a color leaves the camera and animation in place.
+Bone and dummy labels use their respective viewport base colors, including when selected. The renderer identifies each label by kind so a bone with a numeric name keeps its bone color. Changing a marker or collision color leaves the loaded geometry, camera and animation in place.
 
 Display rotation is a view setting kept across model changes. The controls take X, Y and Z angles in degrees, compose yaw, pitch and roll in the C# order and keep the input angles around singularities. The turntable moves on the drawing thread. A drag, adding a dummy or pulling objects into view uses the display transform of that view. Display rotation itself leaves the model and its undo history unchanged.
 
