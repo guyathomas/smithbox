@@ -98,6 +98,11 @@ ID or name should stop an insertion. Earlier integration notes are in the linked
 For W52 change the binder externally while a save is waiting for Game File Check.
 Confirm that Smithbox leaves the external edit in place and the graph pending.
 
+## Opening duplicate graph names during a save
+
+With duplicate Havok names, delete the first member and open the second one while saving.
+Check that the surviving graph stays editable. A focused Rust test covers this sequence.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
