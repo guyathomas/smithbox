@@ -382,6 +382,12 @@ The editor checks the destination throughout a binder rebuild or loose script
 save. A new script must still have an unused destination at publication.
 W49 covers saving after another program changes the project file.
 
+## Material binder writes
+
+Material saves review the destination before reading its members and check it again
+before publication. If a second writer gets there first, retrying keeps their
+untouched entries. All 12 merge tests and 17 saving tests passed. See W47.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

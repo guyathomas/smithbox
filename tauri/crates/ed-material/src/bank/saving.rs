@@ -86,12 +86,7 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
 
 impl Save {
     fn run(&self, files: &SaveFiles, binder: &Binder) -> Result<()> {
-        // When the project's file is gone, the game's is the one to start from, which has none of the user's changes. C#
-        // loses those that were saved before
-        let is_lost = binder.is_own && !files.files().project().exists(&binder.path);
-        let is_written_anew = |file: &MaterialFile| is_lost || file.is_modified() || self.forced == Some(file.id);
-        let result =
-            self.check(binder, is_written_anew).and_then(|()| self.write(files, binder, is_lost, is_written_anew));
+        let result = self.write(files, binder);
         // The files of a save are written one after the other
         if self.unfinished.fetch_sub(1, Ordering::Relaxed) == 1 {
             let warnings = self.warnings.load(Ordering::Relaxed);
@@ -122,13 +117,13 @@ impl Save {
     }
 
     /// The files are numbered from 0 in their order, as in every binder of the games, and have the flags of the binder.
-    fn write(
-        &self,
-        files: &SaveFiles,
-        binder: &Binder,
-        is_lost: bool,
-        is_written_anew: impl Fn(&MaterialFile) -> bool + Sync,
-    ) -> Result<()> {
+    fn write(&self, files: &SaveFiles, binder: &Binder) -> Result<()> {
+        // The rebuilt bytes depend on the binder we are about to read. A retry must read it again.
+        let review = files.files().review_write(std::slice::from_ref(&binder.path))?;
+        // A vanished project binder leaves the game's as a template, without the user's previously saved edits.
+        let is_lost = binder.is_own && !files.files().project().exists(&binder.path);
+        let is_written_anew = |file: &MaterialFile| is_lost || file.is_modified() || self.forced == Some(file.id);
+        self.check(binder, is_written_anew)?;
         let path = binder.path.as_str();
         let unreadable = || (self.text)("EDITOR_Data_Failed_Read_Container", &[path]);
         let data = files.files().fs().try_read(&binder.path)?.ok_or_else(|| AppError::not_found(unreadable()))?;
@@ -143,7 +138,8 @@ impl Save {
         *container.files_mut() = rebuild(binder, on_disk, is_lost, is_written_anew)?;
         let plain = container.write()?;
         drop(container);
-        files.write(&binder.path, &compress_for_save(plain, compression, &self.text)?)
+        let packed = compress_for_save(plain, compression, &self.text)?;
+        files.write_reviewed(review, &[(&binder.path, &packed)])
     }
 }
 

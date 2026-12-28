@@ -14,6 +14,7 @@ use sb_containers::{binder::FileFlags, BinderFile, Bnd4, DcxType};
 use sb_contract::{Descriptor, ErrorCode, ProjectType};
 use sb_core::app_host::Projects;
 use sb_io::SoulsFile;
+use sb_project::vfs::ProjectFiles;
 use serde_json::{json, Value as Json};
 
 const PATH: &str = "material/allmaterial.matbinbnd.dcx";
@@ -145,6 +146,28 @@ fn refuses_changed_binder(w: &World, before: &[u8]) {
     assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
     assert_eq!(disk(w, "project"), before);
     assert_eq!(w.unsaved().len(), 1);
+}
+
+#[test]
+fn a_merge_save_conflicts_if_the_binder_changes_during_publication() {
+    let w = world();
+    merge_body(&w);
+    let outside = add_external(&w, "head");
+    w.put(&format!("project/{PATH}"), &disk(&w, "game"));
+    w.read(|project, _| {
+        let incoming = outside.clone();
+        let path = w.folder.join("project").join(PATH);
+        project.parts.get::<ProjectFiles>().unwrap().before_write(move |_| {
+            std::fs::write(&path, &incoming).unwrap();
+            Ok(())
+        });
+    });
+    refuses_changed_binder(&w, &outside);
+    w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().before_write(|_| Ok(())));
+    assert_eq!(w.save().saved.len(), 1);
+    let files = files_on_disk(&w, "project");
+    assert_eq!(files.len(), 5);
+    assert_eq!(files[4].bytes, file("outside").to_bytes().unwrap());
 }
 
 #[test]
