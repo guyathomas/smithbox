@@ -278,6 +278,9 @@ handles Space. Tests check that releasing the key or switching windows ends the 
 Frame Speed checks scene uploads and the dimensions, format and order of displayed frames.
 The upload test and 22 measurement checks passed locally. W13 still needs timing on a physical GPU.
 
+Closing a viewport releases its canvas and GPU resources. Visible siblings redraw from their
+existing textures. All 23 focused canvas checks passed in Chromium and WebKit on Linux.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

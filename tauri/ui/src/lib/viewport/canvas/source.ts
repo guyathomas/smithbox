@@ -62,8 +62,8 @@ async function openSocket(viewport: ViewportId, listener: Listener, again: boole
       refuse("the socket can't be reached")
     }
   })
+  socket.onopen = socket.onerror = null
   socket.send(JSON.stringify({ token, viewport, again }))
-  socket.onerror = null
   socket.onmessage = (event: MessageEvent<ArrayBuffer>) => listener.picture(event.data)
   socket.onclose = () => listener.ended()
   return {

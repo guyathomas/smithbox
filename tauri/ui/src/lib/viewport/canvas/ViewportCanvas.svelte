@@ -2,6 +2,13 @@
   Shows a viewport and hands on what the user does there. Rust draws it: `sb_render::presenter`.
   The parent gives the size. `onpicture` is for what lies over the picture and has to fit it, such as labels.
 -->
+<script lang="ts" module>
+  // WebKit counts explicitly lost contexts until collection and evicts the
+  // least recently drawn one. On close, make the surviving views newer than
+  // the retired context without asking Rust for another picture.
+  const redraws = new Set<(page: Document) => void>()
+</script>
+
 <script lang="ts">
   import type { Snippet } from 'svelte'
   import type { ViewportId } from '../../../bindings/sb-render/presenter'
@@ -151,7 +158,12 @@
     }
     page.addEventListener('visibilitychange', check, { signal: stop.signal })
 
+    function redraw(from: Document) {
+      if (page === from && last && canvas.isConnected && isVisible() && painter.available()) painter.redraw?.()
+    }
+    if (painter.redraw) redraws.add(redraw)
     return () => {
+      const wasWebGL = redraws.delete(redraw)
       visibility?.disconnect()
       visible(false)
       clearTimeout(timer)
@@ -160,6 +172,9 @@
       observer.disconnect()
       client.close()
       painter.close()
+      if (wasWebGL) {
+        for (const other of redraws) other(page)
+      }
     }
   }
 </script>
