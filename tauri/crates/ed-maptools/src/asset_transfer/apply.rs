@@ -5,14 +5,48 @@ use std::sync::Arc;
 
 use ed_texture::bank::{open, pending_file, Container, StoredTpfs, TextureBank};
 use ed_texture::edit::{add_copied_tpfs, history};
-use sb_contract::{AppError, ErrorCode, Result, TaskContext};
+use sb_contract::{AppError, ErrorCode, Project, Result, TaskContext};
 use sb_edit::{edit_and_save, Edit};
 use sb_project::vfs::VfsPath;
 use sb_settings::Localization;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use super::names::stem;
+use crate::transfer::DirtyBinder;
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(rename = "MapTextureReview")]
+pub(super) struct Review {
+    map: String,
+    binders: Vec<String>,
+    dirty: Vec<DirtyBinder>,
+}
+
+impl Review {
+    pub(super) fn new(project: &Project, map: String) -> Result<Self> {
+        let model = project.parts.get::<sb_project::project_model::ProjectModel>()?;
+        let paths = super::binders_of(model, &map);
+        let dirty =
+            if project.parts.contains::<TextureBank>() { DirtyBinder::collect(project, &paths)? } else { Vec::new() };
+        let binders = paths.iter().map(|path| path.as_str().to_owned()).collect();
+        Ok(Self { map, binders, dirty })
+    }
+
+    // Parts and pieces can write files before copying textures. Reject stale
+    // confirmations before the first write, then recheck when adding the TPFs.
+    pub(super) fn check(project: &Project, map: &str, confirmed: Option<&Self>) -> Result<()> {
+        let now = Self::new(project, map.to_owned())?;
+        if let Some(confirmed) = confirmed {
+            if *confirmed != now {
+                return Err(AppError::conflict("Texture destinations changed after the save confirmation"));
+            }
+        } else if !now.dirty.is_empty() {
+            return Err(AppError::conflict("The destination contains unsaved texture edits"));
+        }
+        Ok(())
+    }
+}
 
 /// A texture to copy, and the binder it is copied from.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, TS)]
@@ -47,6 +81,16 @@ fn size(container: &Container) -> usize {
 /// Puts each texture into the smallest of the target binders, unless one of them has it, and writes these. Unlike in C# the copies
 /// are a step of the Texture Editor, which can take them back.
 pub fn copy(cx: &TaskContext, targets: &[VfsPath], requests: &[TextureRequest]) -> Result<Copied> {
+    copy_reviewed(cx, targets, requests, None)
+}
+
+pub(super) fn copy_reviewed(
+    cx: &TaskContext,
+    targets: &[VfsPath],
+    requests: &[TextureRequest],
+    review: Option<&Review>,
+) -> Result<Copied> {
+    let confirmed = review.map_or(&[][..], |review| review.dirty.as_slice());
     let words: Arc<Localization> = cx.shared().get();
     let mut result = Copied::default();
     let mut is_cancelled = None;
@@ -71,11 +115,26 @@ pub fn copy(cx: &TaskContext, targets: &[VfsPath], requests: &[TextureRequest]) 
     if docs.is_empty() {
         return Ok(result);
     }
-    let (mut held, mut sizes) = cx.read(|project| {
+    let (mut held, mut sizes, versions) = cx.read(|project| {
+        if let Some(review) = review {
+            Review::check(project, &review.map, Some(review))?;
+        }
         let bank = project.parts.get::<TextureBank>()?;
         let containers = docs.iter().map(|doc| bank.container(*doc)).collect::<Result<Vec<_>>>()?;
-        let names = containers.iter().flat_map(|container| container.files()).map(|file| stem(&file.name));
-        Ok((names.collect::<HashSet<_>>(), containers.iter().map(|container| size(container)).collect::<Vec<_>>()))
+        let names = containers
+            .iter()
+            .flat_map(|container| container.files())
+            .filter(|file| ed_texture::bank::is_tpf_name(&file.name))
+            .map(|file| stem(&file.name));
+        let versions = containers
+            .iter()
+            .map(|container| DirtyBinder::check(project, container.doc, &container.entry.path, confirmed))
+            .collect::<Result<Vec<_>>>()?;
+        Ok((
+            names.collect::<HashSet<_>>(),
+            containers.iter().map(|container| size(container)).collect::<Vec<_>>(),
+            versions,
+        ))
     })?;
 
     let mut order: Vec<&str> = Vec::new();
@@ -103,7 +162,9 @@ pub fn copy(cx: &TaskContext, targets: &[VfsPath], requests: &[TextureRequest]) 
         };
         let mut files = HashMap::new();
         for file in source.files() {
-            files.entry(stem(file.name.as_deref().unwrap_or_default())).or_insert(file);
+            if let Some(name) = file.name.as_deref().filter(|name| ed_texture::bank::is_tpf_name(name)) {
+                files.entry(stem(name)).or_insert(file);
+            }
         }
         for name in names {
             cx.message(*name);
@@ -155,6 +216,9 @@ pub fn copy(cx: &TaskContext, targets: &[VfsPath], requests: &[TextureRequest]) 
     let report = edit_and_save(
         cx,
         |project| {
+            for (&doc, &version) in docs.iter().zip(&versions) {
+                project.check_version(doc, version)?;
+            }
             let step = add_copied_tpfs(project, 0, &title, copies)?;
             project.execute(history(0), Box::new(step)).map(|_| ())
         },

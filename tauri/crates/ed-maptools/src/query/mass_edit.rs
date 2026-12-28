@@ -6,8 +6,7 @@
 use std::collections::{BTreeSet, HashSet};
 use std::sync::Arc;
 
-use ed_map::actions::{delete, set_fields};
-use ed_map::session::{hold_closed, ClosedMaps, MapSession, NewValue, TaskMaps, ViewData};
+use ed_map::session::{MapSession, MapWriteClaim, TaskMaps, ViewData};
 use sb_contract::list::{ListContent, ListSelection};
 use sb_contract::{ListRow, ListSource, Project, Registry, Result, TaskContext};
 use sb_edit::Edit;
@@ -18,6 +17,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value as Json;
 use ts_rs::TS;
 
+use super::mass::{apply_open, Guarded};
 use super::plan::{editable_fields, EditableField, Made, Planned};
 use super::rows::{clicked, content, jump, labelled, list_row, Marked, Search};
 use super::scope::{sources, Moment, OfView, Reading, Scope};
@@ -251,60 +251,70 @@ fn fresh(project: &Project, view: u32) -> Result<Work> {
     Ok(work.clone())
 }
 
-#[derive(Debug, Clone, Copy, Deserialize, TS)]
+#[derive(Debug, Clone, Deserialize, TS)]
 #[ts(rename = "MapMassEditApply")]
 pub struct Apply {
     pub view: u32,
     /// The id of the plan that the user sees. Another one can have been made since.
     pub plan: u32,
+    // The maps named in the confirmation. An empty list permits only undoable changes.
+    #[serde(default)]
+    pub unloaded: Vec<String>,
 }
 
 /// Does what was planned.
 fn apply(cx: &TaskContext, args: Apply) -> Result<MassEditState> {
-    let Apply { view, plan } = args;
+    let Apply { view, plan, unloaded } = args;
     let (found, made, reading, held) = begin(cx, |project| {
         let Work { found, made, .. } = fresh(project, view)?;
         let made = made.filter(|made| made.planned.id == plan);
         let made = made.ok_or_else(|| refused(project, "MAP_MassEditTool_Changes_Stale"))?;
-        let held = hold(project, &made.maps)?;
+        let held = hold(project, &made.maps, &unloaded)?;
         Ok((found, made, Reading::of(project)?, held))
     })?;
     let maps = TaskMaps::new(cx, Some(view));
     let write = write_options(&reading);
-    let done = query_core::apply_edit(&reading.access(&maps), &found.matches, &made.plan, &write, cx);
+    let guard = Guarded { editor: &maps, claimed: &unloaded };
+    let done = query_core::apply_edit(&reading.access(&guard), &found.matches, &made.plan, &write, cx);
     drop(held);
     finish(cx, view, &found, MassEditAction::Edit, done)
 }
 
-#[derive(Debug, Clone, Copy, Deserialize, TS)]
+#[derive(Debug, Clone, Deserialize, TS)]
 #[ts(rename = "MapMassEditDelete")]
 pub struct Delete {
     pub view: u32,
     /// The id of what the user sees. Something else can have been found since.
     pub found: u32,
+    // The maps named in the confirmation. An empty list permits only undoable changes.
+    #[serde(default)]
+    pub unloaded: Vec<String>,
 }
 
 /// Deletes what was found.
 fn delete_found(cx: &TaskContext, args: Delete) -> Result<MassEditState> {
-    let Delete { view, found } = args;
+    let Delete { view, found, unloaded } = args;
     let (found, reading, held) = begin(cx, |project| {
         let work = fresh(project, view)?;
         if work.found.id != found {
             return Err(refused(project, "MAP_MassEditTool_Changes_Stale"));
         }
-        let held = hold(project, &work.found.maps)?;
+        let held = hold(project, &work.found.maps, &unloaded)?;
         Ok((work.found, Reading::of(project)?, held))
     })?;
     let maps = TaskMaps::new(cx, Some(view));
-    let done = query_core::apply_delete(&reading.access(&maps), &found.matches, &write_options(&reading), cx);
+    let guard = Guarded { editor: &maps, claimed: &unloaded };
+    let done = query_core::apply_delete(&reading.access(&guard), &found.matches, &write_options(&reading), cx);
     drop(held);
     finish(cx, view, &found, MassEditAction::Delete, done)
 }
 
 /// The maps that will be written can't be loaded until that is done.
-fn hold(project: &mut Project, maps: &BTreeSet<String>) -> Result<ClosedMaps> {
-    let closed = unloaded(project, maps)?.into_iter().collect();
-    hold_closed(project, closed)
+fn hold(project: &mut Project, maps: &BTreeSet<String>, reviewed: &[String]) -> Result<MapWriteClaim> {
+    if unloaded(project, maps)? != reviewed {
+        return Err(refused(project, "MAP_MassEditTool_Changes_Stale"));
+    }
+    MapWriteClaim::acquire(project, reviewed)
 }
 
 fn begin<R>(cx: &TaskContext, read: impl FnOnce(&mut Project) -> Result<R>) -> Result<R> {
@@ -331,57 +341,21 @@ fn finish(
 ) -> Result<MassEditState> {
     // Other maps can have been written by now, and that has to be told
     cx.uncancellable().edit(|project| {
-        project.take_back()?;
+        let (stale, unsaved) = apply_open(project, view, false, &done)?;
         let words = project.shared.get::<Localization>();
         let mut applied = Applied {
             action,
-            count: done.applied,
-            stale: done.stale,
+            count: done.applied - stale,
+            stale: done.stale + stale,
             other_view: done.other_view,
             written: done.written.len(),
             failed: Vec::new(),
-            unsaved: false,
+            unsaved,
             cancelled: done.cancelled,
         };
         for failed in &done.failed {
             tracing::error!("{} {}", words.format("MAP_MassEditTool_Write_Failed", &[&failed.map]), failed.error);
             applied.failed.push(FailedMap { map: failed.map.clone(), error: failed.error.message.clone() });
-        }
-        let session = project.parts.get::<MapSession>()?;
-        let step = match action {
-            MassEditAction::Edit => {
-                let mut values = Vec::new();
-                for edit in &done.edits {
-                    // It can have changed in the moment since
-                    let fields = session.map_of(edit.entity).ok().and_then(|map| map.fields(edit.entity));
-                    let is_same = fields.is_some_and(|fields| {
-                        edit.changes
-                            .iter()
-                            .all(|change| sb_fields::get(fields, &change.path).is_ok_and(|now| now == change.old))
-                    });
-                    if !is_same {
-                        applied.stale += 1;
-                        applied.count -= 1;
-                        continue;
-                    }
-                    for change in &edit.changes {
-                        let value = change.new.clone();
-                        values.push(NewValue { object: edit.entity, path: change.path.parse()?, value });
-                    }
-                }
-                set_fields(project, values)
-            }
-            MassEditAction::Delete => {
-                let is_there = |object: &u32| session.map_of(*object).is_ok();
-                let objects: Vec<u32> = done.deletions.iter().map(|delete| delete.entity).filter(is_there).collect();
-                applied.stale += done.deletions.len() - objects.len();
-                applied.count -= done.deletions.len() - objects.len();
-                delete(project, &objects, false)
-            }
-        };
-        if let Some(step) = step? {
-            step.run(project)?;
-            applied.unsaved = true;
         }
         let counts = [applied.count, applied.stale, applied.written, applied.failed.len()];
         let [count, stale, written, failed] = &counts;

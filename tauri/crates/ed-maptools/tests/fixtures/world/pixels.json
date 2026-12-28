@@ -1,0 +1,26 @@
+[
+  {
+    "layer": "MapPiece",
+    "x": 0,
+    "y": 255,
+    "value": 56
+  },
+  {
+    "layer": "MapName",
+    "x": 43,
+    "y": 226,
+    "value": 178
+  },
+  {
+    "layer": "Weather",
+    "x": 86,
+    "y": 197,
+    "value": 63
+  },
+  {
+    "layer": "Mimicry",
+    "x": 129,
+    "y": 168,
+    "value": 192
+  }
+]

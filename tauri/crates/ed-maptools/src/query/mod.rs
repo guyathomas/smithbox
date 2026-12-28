@@ -3,14 +3,17 @@
 //!
 //! The engine is [`sb_maps::query_core`]. What a view found last stays with the view, and the page sees it through lists.
 
+mod mass;
 mod mass_edit;
 mod plan;
+mod quick;
 mod rows;
 pub(crate) mod scope;
 mod search;
 
 pub use mass_edit::{Applied, FailedMap, FoundState, MassEditAction, MassEditState};
 pub use plan::{EditableField, Planned, Skips};
+pub use quick::{find, with_maps, Find, Hit, Matches};
 pub use scope::{PickFields, PickableField, Scope};
 pub use search::{SearchMode, SearchState};
 
@@ -18,6 +21,7 @@ use sb_contract::{AppError, Project, Registry, Result};
 use sb_settings::Localization;
 
 pub fn register(r: &mut Registry) {
+    quick::register(r);
     scope::register(r);
     search::register(r);
     mass_edit::register(r);

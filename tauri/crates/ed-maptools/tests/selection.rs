@@ -99,6 +99,11 @@ impl World {
         serde_json::from_slice::<Value>(&text).unwrap()["List"][MAP]["Groups"].clone()
     }
 
+    fn save_map(&self) {
+        let report = self.call("map/save", json!({ "maps": [MAP] })).unwrap();
+        assert_eq!(report["failed"], json!([]), "{report}");
+    }
+
     fn position(&self, name: &str) -> Vector3 {
         let read = |project: &Project| {
             let map = &project.parts.get::<MapSession>()?.maps()[0];
@@ -178,6 +183,8 @@ fn groups_are_kept_by_the_project() {
     assert_eq!((&state["count"], &state["hasSelection"]), (&json!(1), &json!(true)));
     assert_eq!(state["group"]["objects"], json!(["c1000_9000", "place", "c2000_9000"]));
     world.group("change-objects", json!({ "add": false })).unwrap();
+    assert!(!world.folder.join("project").join(GROUPS).exists());
+    world.save_map();
     let saved = world.saved_groups();
     assert_eq!((&saved[0]["Name"], &saved[0]["Objects"]), (&json!("Camp"), &json!(["c1000_9000"])));
 
@@ -190,16 +197,21 @@ fn groups_are_kept_by_the_project() {
     let is_hidden = |project: &Project| Ok(ed_map::page::is_hidden(project, id));
     assert!(world.host.read_project(world.id, is_hidden).unwrap());
 
-    // The group of a copy is written with its map, whatever is done with others until then
+    // The copied group and the rename stay in map history until the same save.
     let copy = json!({ "objects": objects, "map": null, "node": null, "group": true });
     world.call("map/object/duplicate", copy).unwrap();
     world.group("rename", json!({ "name": "Old camp" })).unwrap();
     assert_eq!(world.view("map/groups/state").unwrap()["count"], 2);
-    assert_eq!(world.saved_groups().as_array().unwrap().len(), 1);
-    assert_eq!(world.saved_groups()[0]["Name"], "Old camp");
+    assert_eq!(world.saved_groups(), saved);
+    world.save_map();
+    let both = world.saved_groups();
+    assert_eq!(both.as_array().unwrap().len(), 2);
+    assert_eq!(both[0]["Name"], "Old camp");
     world.group("delete", json!({})).unwrap();
-    assert_eq!(world.saved_groups(), json!([]));
+    assert_eq!(world.saved_groups(), both);
     assert_eq!(world.view("map/groups/state").unwrap()["group"], Value::Null);
+    world.save_map();
+    assert_eq!(world.saved_groups(), json!([both[1]]));
 }
 
 #[test]

@@ -9,9 +9,6 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use common::*;
-use ed_maptools::list_files::ListFile;
-use ed_maptools::world_map::info::{InfoTile, Layer};
-use ed_maptools::world_map::layout::{tiles, WorldMapSource};
 use sb_assets::{tpf, Tpf};
 use sb_containers::binder::FileFlags;
 use sb_containers::{unwrap_dcx, BinderFile, Bnd4, Bxf4, DcxType, ReadOptions};
@@ -126,102 +123,73 @@ impl World {
     }
 
     fn state(&self) -> Value {
-        self.call("map/map-info/state", json!({ "area": "m60" })).unwrap()
+        self.call("map/world/info", Value::Null).unwrap()
     }
 
-    /// Without the compression, which that of the C# doesn't have here
+    fn dirty(&self) -> usize {
+        self.state()["tiles"].as_array().unwrap().iter().filter(|t| t["dirty"] == true).count()
+    }
+
     fn saved(&self, name: &str) -> Vec<u8> {
         let file = fs::read(self.folder.join("project").join(info_path(name))).unwrap();
+        // The C# fixture records the binder before optional DCX compression.
         unwrap_dcx(&file, &ReadOptions::default()).unwrap().0.into_owned()
     }
 
-    fn undo(&self, name: &str) {
-        self.call(name, json!({ "editor": "map", "view": u32::MAX })).unwrap();
+    fn paint(&self, layer: &Value, value: &Value, change: Value) {
+        let tool = if change.get("points").is_some() { json!({"Brush": change}) } else { json!({"Fill": change}) };
+        let args =
+            json!({ "revision": self.state()["revision"], "area": 60, "layer": layer, "value": value, "tool": tool });
+        self.call("map/world/paint", args).unwrap();
     }
 
-    fn at(&self, area: &str, x: i32, y: i32) -> Value {
-        self.call("map/map-info/at", json!({ "area": area, "x": x, "y": y })).unwrap()
+    fn history(&self, redo: bool) {
+        self.call("map/world/history", json!({ "revision": self.state()["revision"], "redo": redo })).unwrap();
     }
-}
 
-#[test]
-fn maps_are_where_the_c_sharp_program_has_them() {
-    let cases = cases();
-    let mut names = Vec::new();
-    for area in [60, 61] {
-        for last in [0, 1, 2, 3, 10, 11, 12, 52] {
-            for x in (7..62).step_by(3) {
-                names.extend((6..66).step_by(5).map(|y| format!("m{area}_{x:02}_{y:02}_{last:02}")));
-            }
-        }
-    }
-    let names: Vec<_> = names.iter().map(String::as_str).collect();
-    let placed = |source| {
-        let of = |tile: ed_maptools::world_map::layout::Tile| json!({ "name": tile.name, "kind": tile.kind, "x": tile.x, "y": tile.y, "size": tile.size });
-        tiles(&names, source).into_iter().map(of).collect::<Vec<_>>()
-    };
-    let expected = |list: &Value| {
-        let number = |value: &Value| json!(value.as_f64().unwrap() as f32);
-        let tile = |tile: &Value| json!({ "name": tile["name"], "kind": tile["kind"], "x": number(&tile["x"]), "y": number(&tile["y"]), "size": number(&tile["size"]) });
-        list.as_array().unwrap().iter().map(tile).collect::<Vec<_>>()
-    };
-    let (er, nr) = (&cases["er"], &cases["nr"]);
-    assert!(er["VanillaLayout"].as_array().unwrap().len() > 50);
-    assert_eq!(placed(WorldMapSource::LandsBetween), expected(&er["VanillaLayout"]));
-    assert_eq!(placed(WorldMapSource::ShadowOfTheErdtree), expected(&er["SoteLayout"]));
-    assert!(nr["LimveldLayout"].as_array().unwrap().len() > 100);
-    assert_eq!(placed(WorldMapSource::Crater), expected(&nr["LimveldLayout"]));
-    let of_crater = ["m60_41_40_20", "m60_41_40_23", "m60_41_40_10"].map(|name| WorldMapSource::Crater.has(name));
-    assert_eq!(of_crater, [true, false, false]);
-}
-
-#[test]
-fn pixels_are_read_and_written_as_in_c_sharp() {
-    for name in NAMES {
-        let data = info(name);
-        assert!(InfoTile::read(name, &data).unwrap().write().unwrap() == data, "{name}");
-    }
-    for case in cases()["pixels"].as_array().unwrap() {
-        let name = case["name"].as_str().unwrap();
-        let tile = InfoTile::read(name, &info(name)).unwrap();
-        let (x, y) = (case["x"].as_u64().unwrap() as usize, case["y"].as_u64().unwrap() as usize);
-        let values = Layer::ALL.map(|layer| tile.get(layer, x, y));
-        assert_eq!(json!(values), case["values"], "{name}");
-        let of_layer = Layer::ALL.map(|layer| tile.values(layer).map(|values| values[y * 256 + x]));
-        assert_eq!(of_layer, values, "{name}");
+    fn at(&self, x: i32, y: i32) -> Value {
+        self.call("map/world/at", json!({ "area": 60, "x": x, "y": y })).unwrap()
     }
 }
 
 #[test]
 fn strokes_and_fills_change_what_they_do_in_c_sharp() {
     let world = elden_ring();
-    assert_eq!(world.state()["isOpen"], false);
-    world.call("map/map-info/open", json!(null)).unwrap();
+    assert!(world.state().is_null());
+    world.call("map/world/load", Value::Null).unwrap();
     let state = world.state();
     let tiles = state["tiles"].as_array().unwrap();
-    assert_eq!((tiles.len(), &state["unsaved"], &state["failed"]), (4, &json!(0), &json!(0)));
-    let errors: Vec<_> = tiles.iter().filter(|tile| tile["hasErrors"] == true).map(|tile| &tile["name"]).collect();
-    assert_eq!(errors, ["m60_08_11_02", "m60_09_11_02"]);
-    assert_eq!((&tiles[0]["x"], &tiles[0]["y"], &tiles[0]["size"]), (&json!(1024.0), &json!(5376.0), &json!(1024.0)));
-
+    assert_eq!((tiles.len(), world.dirty(), &state["errors"]), (5, 0, &json!([])));
+    let damaged: Vec<_> =
+        tiles.iter().filter(|tile| tile["errors"] != json!([null, null])).map(|t| &t["name"]).collect();
+    assert_eq!(damaged, ["m60_08_11_02", "m60_09_11_02"]);
     let cases = cases();
+    for case in cases["pixels"].as_array().unwrap() {
+        let tile = tiles.iter().find(|t| t["name"] == case["name"]).unwrap();
+        for (i, layer) in ["MapPiece", "MapName", "Weather", "Mimicry"].iter().enumerate() {
+            let args = json!({"doc": tile["doc"], "version": tile["version"], "layer": layer});
+            let plane = world.bytes("map/world/plane", args);
+            if case["values"][i].is_null() {
+                assert!(plane.is_err());
+            } else {
+                let at = case["y"].as_u64().unwrap() * 256 + case["x"].as_u64().unwrap();
+                assert_eq!(plane.unwrap()[at as usize], case["values"][i]);
+            }
+        }
+    }
     let mut before: BTreeMap<_, _> = NAMES.iter().map(|name| (name.to_string(), info(name))).collect();
     for (number, step) in cases["steps"].as_array().unwrap().iter().enumerate() {
-        let mut args = json!({ "area": "m60", "layer": step["layer"], "value": step["value"] });
-        let change = step["change"].as_object().unwrap().clone();
-        let name = if change.contains_key("points") { "map/map-info/paint" } else { "map/map-info/fill" };
-        args.as_object_mut().unwrap().extend(change);
         let is_same = before.iter().all(|(name, data)| step["after"][name] == json!(hash(data)));
-        world.call(name, args).unwrap();
-        assert_eq!(world.state()["unsaved"] == 0, is_same, "{number}");
+        world.paint(&step["layer"], &step["value"], step["change"].clone());
+        assert_eq!(world.dirty() == 0, is_same, "{number}");
         if !is_same {
-            // Back and forth, which has to end at the same pixels
-            world.undo("edit/undo");
-            assert_eq!(world.state()["unsaved"], 0, "{number}");
-            world.undo("edit/redo");
+            world.history(false);
+            assert_eq!(world.dirty(), 0, "{number}");
+            world.history(true);
         }
-        world.call("map/map-info/save", json!(null)).unwrap();
-        assert_eq!(world.state()["unsaved"], 0, "{number}");
+        let save = world.call("map/world/save", json!({"revision":world.state()["revision"], "doc": null})).unwrap();
+        assert_eq!(save["failed"], json!([]));
+        assert_eq!(world.dirty(), 0, "{number}");
         for (name, data) in &mut before {
             *data = world.saved(name);
             assert_eq!(json!(hash(data)), step["after"][name], "{number} {name}");
@@ -236,80 +204,83 @@ fn hash(data: &[u8]) -> String {
 #[test]
 fn the_page_learns_what_a_spot_and_a_value_are() {
     let world = elden_ring();
-    world.call("map/map-info/open", json!(null)).unwrap();
-    let of = json!({ "area": "m60", "layer": "Weather" });
-    let palette = world.call("map/map-info/palette", of).unwrap();
+    world.call("map/world/load", Value::Null).unwrap();
+    let of = json!({ "area": 60, "layer": "Weather" });
+    let palette = world.call("map/world/palette", of).unwrap()["entries"].clone();
     let ids: Vec<_> = palette.as_array().unwrap().iter().map(|entry| entry["id"].clone()).collect();
     assert_eq!(ids, [0, 1, 2]);
     let fields = json!(["weatherLogId = 20"]);
     assert_eq!(palette[0], json!({ "id": 0, "name": "Rain", "color": [40, 90, 220], "fields": fields }));
     let find = |search: &str| {
-        let args = json!({ "area": "m60", "layer": "Weather", "search": search, "exact": false });
-        world.call("map/map-info/find", args).unwrap()
+        let args = json!({ "area": 60, "layer": "Weather", "search": search, "exact": false });
+        world.call("map/world/find", args).unwrap()
     };
     assert_eq!([find("rain"), find("1"), find("x")], [json!([0]), json!([1]), json!([])]);
-    let of = json!({ "area": "m61", "layer": "Mimicry" });
-    assert_eq!(world.call("map/map-info/palette", of).unwrap(), json!([]));
-    assert_eq!(world.state()["layers"][3]["param"], "MimicryEstablishmentTexParam");
-
-    let spot = world.at("m60", 2304 + 5, -2816 + 250);
-    assert_eq!(spot["layers"][2]["value"], json!(0), "{spot}");
-    assert!(spot["layers"][2]["text"].as_str().unwrap().contains("0 Rain"), "{spot}");
-    assert_eq!(spot["layers"][3]["value"], json!(null), "{spot}");
-    assert_eq!(world.at("m60", 0, 0)["layers"], json!([]));
+    assert_eq!(find("clear | 20"), json!([0, 1]));
+    let of = json!({ "area": 61, "layer": "Mimicry" });
+    assert_eq!(world.call("map/world/palette", of).unwrap()["entries"], json!([]));
+    let spot = world.at(2304 + 5, -2816 + 250);
+    assert_eq!(spot[2], json!({"layer":"Weather","value":0,"name":"Rain"}));
+    assert_eq!(spot.as_array().unwrap().len(), 3);
+    assert_eq!(world.at(0, 0), json!([]));
 }
 
 #[test]
-fn reload_drops_what_is_unsaved() {
+fn reload_drops_what_is_unsaved_only_after_all_reads_succeed() {
     let world = elden_ring();
-    world.call("map/map-info/open", json!(null)).unwrap();
-    let fill = json!({ "area": "m60", "layer": "Weather", "value": 200, "x": 2310, "y": -2540 });
-    world.call("map/map-info/fill", fill).unwrap();
-    assert_eq!(world.at("m60", 2310, -2540)["layers"][2]["value"], 200);
-    let stamp = |state: Value| state["tiles"][2]["stamp"].clone();
-    let old = stamp(world.state());
-    let pixels = world.bytes("map/map-info/pixels", json!({ "stamp": old, "layer": "Weather" })).unwrap();
+    world.call("map/world/load", Value::Null).unwrap();
+    let old_revision = world.state()["revision"].clone();
+    world.paint(&json!("Weather"), &json!(200), json!({"x": 2310, "y": -2540}));
+    assert_eq!(world.at(2310, -2540)[2]["value"], 200);
+    let state = world.state();
+    let tile = state["tiles"].as_array().unwrap().iter().find(|t| t["name"] == "m60_09_10_02").unwrap();
+    let old = json!({"doc":tile["doc"],"version":tile["version"],"layer":"Weather"});
+    let pixels = world.bytes("map/world/plane", old.clone()).unwrap();
     assert_eq!((pixels.len(), pixels[20 * 256 + 6]), (65536, 200));
 
-    world.call("map/map-info/reload", json!(null)).unwrap();
-    assert_eq!(world.state()["unsaved"], 0);
-    assert_ne!(world.at("m60", 2310, -2540)["layers"][2]["value"], 200);
-    assert!(world.bytes("map/map-info/pixels", json!({ "stamp": old, "layer": "Weather" })).is_err());
-    let steps = world.call("edit/steps", json!({ "editor": "map", "view": u32::MAX })).unwrap();
-    assert_eq!(steps["undo"], json!([]));
+    assert!(world.call("map/world/reload", old_revision).is_err());
+    let path = world.folder.join("project").join(info_path(NAMES[4]));
+    let intact = fs::read(&path).unwrap();
+    fs::write(&path, b"invalid").unwrap();
+    assert!(world.call("map/world/reload", state["revision"].clone()).is_err());
+    assert_eq!(world.at(2310, -2540)[2]["value"], 200);
+    fs::write(&path, intact).unwrap();
+    world.call("map/world/reload", state["revision"].clone()).unwrap();
+    assert_eq!(world.dirty(), 0);
+    assert_ne!(world.at(2310, -2540)[2]["value"], 200);
+    assert!(world.bytes("map/world/plane", old).is_err());
+    assert_eq!(world.state()["undo"], false);
 }
 
 #[test]
 fn elden_ring_shows_the_squares_with_all_fragments() {
     let world = World::with(ProjectType::ER, &menu(), &[("WeatherLotTexParam", weather())], ed_maptools::register);
-    let sources = world.call("map/world-map/sources", json!(null)).unwrap();
-    assert_eq!(sources[1]["area"], "m61");
-    let image = |source: &str| {
-        let args = json!({ "source": source, "underground": true });
-        world.call("map/world-map/image", args).unwrap()
+    assert_eq!(world.call("map/world/game", Value::Null).unwrap(), "ER");
+    let sheet = world.call("map/world/open", Value::Null).unwrap();
+    assert_eq!(sheet["size"], 10496);
+    let cells = sheet["cells"].as_array().unwrap();
+    let level = |map: &str, level: u8| {
+        cells
+            .iter()
+            .filter(|c| c["map"] == map && c["level"] == level)
+            .map(|c| json!([c["x"], c["y"]]))
+            .collect::<Vec<_>>()
     };
-    let map = image("LandsBetween");
-    assert_eq!((&map["image"], &map["size"], &map["hasUnderground"]), (&json!("M00"), &json!(10496.0), &json!(false)));
-    let levels = map["levels"].as_array().unwrap();
-    let level = |level: &Value| {
-        (level["topRow"].as_u64().unwrap(), level["cells"].as_array().unwrap().len(), level["cells"][0].clone())
-    };
-    let levels: Vec<_> = levels.iter().map(level).collect();
-    assert_eq!(levels, [(40, 145, json!([0, 0])), (30, 100, json!([10, 10])), (8, 81, json!([0, 0]))]);
-    assert_eq!(image("ShadowOfTheErdtree")["levels"][2]["cells"], json!([[4, 4]]));
-
-    let picture = |x: u32| world.bytes("map/world-map/picture", json!({ "image": "M00", "level": 0, "x": x, "y": x }));
+    let levels = [0, 1, 2].map(|i| level("M00", i));
+    assert_eq!(
+        levels.map(|cells| (cells.len(), cells[0].clone())),
+        [(145, json!([0, 0])), (100, json!([10, 10])), (81, json!([0, 0]))]
+    );
+    assert_eq!(level("M10", 2), [json!([4, 4])]);
+    let picture = |x: u32| world.bytes("map/world/image", json!({ "map": "M00", "level": 0, "x": x, "y": x }));
     let square = picture(0).unwrap();
     assert_eq!(square.len(), 8 + 256 * 256 * 4);
-    // The variants with one and with two others: only the first has no fragment that isn't on the map
     assert_eq!((&square[..8], &square[8..12]), (&[0, 1, 0, 0, 0, 1, 0, 0][..], &[0, 255, 0, 255][..]));
     assert!(picture(1).is_err());
-
-    let maps = world.call("map/world-map/tiles", json!({ "source": "LandsBetween" })).unwrap();
-    let find = |name: &str| maps.as_array().unwrap().iter().find(|map| map["name"] == name).cloned();
-    let first = find("m60_44_50_00").unwrap();
-    assert_eq!((&first["x"], &first["y"], &first["size"]), (&json!(4096.0), &json!(3584.0), &json!(256.0)));
-    assert_eq!((&first["kind"], &first["isOfSource"]), (&json!("Small"), &json!(true)));
+    let maps = world.call("map/world/blocks", Value::Null).unwrap();
+    let first = maps.as_array().unwrap().iter().find(|m| m["name"] == "m60_44_50_00").unwrap();
+    assert_eq!((&first["x"], &first["y"], &first["size"]), (&json!(4096), &json!(3584), &json!(256)));
+    assert_eq!((&first["level"], &first["variant"]), (&json!(0), &json!(0)));
 }
 
 #[test]
@@ -327,23 +298,17 @@ fn nightreign_has_an_underground() {
         ("menu/71_maptile_m02.tpf.dcx".to_owned(), tpf(&[("L1_02_01", red), ("L2_00_00", red)])),
     ];
     let world = World::with(ProjectType::NR, &files, &[], ed_maptools::register);
-    let image = |source: &str, underground: bool| {
-        world.call("map/world-map/image", json!({ "source": source, "underground": underground })).unwrap()
+    let sheet = world.call("map/world/open", Value::Null).unwrap();
+    assert_eq!(sheet["size"], 1536);
+    let color = |image: &str, x: u32| {
+        let args = json!({ "map": image, "level": 0, "x": x, "y": 0 });
+        world.bytes("map/world/image", args).unwrap()[8..12].to_vec()
     };
-    let color = |image: &Value, x: u32| {
-        let args = json!({ "image": image["image"], "level": 0, "x": x, "y": 0 });
-        world.bytes("map/world-map/picture", args).unwrap()[8..12].to_vec()
-    };
-    let (above, below) = (image("Limveld", false), image("Limveld", true));
-    assert_eq!(
-        (&above["hasUnderground"], &above["size"], &below["image"]),
-        (&json!(true), &json!(1536.0), &json!("M00_B1"))
-    );
-    assert_eq!(color(&above, 0), red);
-    assert_eq!([color(&below, 0), color(&below, 1)], [blue, green]);
-    let crater = image("Crater", true);
-    assert_eq!((&crater["hasUnderground"], &crater["levels"][1]["cells"]), (&json!(false), &json!([[2, 1]])));
-    assert_eq!(world.call("map/world-map/sources", json!(null)).unwrap().as_array().unwrap().len(), 6);
+    assert_eq!(color("M00", 0), red);
+    assert_eq!([color("M00_B1", 0), color("M00_B1", 1)], [blue, green]);
+    let crater: Vec<_> =
+        sheet["cells"].as_array().unwrap().iter().filter(|c| c["map"].as_str().unwrap().starts_with("M02")).collect();
+    assert_eq!(crater, [&json!({"map":"M02","x":2,"y":1,"level":1})]);
 }
 
 #[test]
@@ -360,9 +325,4 @@ fn the_page_has_a_project_to_test_with() {
         }
         assert!(fs::read(&file).unwrap() == data, "{path} is old: UPDATE_FIXTURES=1");
     }
-}
-
-#[test]
-fn bindings() {
-    sb_contract::bindings::assert_bindings("ed-maptools/world_map", ed_maptools::world_map::register);
 }

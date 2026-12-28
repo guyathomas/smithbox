@@ -17,12 +17,13 @@ use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
-use super::apply::{copy, has_bank, Copied, TextureRequest};
+use super::apply::{copy_reviewed, has_bank, Copied, Review, TextureRequest};
 use super::names::{sort_key, MapTextures};
 use super::scan::{binders_of, scan, Model, ScanInput};
 use crate::query::scope::shown_map;
 
 pub(super) fn register(r: &mut Registry) {
+    r.query("map/texture-transfer/review", Review::new);
     r.query("map/texture-transfer/state", |project, args: OfView| state(project, args.view));
     r.query("map/texture-transfer/find", |_, args: FindTextures| {
         let filter = Filter::parse(&args.search, args.exact);
@@ -59,6 +60,9 @@ pub struct AddTextures {
     /// The name of the map whose binders get them.
     pub map: String,
     pub textures: Vec<TextureRequest>,
+    #[serde(default)]
+    #[ts(optional)]
+    pub(super) review: Option<Review>,
 }
 
 /// What can be done for the map that a view shows.
@@ -175,8 +179,12 @@ fn add(cx: &TaskContext, args: &AddTextures) -> Result<Added> {
     if !has_bank(cx)? {
         return Err(AppError::refused(words.get("MAP_TextureTransfer_Error_No_Bank")));
     }
-    let targets = cx.read(|project| Ok(binders_of(project.parts.get::<ProjectModel>()?, &args.map)))?;
-    let Copied { added, low_detail, saved, skipped, errors } = copy(cx, &targets, &args.textures)?;
+    let targets = cx.read(|project| {
+        Review::check(project, &args.map, args.review.as_ref())?;
+        Ok(binders_of(project.parts.get::<ProjectModel>()?, &args.map))
+    })?;
+    let Copied { added, low_detail, saved, skipped, errors } =
+        copy_reviewed(cx, &targets, &args.textures, args.review.as_ref())?;
     let mut text = words.format("MAP_TextureTransfer_Added", &[&added, &low_detail, &saved]);
     if skipped > 0 {
         text = format!("{text}\n{}", words.format("MAP_TextureTransfer_Added_Skipped", &[&skipped]));

@@ -4,9 +4,10 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use ed_map::actions::{duplicate, rename, set_fields, DuplicateOptions};
+use ed_map::actions::{duplicate, rename, set_fields};
 use ed_map::entities::Role;
 use ed_map::session::{MapSession, MapViews, NewValue, OpenMap};
+use ed_material::containers::Containers;
 use sb_contract::list::{ListContent, ListRow, ListSource};
 use sb_contract::{AppError, Description, DocId, Project, ProjectType, Registry, Result, TaskContext};
 use sb_core::filter::{Candidate, Filter};
@@ -17,14 +18,15 @@ use sb_maps::read::map_alias;
 use sb_project::locators::asset_map_id;
 use sb_project::locators::models::map_asset_name;
 use sb_project::project_model::ProjectModel;
+use sb_project::vfs::NewProjectFile;
 use sb_settings::{Localization, Settings};
 use serde::{Deserialize, Serialize};
 use serde_json::Value as Json;
 use ts_rs::TS;
 
-use super::apply::{copy, has_bank, TextureRequest};
+use super::apply::{copy_reviewed, has_bank, Review, TextureRequest};
 use super::names::{can_port, sort_key, MapTextures};
-use super::port::{plan, source_path, write, NewPiece, Plan};
+use super::port::{plan, source_path, Plan};
 use super::scan::{binders_of, scan, ScanInput};
 use super::textures::{model_name, models_of};
 use crate::query::scope::shown_map;
@@ -237,12 +239,17 @@ fn parsed(args: &Json) -> Result<PartsArgs> {
 }
 
 /// What a transfer will do, to confirm it.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(rename = "MapPartTransferPlan")]
 pub struct TransferPlan {
     pub source: String,
     pub target: String,
+    pub source_doc: DocId,
+    pub target_doc: DocId,
+    pub source_version: u32,
+    pub target_version: u32,
+    pub parts: Vec<u32>,
     /// How many parts are copied.
     pub count: usize,
     /// Both maps read their map pieces from one folder, so none gets a new model.
@@ -254,7 +261,7 @@ pub struct TransferPlan {
 }
 
 /// A model that is copied for the target map.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(rename = "MapPiecePort")]
 pub struct PiecePort {
     pub source: String,
@@ -318,9 +325,15 @@ impl Pending {
                 }
             }
         }
+        let version = |doc| project.documents().version(doc).ok_or_else(|| AppError::conflict("The map was closed"));
         let summary = TransferPlan {
             source: source.name().to_owned(),
             target: target.name().to_owned(),
+            source_doc: source.id(),
+            target_doc: target.id(),
+            source_version: version(source.id())?,
+            target_version: version(target.id())?,
+            parts: args.parts.clone(),
             count: rows.len() - skipped,
             is_same_folder,
             ports,
@@ -348,7 +361,11 @@ pub struct RunTransfer {
     #[serde(flatten)]
     #[ts(flatten)]
     pub transfer: Transfer,
+    pub plan: TransferPlan,
     pub textures: TexturesToCopy,
+    #[serde(default)]
+    #[ts(optional)]
+    pub(super) review: Option<Review>,
 }
 
 /// What of the textures comes along.
@@ -374,10 +391,26 @@ pub struct TransferReport {
     pub problems: Vec<String>,
 }
 
+impl RunTransfer {
+    fn reviewed(&self, project: &Project) -> Result<Pending> {
+        let pending = Pending::new(project, &self.transfer)?;
+        if pending.summary != self.plan {
+            return Err(AppError::conflict("The maps, parts or model names changed since the transfer preview"));
+        }
+        if pending.summary.count == 0 {
+            return Err(AppError::refused("No parts could be copied"));
+        }
+        if !matches!(self.textures, TexturesToCopy::None) {
+            Review::check(project, &pending.summary.target, self.review.as_ref())?;
+        }
+        Ok(pending)
+    }
+}
+
 fn run(cx: &TaskContext, args: RunTransfer) -> Result<TransferReport> {
     let words = cx.shared().get::<Localization>();
-    let (pending, pieces, mut problems, input) = cx.read(|project| {
-        let mut pending = Pending::new(project, &args.transfer)?;
+    let (pending, pieces, mut problems, input, files, containers) = cx.read(|project| {
+        let mut pending = args.reviewed(project)?;
         let model = project.parts.get::<ProjectModel>()?;
         let mut problems = std::mem::take(&mut pending.summary.problems);
         let mut pieces = Vec::new();
@@ -389,16 +422,23 @@ fn run(cx: &TaskContext, args: RunTransfer) -> Result<TransferReport> {
         }
         let input =
             matches!(args.textures, TexturesToCopy::Missing).then(|| pending.scan_input(project)).transpose()?;
-        Ok((pending, pieces, problems, input))
+        let containers = Containers::new(model.descriptor.project_type, &project.shared.get::<Settings>())?;
+        Ok((pending, pieces, problems, input, model.files.clone(), containers))
     })?;
-    let (names, files): (Vec<String>, Vec<NewPiece>) = pieces.into_iter().unzip();
-    let errors = write(&cx.part(0.0, 0.3), &files)?;
+    let stage = cx.part(0.0, 0.3);
+    let total = pieces.len();
+    let mut staged = Vec::new();
+    let mut entries = Vec::new();
     let mut models = HashMap::new();
-    for ((name, file), error) in names.iter().zip(files).zip(errors) {
-        match error {
-            Some(problem) => problems.push(words.format("MAP_PartTransfer_Problem_Model", &[name, &problem])),
-            None => {
-                models.insert(sort_key(name), file.model_name);
+    for (index, (name, file)) in pieces.into_iter().enumerate() {
+        stage.progress(index, total)?;
+        match file.stage(&stage, &files, &containers) {
+            Err(error) if error.code == sb_contract::ErrorCode::Cancelled => return Err(error),
+            Err(error) => problems.push(words.format("MAP_PartTransfer_Problem_Model", &[&name, &error.message])),
+            Ok((file_on_disk, entry)) => {
+                staged.push(file_on_disk);
+                entries.push(entry);
+                models.insert(sort_key(&name), file.model_name);
             }
         }
     }
@@ -407,7 +447,31 @@ fn run(cx: &TaskContext, args: RunTransfer) -> Result<TransferReport> {
     let is_same_folder = pending.summary.is_same_folder;
     let is_ready = |row: &&Row| !row.is_piece || is_same_folder || models.contains_key(&sort_key(&row.model));
     let parts: Vec<_> = pending.rows.iter().filter(is_ready).map(|row| row.object).collect();
-    let copied = if parts.is_empty() { 0 } else { cx.edit(|project| copy_parts(project, &pending, &parts, &models))? };
+    let copied = if parts.is_empty() {
+        // As in FinishParts, a valid transfer can still copy the requested
+        // textures after every port failed. It must still be the same transfer.
+        cx.read(|project| args.reviewed(project).map(|_| ()))?;
+        cx.check()?;
+        0
+    } else {
+        cx.edit(|project| {
+            project.take_back()?;
+            let checked = args.reviewed(project)?;
+            cx.check()?;
+            let mut count = 0;
+            NewProjectFile::commit_group(staged, || {
+                count = copy_parts(project, args.transfer.view, &checked, &parts, &models)?;
+                if count == 0 {
+                    return Err(AppError::conflict("No parts could be copied"));
+                }
+                Ok(())
+            })?;
+            for entry in entries {
+                crate::transfer::register_piece(project, entry)?;
+            }
+            Ok(count)
+        })?
+    };
     let target = &pending.summary.target;
     let mut text = words.format("MAP_PartTransfer_Done", &[&copied, target, &models.len()]);
     let mut add = |line: String| text = format!("{text}\n{line}");
@@ -415,8 +479,16 @@ fn run(cx: &TaskContext, args: RunTransfer) -> Result<TransferReport> {
         add(words.format("MAP_PartTransfer_Done_Problems", &[&problems.len()]));
     }
 
-    // The parts are there: what goes wrong from here on is only told
-    match copy_textures(&cx.part(0.3, 1.0), &words, TextureTexts::PARTS, target, args.textures, input) {
+    // The part transfer has finished. Report any texture errors separately.
+    match copy_textures(
+        &cx.part(0.3, 1.0),
+        &words,
+        TextureTexts::PARTS,
+        target,
+        args.textures,
+        input,
+        args.review.as_ref(),
+    ) {
         Ok(None) => {}
         Ok(Some((lines, errors))) => {
             add(lines);
@@ -435,13 +507,14 @@ fn run(cx: &TaskContext, args: RunTransfer) -> Result<TransferReport> {
 /// Copies the parts, gives the map pieces their new models and names. All of it is one step. Gives the number of copies.
 fn copy_parts(
     project: &mut Project,
+    view: u32,
     pending: &Pending,
     parts: &[u32],
     models: &HashMap<String, String>,
 ) -> Result<usize> {
     let settings = project.shared.get::<Settings>();
     let source = project.parts.get::<MapSession>()?.map(pending.source)?;
-    let options = DuplicateOptions::from_settings(&settings, Some(pending.target));
+    let (options, point) = crate::transfer::transfer_options(project, &settings, view, pending.target)?;
     let Some(copies) = duplicate(project, parts, &options, &mut Random::new())? else { return Ok(0) };
     let count = copies.pairs.len();
     let new_model = |(original, copy): &(u32, u32)| {
@@ -466,6 +539,10 @@ fn copy_parts(
             if let Some(step) = rename(project, names, true)? {
                 step.run(project)?;
             }
+        }
+        if let Some(point) = point {
+            let ids: Vec<_> = copies.pairs.iter().map(|&(_, copy)| copy).collect();
+            crate::transfer::pull(project, pending.target, &ids, point)?;
         }
         Ok(())
     })?;
@@ -517,6 +594,7 @@ pub(super) fn copy_textures(
     map: &str,
     textures: TexturesToCopy,
     input: Option<ScanInput>,
+    review: Option<&Review>,
 ) -> Result<Option<(String, Vec<String>)>> {
     let only = |text: String| Ok(Some((text, Vec::new())));
     let (kind, targets) = cx.read(|project| {
@@ -548,7 +626,7 @@ pub(super) fn copy_textures(
     if requests.is_empty() {
         return only(words.format(texts.none_missing, &[&not_found]));
     }
-    let copied = copy(&cx.part(0.5, 1.0), &targets, &requests)?;
+    let copied = copy_reviewed(&cx.part(0.5, 1.0), &targets, &requests, review)?;
     let counts: [&dyn sb_settings::localization::Argument; 4] =
         [&copied.added, &copied.low_detail, &copied.saved, &not_found];
     let mut text = words.format(texts.added, &counts);

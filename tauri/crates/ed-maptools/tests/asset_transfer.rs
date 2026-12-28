@@ -142,6 +142,17 @@ fn files() -> Vec<(String, Vec<u8>)> {
     files
 }
 
+#[test]
+fn ds3_piece_picker_lists_distinct_model_folders_without_requiring_matching_msbs() {
+    // The files include two pieces of m30, one of m31 and no MSBs. A submap shares m30's assets.
+    let mut files = files_of("ds3");
+    files.push(map_file("m30_00_01_00", &[]));
+    let project = World::with(ProjectType::DS3, &files, &[], register);
+    let folders = project.call("map/browser/piece-folders", Value::Null).unwrap();
+    let names: Vec<_> = folders.as_array().unwrap().iter().map(|item| text(&item["map"])).collect();
+    assert_eq!(names, [TARGET, SOURCE]);
+}
+
 fn world() -> World {
     let world = World::with(ProjectType::DS3, &files(), &[], register);
     let cx = TaskContext::detached(&world.host, Some(world.id));
@@ -255,6 +266,172 @@ fn missing_textures_are_copied_into_the_binders_of_the_map() {
 }
 
 #[test]
+fn texture_confirmation_is_scoped_to_the_reviewed_map_and_document_revision() {
+    use ed_texture::bank::{self, TextureBank};
+    use ed_texture::edit::{self, EditTextures, TextureChange, TextureViews};
+    use sb_edit::Edit;
+
+    let world = world();
+    let cx = TaskContext::detached(&world.host, Some(world.id));
+    let path = VfsPath::new("/map/m30/m30_0000.tpfbhd").unwrap();
+    let doc = bank::open(&cx, &path).unwrap();
+    let rename = |name: &str| {
+        cx.edit(|project| {
+            let id = project.parts.get::<TextureBank>()?.container(doc)?.files()[0].id;
+            let view = project.parts.get::<TextureViews>()?.active();
+            project.execute(
+                edit::history(view),
+                Box::new(EditTextures::new(
+                    view,
+                    "Rename",
+                    vec![TextureChange::RenameTpf(id, format!("{name}.tpf.dcx").into())],
+                )),
+            )?;
+            Ok(())
+        })
+        .unwrap()
+    };
+    let review = || world.ask("map/texture-transfer/review", json!(TARGET));
+    let mut add = json!({"map": TARGET, "textures": [
+        {"name":"m31_tree_a","source":"/map/m31/m31_0000.tpfbhd"},
+        {"name":"m_shared_a","source":"/map/m32/m32_0000.tpfbhd"}
+    ]});
+    assert_eq!(review()["dirty"], json!([]));
+    rename("earlier");
+    let first = review();
+    assert_eq!(first["dirty"][0]["doc"], json!(doc));
+    assert_eq!(first["dirty"][0]["path"], path.as_str());
+    assert_eq!(world.call("map/texture-transfer/add", add.clone()).unwrap_err().code, ErrorCode::Conflict);
+    add["review"] = first.clone();
+    add["review"]["map"] = json!(SOURCE);
+    assert_eq!(world.call("map/texture-transfer/add", add.clone()).unwrap_err().code, ErrorCode::Conflict);
+    rename("later");
+    add["review"] = first.clone();
+    assert_eq!(world.call("map/texture-transfer/add", add.clone()).unwrap_err().code, ErrorCode::Conflict);
+    let before = world.parts(TARGET);
+    let mut parts = json!({"view":0, "source":world.doc(SOURCE), "parts":world.found("", Value::Null),
+        "textures":{"kind":"Missing"}, "review":first});
+    parts["plan"] = world.ask("map/part-transfer/plan", parts.clone());
+    assert_eq!(world.call("map/part-transfer/run", parts).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(world.parts(TARGET), before);
+    let piece = json!({"folder":SOURCE,"piece":"m31_00_00_00_000500","map":TARGET,"number":"123456",
+        "textures":{"kind":"Missing"},"review":first});
+    assert_eq!(world.call("map/piece-port/run", piece.clone()).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(world.ask("map/piece-port/plan", piece)["modelName"], "m123456");
+    assert!(cx.read(|p| Ok(p.documents().is_unsaved(doc))).unwrap());
+    add["review"] = review();
+    let added = world.ask("map/texture-transfer/add", add);
+    assert!(text(&added["text"]).starts_with("Added 2 textures"), "{added}");
+    assert_eq!(review()["dirty"], json!([]));
+}
+
+fn tree_texture_transfer(world: &World, search: &str) -> Value {
+    let mut args = json!({ "view": 0, "source": world.doc(SOURCE), "parts": world.found(search, Value::Null) });
+    args["plan"] = world.ask("map/part-transfer/plan", args.clone());
+    args["review"] = world.ask("map/texture-transfer/review", json!(TARGET));
+    args["textures"] = json!({
+        "kind": "Found", "notFound": 0,
+        "textures": [{ "name": "m31_tree_a", "source": "/map/m31/m31_0000.tpfbhd" }]
+    });
+    args
+}
+
+fn tree_missing(world: &World) -> bool {
+    let scan = world.ask("map/texture-transfer/scan", json!({ "view": 0 }));
+    world.missing(&scan).iter().any(|name| name == "m31_tree_a")
+}
+
+#[test]
+fn an_empty_part_transfer_preview_cannot_write_textures() {
+    let world = world();
+    let args = tree_texture_transfer(&world, "odd");
+    assert_eq!(args["plan"]["count"], 0);
+    assert_eq!(args["plan"]["skipped"], 1);
+    assert_eq!(world.call("map/part-transfer/run", args).unwrap_err().code, ErrorCode::Refused);
+    assert!(tree_missing(&world));
+}
+
+#[test]
+fn a_valid_transfer_still_copies_the_requested_textures_when_every_port_fails() {
+    let world = world();
+    let args = tree_texture_transfer(&world, "m000500");
+    assert_eq!(args["plan"]["count"], 2);
+    let before = world.parts(TARGET);
+    world
+        .host
+        .read_project(world.id, |project| {
+            project.parts.get::<sb_project::vfs::ProjectFiles>()?.before_write(|files| {
+                if files.iter().any(|(path, _)| path.as_str().ends_with(".mapbnd.dcx")) {
+                    return Err(AppError::refused("Map piece write failed"));
+                }
+                Ok(())
+            });
+            Ok(())
+        })
+        .unwrap();
+    let report = world.ask("map/part-transfer/run", args.clone());
+    assert!(text(&report["text"]).starts_with("Copied 0 parts"), "{report}");
+    assert!(text(&report["text"]).contains("Copied 1 textures"), "{report}");
+    assert_eq!(world.parts(TARGET), before);
+    let scan = world.ask("map/part-transfer/scan", args);
+    assert_eq!(world.missing(&scan), ["m31_tree_n"]);
+}
+
+#[test]
+fn part_transfer_revalidates_the_source_after_staging_and_keeps_the_target_untouched() {
+    verify_stale_transfer(false);
+}
+
+#[test]
+fn a_stale_transfer_cannot_write_textures_when_every_port_fails() {
+    verify_stale_transfer(true);
+}
+
+fn verify_stale_transfer(fail_port: bool) {
+    use ed_map::session::NewValue;
+    use sb_project::vfs::ProjectFiles;
+
+    let world = world();
+    let mut args = tree_texture_transfer(&world, "m000500");
+    let plan = args["plan"].clone();
+    let target = text(&plan["ports"][0]["target"]);
+    let path = world.folder.join(format!("project/map/{TARGET}/{target}.mapbnd.dcx"));
+    let before = world.parts(TARGET);
+    args["plan"]["targetVersion"] = json!(u32::MAX);
+    assert_eq!(world.call("map/part-transfer/run", args.clone()).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(world.parts(TARGET), before);
+    assert!(!path.exists());
+
+    let host = std::sync::Arc::downgrade(&world.host);
+    let id = world.id;
+    let object = serde_json::from_value(args["parts"][0].clone()).unwrap();
+    world
+        .host
+        .read_project(id, |project| {
+            project.parts.get::<ProjectFiles>()?.before_write(move |_| {
+                host.upgrade().unwrap().edit_project(id, |project| {
+                    let change =
+                        NewValue { object, path: "ModelName".parse()?, value: Field::String("m000501".to_owned()) };
+                    ed_map::actions::set_fields(project, vec![change])?.unwrap().run(project)?;
+                    Ok(())
+                })?;
+                if fail_port {
+                    return Err(AppError::refused("Map piece write failed"));
+                }
+                Ok(())
+            });
+            Ok(())
+        })
+        .unwrap();
+    args["plan"] = plan;
+    assert_eq!(world.call("map/part-transfer/run", args).unwrap_err().code, ErrorCode::Conflict);
+    assert!(world.parts(SOURCE).values().any(|model| model == "m000501"));
+    assert!(tree_missing(&world));
+    assert_eq!(world.parts(TARGET), before);
+    assert!(!path.exists());
+}
+
+#[test]
 fn parts_come_with_their_models_and_textures() {
     let world = world();
     let source = world.doc(SOURCE);
@@ -280,6 +457,7 @@ fn parts_come_with_their_models_and_textures() {
     let scan = world.ask("map/part-transfer/scan", args.clone());
     assert_eq!(world.missing(&scan), ["m31_tree_a", "m31_tree_n"]);
     let mut run = args.clone();
+    run["plan"] = plan.clone();
     run["textures"] = json!({ "kind": "Missing" });
     let report = world.ask("map/part-transfer/run", run);
     let lines: Vec<_> = text(&report["text"]).lines().collect();
@@ -302,6 +480,139 @@ fn parts_come_with_their_models_and_textures() {
     // The next one doesn't get the number of the new file
     let plan = world.ask("map/part-transfer/plan", args);
     assert_ne!(text(&plan["ports"][0]["target"]), target);
+}
+
+#[test]
+fn the_destination_picker_respects_ds2_piece_restrictions_even_when_maps_share_a_folder() {
+    let source = "m10_02_00_00";
+    let target = "m10_02_01_00";
+    for game in [ProjectType::DS2, ProjectType::DS2S, ProjectType::DS3] {
+        let ds2 = game != ProjectType::DS3;
+        let mut files = if ds2 { files_of("ds2") } else { Vec::new() };
+        for name in [source, target] {
+            let mut map = MapFile::new(game).unwrap();
+            if name == source {
+                for (kind, part, model) in [("MapPiece", "wall", "m0001"), ("Object", "box", "o000100")] {
+                    add(map.parts_mut(), kind, part, vec![("ModelName", Field::String(model.to_owned()))]);
+                }
+                map.rebuild_models(name);
+            }
+            if ds2 {
+                files.push((format!("map/{name}/{name}.msb"), map.to_bytes().unwrap()));
+            } else {
+                files.push(msb(name, &map));
+            }
+        }
+        let world = World::with(game, &files, &[], register);
+        if ds2 {
+            world
+                .host
+                .edit_project(world.id, |p| {
+                    p.parts.insert(ed_param::bank::ParamBanks::default());
+                    Ok(())
+                })
+                .unwrap();
+        }
+        world.ask("map/load-all", json!({ "view": 0, "maps": [source, target], "preferred": null }));
+        let find = || world.host.shared.tasks().list().into_iter().find(|task| task.command == "map/load-file");
+        while let Some(task) = find() {
+            world.host.shared.tasks().wait(task.id).unwrap();
+        }
+        let doc = world.doc(source);
+        let page = |scan| {
+            world.ask(
+                "map/transfer/parts",
+                json!({
+                    "view": 0, "source": doc, "filter": "", "start": 0, "count": 20, "for_texture_scan": scan
+                }),
+            )
+        };
+        let objects = page(true)["matching"].clone();
+        let ids: Vec<u32> = serde_json::from_value(objects.clone()).unwrap();
+        assert_eq!(ids.len(), 2);
+        world
+            .host
+            .edit_project(world.id, |project| ed_map::session::select(project, 0, &ids, list::SelectMode::Replace))
+            .unwrap();
+        let parts = page(false);
+        let expected = if ds2 { 1 } else { 2 };
+        assert_eq!(parts["rows"].as_array().unwrap().len(), expected, "{game:?}");
+        assert_eq!(parts["matching"], parts["selected"]);
+        if ds2 {
+            assert_eq!(parts["rows"][0]["name"], "box");
+            let scan = page(true);
+            assert_eq!(scan["selected"], objects);
+            let found = world.ask(
+                "map/transfer/scan",
+                json!({
+                    "view": 0, "target": source, "origin": { "Map": { "doc": doc, "objects": scan["selected_pieces"] } }
+                }),
+            );
+            assert_eq!(found["model_count"], 1, "{found}");
+        }
+        // Even a direct request for both IDs must not clone an unsupported piece.
+        let maps = parts["maps"].as_array().unwrap();
+        let find = |name: &str| maps.iter().find(|m| m["name"] == name).unwrap();
+        let plan = world.ask(
+            "map/transfer/preview",
+            json!({
+                "view": 0, "source": doc, "source_version": find(source)["version"],
+                "target": find(target)["id"], "target_version": find(target)["version"], "objects": objects
+            }),
+        );
+        assert_eq!(plan["transferable"], expected, "{plan}");
+        assert_eq!(plan["models"], json!([]));
+        let report = world.ask("map/transfer/duplicate", plan);
+        assert_eq!(report["parts"].as_array().unwrap().len(), expected, "{report}");
+        let copied = world.parts(target);
+        assert!(copied.values().any(|name| name == "o000100"));
+        assert_eq!(copied.values().any(|name| name == "m0001"), !ds2);
+    }
+}
+
+#[test]
+fn a_ds2_map_header_cannot_be_ported_as_a_single_piece() {
+    use ed_maptools::asset_transfer::{names, write, NewPiece, Plan};
+    use sb_project::project_model::ProjectModel;
+    use sb_settings::Localization;
+
+    let source = "m10_02_00_00";
+    let target = "m10_04_00_00";
+    let stem = "m10_02_00_00_000500";
+    let dest = "/model/map/m10_04_00_00_123456.mapbhd";
+    for game in [ProjectType::DS2, ProjectType::DS2S] {
+        let world = World::with(game, &files_of("ds2"), &[], register);
+        let args = json!({ "folder": source, "piece": stem, "map": target, "number": "123456", "textures": { "kind": "None" } });
+        for command in ["map/piece-port/plan", "map/piece-port/scan", "map/piece-port/run"] {
+            assert_eq!(world.call(command, args.clone()).unwrap_err().code, ErrorCode::Refused, "{game:?} {command}");
+        }
+
+        // A caller can also supply a plan or a prepared file from a different project.
+        let plan = Plan {
+            source_folder: source.to_owned(),
+            source_stem: stem.to_owned(),
+            source: VfsPath::new("/model/map/m10_02_00_00.mapbhd").unwrap(),
+            name: names::split(ProjectType::DS3, stem).unwrap(),
+            target_folder: target.to_owned(),
+            number: "123456".to_owned(),
+        };
+        world
+            .host
+            .read_project(world.id, |p| {
+                assert!(plan.clone().prepare(p.parts.get::<ProjectModel>()?, &p.shared.get::<Localization>()).is_err());
+                Ok(())
+            })
+            .unwrap();
+        let piece = NewPiece {
+            plan,
+            path: VfsPath::new(dest).unwrap(),
+            stem: "m10_04_00_00_123456".into(),
+            model_name: "m123456".into(),
+        };
+        let cx = TaskContext::detached(&world.host, Some(world.id));
+        assert_eq!(write(&cx, &[piece]).unwrap_err().code, ErrorCode::Unsupported);
+        assert!(!world.folder.join("project").join(&dest[1..]).exists());
+    }
 }
 
 #[test]

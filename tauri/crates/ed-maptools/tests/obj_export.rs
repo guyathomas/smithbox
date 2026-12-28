@@ -66,7 +66,7 @@ fn the_text_is_that_of_c_sharp() {
                 |at: usize| Vector4::new(part.world[at], part.world[at + 1], part.world[at + 2], part.world[at + 3]);
             let world = Matrix4x4::from_rows([row(0), row(4), row(8), row(12)]);
             let model = ("aeg010_001", 0);
-            obj.add(&Placed { name: &part.name, model, flver: &flver, transform: world * to_file });
+            obj.add(&Placed { name: &part.name, model, flver: &flver, transform: world * to_file }).unwrap();
         }
         let what = format!("{} {} {}", case.game, case.flip, case.mirror);
         for (line, (ours, theirs)) in obj.text.lines().zip(case.obj.lines()).enumerate() {
@@ -216,8 +216,43 @@ fn textures_can_stay_as_they_are_or_be_left_out() {
     assert!(!world.out("my_map.mtl").contains("map_d"));
 
     world.set(|settings| settings.MapEditor_MapExtraction_IncludeTextures = false);
-    world.export().unwrap();
+    assert_eq!(world.export().unwrap_err().code, ErrorCode::Conflict);
+    let mut next = world.call("map/extract/selection", json!({"view":0})).unwrap();
+    next["view"] = json!(0);
+    next["replace"] = json!(true);
+    world.call("map/extract/export", next).unwrap();
     assert!(!world.out("my_map.mtl").contains("Textures/"));
+}
+
+#[test]
+fn both_routes_require_consent_and_never_replace_unrelated_files() {
+    let world = world();
+    let out = world.folder.join("out");
+    fs::create_dir(out.join("Textures")).unwrap();
+    fs::write(out.join("Textures/aet010_001_a.png"), b"existing").unwrap();
+    fs::write(out.join("Textures/unrelated.png"), b"keep").unwrap();
+    let mut request = world.call("map/extract/selection", json!({"view":0})).unwrap();
+    request["view"] = json!(0);
+    request["replace"] = json!(false);
+    assert_eq!(world.export().unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(world.call("map/extract/export", request.clone()).unwrap_err().code, ErrorCode::Conflict);
+    assert!(!out.join("my_map.obj").exists());
+    assert!(!out.join("my_map.mtl").exists());
+    assert_eq!(world.out("Textures/aet010_001_a.png"), "existing");
+    request["replace"] = json!(true);
+    let mut stale = request.clone();
+    stale["objects"] = json!([]);
+    assert_eq!(world.call("map/extract/export", stale).unwrap_err().code, ErrorCode::Conflict);
+    world.set(|s| s.MapEditor_MapExtraction_FileName = "changed.obj".into());
+    assert_eq!(world.call("map/extract/export", request.clone()).unwrap_err().code, ErrorCode::Conflict);
+    world.set(|s| s.MapEditor_MapExtraction_FileName = "my map.obj".into());
+    let result = world.call("map/extract/export", request).unwrap();
+    assert_eq!(result["parts"], 1);
+    assert_eq!(result["textures"], 2);
+    assert!(out.join("my_map.obj").is_file());
+    assert!(out.join("my_map.mtl").is_file());
+    assert_eq!(world.out("Textures/unrelated.png"), "keep");
+    assert_eq!(fs::read_dir(out).unwrap().count(), 3);
 }
 
 #[test]
