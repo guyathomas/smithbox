@@ -358,7 +358,8 @@ test('taken down it leaves nothing behind', async () => {
   await page.click(1)
   await keys(ctrl('f'))
   await page.screen.getByRole('button', { name: 'CODE_Find_Regex_TT' }).click()
-  await keys('{Shift>}{Tab}{Tab}{Tab}{/Shift}(a+)+$')
+  // WebKit can skip buttons in the Tab order. The regex must reach the field to start the worker.
+  await page.screen.getByRole('textbox', { name: 'CODE_Find_Hint' }).fill('(a+)+$')
   await page.hover(1)
   await page.set({ mounted: false })
   expect([...added]).toEqual(before)

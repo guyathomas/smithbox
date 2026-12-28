@@ -34,6 +34,8 @@ test('a press that moves away is no click', async () => {
   await userEvent.dragAndDrop(page.getByRole('button', { name: 'Press' }), page.getByText('Far away'))
   await expect.element(page.getByText('new', { exact: true })).toBeInTheDocument()
   expect(onclick).not.toHaveBeenCalled()
+  await page.getByRole('button', { name: 'Press' }).click()
+  expect(onclick).toHaveBeenCalledExactlyOnceWith('button')
 })
 
 test('a button that is dragged keeps the pointer', async () => {

@@ -281,6 +281,9 @@ The upload test and 22 measurement checks passed locally. W13 still needs timing
 Closing a viewport releases its canvas and GPU resources. Visible siblings redraw from their
 existing textures. All 23 focused canvas checks passed in Chromium and WebKit on Linux.
 
+The button and editor tests cover delayed clicks after dragging in WebKit and disposing
+an editor’s worker after editing a field. All 23 focused tests passed in both browsers.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
