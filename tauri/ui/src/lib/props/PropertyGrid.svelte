@@ -138,6 +138,9 @@
   const rows = $derived(shown?.rows ?? [])
   const gone = $derived(failure?.code === 'NotFound')
   const targetKey = $derived(JSON.stringify(answer.value?.target))
+  // An editor menu takes its selection from the panel. While the next rows
+  // load, only actions bound to the object still shown are safe.
+  const menuTarget = $derived(targetKey === JSON.stringify(target) ? targetKey : undefined)
   $effect(() => {
     void targetKey
     if (gone) untrack(() => onclose?.())
@@ -337,7 +340,9 @@
       }
       return []
     })
-    own.push(...(menu?.(row, !!(event.target as Element).closest('[role="rowheader"]')) ?? []))
+    if (menuTarget) {
+      own.push(...(menu?.(row, !!(event.target as Element).closest('[role="rowheader"]')) ?? []))
+    }
     const isValue = row.widget.kind !== 'Group' && row.widget.kind !== 'List'
     return [
       ...own,
@@ -511,7 +516,7 @@
 {:else if shown && !rows.length}
   <EmptyState title={t('PROPS_Empty')} />
 {:else if shown}
-  <ContextMenu items={entries} label={label ?? t('PROPS_Field')} fields>
+  <ContextMenu items={entries} label={label ?? t('PROPS_Field')} resetKey={menuTarget} fields>
     <Table
       {columns}
       label={label ?? t('PROPS_Field')}

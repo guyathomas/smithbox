@@ -12,16 +12,23 @@
     /** Asked when the menu opens. An empty one opens nothing. */
     items: (event: MouseEvent) => MenuItem[]
     label: string
+    /** Close an open menu when its owner changes, without remounting the children. */
+    resetKey?: string
     /** The keys open this menu also in a field: what is in the menu of the system has keys of its own. */
     fields?: boolean
     children: Snippet
   }
 
-  let { items, label, fields = false, children }: Props = $props()
+  let { items, label, resetKey, fields = false, children }: Props = $props()
 
   let open = $state(false)
   let entries = $state.raw<MenuItem[]>([])
   let anchor = $state.raw<Anchor>()
+
+  $effect.pre(() => {
+    void resetKey
+    open = false
+  })
 
   function show(event: MouseEvent) {
     const target = event.target as Element

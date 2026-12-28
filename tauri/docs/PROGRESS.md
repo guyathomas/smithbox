@@ -260,6 +260,12 @@ The project checks file identity and parent paths before ordinary writes, backup
 This includes hard links to game files and project folders opened through a stable alias. Failed exclusive moves leave
 the other writer's file in place. The virtual file system suite passed all 54 tests, including repeated concurrent saves.
 
+## Property grid menus follow the selection
+
+When the next selection is still loading, editor actions wait for the fields they belong to. An open menu
+closes on a selection change. An in-progress field edit still applies to its original object. Both menu cases have
+browser regressions, alongside the existing edit test.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
