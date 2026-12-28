@@ -443,6 +443,12 @@ An event script save checks the bytes loaded from a loose file or DS2
 regulation. A changed or ambiguous destination keeps the edit pending.
 Twelve merge and seven core cases passed. See W48.
 
+## Behavior graph destinations
+
+Refreshing a binder keeps the original version of an open graph for the
+next save check. Eleven merge tests passed, including retry after an external
+change, undo after saving and reading the merged graph again. See W52.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
