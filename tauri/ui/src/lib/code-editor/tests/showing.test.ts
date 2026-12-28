@@ -6,7 +6,7 @@ import { flushCodeEditors, lua, pendingCodeEdits } from '..'
 import { doc, keys, later, open } from './drive'
 import type { CommitResult } from '../types'
 
-const ctrl = (key: string) => `{Control>}${key}{/Control}`
+const ctrl = (key: string) => `{ControlOrMeta>}${key}{/ControlOrMeta}`
 /** The editor has drawn itself and knows how high its lines are. */
 const measured = async () => {
   await new Promise(requestAnimationFrame)
@@ -52,10 +52,10 @@ test('the fold keys unfold the inner block and fold the outer block', async () =
   await userEvent.click(gutter(container, 1))
   expect(lines(container)).toHaveLength(5)
   await click(16)
-  await keys('{Control>}{Shift>}[BracketRight]{/Shift}{/Control}')
+  await keys('{ControlOrMeta>}{Shift>}[BracketRight]{/Shift}{/ControlOrMeta}')
   expect(lines(container)).toHaveLength(6)
   await click(1)
-  await keys('{Control>}{Shift>}[BracketLeft]{/Shift}{/Control}')
+  await keys('{ControlOrMeta>}{Shift>}[BracketLeft]{/Shift}{/ControlOrMeta}')
   expect(lines(container)).toHaveLength(3)
   await unchanged(editor)
 })

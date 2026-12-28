@@ -5,7 +5,7 @@ import { lua } from '..'
 import type { CompletionContext, CompletionItem } from '../types'
 import { doc, keys, later, open } from './drive'
 
-const ctrl = (key: string) => `{Control>}${key}{/Control}`
+const ctrl = (key: string) => `{ControlOrMeta>}${key}{/ControlOrMeta}`
 const items = (...labels: string[]): CompletionItem[] => labels.map((label) => ({ label, kind: 'function' }))
 
 async function openList(text: string, props: Parameters<typeof open>[0] = {}) {
@@ -161,20 +161,20 @@ test('in strings and comments only the names of the host', async () => {
   expect(asked()).toMatchObject({ inComment: true })
   expect(rows()).toEqual([])
   // By hand the words of the text too
-  await keys(ctrl(' '))
+  await keys('{Control>} {/Control}')
   expect(rows()).toContain('for')
 })
 
 test('by hand it shows everything, also without a letter', async () => {
   const { click, rows, asked, shown } = await openList('alpha beta\n', { language: null })
   await click(11)
-  await keys(ctrl(' '))
+  await keys('{Control>} {/Control}')
   expect(asked()).toMatchObject({ forced: true, prefix: '' })
   expect(rows()).toEqual(['beta', 'alpha'])
   await keys('{Escape}alpha')
   // Alone and typed out already
   expect(rows()).toEqual([])
-  await keys(ctrl(' '))
+  await keys('{Control>} {/Control}')
   expect(rows()).toEqual(['alpha'])
   expect(shown()).toBe('alpha beta\nalpha|')
 })

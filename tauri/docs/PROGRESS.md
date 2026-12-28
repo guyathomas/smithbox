@@ -150,6 +150,12 @@ Lists can keep the cursor visible when long rows wrap. Editors that extend a ran
 now retain that anchor when another item is toggled. Shift+F10 opens a menu even if a WebView only sends the
 key event. The browser tests exercise resizing, scrolling, compact mode and menu focus.
 
+## Code Editor clipboard
+
+If a WebView cannot perform the requested clipboard operation directly, the editor uses the system clipboard.
+A cut removes text only after the copy succeeds and the same document and selection are still active.
+The tests also cover whole lines, multiple selections, delayed replies and the menu at the caret.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

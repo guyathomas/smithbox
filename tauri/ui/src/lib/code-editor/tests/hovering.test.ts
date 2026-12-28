@@ -100,16 +100,16 @@ test('Ctrl+click follows a word, and the caret goes there', async () => {
   await page.hover(1)
   expect(marked()).toBeUndefined()
   // The key counts too while the mouse rests
-  await keys('{Control>}')
+  await keys('{ControlOrMeta>}')
   expect(marked()).toBe('foo')
-  await keys('{/Control}')
+  await keys('{/ControlOrMeta}')
   expect(marked()).toBeUndefined()
-  await page.click(9, { modifiers: ['Control'] })
+  await page.click(9, { modifiers: ['ControlOrMeta'] })
   expect(opened).toHaveBeenCalledExactlyOnceWith('foo', { line: 1, column: 0 })
   expect(page.shown()).toBe('foo bar\nf|oo')
   expect(lines).toHaveBeenLastCalledWith(1, 'link')
   // Elsewhere it is a click like any other
-  await page.click(5, { modifiers: ['Control'] })
+  await page.click(5, { modifiers: ['ControlOrMeta'] })
   expect(opened).toHaveBeenCalledOnce()
   expect(page.shown()).toBe('foo b|ar\nfoo')
 })
@@ -169,6 +169,20 @@ test('Escape and a press in the text close the menu', async () => {
   expect(oncommit).toHaveBeenCalledOnce()
 })
 
+test('Shift+F10 opens the menu at the caret without a native context menu event', async () => {
+  const { click, screen, shown, text } = await open({
+    doc: doc('one two'),
+    menu: (word) => [{ label: `Open ${word?.text}`, onselect: () => {} }],
+  })
+  await click(5)
+  const key = new KeyboardEvent('keydown', { key: 'F10', shiftKey: true, bubbles: true, cancelable: true })
+  expect(text.element().dispatchEvent(key)).toBe(false)
+  await expect.element(screen.getByRole('menuitem', { name: 'Open two' })).toBeVisible()
+  await keys('{Escape}')
+  await expect.element(text).toHaveFocus()
+  expect(shown()).toBe('one t|wo')
+})
+
 test('a menu closes when another text is shown', async () => {
   const { click, screen, set, text } = await open({ doc: doc('a\n  b\nc') })
   await click(3, { button: 'right' })
@@ -184,7 +198,7 @@ test('a menu in a read-only text has only what can be used', async () => {
   const names = screen
     .getByRole('menuitem')
     .elements()
-    .map((entry) => entry.textContent.trim().replace(/CODE_Menu_(\w+?)\s*(Ctrl.*)?$/, '$1'))
+    .map((entry) => entry.textContent.trim().replace(/CODE_Menu_(\w+?)\s*((?:Ctrl|Cmd).*)?$/, '$1'))
   expect(names).toEqual(['Copy', 'Select_All', 'Find', 'Go_To_Bracket', 'Fold', 'Unfold', 'Fold_All', 'Unfold_All'])
 })
 

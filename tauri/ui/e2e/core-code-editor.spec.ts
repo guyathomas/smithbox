@@ -21,7 +21,7 @@ test('the script editor', async ({ page }) => {
   await expect(line('local dist')).toHaveText('    local dist = ai:SetNumber(TARGET_ENE_0)')
 
   // Leaving by a press applies it; the find bar is not leaving
-  await page.keyboard.press('Control+f')
+  await page.keyboard.press('ControlOrMeta+f')
   await page.keyboard.type('dist')
   await expect(shown.getByRole('status')).toHaveText('2 of 3')
   await expect(page.locator('output')).toHaveText('')
@@ -81,7 +81,7 @@ test('a text box in a dialog is applied and given up with it', async ({ page }) 
   const open = page.getByRole('button', { name: 'In a dialog...' })
   await open.click()
   await draft.click()
-  await page.keyboard.press('Control+a')
+  await page.keyboard.press('ControlOrMeta+a')
   await page.keyboard.type('Short')
   await page.getByRole('button', { name: 'Apply' }).click()
   await expect(draft).toHaveCount(0)
