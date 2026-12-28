@@ -105,12 +105,13 @@
   {#if prefix === 'TimeActEditor'}
     <Checkbox
       checked={clips}
+      tip={t('TAE_Merge_Include_Clips_TT')}
       onchange={(on) => {
         saved.set({ TimeActEditor_Merge_Include_Clips: on })
         panel.clear()
       }}
     >
-      {t('MERGE_Include_Clips')}
+      {t('TAE_Merge_Include_Clips')}
     </Checkbox>
   {/if}
 {/snippet}

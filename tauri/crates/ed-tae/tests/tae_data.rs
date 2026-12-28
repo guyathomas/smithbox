@@ -1003,6 +1003,14 @@ fn a_binder_that_fails_does_not_hold_the_others() {
     assert_eq!(written, b"mine");
     assert_eq!(version(&world), 0);
 
+    // The time act did get written. A further edit must compare against that write, even while the split binder is missing.
+    let previous = time_act(&world);
+    world.execute(world.start_at(source, 1.75));
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.failed[0].error.message, "Failed to find binder file: /chr/c0000_a99_hi.anibnd.dcx");
+    assert_ne!(time_act(&world), previous);
+    assert_eq!(world.unsaved(), ["c0000"]);
+
     // Its name is only in the details, because the reason is that of the file's reader
     let damaged = world.project_file("chr/c0000_a00_hi.anibnd.dcx");
     let whole = fs::read(&damaged).unwrap();

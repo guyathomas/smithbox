@@ -87,6 +87,22 @@ impl Source {
         Ok(Self { name, paths, origin: Origin::Folder(files) })
     }
 
+    /// Some formats read neighbouring files, e.g. the split anibnds of a character.
+    /// Always use the project-only layer. The selected project's game isn't part of its mod.
+    pub fn folder_files(&self, cx: &TaskContext) -> Result<ProjectFiles> {
+        match &self.origin {
+            Origin::Folder(files) => Ok(files.clone()),
+            Origin::Loose(file) => {
+                let path = file.canonicalize().in_file(file)?;
+                let folder = path.parent().ok_or_else(|| AppError::invalid("The selected file has no folder"))?;
+                let text = crate::app_host::text(cx.shared());
+                mod_folder(folder, &text, |_| true)?
+                    .map(|(_, files)| files)
+                    .ok_or_else(|| AppError::not_found("The selected folder is unavailable"))
+            }
+        }
+    }
+
     pub fn relative(&self) -> bool {
         matches!(self.origin, Origin::Folder(_))
     }

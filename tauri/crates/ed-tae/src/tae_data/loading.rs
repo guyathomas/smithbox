@@ -63,6 +63,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
 
 /// Closes all sources with everything that is unsaved in them.
 pub fn unload(project: &mut Project) -> Result<()> {
+    crate::merge::unload(project);
     let docs: Vec<_> = project.documents().of(EDITOR).map(|(doc, _)| doc).collect();
     for doc in docs {
         project.close_doc(doc)?;
@@ -202,22 +203,31 @@ pub fn add_character_source(cx: &TaskContext, path: &VfsPath) -> Result<Option<u
     if !has_time_acts(model.files.fs(), path, &reading.format)? {
         return Ok(None);
     }
+    cx.edit(|project| register_character_source(project, path))
+}
+
+/// The binder has been validated before publishing it. Register its source while holding the
+/// same short project lock as the locator update, without another file read.
+pub(crate) fn register_character_source(project: &mut Project, path: &VfsPath) -> Result<Option<u32>> {
+    let name = project_model::names::pure_file_name(path.file_name()).to_owned();
+    let lower = to_lower_invariant(&name);
+    let is_listed =
+        |banks: &TimeActBanks| banks.sources(SourceKind::Character).any(|s| to_lower_invariant(&s.name) == lower);
+    let model = project.parts.get::<ProjectModel>()?;
     let models = model.locator.list(FileKind::Characters).iter();
     let model_path = models.clone().find(|file| to_lower_invariant(&file.name) == lower).map(|file| file.path.clone());
     let rules = SourceRules { game: model.descriptor.project_type, kind: SourceKind::Character };
-    cx.edit(|project| {
-        let uid = project.new_id();
-        let banks = project.parts.get_mut::<TimeActBanks>()?;
-        if is_listed(banks) {
-            return Ok(None);
-        }
-        let mut others = banks.sources(SourceKind::Character);
-        let at = others.position(|other| other.name.to_ascii_uppercase() > name.to_ascii_uppercase());
-        drop(others);
-        let source = TimeActSource::new(uid, name.clone(), path.clone(), rules, model_path.clone());
-        banks.add(source, at);
-        Ok(Some(uid))
-    })
+    let uid = project.new_id();
+    let banks = project.parts.get_mut::<TimeActBanks>()?;
+    if is_listed(banks) {
+        return Ok(None);
+    }
+    let mut others = banks.sources(SourceKind::Character);
+    let at = others.position(|other| other.name.to_ascii_uppercase() > name.to_ascii_uppercase());
+    drop(others);
+    let source = TimeActSource::new(uid, name.clone(), path.clone(), rules, model_path.clone());
+    banks.add(source, at);
+    Ok(Some(uid))
 }
 
 /// Reads the time acts of a source, unless it is open already. Fails when its binder can't be read.

@@ -19,6 +19,12 @@
   let busy = $state(false)
   const chosen = $derived(files.filter((path) => selected.includes(path)))
 
+  // A character's split animation binders hold its clips. Include them in the same confirmation.
+  function family(file: string) {
+    if (editor !== 'tae') return file
+    return file.toLowerCase().replace(/(_[^/]*)?\.anibnd(\.dcx)?$/, '')
+  }
+
   async function add() {
     const origin = form
     const paths = chosen
@@ -43,7 +49,8 @@
         checked={selected.includes(file)}
         target={file}
         onchange={(on, path) => {
-          selected = on ? [...selected, path] : selected.filter((p) => p !== path)
+          const group = family(path)
+          selected = files.filter((file) => (family(file) === group ? on : selected.includes(file)))
         }}
       >
         {file}
