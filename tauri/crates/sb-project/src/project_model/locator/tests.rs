@@ -118,7 +118,7 @@ fn files_of_dark_souls_take_the_names_they_have_unpacked() {
 
 #[test]
 fn reopening_reuses_only_the_unchanged_game_dictionary() {
-    let cache = Mutex::new(None);
+    let cache = Mutex::new(Vec::new());
     let dictionary = r#"{"Entries":[
         {"Filename":"z","Path":"/chr/z.bnd","Validated":true},
         {"Filename":"a","Path":"/chr/a.bnd","Validated":true},
@@ -139,6 +139,11 @@ fn reopening_reuses_only_the_unchanged_game_dictionary() {
     assert_eq!(unsorted.files()[0].name, "z");
     let other = load(dictionary, ProjectType::DS3, false).unwrap();
     assert_eq!(other.0.project_type, ProjectType::DS3);
+    let back = load(dictionary, ProjectType::ER, false).unwrap();
+    assert!(Arc::ptr_eq(&unsorted.0, &back.0));
+    load(dictionary, ProjectType::NR, false).unwrap();
+    assert_eq!(cache.lock().len(), 2);
+    assert!(!Arc::ptr_eq(&other.0, &load(dictionary, ProjectType::DS3, false).unwrap().0));
     let replaced = load(&dictionary.replace('z', "b"), ProjectType::DS3, false).unwrap();
     assert_eq!(replaced.files()[0].name, "b");
     assert!(load("{", ProjectType::DS3, false).is_err());
@@ -146,7 +151,7 @@ fn reopening_reuses_only_the_unchanged_game_dictionary() {
 
 #[test]
 fn the_same_dictionary_can_match_different_dark_souls_installations() {
-    let cache = Mutex::new(None);
+    let cache = Mutex::new(Vec::new());
     let bytes = br#"{"Entries":[{"Filename":"a","Path":"/chr/a.bnd.dcx","Validated":false}]}"#;
     let load = |plain| {
         Indexed::load(&cache, bytes.to_vec(), ProjectType::DS1, true, |path| plain && path.as_str() == "/chr/a.bnd")
@@ -157,7 +162,7 @@ fn the_same_dictionary_can_match_different_dark_souls_installations() {
     let missing = load(false);
     assert!(missing.files().is_empty());
     assert_eq!(missing.unvalidated()[0].path.as_str(), "/chr/a.bnd.dcx");
-    assert!(cache.lock().is_none());
+    assert!(cache.lock().is_empty());
 }
 
 #[test]

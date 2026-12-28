@@ -82,8 +82,10 @@ Shared by several areas:
 
 ## Opening projects
 
-Reopening a game can reuse its last bundled file dictionary if the game, scan mode and all dictionary bytes match.
-Each project still loads its own files and aliases. Dark Souls checks unpacked names on each open.
+A map port switches between a source and a destination. Smithbox keeps their two most recent game dictionaries
+and the last two bundled versions of each alias list. Reuse requires identical contents. The file dictionary must
+also match the game and scan mode. Dark Souls checks unpacked names on each open. Each project still scans for
+additions when enabled, reads its own aliases and handles damaged overrides independently.
 The project tests cover two different Dark Souls III roots, equal names, changes to the dictionary and strict scanning.
 
 ## Local checks

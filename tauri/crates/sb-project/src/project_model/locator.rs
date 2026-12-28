@@ -203,7 +203,7 @@ impl Locator {
             empty()
         } else {
             let path = Assets::path("File Dictionaries").join(name);
-            static LAST: Mutex<Option<Indexed>> = Mutex::new(None);
+            static LAST: Mutex<Vec<Indexed>> = Mutex::new(Vec::new());
             let read = || Indexed::load(&LAST, fs::read(&path)?, project_type, scan, |path| files.fs().exists(path));
             read().in_file(&path).unwrap_or_else(|error| {
                 let message = text("PROJECT_Setup_File_Directory_Read_FAIL", &[&path.display().to_string()]);
@@ -516,7 +516,7 @@ struct Listed {
     is_valid: bool,
 }
 
-/// Reuse one bundled dictionary across project switches. No project files,
+/// Reuse the source and target dictionaries across project switches. No project files,
 /// aliases or per-project choices are kept. Compare the complete contents
 /// so replacing a dictionary in place also takes effect on the next open.
 struct Indexed {
@@ -527,7 +527,7 @@ struct Indexed {
 
 impl Indexed {
     fn load(
-        last: &Mutex<Option<Self>>,
+        last: &Mutex<Vec<Self>>,
         bytes: Vec<u8>,
         game: ProjectType,
         by_name: bool,
@@ -535,10 +535,13 @@ impl Indexed {
     ) -> Result<Locator> {
         // DS1 resolves names against each installation, even for a byte-identical dictionary.
         if game != ProjectType::DS1 {
-            if let Some(old) = last.lock().as_ref() {
-                if old.locator.0.project_type == game && old.by_name == by_name && old.bytes == bytes {
-                    return Ok(old.locator.clone());
-                }
+            let mut recent = last.lock();
+            if let Some(at) = recent
+                .iter()
+                .position(|old| old.locator.0.project_type == game && old.by_name == by_name && old.bytes == bytes)
+            {
+                recent.swap(0, at);
+                return Ok(recent[0].locator.clone());
             }
         }
         let mut entries = read_dictionary(&bytes)?;
@@ -553,7 +556,10 @@ impl Indexed {
             Arc::make_mut(&mut locator.0).files.sort_by_cached_key(|entry| culture_key(&entry.name));
         }
         if game != ProjectType::DS1 {
-            *last.lock() = Some(Self { bytes, by_name, locator: locator.clone() });
+            let mut recent = last.lock();
+            recent.retain(|old| old.locator.0.project_type != game);
+            recent.truncate(1);
+            recent.insert(0, Self { bytes, by_name, locator: locator.clone() });
         }
         Ok(locator)
     }
