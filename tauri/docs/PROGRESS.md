@@ -152,8 +152,8 @@ passed. In the Param Editor, Jump opens bullet and spell rows in the Projectile 
 references into FaceGen. The 33 list tests include a character reassigned while its menu was open.
 
 The character-scaling and model snapshot suites passed 19 and 3 tests respectively. All 33 checks of
-held saves and recovery passed, along with the six GPARAM and Time Act viewport tests. The release
-crate passed 24 tests. The archive installation check needs the packaged desktop build.
+held saves and recovery passed, along with the six GPARAM and Time Act viewport tests.
+For installer and package checks, see [integration and release](#integration-and-release).
 
 The [Material Editor](packages/visual-material-ui.md) can preview edits on models and maps.
 In [Model Properties](packages/visual-model-ui-props.md) the eye next to an EDGE entry selects the
@@ -333,6 +333,11 @@ checks written bytes against the extracted files, checks the directory contents 
 again about cancellation before moving the folder. Linux verification passed 19 unit
 tests and 11 distribution tests with synthetic packages. The native package is a separate check.
 
+The manual [Tauri workflow](../../.github/workflows/tauri.yml) builds Smithbox, MCP and Frame Speed
+on Windows x86-64, Linux x86-64 and Apple silicon macOS. It checks installation and audio decoding.
+The artifacts expire after 14 days. Publishing a release is a separate step.
+
+The Linux trial package at `4ff7d6c19` passed installation and decoded the audio sample.
 The integration follows #146 (`39e08f1bc`). The [remaining work](plan-remaining.md)
 includes native builds and checks with installed games.
 

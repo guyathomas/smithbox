@@ -1,7 +1,8 @@
 # Portable builds and desktop updates
 
 The [build instructions](../../packaging/README.md) cover the native prerequisites, release filenames,
-decoder sources and verification commands. Publishing a GitHub release is a separate step.
+decoder sources and verification commands. The manual [Tauri workflow](../../../.github/workflows/tauri.yml)
+assembles artifacts for review. Publishing a GitHub release is a separate step.
 
 ## What the package contains
 
@@ -28,8 +29,10 @@ archives use the `.sbpackage` suffix. Use a numeric tag matching the Cargo versi
 2. After the user chooses a folder, the installer checks the release tag, asset ID and digest again.
    It verifies the downloaded size and SHA-256 before extracting. The download limit is 2 GiB.
 3. The installer checks paths, duplicate entries, executable formats, the required files and the
-   manifest. It allows up to 100,000 entries and 8 GiB of expanded data. It checks the staged files,
-   the selected folder and cancellation before moving the installation into place.
+   manifest. It allows up to 100,000 entries and 8 GiB of expanded data. It uses the archive's
+   manifest and compares the written bytes with each file on disk. It checks the directory inventory,
+   file identities, folder selection and cancellation before moving the installation into place.
+   The final checks can detect edits up to each path's last inspection. They cannot lock the whole tree.
 4. The result is a fresh `Smithbox-Tauri-<version>` subfolder. Existing versions stay in place.
    Cleanup removes unchanged files created by this extraction and empty directories it created.
    A moved folder or a file changed by another program can therefore remain after a failed install.
