@@ -61,6 +61,20 @@ fn not_loaded(words: &Localization, map: &str, missing: Option<&[String]>) -> St
     }
 }
 
+/// Rows read by the scene for models and transforms. Enemy definitions come from the bank's
+/// separate, load-time EnemyParam, as in GetChrIDForEnemy.
+pub(crate) fn scene_versions(project: &Project, map: &OpenMap) -> Vec<(DocId, u64)> {
+    if !LoadedGenerators::has(project, map.id()) {
+        return vec![];
+    }
+    let Ok(banks) = project.parts.get::<ParamBanks>() else { return vec![] };
+    [MapParam::Generator, MapParam::GeneratorRegist, MapParam::GeneratorLocation, MapParam::EventLocation]
+        .into_iter()
+        .filter_map(|param| banks.primary.map_param(param, map.name()))
+        .map(|doc| (doc.id, doc.changes()))
+        .collect()
+}
+
 /// The model of the character that a generator makes, such as `c1000`. `None` when its rows name none, and for the
 /// second of two generators with the same ID.
 pub fn generator_model(project: &Project, object: u32) -> Option<String> {

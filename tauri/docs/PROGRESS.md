@@ -124,6 +124,11 @@ paces picture requests at the configured frame rate while continuing to deliver 
 each display frame. Map hints show the current steps and respond to the two display switches. G148 covers
 these changes in the running app.
 
+## Dark Souls II generator models
+
+The map scene resolves [enemy generators](packages/map-ds2-generators.md) to their character models and
+placements. G149 covers table edits and undo in a real project.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
