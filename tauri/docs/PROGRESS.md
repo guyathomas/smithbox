@@ -157,6 +157,12 @@ The [Material Editor](packages/visual-material-ui.md) batches edits and refreshe
 edit settles. With Live Preview off, a successful save publishes the changes. Unsaved models are excluded from
 the disk reload. G152 checks the result in open map and model views.
 
+## EDGE framing in Model Properties
+
+The eye beside an EDGE entry selects the corresponding points and frames them in the current view.
+The command checks that the list and selection still match the displayed row. G153 covers using the shortcut
+from another view. The generated character scale types include the field descriptions from Rust.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

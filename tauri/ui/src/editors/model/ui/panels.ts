@@ -9,7 +9,10 @@ defineViews('model', {
   onactive: (api, view) => api.call('model/view/activate', { view }),
 })
 
-defineParts({ 'model/type': () => import('./Type.svelte') })
+defineParts({
+  'model/type': () => import('./Type.svelte'),
+  'model/frame-edge': () => import('./FrameEdge.svelte'),
+})
 
 viewportTools('model')
 defineTools({

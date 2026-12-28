@@ -7,7 +7,7 @@ mod actions;
 mod draw;
 pub mod fields;
 
-use crate::model_core::{self, can_have_edge, ModelBank, ModelDoc, ModelViews, Source};
+use crate::model_core::{self, can_have_edge, ModelBank, ModelDoc, ModelViews, ObjectKind, Source};
 use fields::{problems, wire, Problem, Row};
 use parking_lot::RwLock;
 use sb_contract::{
@@ -207,10 +207,7 @@ struct Open {
     id: DocId,
 }
 
-fn page(p: &mut Project, Open { view, id }: Open) -> Result<Page> {
-    if let Some(session) = current(p, view).filter(|s| s.stamp.id == id) {
-        return session.page(p);
-    }
+fn new_session(p: &Project, view: u32, id: DocId) -> Result<Session> {
     let doc = model(p, view, id)?;
     let revision = p.documents().version(id).ok_or_else(stale)?;
     let previous = p.parts.get::<Sessions>().ok().and_then(|s| s.views.get(&view)).filter(|s| s.stamp.id == id);
@@ -220,7 +217,7 @@ fn page(p: &mut Project, Open { view, id }: Open) -> Result<Page> {
     let selected = previous
         .and_then(|s| s.selected)
         .and_then(|index| doc.edge()?.data.edges.len().checked_sub(1).map(|last| index.min(last)));
-    let session = Session {
+    Ok(Session {
         stamp: Stamp { view, id, revision, sequence: 0 },
         mode,
         selected,
@@ -229,9 +226,47 @@ fn page(p: &mut Project, Open { view, id }: Open) -> Result<Page> {
         hover: Arc::default(),
         draw: None,
         message: None,
-    };
+    })
+}
+
+fn page(p: &mut Project, Open { view, id }: Open) -> Result<Page> {
+    if let Some(session) = current(p, view).filter(|s| s.stamp.id == id) {
+        return session.page(p);
+    }
+    let session = new_session(p, view, id)?;
     publish(p, session);
     current(p, view).ok_or_else(stale)?.page(p)
+}
+
+#[derive(Deserialize, Serialize, TS)]
+pub(crate) struct FrameEntry {
+    pub view: u32,
+    pub id: DocId,
+    pub revision: u32,
+    pub object: u32,
+    pub index: usize,
+}
+
+// ModelPropertyView's eye works without an open EDGE panel, including for read-only map
+// pieces. An index is meaningful only in the revision and sidecar the grid actually showed.
+fn frame_entry(p: &mut Project, FrameEntry { view, id, revision, object, index }: FrameEntry) -> Result<()> {
+    let doc = model(p, view, id)?;
+    if p.documents().version(id) != Some(revision)
+        || p.parts.get::<ModelViews>()?.get(view)?.selection() != [object]
+        || doc.index(ObjectKind::Edge, object).is_none()
+    {
+        return Err(stale());
+    }
+    doc.edge().and_then(|file| file.data.edges.get(index)).ok_or_else(invalid)?;
+    let mut session = match current(p, view) {
+        Some(session) => session.as_ref().clone(),
+        None => new_session(p, view, id)?,
+    };
+    session.select(Some(index));
+    session.message = None;
+    session.focus = Arc::new(AtomicBool::new(true));
+    publish(p, session);
+    Ok(())
 }
 
 #[derive(Deserialize, TS)]
@@ -243,6 +278,7 @@ pub fn register(r: &mut Registry) {
     r.query("model/edge/supported", |p, (): ()| Ok(Source::of(p)?.game() == ProjectType::SDT));
     r.edit("model/edge/page", page);
     r.edit("model/edge/action", actions::action);
+    r.edit("model/edge/frame-entry", frame_entry);
     r.query("model/edge/hover", |p, args: View| Ok(current(p, args.view).map(|s| *s.hover.read())));
     r.edit("model/edge/hide", |p, args: View| {
         if p.parts.get::<Sessions>().ok().is_some_and(|s| s.views.contains_key(&args.view)) {

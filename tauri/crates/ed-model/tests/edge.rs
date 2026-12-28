@@ -1,9 +1,12 @@
 //! Sekiro object EDGE authoring, using the production commands, history
 //! and binder writer. Map placement data comes from the C# bank fixture.
 mod world;
-use ed_model::{edge, model_core::history};
+use ed_model::{
+    edge,
+    model_core::{history, ModelViews, ObjectKind},
+};
 use sb_containers::binder::Bnd4;
-use sb_contract::{DocId, ProjectType, Result, SaveScope};
+use sb_contract::{list::SelectMode, DocId, ErrorCode, ProjectType, Result, SaveScope};
 use sb_edit::Edit;
 use sb_io::SoulsFile;
 use sb_mapfiles::edge::Edge;
@@ -38,6 +41,57 @@ fn act(w: &World, p: &mut Value, action: Value) {
 
 fn count(p: &Value) -> usize {
     p["entries"].as_array().unwrap().len()
+}
+
+fn property_eye(w: &World, id: DocId, index: usize) -> Value {
+    let objects = w.objects(id, ObjectKind::Edge);
+    w.edit(|p| ModelViews::select(p, 0, &objects, SelectMode::Replace));
+    w.set(|settings| settings.ModelEditor_Properties_Auto_Open_Tree = false);
+    let target = json!({"source":"model/objects","objects":objects,"view":0});
+    let rows: Value = w.call("props/rows", json!({"target":target,"open":["Edges"]})).unwrap();
+    let path = format!("Edges[{index}]");
+    let entry = rows["rows"].as_array().unwrap().iter().find(|r| r["path"] == path).unwrap();
+    let decoration = entry["decorations"].as_array().unwrap().iter().find(|d| d["name"] == "model/frame-edge").unwrap();
+    assert_eq!(decoration["data"]["index"], index);
+    decoration["data"].clone()
+}
+
+#[test]
+fn property_eye_frames_a_read_only_map_entry_without_an_existing_edge_session() {
+    let (w, id) = World::with_map_edge(&[]);
+    let eye = property_eye(&w, id, 0);
+    w.call::<()>("model/edge/frame-entry", eye.clone()).unwrap();
+    let selected = page(&w, id);
+    assert_eq!(selected["selected"], 0);
+    assert_eq!(selected["mode"], "Off");
+    assert_eq!(selected["editable"], false);
+    assert!(!w.is_unsaved(id));
+    w.edit(|p| ModelViews::select(p, 0, &[], SelectMode::Replace));
+    let stale = w.call::<()>("model/edge/frame-entry", eye).unwrap_err();
+    assert_eq!(stale.code, ErrorCode::Conflict);
+    assert_eq!(page(&w, id)["stamp"], selected["stamp"]);
+}
+
+#[test]
+fn property_eye_rejects_a_reordered_edge_list_and_preserves_the_current_drawing_mode() {
+    let (w, id) = object();
+    let mut p = page(&w, id);
+    act(&w, &mut p, json!({"kind":"Mode","mode":"DrawHang"}));
+    for x in [0, 1, 2] {
+        act(&w, &mut p, json!({"kind":"Place","position":[x,0,0]}));
+    }
+    let eye = property_eye(&w, id, 0);
+    w.call::<()>("model/edge/frame-entry", eye.clone()).unwrap();
+    p = page(&w, id);
+    assert_eq!(p["mode"], "DrawHang");
+    assert_eq!(p["selected"], 0);
+    assert_eq!(p["drawing"], false);
+    act(&w, &mut p, json!({"kind":"Delete"}));
+    assert_eq!(count(&p), 1);
+    // The old index now names the surviving segment.
+    let stale = w.call::<()>("model/edge/frame-entry", eye).unwrap_err();
+    assert_eq!(stale.code, ErrorCode::Conflict);
+    assert_eq!(page(&w, id)["stamp"], p["stamp"]);
 }
 
 #[test]

@@ -18,8 +18,10 @@ C#: `ModelPropertyView.cs`, `ModelPropertyDecorators.cs`, `ModelReferencePicker.
 - `Widget::List` has `entries` when a list takes several kinds, such as the assets of an ACB. The grid then asks which, and
   `PropertyEdit::Insert` says it in `entry`.
 - `RowOptions::each` gets the owner, the field, the type and the value of each row. The Map and Havok Editor need the same.
-- The eye beside an EDGE entry (`MODEL_Properties_Edge_Select_Entry_TT`) is left to visual-model-edge-grass. The viewport reads
-  `ModelDoc::edge_space` again after a `view-changed` with `Filter`.
+- The eye beside an EDGE entry (`MODEL_Properties_Edge_Select_Entry_TT`) selects the entry, shows its markers, frames its points
+  and opens the EDGE tool. This works for read-only map placements as well. `model/edge/frame-entry` checks the active model,
+  selected sidecar and document revision before using the row index. The viewport reads `ModelDoc::edge_space` again after
+  a `view-changed` with `Filter`.
 - As in C#, the grid has no Revert to Vanilla: that is in the tool of [visual-model-check-diff](visual-model-check-diff.md).
 
 ## Different on purpose

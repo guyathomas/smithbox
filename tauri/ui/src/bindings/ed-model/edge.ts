@@ -4,6 +4,8 @@ import type { DocId } from '../contract'
 
 export type Action = { "kind": "Mode", mode: Mode, } | { "kind": "Create" } | { "kind": "Select", index: number, point: number | null, } | { "kind": "Place", position: [number, number, number], } | { "kind": "Move", position: [number, number, number], } | { "kind": "Finish" } | { "kind": "Set", row: Row, } | { "kind": "Frame" } | { "kind": "Pull", enabled: boolean, } | { "kind": "Split", at: number, } | { "kind": "Duplicate" } | { "kind": "Delete" } | { "kind": "DeletePoint" } | { "kind": "DeleteChain" } | { "kind": "Fix", issue: number, } | { "kind": "FixAll" };
 
+export type FrameEntry = { view: number, id: DocId, revision: number, object: number, index: number, };
+
 export type Hover = { entry: number | null, handle: number | null, target: [number, number, number] | null, };
 
 export type Kind = "Grapple" | "Hang" | "Hug";
@@ -29,6 +31,7 @@ export const kinds = {
   'model/edge/supported': 'query',
   'model/edge/page': 'edit',
   'model/edge/action': 'edit',
+  'model/edge/frame-entry': 'edit',
   'model/edge/hover': 'query',
   'model/edge/hide': 'edit',
 } as const
@@ -38,6 +41,7 @@ declare module '$lib/api' {
     'model/edge/supported': { args: null; result: boolean }
     'model/edge/page': { args: Open; result: Page }
     'model/edge/action': { args: Request; result: Page }
+    'model/edge/frame-entry': { args: FrameEntry; result: null }
     'model/edge/hover': { args: View; result: Hover | null }
     'model/edge/hide': { args: View; result: null }
   }

@@ -9,6 +9,7 @@ import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import { fakeProps } from '$lib/props/testing'
+import { openTools } from '$lib/shell/state.svelte'
 import type { PropertiesInfo } from '../../bindings/ed-model/ui_props'
 import Panel from './Panel.test.svelte'
 import Contents from './ui/Contents.svelte'
@@ -18,6 +19,7 @@ import Models from './ui/Models.svelte'
 import Properties from './ui/Properties.svelte'
 import { sharedOf } from './ui/shared.svelte'
 import './ui/panels'
+import './edge/panels'
 
 setTexts({
   MODEL_Contents_Drop_Dummy_Attach: 'Attach to {0}',
@@ -421,6 +423,32 @@ test('why there is nothing to edit', async () => {
   now = { ...now, collision: null }
   changed()
   await expect.element(page.getByText('MODEL_Properties_No_Selection')).toBeVisible()
+})
+
+test('the eye on a read-only EDGE property frames the displayed revision before revealing its markers', async () => {
+  const entry = { view: 0, id: 31, revision: 6, object: 20, index: 2 }
+  const edge = { collision: 'h001000', placements: ['m1 / h1'], placement: 0 }
+  const row = {
+    path: 'Edges[2]',
+    label: 'Edges: 2',
+    widget: { kind: 'Group' as const },
+    readOnly: true,
+    value: ['Edge'],
+    decorations: [{ kind: 'Custom' as const, name: 'model/frame-edge', data: entry }],
+  }
+  let accept = () => {}
+  const { page, sent } = await setup(Properties, {
+    ...fakeProps({ 20: [row] }).handlers,
+    'model/properties/info': () => ({ ...properties, edge }),
+    'model/edge/frame-entry': () => new Promise<null>((resolve) => (accept = () => resolve(null))),
+  })
+  await page.getByRole('button', { name: 'MODEL_Properties_Edge_Select_Entry_TT' }).click()
+  await vi.waitFor(() => expect(sent('model/edge/frame-entry')).toEqual([entry]))
+  expect(sent('settings/set')).toEqual([])
+  accept()
+  await vi.waitFor(() => expect(sent('settings/set')).toEqual([{ values: { ModelEditor_DisplayEdgePoints: true } }]))
+  await vi.waitFor(() => expect(openTools.get('model')).toBe('model/edge'))
+  openTools.delete('model')
 })
 
 test('the EDGE file of a map is shown at another map piece', async () => {
