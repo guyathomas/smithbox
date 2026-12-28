@@ -1,0 +1,56 @@
+{
+  "Game": "DS3",
+  "Files": {
+    "/map/m10_00_00_00/m10_00_00_00_0001.btab.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAASwAAACKRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaY2SAABYgDoCyNRiIA7kMBmAIAwHpr3oUGJQZDNHUJTIkMSRDaWKAAJR+V81zJypOYP/rKRJ2+7OL9kc/YtwPEldAc2fVxGmX2g5V7D9/8vX+Z239++c9+m8PEoe5zAJKr084vfyN0iv7tpvfbL21hPYz7vsCNs8BKu+B1TUN9hDMwAAAQqorfg==",
+    "/map/m10_00_00_00/m10_00_00_00_0000.btab.dcx": "RENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAASwAAACKRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaY2SAABYgDoCyNRiIA7kMBmAIAwHpr3oUGJQZDNHUJTIkMSRDaWKAAJR+V81zJypOYP/rKRJ2+7OL9kc/YtwPEldAc2fVxGmX2g5V7D9/8vX+Z239++c9+m8PEoe5zAJKr084vfyN0iv7tpvfbL21hPYz7vsCNs8BKu+B1TUN9hDMwAAAQqorfg=="
+  },
+  "Steps": [
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00_0000: LightAtlas LightAtlas LightAtlas LightAtlas",
+        "m10_00_00_00_0001: LightAtlas LightAtlas LightAtlas LightAtlas"
+      ]
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00_0000.btab.dcx|0|DCX_DFLT_10000_24_9|9183f2be",
+        "/map/m10_00_00_00/m10_00_00_00_0001.btab.dcx|0|DCX_DFLT_10000_44_9|9183f2be"
+      ]
+    },
+    {
+      "Command": "set 1 0 AtlasID 5",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00_0000.btab.dcx|0|DCX_DFLT_10000_24_9|9183f2be",
+        "/map/m10_00_00_00/m10_00_00_00_0001.btab.dcx|0|DCX_DFLT_10000_44_9|d8ee19dc"
+      ]
+    },
+    {
+      "Command": "copy 0 0 1",
+      "State": []
+    },
+    {
+      "Command": "remove 1 0",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00_0000.btab.dcx|0|DCX_DFLT_10000_24_9|a651b00e",
+        "/map/m10_00_00_00/m10_00_00_00_0001.btab.dcx|0|DCX_DFLT_10000_44_9|5ed1b8de"
+      ]
+    },
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00_0000: LightAtlas LightAtlas LightAtlas LightAtlas LightAtlas",
+        "m10_00_00_00_0001: LightAtlas LightAtlas LightAtlas"
+      ]
+    }
+  ]
+}

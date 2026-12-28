@@ -13,10 +13,10 @@ pub mod tree;
 mod binder_ids;
 mod data_bits;
 mod issue;
-mod map;
-mod mesh;
-mod queue;
-mod reader;
+pub(crate) mod map;
+pub(crate) mod mesh;
+pub(crate) mod queue;
+pub(crate) mod reader;
 mod remap;
 mod settings;
 
@@ -34,9 +34,10 @@ pub use remap::{connections, remap_navmesh, ConnectionView, RemapResult};
 pub use settings::{NavFaceShape, NavGenParameters};
 
 use sb_havok::HavokDocument;
-use sb_io::{Error, Matrix4x4};
+use sb_io::{Error, Matrix4x4, Vector3};
 use sb_nav::nva::Navmesh;
 use std::cmp::Ordering;
+use std::collections::HashMap;
 use std::sync::Arc;
 
 /// Why an edit did nothing.
@@ -100,4 +101,67 @@ pub(crate) fn distinct<T: PartialEq>(items: impl IntoIterator<Item = T>) -> Vec<
         }
     }
     result
+}
+
+/// Points without repeated ones, by their numbers. 0 and -0 are the same place.
+#[derive(Default)]
+pub(crate) struct Corners {
+    pub points: Vec<Vector3>,
+    known: HashMap<[u32; 3], usize>,
+}
+
+impl Corners {
+    pub fn add(&mut self, at: Vector3) -> usize {
+        *self.known.entry([at.x, at.y, at.z].map(|value| (value + 0.0).to_bits())).or_insert_with(|| {
+            self.points.push(at);
+            self.points.len() - 1
+        })
+    }
+}
+
+/// A number that isn't below 0 with some decimals, as in the C#: rounded to seven digits first, and then half up.
+pub(crate) fn rounded(value: f32, decimals: usize) -> String {
+    let text = format!("{value:.6e}");
+    let Some((digits, power)) = text.split_once('e') else { return text };
+    let (Ok(mut number), Ok(power)) = (digits.replace('.', "").parse::<u64>(), power.parse::<i32>()) else {
+        return text;
+    };
+    // How many of the seven digits are after the last decimal
+    let extra = 6 - power - decimals as i32;
+    let mut zeros = 0;
+    if extra > 0 {
+        let unit = 10u64.checked_pow(extra as u32).unwrap_or(u64::MAX);
+        number = number / unit + u64::from(number % unit >= unit.div_ceil(2));
+    } else {
+        zeros = -extra as usize;
+    }
+    let digits = format!("{number:0width$}{}", "0".repeat(zeros), width = decimals + 1);
+    let (whole, part) = digits.split_at(digits.len() - decimals);
+    format!("{whole}.{part}")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::rounded;
+
+    #[test]
+    fn decimals() {
+        for (value, decimals, text) in [
+            (5.25, 1, "5.3"),
+            (5.349_999, 1, "5.3"),
+            (12.04, 1, "12.0"),
+            (99.95, 1, "100.0"),
+            (123_456.7, 1, "123456.7"),
+            (1_234_567.0, 1, "1234567.0"),
+            (123_456_789.0, 1, "123456800.0"),
+            (0.0, 2, "0.00"),
+            (0.054_999, 2, "0.05"),
+            (0.055, 2, "0.06"),
+            (0.004, 2, "0.00"),
+            (1e-20, 2, "0.00"),
+            (3.456, 2, "3.46"),
+        ] {
+            assert_eq!(rounded(value, decimals), text);
+        }
+    }
 }

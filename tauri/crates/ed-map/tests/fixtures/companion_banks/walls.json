@@ -1,0 +1,178 @@
+{
+  "Game": "SDT",
+  "Files": {
+    "/map/m10_00_00_00/m10_00_00_00.wallbhd": "QkhGNAAAAAAAAAEABQAAAEAAAAAAAAAAMDdEN1I2AAAkAAAAAAAAAAAAAAAAAAAAAXQEAAAAAADQAQAAAAAAAEAAAAD/////XgIAAAAAAABeAgAAAAAAADAAAAACAAAA9AAAAEAAAAD/////gQAAAAAAAACBAAAAAAAAAJACAAAEAAAAGgEAAEAAAAD/////agAAAAAAAABqAAAAAAAAACADAAAJAAAATAEAAEAAAAD/////YgAAAAAAAABiAAAAAAAAAJADAAALAAAAcgEAAEAAAAD/////YQAAAAAAAABhAAAAAAAAAAAEAAAMAAAAmAEAAGEAXABoADAAMAAwADEAMAAwAC4AdwBhAGwAbAAuAGQAYwB4AAAAYQBcAGgAMAAwADAAMQAwADAALgBuAG8AagB1AG0AcAB3AGEAbABsAC4AZABjAHgAAABhAFwAaAAwADAAMAAyADAAMAAuAHcAYQBsAGwALgBkAGMAeAAAAGEAXABoADAAMAAwADMAMAAwAC4AdwBhAGwAbAAuAGQAYwB4AAAAYQBcAGgAMAAwADAAMwAwADAALgBuAG8AagB1AG0AcAB3AGEAbABsAC4AZABjAHgAAAAAAAAAAADwAQAAAAAAAAIAAAAQCAgAAwAAAAAAAAACAAAAAwAAANjv2AkCAAAAmlXMZwQAAADQw/m4AQAAABVhS28DAAAAm35mpAAAAAAAAAAAAAAAAA==",
+    "/map/m10_00_00_00/m10_00_00_00.wallbdt": "QkRGNAAAAAAAAAEAAAAAADAAAAAAAAAAMDdEN1I2AAAAAAAAAAAAAAAAAAAAAAAARENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAAvAAAAISRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaY2ZgYGAEYg8GCJgZpaLAcEq/9AIThJ8AFQ9ghNAsQMwGxAJAzA3Viwxg6tnQxEOkHarbec8ybOHje6d/jIERZt+frxu9kM2/eFLawtlz3dmVr9nsdlsyM8HUtd491Y9s3rSPqbrN3yWjda9pTH27nAGubo+Svx+yOjO/H1N1VE44zTW/W6QchPDnO92v7iBaAOrPNpdM41enqs5KpFX2rkllgZvXE3CsDEQXQNUtW/MowT1mXcDmavv/LxkZ4f64K3h/F4ieAfXHid3rkkXjJ4jNqa5s2KHKxARzj1qv/9xGV/mrEqZbjA6LMjD8gKr30lktGevK6avaKlLOc5ERrj649oKSSd3iXde31vdP5mVgPAFV73fqk+uRu+38EyeIrn/GjDA/Yr7VR+06hdnzp2z4UCOLFA7xUVdfBe9czhb74oXUeUS0VTwXWTJt536fzzfM9xw2RIg3FPzZuk2y3bOsLLVzzRWE+EPnhef5PZS2rAth15RaxQC3N9975ToPxd7KPRklR1SnIuxdOWXC47DLcas+ntuz16GMgbEDqqPj8j4Lf6ezAqfTjz7WuM3ItAAqzvRZe9bG5jdWZUIP+BI3MjLtgIr7bTYJXxm36rKAc5aDznpE+Px5kPnT5iXP3gmdIRvVnBgYpT5fPtTRwHC4eymfs4v1D6cQ5WdOqzV5nJ8VPjigvLfpEACNxL8oAABEQ1gAAAEAAAAAABgAAAAkAAAARAAAAExEQ1MAAAAAPAAAADVEQ1AAREZMVAAAACAJAAAAAAAAAAAAAAAAAAAAAAEBAERDQQAAAAAIeNpjZGBgYARiAQYIUIDS7FD6o7Y7a86R/fdli43u9h9P2HAz+JTBx6CkmfuZbuoDANp/DqIAAAAAAAAAAAAAAAAAAABEQ1gAAAEAAAAAABgAAAAkAAAAJAAAACxEQ1MAAAAAYAAAAB5EQ1AAREZMVAAAACAJAAAAAAAAAAAAAAAAAAAAAAEBAERDQQAAAAAIeNpjZmBgYARiDwYISIHSCThodMCIxkdXBwCH/AIyAAAAAAAARENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAEgAAAAWRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaY2aAAA8GVOCBg0YHjFAaADToASUAAAAAAAAAAAAAAAAAAERDWAAAAQAAAAAAGAAAACQAAAAkAAAALERDUwAAAAAgAAAAFURDUABERkxUAAAAIAkAAAAAAAAAAAAAAAAAAAAAAQEARENBAAAAAAh42mNkYGBgBGIBBghQYEAFAAPcADM=",
+    "/map/m10_00_00_00/m10_00_00_00.edgebhd": "QkhGNAAAAAAAAAEAAwAAAEAAAAAAAAAAMDdEN1I2AAAkAAAAAAAAAAAAAAAAAAAAAXQEAAAAAABoAQAAAAAAAEAAAAD/////pgEAAAAAAACmAQAAAAAAADAAAAABAAAArAAAAEAAAAD/////WwAAAAAAAABbAAAAAAAAAOABAAAGAAAA6gAAAEAAAAD/////WwAAAAAAAABbAAAAAAAAAEACAAAHAAAAKAEAAGIAXABtADEAMABfADAAMABfADAAMABfADAAMABfADAAMAAwADEAMAAwAC4AZQBkAGcAZQAuAGQAYwB4AAAAYgBcAG0AMQAwAF8AMAAwAF8AMAAwAF8AMAAwAF8AMAAwADAAMgAwADAALgBlAGQAZwBlAC4AZABjAHgAAABiAFwAbQAxADAAXwAwADAAXwAwADAAXwAwADAAXwAwADAAMAAzADAAMAAuAGUAZABnAGUALgBkAGMAeAAAAAAAiAEAAAAAAAACAAAAEAgIAAEAAAAAAAAAAgAAAAEAAAAcKuJIAQAAAFmbVK4CAAAA37hv4wAAAAA=",
+    "/map/m10_00_00_00/m10_00_00_00.edgebdt": "QkRGNAAAAAAAAAEAAAAAADAAAAAAAAAAMDdEN1I2AAAAAAAAAAAAAAAAAAAAAAAARENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAZAAAAFaRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaY2FgYGAD4lcbM+yAFMOC81WHnNr0Dqdy2hxmYGiwP6t48dDuD+cPTWXodgLx7/bfPWS60e2wReAbp4sqyw5NXtLxjjFZlgEGFp545vRMkP2wV487WL+m4jYnax+Vw4L9VmD+ypNzHAs/7TxoWa7ufMlDxnlDOYc70yoduH7903sPRaT9d3rF0ge2z72j56CMabdTbbKAM5j///BBWTE+J6O97U4z13885LR3ezNzlz1cf9BBDeeDV+ydV35xAdvHEfDgkKDdhUPKn3YfAvGr9j470P0rzsnAy/ZwwLVMp4vrYg0Yc5/B9Vf/5T1sHiRw2P3lJLD9H25xOX//6nJY5ZAJ2LyjGQecCkrtnDvXmDvx+kxwUr5/aBHTWmO4/r3yNgdYp39y6og9C9bvk73RSZQz9UDJwflg+1nYGBwrFuk7V9tKOvPsbj5UEjVXmHnjfLh+AL0WkB8AAAAAAAAAAAAARENYAAABAAAAAAAYAAAAJAAAACQAAAAsRENTAAAAABAAAAAPRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaY2GAgC+MEBoAB/cA+gAAAAAARENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAABAAAAAPRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjaY2GAgC+MEBoAB/cA+g=="
+  },
+  "Steps": [
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00.edgebhd|0|None|",
+        "  b\\m10_00_00_00_000100.edge.dcx|1|DCX_DFLT_10000_44_9|35474787",
+        "  b\\m10_00_00_00_000200.edge.dcx|6|DCX_DFLT_10000_24_9|fa0de4ba",
+        "  b\\m10_00_00_00_000300.edge.dcx|7|DCX_DFLT_10000_44_9|fa0de4ba",
+        "/map/m10_00_00_00/m10_00_00_00.wallbhd|0|None|",
+        "  a\\h000100.wall.dcx|2|DCX_DFLT_10000_24_9|52e7ac50",
+        "  a\\h000100.nojumpwall.dcx|4|DCX_DFLT_10000_44_9|34dbbdda",
+        "  a\\h000200.wall.dcx|9|DCX_DFLT_10000_24_9|1b7ec01a",
+        "  a\\h000300.wall.dcx|11|DCX_DFLT_10000_44_9|6a4ab827",
+        "  a\\h000300.nojumpwall.dcx|12|DCX_DFLT_10000_24_9|4c1c5005"
+      ]
+    },
+    {
+      "Command": "wall h000200 7 Wall",
+      "State": []
+    },
+    {
+      "Command": "wall h000200 3 None",
+      "State": []
+    },
+    {
+      "Command": "wall h000200 9 Wall",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00.edgebhd|0|None|",
+        "  b\\m10_00_00_00_000100.edge.dcx|1|DCX_DFLT_10000_44_9|35474787",
+        "  b\\m10_00_00_00_000200.edge.dcx|6|DCX_DFLT_10000_24_9|fa0de4ba",
+        "  b\\m10_00_00_00_000300.edge.dcx|7|DCX_DFLT_10000_44_9|fa0de4ba",
+        "/map/m10_00_00_00/m10_00_00_00.wallbhd|0|None|",
+        "  a\\h000100.wall.dcx|2|DCX_DFLT_10000_24_9|52e7ac50",
+        "  a\\h000100.nojumpwall.dcx|4|DCX_DFLT_10000_44_9|34dbbdda",
+        "  a\\h000200.wall.dcx|9|DCX_DFLT_10000_24_9|bc09551f",
+        "  a\\h000300.wall.dcx|11|DCX_DFLT_10000_44_9|6a4ab827",
+        "  a\\h000300.nojumpwall.dcx|12|DCX_DFLT_10000_24_9|4c1c5005"
+      ]
+    },
+    {
+      "Command": "wall h000200 3 -",
+      "State": []
+    },
+    {
+      "Command": "wall h000300 65535 Wall",
+      "State": []
+    },
+    {
+      "Command": "nojump h000300 5 +",
+      "State": []
+    },
+    {
+      "Command": "nojump h000300 2 +",
+      "State": []
+    },
+    {
+      "Command": "nojump h000300 5 -",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00.edgebhd|0|None|",
+        "  b\\m10_00_00_00_000100.edge.dcx|1|DCX_DFLT_10000_44_9|35474787",
+        "  b\\m10_00_00_00_000200.edge.dcx|6|DCX_DFLT_10000_24_9|fa0de4ba",
+        "  b\\m10_00_00_00_000300.edge.dcx|7|DCX_DFLT_10000_44_9|fa0de4ba",
+        "/map/m10_00_00_00/m10_00_00_00.wallbhd|0|None|",
+        "  a\\h000100.wall.dcx|2|DCX_DFLT_10000_24_9|52e7ac50",
+        "  a\\h000100.nojumpwall.dcx|4|DCX_DFLT_10000_44_9|34dbbdda",
+        "  a\\h000200.wall.dcx|9|DCX_DFLT_10000_24_9|ede3f2b6",
+        "  a\\h000300.wall.dcx|11|DCX_DFLT_10000_44_9|5e80238e",
+        "  a\\h000300.nojumpwall.dcx|12|DCX_DFLT_10000_24_9|233a9946"
+      ]
+    },
+    {
+      "Command": "remap h000300 65535:12,2:40,8:9",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00.edgebhd|0|None|",
+        "  b\\m10_00_00_00_000100.edge.dcx|1|DCX_DFLT_10000_44_9|35474787",
+        "  b\\m10_00_00_00_000200.edge.dcx|6|DCX_DFLT_10000_24_9|fa0de4ba",
+        "  b\\m10_00_00_00_000300.edge.dcx|7|DCX_DFLT_10000_44_9|fa0de4ba",
+        "/map/m10_00_00_00/m10_00_00_00.wallbhd|0|None|",
+        "  a\\h000100.wall.dcx|2|DCX_DFLT_10000_24_9|52e7ac50",
+        "  a\\h000100.nojumpwall.dcx|4|DCX_DFLT_10000_44_9|34dbbdda",
+        "  a\\h000200.wall.dcx|9|DCX_DFLT_10000_24_9|ede3f2b6",
+        "  a\\h000300.wall.dcx|11|DCX_DFLT_10000_44_9|a3c80ce4",
+        "  a\\h000300.nojumpwall.dcx|12|DCX_DFLT_10000_24_9|febc318c"
+      ]
+    },
+    {
+      "Command": "nojump h000300 40 -",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00.edgebhd|0|None|",
+        "  b\\m10_00_00_00_000100.edge.dcx|1|DCX_DFLT_10000_44_9|35474787",
+        "  b\\m10_00_00_00_000200.edge.dcx|6|DCX_DFLT_10000_24_9|fa0de4ba",
+        "  b\\m10_00_00_00_000300.edge.dcx|7|DCX_DFLT_10000_44_9|fa0de4ba",
+        "/map/m10_00_00_00/m10_00_00_00.wallbhd|0|None|",
+        "  a\\h000100.wall.dcx|2|DCX_DFLT_10000_24_9|52e7ac50",
+        "  a\\h000100.nojumpwall.dcx|4|DCX_DFLT_10000_44_9|34dbbdda",
+        "  a\\h000200.wall.dcx|9|DCX_DFLT_10000_24_9|ede3f2b6",
+        "  a\\h000300.wall.dcx|11|DCX_DFLT_10000_44_9|a3c80ce4"
+      ]
+    },
+    {
+      "Command": "edge h000100 pop",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00.edgebhd|0|None|",
+        "  b\\m10_00_00_00_000100.edge.dcx|1|DCX_DFLT_10000_44_9|5c85c293",
+        "  b\\m10_00_00_00_000200.edge.dcx|6|DCX_DFLT_10000_24_9|fa0de4ba",
+        "  b\\m10_00_00_00_000300.edge.dcx|7|DCX_DFLT_10000_44_9|fa0de4ba",
+        "/map/m10_00_00_00/m10_00_00_00.wallbhd|0|None|",
+        "  a\\h000100.wall.dcx|2|DCX_DFLT_10000_24_9|52e7ac50",
+        "  a\\h000100.nojumpwall.dcx|4|DCX_DFLT_10000_44_9|34dbbdda",
+        "  a\\h000200.wall.dcx|9|DCX_DFLT_10000_24_9|ede3f2b6",
+        "  a\\h000300.wall.dcx|11|DCX_DFLT_10000_44_9|a3c80ce4"
+      ]
+    },
+    {
+      "Command": "edge h000300 copy h000100",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00.edgebhd|0|None|",
+        "  b\\m10_00_00_00_000100.edge.dcx|1|DCX_DFLT_10000_44_9|5c85c293",
+        "  b\\m10_00_00_00_000200.edge.dcx|6|DCX_DFLT_10000_24_9|fa0de4ba",
+        "  b\\m10_00_00_00_000300.edge.dcx|7|DCX_DFLT_10000_44_9|5c85c293",
+        "/map/m10_00_00_00/m10_00_00_00.wallbhd|0|None|",
+        "  a\\h000100.wall.dcx|2|DCX_DFLT_10000_24_9|52e7ac50",
+        "  a\\h000100.nojumpwall.dcx|4|DCX_DFLT_10000_44_9|34dbbdda",
+        "  a\\h000200.wall.dcx|9|DCX_DFLT_10000_24_9|ede3f2b6",
+        "  a\\h000300.wall.dcx|11|DCX_DFLT_10000_44_9|a3c80ce4"
+      ]
+    },
+    {
+      "Command": "edge h000200 none",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/m10_00_00_00/m10_00_00_00.edgebhd|0|None|",
+        "  b\\m10_00_00_00_000100.edge.dcx|1|DCX_DFLT_10000_44_9|5c85c293",
+        "  b\\m10_00_00_00_000300.edge.dcx|7|DCX_DFLT_10000_44_9|5c85c293",
+        "/map/m10_00_00_00/m10_00_00_00.wallbhd|0|None|",
+        "  a\\h000100.wall.dcx|2|DCX_DFLT_10000_24_9|52e7ac50",
+        "  a\\h000100.nojumpwall.dcx|4|DCX_DFLT_10000_44_9|34dbbdda",
+        "  a\\h000200.wall.dcx|9|DCX_DFLT_10000_24_9|ede3f2b6",
+        "  a\\h000300.wall.dcx|11|DCX_DFLT_10000_44_9|a3c80ce4"
+      ]
+    }
+  ]
+}

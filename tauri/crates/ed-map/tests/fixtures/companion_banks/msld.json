@@ -1,0 +1,56 @@
+{
+  "Game": "AC6",
+  "Files": {
+    "/map/msld/m10_00_00_00.msld.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAuAAAAJZRENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHja8w32cWFkYGB4wMTAwMwAASC+AJReIyJryYAEGKHYAUiwAultT5SUQfr2H51lkLVBIKS0b8fB84uyDqmuK3QEqT9+N8qpJPmuY51EuxOIf8ZQ7DDPcQ7npfOUDjIwNNgvlma/ARLfXLeh/FS964tpy6Y5/fM9euh40BsHkPj15I+OcaofHV9rXgabt2OVvfP7WdaHNJ6FOoL0l8zZVQJyz+6KLqU7Lm0x9VVTDlUtijvgkzb7EEi9rnypk87ZmQ69u1TA9jfdXHCoT+KzU+6FaLB+mJ9A4D8QMDAsOMCAAhYA3aHgyIAVNNjLXNj2Ehh0DOuyWcQet5z++jHk34FTtUKHSuwh/jVOKnJykp9/aJOiB5jv/8XOiT1xvdPCyKNOIP1MUPsDgAQ7kLZOsnTOVBQ/pJPUAVavN/GDw5atys6V2jfA/jnL5+YketLlsLmM/KFz69c6Wq8SO3xx/yqnHmvpwyD5+3v1nMOk2A5v2WIM5pctXe30S3W5kxxvstPGqB1O/3vanHZdOXhw35b5YPOXdPgeav2w2slb1gNsft4/+8OXPlkf1ozfefBpaofTPL0Xh4RviTrViUHCn4Fnh9OC9HOHLO6uBOvfueGek56/obOs3kknJZ4XTrs8Fxzgur7YGohtwPG3eAE4HrmuK++BhBksLCFhn2/+95BtjLbzjVxGZxDfKTPm0B/hRqelLJDw2z3rh2PXlreHbn13O3y7ds9BXV3Dw6EzdA9P2HYC7N43m/gPH8tncDaZKAT2b21ex6Fo09cO6hqOTrzfZzsCAH2364s="
+  },
+  "Steps": [
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00 (MSLD): MapLimitArea(3) MapLimitArea MapLimitArea(1) MapLimitArea(1) MapLimitArea(2)"
+      ]
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/msld/m10_00_00_00.msld.dcx|0|DCX_DFLT_10000_44_9|9c2ca3b3"
+      ]
+    },
+    {
+      "Command": "set 0 0/0 End 900 -800 700",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/msld/m10_00_00_00.msld.dcx|0|DCX_DFLT_10000_44_9|035d7848"
+      ]
+    },
+    {
+      "Command": "remove 0 0/1",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/msld/m10_00_00_00.msld.dcx|0|DCX_DFLT_10000_44_9|04dff680"
+      ]
+    },
+    {
+      "Command": "copy 0 0",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/map/msld/m10_00_00_00.msld.dcx|0|DCX_DFLT_10000_44_9|61578d01"
+      ]
+    },
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00 (MSLD): MapLimitArea(2) MapLimitArea MapLimitArea(1) MapLimitArea(1) MapLimitArea(2) MapLimitArea"
+      ]
+    }
+  ]
+}

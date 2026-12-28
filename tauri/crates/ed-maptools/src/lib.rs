@@ -1,6 +1,7 @@
 //! The tools of the Map Editor.
 
 pub mod asset_transfer;
+pub mod collision_world;
 pub mod list_files;
 pub mod obj_export;
 pub mod query;

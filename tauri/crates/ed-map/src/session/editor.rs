@@ -15,6 +15,7 @@ use super::unloading::unload_map;
 use super::{history, saving, MapSession, MapViews, OpenMap, ViewData, EDITOR};
 use crate::break_data::BreakTemplates;
 use crate::check_search::VanillaMaps;
+use crate::companion_banks::CompanionFiles;
 use crate::generators::LoadedGenerators;
 use crate::havok_banks::HavokFiles;
 use crate::page::{Lists, Stored};
@@ -49,6 +50,7 @@ impl Editor for MapEditor {
             project.parts.insert(PlacementRules::default());
             project.parts.insert(VanillaMaps::default());
             project.parts.insert(HavokFiles::default());
+            project.parts.insert(CompanionFiles::default());
             project.parts.insert(LoadedGenerators::default());
             project.parts.insert(BreakTemplates::default());
             project.parts.insert(Lists::default());
@@ -79,6 +81,7 @@ impl Editor for MapEditor {
         project.parts.remove::<PlacementRules>();
         project.parts.remove::<VanillaMaps>();
         project.parts.remove::<HavokFiles>();
+        project.parts.remove::<CompanionFiles>();
         project.parts.remove::<LoadedGenerators>();
         project.parts.remove::<BreakTemplates>();
         project.parts.remove::<Lists>();

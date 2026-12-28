@@ -16,6 +16,7 @@ mod store;
 pub use bank::{read_files, read_template};
 pub use commands::{HavokFileItem, HavokFileState};
 pub use files::{HavokFile, Layer};
+pub(crate) use nav_data::entries_of as navmesh_paths;
 pub use nav_data::nav_mesh_files;
 pub use removal::{remove_collisions, Removal};
 pub use steps::{describe_collision, describe_fall_protection, replace_files, HavokStep, NewContent};

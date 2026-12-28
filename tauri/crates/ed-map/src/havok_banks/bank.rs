@@ -48,8 +48,12 @@ impl MapBank for HavokBank {
     }
 
     fn save(&self, project: &Project, _: &OpenMap, due: &[DocId]) -> Result<Vec<PendingFile>> {
-        let reading = reading(project)?;
         let archives = &project.parts.get::<HavokFiles>()?.archives;
+        // Games without Havok nav meshes have others, which aren't of this bank
+        if !due.iter().any(|doc| archives.contains_key(doc)) {
+            return Ok(Vec::new());
+        }
+        let reading = reading(project)?;
         Ok(due.iter().filter_map(|doc| pending_file(*doc, archives.get(doc)?, &reading)).collect())
     }
 

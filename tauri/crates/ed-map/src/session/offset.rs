@@ -10,7 +10,7 @@ const RADIANS: f32 = PI / 180.0;
 
 /// Where the `MapOffset` event of a map puts the objects of its other files (`MapContainer.LoadMSB`). Of several events
 /// the last one counts.
-pub(super) fn map_offset(file: &MapFile) -> Node {
+pub(crate) fn map_offset(file: &MapFile) -> Node {
     let (position, rotation) = match file {
         MapFile::DS2(_) => ("Translation", None),
         MapFile::BB(_) | MapFile::DS3(_) | MapFile::SDT(_) => ("Position", Some("RotationY")),

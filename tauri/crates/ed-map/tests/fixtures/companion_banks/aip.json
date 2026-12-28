@@ -1,0 +1,56 @@
+{
+  "Game": "ER",
+  "Files": {
+    "/other/autoinvadepoint.aipbnd.dcx": "RENYAAABAAAAAAAYAAAAJAAAAEQAAABMRENTAAAAAZAAAAD2RENQAERGTFQAAAAgCQAAAAAAAAAAAAAAAAAAAAABAQBEQ0EAAAAACHjac/JzMWEAA0YGJiDpAOEwGJi7mAeZMTCoQPkKjFBVJSxg+gNUHKT+PxAIQPkCaOo7kNQkQOVgtAEjyFYGhj1A7MdgxaDPkM9QwpDBkMpQBGTnMhgyGDDEA7EhmDSAknoMiQyZDAUE9Bjg0CMAdRfIrwIcHAxQLpgG4byO9QUgenmtsA1I3C3A0/Hi9l3TGJlU4PyIyCPnQHxWIH+DS9OhtBsn7f2qBZ2nhKsc/ieb5JTfOPlQ3irJw+eEBQ7/FFl26IoWs+PEHb6HlJPEnWPUXJ0vB2U75R/kcv5q/chpjtgjp71y5oc12OY73V3M7wwA0fRNbw=="
+  },
+  "Steps": [
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00: AutoInvadePoint AutoInvadePoint AutoInvadePoint AutoInvadePoint AutoInvadePoint"
+      ]
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/other/autoinvadepoint.aipbnd.dcx|0|DCX_DFLT_10000_44_9|0c0ec361",
+        "  N:/other/m10_01_00_00.aip|0|None|86d32402",
+        "  N:/other/m10_00_00_00.aip|1|None|8daa67c8"
+      ]
+    },
+    {
+      "Command": "set 0 1 Position 1 2 3",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/other/autoinvadepoint.aipbnd.dcx|0|DCX_DFLT_10000_44_9|53183258",
+        "  N:/other/m10_01_00_00.aip|0|None|86d32402",
+        "  N:/other/m10_00_00_00.aip|1|None|2d651fb5"
+      ]
+    },
+    {
+      "Command": "copy 0 0",
+      "State": []
+    },
+    {
+      "Command": "remove 0 2",
+      "State": []
+    },
+    {
+      "Command": "save",
+      "State": [
+        "/other/autoinvadepoint.aipbnd.dcx|0|DCX_DFLT_10000_44_9|92f8c457",
+        "  N:/other/m10_01_00_00.aip|0|None|86d32402",
+        "  N:/other/m10_00_00_00.aip|1|None|808f6eea"
+      ]
+    },
+    {
+      "Command": "list",
+      "State": [
+        "m10_00_00_00: AutoInvadePoint AutoInvadePoint AutoInvadePoint AutoInvadePoint AutoInvadePoint"
+      ]
+    }
+  ]
+}

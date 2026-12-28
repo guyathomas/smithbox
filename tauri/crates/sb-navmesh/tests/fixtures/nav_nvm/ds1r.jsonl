@@ -1,0 +1,676 @@
+{"Op":"FromPolygons","Args":{"Polygons":[[[2,0,0],[2,0.698,2],[0,0,2],[0,0,0]],[[2,0.698,2],[2,-0.804,4],[0,0,4],[0,0,2]],[[0,0,4],[0,0,6],[2,-0.323,6],[2,-0.804,4]],[[2,-0.323,6],[2,0,8],[0,0,8],[0,0,6]],[[2,0,0],[2,0.698,2],[4,0.144,2],[4,0,0]],[[4,0.144,2],[4,-0.755,4],[2,-0.804,4],[2,0.698,2]],[[2,-0.804,4],[2,-0.323,6],[4,-0.971,6],[4,-0.755,4]],[[4,0,0],[4,0.144,2],[6,0.469,2],[6,0,0]],[[4,0.144,2],[4,-0.755,4],[6,0.436,4],[6,0.469,2]],[[6,0.436,4],[6,-0.306,6],[4,-0.971,6],[4,-0.755,4]],[[6,-0.306,6],[6,0,8],[4,0,8],[4,-0.971,6]],[[6,0,0],[6,0.469,2],[8,0,2],[8,0,0]],[[6,0.469,2],[6,0.436,4],[8,0,4],[8,0,2]],[[6,0.436,4],[6,-0.306,6],[8,0,6],[8,0,4]],[[6,-0.306,6],[6,0,8],[8,0,8],[8,0,6]],[[0,0,0],[1,1,1]],[[-0,0,0],[2,-0,0],[4,0,0]]],"Padding":0},"Result":"fc17b4f537fb1c6e"}
+{"Op":"FromPolygons","Args":{"Polygons":[[[0,0,0],[0,0,2.5],[2.5,0.355,2.5],[2.5,0,0]],[[2.5,0.355,2.5],[2.5,0.536,5],[0,0,5],[0,0,2.5]],[[0,0,5],[0,0,7.5],[2.5,0,7.5],[2.5,0.536,5]],[[2.5,0,0],[2.5,0.355,2.5],[5,-0.427,2.5],[5,0,0]],[[2.5,0.355,2.5],[2.5,0.355,2.5],[2.5,0.536,5],[5,-0.348,5],[5,-0.427,2.5]],[[2.5,0.536,5],[2.5,0,7.5],[5,0,7.5],[5,-0.348,5]],[[5,0,0],[5,0,0],[5,-0.427,2.5],[7.5,0,2.5],[7.5,0,0]],[[5,-0.427,2.5],[5,-0.348,5],[7.5,0,5],[7.5,0,2.5]],[[7.5,0,5],[7.5,0,7.5],[5,0,7.5],[5,-0.348,5]],[[0,0,0],[1,1,1]],[[-0,0,0],[2.5,-0,0],[5,0,0]]],"Padding":0},"Result":"a2817b227f7938a4"}
+{"Op":"FromPolygons","Args":{"Polygons":[[[0,0,0],[0,0,4],[4,-0.486,4],[4,0,0]],[[0,0,4],[0,0,8],[4,0,8],[4,-0.486,4]],[[4,0,0],[4,-0.486,4],[8,0,4],[8,0,0]],[[4,-0.486,4],[4,0,8],[8,0,8],[8,0,4]],[[0,0,0],[1,1,1]],[[-0,0,0],[4,-0,0],[8,0,0]]],"Padding":0},"Result":"b1f4e5b1624e3f14"}
+{"Op":"FromPolygons","Args":{"Polygons":[[[3,0,0],[3,0,3],[0,0,3],[0,0,0]],[[0,0,0],[1,1,1]],[[-0,0,0],[3,-0,0],[6,0,0]]],"Padding":0.5},"Result":"1449974cb8b7c9ba"}
+{"Op":"FromPolygons","Args":{"Polygons":[[[0,0,0],[0,0,1],[1,0,1],[1,0,0]],[[0,0,0],[1,1,1]],[[-0,0,0],[1,-0,0],[2,0,0]]],"Padding":0},"Result":"8a03e68075242174"}
+{"Op":"Read","Args":{"MapId":"m18_00_00_00","Game":"DS1R","Parts":[{"Name":"n0000B0_0000","Model":"n0000B0","Position":[0,0,0],"Rotation":[0,0,0],"Scale":[1,1,1]},{"Name":"n0001B0_0000","Model":"n0001B0","Position":[8,0,0],"Rotation":[0,0,0],"Scale":[0,0,0]},{"Name":"n0000B0_0001","Model":"N0000B0","Position":[0,0,8],"Rotation":[0,0,0],"Scale":[1,1,1]},{"Name":"n0004B0_0000","Model":"n0004B0","Position":[16,0.01,8],"Rotation":[0,-90,0],"Scale":[1,1,1]},{"Name":"n0009B0_0000","Model":"n0009B0","Position":[1,2,3],"Rotation":[10,20,30],"Scale":[1,1,1]},{"Name":"n0001B0_0001","Model":"n0001B0","Position":[30,5,3],"Rotation":[10,20,30],"Scale":[1,2,1.5]}]},"Result":[{"File":"n0000B0A18","World":[1065353216,0,0,0,0,1065353216,0,0,0,0,1065353216,0,0,0,0,1065353216]},{"File":"n0001B0A18","World":[1065353216,0,0,0,0,1065353216,0,0,0,0,1065353216,0,1090519040,0,0,1065353216]},{"File":"n0000B0A18","World":[1065353216,0,0,0,0,1065353216,0,0,0,0,1065353216,0,0,0,1090519040,1065353216]},{"File":"N0004b0A18","World":[864026624,0,1065353215,0,0,1065353216,0,0,-1082130433,0,864026624,0,1098907648,1008981770,1090519040,1065353216]},{"World":[1062229260,1056964607,-1097357496,0,-1093763181,1062884760,1051313637,0,1054226970,-1105592784,1063603705,0,1065353216,1073741824,1077936128,1065353216]},{"File":"n0001B0A18","World":[1062229260,1056964607,-1097357496,0,-1085374573,1071273368,1059702245,0,1059105684,-1100546744,1068235387,0,1106247680,1084227584,1077936128,1065353216]}],"State":"0e2a94269186b8e1"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"0e2a94269186b8e1"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Vertices","Args":{"Room":2,"Near":[0.37133336,0.09933333,14.690334],"By":[-0.374,-0.14,0.555],"Origin":[-0.28566664,8.099334,15.277334],"Direction":[0.657,-8,-0.5869999]},"Result":{"MovedCount":8,"Hash":"c5f1c185f66c90c7","Hit":{"Face":7,"Corner":6,"Hash":"ca781445721355e1"}},"State":"0e2a94269186b8e1"}
+{"Op":"RemoveFace","Args":{"Room":0,"Face":6},"Error":"MAP_Navigation_Face_Error_Mcg","State":"0e2a94269186b8e1"}
+{"Op":"NodesOnGates","Args":{"Room":1,"Within":2.626},"Result":[],"State":"0e2a94269186b8e1"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":13,"By":[-1.797,-1.094,0.175]},{"Vertex":13,"By":[0.089,0.036,-0.156]},{"Vertex":5,"By":[-0.003,-0.116,0.191]},{"Vertex":15,"By":[0.215,-1.996,-1.645]},{"Vertex":10,"By":[-0.93,-1.651,-1.123]},{"Vertex":2,"By":[-1.619,-1.565,1.459]},{"Vertex":1,"By":[0.078,-0.002,-0.005]}]},"Result":{"Nodes":0,"Boxes":true},"State":"acc4dc73cfc7f966"}
+{"Op":"AddEdge","Args":{"A":7,"B":3,"Room":5,"Cost":15.446},"State":"1b0c34c837563118"}
+{"Op":"AddEdge","Args":{"A":0,"B":4,"Room":5,"Cost":5.444},"State":"12dee95e7cb5d6ea"}
+{"Op":"RemoveEdge","Args":{"Edge":4},"State":"edefe383f311e8d6"}
+{"Op":"AddEdge","Args":{"A":1,"B":4,"Room":4,"Cost":28.6},"State":"7cd5624df3c8d05c"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":3,"By":[1.854,-1.971,-0.5]},{"Vertex":13,"By":[0.046,0.09,0.196]},{"Vertex":13,"By":[0.199,0.088,0.107]}]},"Result":{"Nodes":0,"Boxes":true},"State":"7070545d6253d4c4"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":8,"By":[0.349,-1.678,0.33]},{"Vertex":14,"By":[0.062,0.109,0.141]},{"Vertex":7,"By":[-0.133,-0.034,-0.006]},{"Vertex":2,"By":[-0.005,-0.198,-0.052]},{"Vertex":4,"By":[-1.674,-0.235,1.421]},{"Vertex":11,"By":[0.134,0.007,-0.005]},{"Vertex":7,"By":[-0.882,-1.868,0.264]}]},"Result":{"Nodes":0,"Boxes":true},"State":"02608c09f4665235"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":8},{"V":6},{"V":-1,"P":[5.877,-1.649,8.327]}]},"Result":{"Face":8,"Joined":1,"NewVertices":1,"DataFrom":7},"State":"6ecc668c56b59762"}
+{"Op":"MoveNode","Args":{"Node":2,"To":[3.731,-0.981,7.268]},"State":"a4795390dba254f0"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":-1,"Origin":[9.400667,9.056,6.9253335],"Direction":[0.771,0.975,0.341]},"State":"0e2a94269186b8e1"}
+{"Op":"Move","Args":{"Room":0,"Moves":[{"Vertex":8,"By":[0.091,0.012,0.044]},{"Vertex":22,"By":[-0.037,0.093,0.033]},{"Vertex":19,"By":[-0.948,-0.29,0.757]},{"Vertex":14,"By":[-0.192,-0.867,1.738]},{"Vertex":0,"By":[-1.524,-1.056,1.971]}]},"Result":{"Nodes":3,"Boxes":true},"State":"8b2934177ad7b4ca"}
+{"Op":"Pick","Args":{"Hidden":[0,2,4,5],"Moved":-1,"Origin":[5.3653336,9.344,15.161334],"Direction":[2.4570003,-9,-0.691]},"State":"8b2934177ad7b4ca"}
+{"Op":"NewNames","Args":{"Taken":["n9999B0","n0000B0","n0001B0"]},"Result":["n0003B0","n0003B0A18"],"State":"8b2934177ad7b4ca"}
+{"Op":"PickNode","Args":{"Origin":[0.82199955,-11.900001,11.29],"Direction":[8.159,11.265,-10.672],"Within":1.053},"Result":-1,"State":"8b2934177ad7b4ca"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":-1,"Origin":[-3.5526667,-8.359333,13.567333],"Direction":[3.836,9,-2.2399998]},"Result":{"Room":2,"Triangle":3,"Hash":"75f7168ba0fb38de","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"21ec1ca9c6b10e61"}]},"State":"8b2934177ad7b4ca"}
+{"Op":"Overlay","Args":{"Layers":["InnerEdges","OpenEdges","ConnectedInMap","ConnectedCrossMap","BlockedUserEdges","GateNodesUnpaired","GateNodesBroken","GateCosts","GateSelected","RuntimeCuts","NvmGates","NvmEntities","McgNodes","McgSelected"],"Hidden":[0,1,2,5],"Moved":1,"Room":1,"Entity":-1,"Node":1,"Edge":1},"Result":[{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":8,"Hash":"639f6f0108b30af9"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":8,"Hash":"6f85ae629d2b9ab0"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":6,"Hash":"9dfb6631aeea4415"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":4,"Hash":"008c390c6a7abf1b"}],"State":"8b2934177ad7b4ca"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":4,"Origin":[3.4586663,6.9639997,8.163667],"Direction":[-4.93,-9,0.9630003]},"State":"8b2934177ad7b4ca"}
+{"Op":"FindGates","Args":{"Room":5},"State":"8b2934177ad7b4ca"}
+{"Op":"Move","Args":{"Room":5,"Moves":[{"Vertex":15,"By":[0.129,0.193,0.064]},{"Vertex":13,"By":[0.215,0.547,-0.708]},{"Vertex":2,"By":[1.012,0.386,0.324]}]},"Result":{"Nodes":0,"Boxes":true},"State":"d70fef8b2b3c4e39"}
+{"Op":"FindGates","Args":{"Room":4},"State":"d70fef8b2b3c4e39"}
+{"Op":"RemoveRoom","Args":{"Room":5},"State":"202620ca060ced5d"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"RemoveFace","Args":{"Room":3,"Face":4},"Result":{"VerticesRemoved":0,"Opened":3},"State":"e678bedc4a7ef1a7"}
+{"Op":"Link","Args":{"Room":0,"Within":20},"Result":9,"State":"65a13e33c5ce7def"}
+{"Op":"RemoveFace","Args":{"Room":3,"Face":1},"Result":{"VerticesRemoved":0,"Opened":1},"State":"b2c3cea473ca000b"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":5},{"V":-1,"P":[1.48,0.363,8.646]},{"V":4}]},"Result":{"Face":6,"Joined":1,"NewVertices":1,"DataFrom":1},"State":"ed929cf1072b09bc"}
+{"Op":"RemoveEdge","Args":{"Edge":5},"State":"192de8d4fc522fc4"}
+{"Op":"AddFace","Args":{"Room":5,"Corners":[{"V":-1,"P":[-1.422,-0.612,3.277]},{"V":6},{"V":7}]},"Result":{"Face":18,"Joined":1,"NewVertices":1,"DataFrom":4},"State":"38263f494e8a605d"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":11},{"V":14},{"V":15}]},"Error":"MAP_Navigation_Face_Error_Edge_Taken","State":"38263f494e8a605d"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":-1,"Origin":[18.334667,-9.092334,-1.8326666],"Direction":[-2.481001,9,3.521]},"State":"38263f494e8a605d"}
+{"Op":"RemoveEdge","Args":{"Edge":3},"State":"2fe95d2b9fc8b9ce"}
+{"Op":"UpdateBinder","Args":{"Order":"Empty","Fresh":[],"Edited":["n0000B0A18","n0001B0A18","N0004b0A18"],"Added":[],"Removed":[]},"Result":{"Files":[],"Hash":"cbf29ce484222325"},"State":"2fe95d2b9fc8b9ce"}
+{"Op":"FindGates","Args":{"Room":4},"State":"2fe95d2b9fc8b9ce"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeOffGate":1,"McpRoomBox":3,"NvmPartFileMissing":1},"Some":["Warning McpRoomBox m18_00_00_00.mcp 3|n0004B0_0000 m18_00_00_00  3","Warning McpRoomBox m18_00_00_00.mcp 5|n0001B0_0001 m18_00_00_00  5","Warning McgNodeOffGate m18_00_00_00.mcg 5|14.1 m18_00_00_00  "],"Hash":"780ec0aa24a21718"},"State":"2fe95d2b9fc8b9ce"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"RemoveFace","Args":{"Room":2,"Face":25},"Result":{"VerticesRemoved":0,"Opened":2},"State":"5dad0b4516d6417b"}
+{"Op":"RemoveRoom","Args":{"Room":0},"State":"5517e85ca9c51b13"}
+{"Op":"Link","Args":{"Room":1,"Within":0.5},"Result":0,"State":"5517e85ca9c51b13"}
+{"Op":"RemoveFace","Args":{"Room":0,"Face":21},"Result":{"VerticesRemoved":0,"Opened":2},"State":"9698c81276b6ae67"}
+{"Op":"RemoveNode","Args":{"Node":6},"State":"57518081a92bfd6f"}
+{"Op":"AddEdge","Args":{"A":5,"B":2,"Room":1,"Cost":19.294},"State":"997826daebcc55e3"}
+{"Op":"Link","Args":{"Room":5,"Within":2},"Result":0,"State":"997826daebcc55e3"}
+{"Op":"Link","Args":{"Room":5,"Within":0.5},"Result":0,"State":"997826daebcc55e3"}
+{"Op":"Overlay","Args":{"Layers":["Faces","InnerEdges","OpenEdges","ConnectedInMap","ConnectedCrossMap","BlockedUserEdges","GateNodes","GateNodesUnpaired","GateSelected","Highlight","Blockers","RuntimeCuts","FlyingVolume","NvmGates","NvmEntities","McpRooms","McgNodes","McgEdges","McgSelected"],"Hidden":[],"Moved":2,"Room":3,"Entity":2,"Node":7,"Edge":5},"Result":[{"Layer":"Faces","Key":0,"FaceCount":48,"Lines":0,"Hash":"277ad7cd91b152ba"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":114,"Hash":"7d8d7b4054dc72fc"},{"Layer":"Faces","Key":16897,"FaceCount":2,"Lines":0,"Hash":"0d1afa463e06242b"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":72,"Hash":"85eaef820888a419"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"b21b523424ba1cfd"},{"Layer":"Faces","Key":513,"FaceCount":25,"Lines":0,"Hash":"186cd85820c78d7b"},{"Layer":"Faces","Key":16384,"FaceCount":8,"Lines":0,"Hash":"4e064feb1fd9bd35"},{"Layer":"Faces","Key":32,"FaceCount":15,"Lines":0,"Hash":"e36dcc128698c92a"},{"Layer":"Faces","Key":16416,"FaceCount":2,"Lines":0,"Hash":"d0b40d813dd39fb3"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":168,"Hash":"8bcc4bcb3440fab1"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":60,"Hash":"08670d5cb33561c5"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":1,"Hash":"1f8d931b7ed90206"},{"Layer":"McgNodes","Key":0,"FaceCount":0,"Lines":6,"Hash":"200e5636fddb4fc9"}],"State":"997826daebcc55e3"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":11,"By":[-0,0.543,1.331]},{"Vertex":10,"By":[0.838,-1.041,1.894]},{"Vertex":4,"By":[0.151,0.175,0.181]},{"Vertex":6,"By":[-0.017,0.016,0.161]},{"Vertex":5,"By":[-1.285,-1.192,1.653]},{"Vertex":14,"By":[0.657,-1.505,0.618]}]},"Result":{"Nodes":0,"Boxes":true},"State":"122e0d9c2253e7fb"}
+{"Op":"Link","Args":{"Room":2,"Within":2},"Result":0,"State":"122e0d9c2253e7fb"}
+{"Op":"RemoveEdge","Args":{"Edge":0},"State":"4d49eadbed3e3e17"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"RemoveFace","Args":{"Room":0,"Face":11},"Result":{"VerticesRemoved":0,"Opened":3},"State":"6a36bab6568185a8"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"6a36bab6568185a8"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":1,"Origin":[2.4693336,8.645333,0.24266672],"Direction":[3.165,-9,1.865]},"Result":{"Room":0,"Triangle":13,"Hash":"64d37f3405187746","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"683c9f26cd6e35b9"}]},"State":"6a36bab6568185a8"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":6,"By":[0.734,-0.785,0.344]},{"Vertex":5,"By":[0.15,0.059,0.083]},{"Vertex":2,"By":[0.888,1.92,1.355]}]},"Result":{"Nodes":0,"Boxes":true},"State":"b4f177aabf70eac5"}
+{"Op":"RemoveEdge","Args":{"Edge":1},"State":"1b05e10c44f61db5"}
+{"Op":"RemoveFace","Args":{"Room":2,"Face":21},"Result":{"VerticesRemoved":0,"Opened":3},"State":"f8582c9d7d944ca6"}
+{"Op":"Entity","Args":{"Room":2,"Entity":-1,"Id":3757,"Triangles":[13,25,9,20,16,22,11]},"State":"f667028ac0cb0a5f"}
+{"Op":"RemoveNode","Args":{"Node":5},"State":"eeff0d29e09f19a8"}
+{"Op":"AddRoom","Args":{"Room":2,"Position":[-14.606,20.383,-9.376],"Rotation":[-28.978,7.391,-139.825]},"State":"8a1fc69f3585abe5"}
+{"Op":"Gate","Args":{"Room":0,"At":[6.0456667,-0.59966666,3.9993334],"Node":6},"Result":{"Near":[],"Node":[]},"State":"8a1fc69f3585abe5"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":-1,"Origin":[39.255608,-3.6048803,12.539113],"Direction":[-2.9109993,9,-4.502]},"Result":{"Room":5,"Triangle":8,"Hash":"fe34c956321dd017","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"bc298c83043e43b5"}]},"State":"8a1fc69f3585abe5"}
+{"Op":"Vertices","Args":{"Room":3,"Near":[14.183,0.11033329,14.142333],"By":[-0.073,0.388,-0.492],"Origin":[13.98,8.110333,13.500333],"Direction":[0.20300007,-8,0.6420002]},"Result":{"MovedCount":4,"Hash":"44a186ad937f02a5","Hit":{"Face":5,"Corner":7,"Hash":"e51a6cc6d26dfe6a"}},"State":"8a1fc69f3585abe5"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"RemoveFace","Args":{"Room":0,"Face":0},"Result":{"VerticesRemoved":0,"Opened":3},"State":"ada14b20f62b327a"}
+{"Op":"Entity","Args":{"Room":5,"Entity":-1,"Id":2924,"Triangles":[13]},"State":"ff62bb50906cae19"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"ff62bb50906cae19"}
+{"Op":"AddRoom","Args":{"Room":0,"Position":[-10.63,26.636,0.192],"Rotation":[-94.3,-28.026,-162.514]},"State":"8397546abbd6a560"}
+{"Op":"RemoveFace","Args":{"Room":1,"Face":9},"Result":{"VerticesRemoved":0,"Opened":3},"State":"4a414159318c99f1"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":16},{"V":8},{"V":10}]},"Error":"MAP_Navigation_Face_Error_Vertex","State":"4a414159318c99f1"}
+{"Op":"RemoveEdge","Args":{"Edge":3},"State":"96e5f223faee1fd8"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":7,"By":[-0.153,0.164,0.029]},{"Vertex":3,"By":[0.137,-0.177,0.166]}]},"Result":{"Nodes":0,"Boxes":true},"State":"5c8b43aab0031afe"}
+{"Op":"Move","Args":{"Room":5,"Moves":[{"Vertex":4,"By":[1.004,1.562,-1.112]}]},"Result":{"Nodes":0,"Boxes":true},"State":"e689efbc4318da02"}
+{"Op":"MarkGates","Args":{"Room":5,"Tolerance":0.005},"Result":0,"State":"e689efbc4318da02"}
+{"Op":"Overlay","Args":{"Layers":["Faces","InnerEdges","OpenEdges","ConnectedInMap","ConnectedCrossMap","UserEdges","BlockedUserEdges","GateNodes","GateNodesUnpaired","GateNodesBroken","GateCosts","GateSelected","NvmGates","NvmEntities","McpRooms","McgSelected"],"Hidden":[0,1,3,5],"Moved":-1,"Room":3,"Entity":1,"Node":-1,"Edge":-1},"Result":[{"Layer":"Faces","Key":16897,"FaceCount":1,"Lines":0,"Hash":"6dc53b750e8707f9"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":21,"Hash":"957954d63dbdc441"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":18,"Hash":"3e3a63215dd051a1"},{"Layer":"Faces","Key":0,"FaceCount":12,"Lines":0,"Hash":"242fdfe3346b12a5"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":33,"Hash":"c59b51c209643d71"},{"Layer":"Faces","Key":513,"FaceCount":6,"Lines":0,"Hash":"1f19eb22a1bf4a8b"},{"Layer":"Faces","Key":16384,"FaceCount":4,"Lines":0,"Hash":"4928c5ce61219f15"},{"Layer":"Faces","Key":32,"FaceCount":5,"Lines":0,"Hash":"010e47efe0a7dcca"},{"Layer":"Faces","Key":16416,"FaceCount":1,"Lines":0,"Hash":"9c03e82904e8099d"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":48,"Hash":"c81676a37ae8fa75"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":24,"Hash":"95a7fbadd5110255"}],"State":"e689efbc4318da02"}
+{"Op":"RemoveFace","Args":{"Room":3,"Face":0},"Result":{"VerticesRemoved":0,"Opened":2},"State":"808464b0b2a3c760"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":-1,"Origin":[10.030666,-9.799666,12.320666],"Direction":[-3.6829996,9,4.21]},"State":"0e2a94269186b8e1"}
+{"Op":"Gate","Args":{"Room":1,"At":[15.279334,0.679,7.375334],"Node":3},"Result":{"Near":[],"Node":[[0,20],[0,28]]},"State":"0e2a94269186b8e1"}
+{"Op":"Overlay","Args":{"Layers":["OpenEdges","ConnectedInMap","UserEdges","BlockedUserEdges","GateNodesUnpaired","GateNodesBroken","GateCosts","GateSelected","Highlight","FlyingVolume","NvmGates","NvmEntities","McpRooms","McgNodes","McgEdges","McgSelected"],"Hidden":[1,5],"Moved":0,"Room":5,"Entity":0,"Node":1,"Edge":8},"Result":[{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":44,"Hash":"72e5b5bcbd4ac9a9"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"d67700cd9f489aed"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":102,"Hash":"dea19719cf7b31d5"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":48,"Hash":"cc620f9735ca2c3d"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":6,"Hash":"0a5462f6e4e2d008"},{"Layer":"McgNodes","Key":0,"FaceCount":0,"Lines":9,"Hash":"8eecaf51b0ae12b8"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":3,"Hash":"bd2c4873f2293d62"}],"State":"0e2a94269186b8e1"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":11,"By":[0.1,0.02,-0]},{"Vertex":11,"By":[1.308,1.727,-0.55]},{"Vertex":7,"By":[0.035,0.043,-0.056]},{"Vertex":3,"By":[0.712,-1.952,-0.564]}]},"Result":{"Nodes":0,"Boxes":true},"State":"955c46885620d82f"}
+{"Op":"Overlay","Args":{"Layers":["Faces","OpenEdges","UserEdges","BlockedUserEdges","GateNodesUnpaired","GateCosts","GateSelected","Blockers","RuntimeCuts","FlyingVolume","NvmGates","NvmEntities","McpRooms","McgNodes","McgEdges","McgSelected"],"Hidden":[],"Moved":-1,"Room":5,"Entity":-1,"Node":3,"Edge":4},"Result":[{"Layer":"Faces","Key":0,"FaceCount":52,"Lines":0,"Hash":"4be955bbf31507b4"},{"Layer":"Faces","Key":16897,"FaceCount":2,"Lines":0,"Hash":"c74e17dd6561f0aa"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":68,"Hash":"ca6f171cb5425a15"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"7e3277551af9d8fd"},{"Layer":"Faces","Key":513,"FaceCount":25,"Lines":0,"Hash":"93b4adca2a53b807"},{"Layer":"Faces","Key":16384,"FaceCount":8,"Lines":0,"Hash":"ae3173530be3d71d"},{"Layer":"Faces","Key":32,"FaceCount":15,"Lines":0,"Hash":"5e6453a9fd797f4f"},{"Layer":"Faces","Key":16416,"FaceCount":2,"Lines":0,"Hash":"b9f4e9de45153b52"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":186,"Hash":"96ad3462ee1eccad"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":72,"Hash":"7f9389a226f32ecd"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":5,"Hash":"66ebb8c6bd7f823c"},{"Layer":"McgNodes","Key":0,"FaceCount":0,"Lines":9,"Hash":"e1bbf0b00345c1a4"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":4,"Hash":"421d870fb3e084c0"}],"State":"955c46885620d82f"}
+{"Op":"RemoveEdge","Args":{"Edge":3},"State":"89b72d0e2c866db9"}
+{"Op":"Gate","Args":{"Room":0,"At":[3.8363335,-0.679,6.5283337],"Node":5},"Result":{"Near":[20,28],"Node":[]},"State":"89b72d0e2c866db9"}
+{"Op":"Link","Args":{"Room":3,"Within":2},"Result":0,"State":"89b72d0e2c866db9"}
+{"Op":"NewNames","Args":{"Taken":["n12"]},"Result":["n0010B0","n0010B0A18"],"State":"89b72d0e2c866db9"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":7},{"V":-1,"P":[6.893,-0.112,-2.212]},{"V":3}]},"Result":{"Face":8,"Joined":1,"NewVertices":1,"DataFrom":5},"State":"82e994f19f7ba521"}
+{"Op":"Gate","Args":{"Room":4,"At":[0,0,0],"Node":1},"Result":{"Near":[],"Node":[[0,20],[0,28]]},"State":"82e994f19f7ba521"}
+{"Op":"AddRoom","Args":{"Room":0,"Position":[-1.816,-1.357,13.577],"Rotation":[0.845,-113.985,-99.806]},"State":"ffcb44c0e85326cf"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"AddEdge","Args":{"A":3,"B":3,"Room":2,"Cost":10.345},"State":"b01784cd03980613"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":5},{"V":6},{"V":1}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"b01784cd03980613"}
+{"Op":"NodesOnGates","Args":{"Room":1,"Within":0.976},"Result":[],"State":"b01784cd03980613"}
+{"Op":"UpdateBinder","Args":{"Order":"Empty","Fresh":[],"Edited":["n0002B0A18","n0009B0X10"],"Added":[],"Removed":["n0000B0A18","N0004b0A18","n0009B0X10"]},"Result":{"Files":[],"Hash":"cbf29ce484222325"},"State":"b01784cd03980613"}
+{"Op":"Link","Args":{"Room":5,"Within":2},"Result":0,"State":"b01784cd03980613"}
+{"Op":"MarkGates","Args":{"Room":2,"Tolerance":0.005},"Result":0,"State":"b01784cd03980613"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":0,"By":[0.108,-0.168,-0.073]},{"Vertex":1,"By":[-0.015,0.14,-0.156]},{"Vertex":4,"By":[-0.143,0.152,0.092]},{"Vertex":7,"By":[0.012,-0.147,-0.117]},{"Vertex":0,"By":[0.589,1.847,0.946]}]},"Result":{"Nodes":0,"Boxes":true},"State":"d9961c6e38a0c10c"}
+{"Op":"NodesOnGates","Args":{"Room":1,"Within":2.802},"Result":[],"State":"d9961c6e38a0c10c"}
+{"Op":"AddNode","Args":{"At":[14.201334,0.41399997,5.9793334]},"State":"822c3df56013b98b"}
+{"Op":"RemoveFace","Args":{"Room":1,"Face":18},"Error":"MAP_Navigation_Face_Error_Face","State":"822c3df56013b98b"}
+{"Op":"Vertices","Args":{"Room":0,"Near":[4.4616666,-0.12999997,4.6356664],"By":[-0.049,-0.013,-0.927],"Origin":[4.7766666,7.87,5.065666],"Direction":[-0.31500006,-8,-0.42999983]},"Result":{"MovedCount":13,"Hash":"97ab1dcc623649e7","Hit":{"Face":19,"Corner":13,"Hash":"ec2658c946b853b0"}},"State":"822c3df56013b98b"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":4,"By":[-1.198,0.594,1.234]},{"Vertex":3,"By":[1.702,1.188,-1.222]},{"Vertex":5,"By":[0.131,0.04,0.028]},{"Vertex":3,"By":[-0.079,-0.689,0.157]},{"Vertex":8,"By":[-0.544,-0.31,1.989]},{"Vertex":4,"By":[-0.164,-0.116,0.154]},{"Vertex":4,"By":[-0.098,0.112,-0.081]}]},"Result":{"Nodes":0,"Boxes":true},"State":"2e646adb8b6d3bac"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"NewNames","Args":{"Taken":["n0011B0","x9000"]},"Result":["n0012B0","n0012B0A18"],"State":"0e2a94269186b8e1"}
+{"Op":"RemoveFace","Args":{"Room":3,"Face":2},"Result":{"VerticesRemoved":1,"Opened":1},"State":"cd4d8a282bce4142"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":3,"Origin":[9.713667,-8.783,9.577665],"Direction":[0.835,-0.497,0.556]},"State":"cd4d8a282bce4142"}
+{"Op":"Link","Args":{"Room":1,"Within":0.5},"Result":0,"State":"cd4d8a282bce4142"}
+{"Op":"Link","Args":{"Room":4,"Within":20},"Result":0,"State":"cd4d8a282bce4142"}
+{"Op":"Link","Args":{"Room":2,"Within":20},"Result":15,"State":"9cc0859970d92fa5"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":3,"By":[0.18,0.068,-0.087]},{"Vertex":10,"By":[1.671,0.617,-0.078]},{"Vertex":13,"By":[-0.134,0.047,0.144]},{"Vertex":5,"By":[-1.702,1.263,-0.484]},{"Vertex":11,"By":[0.119,-0.12,0.03]}]},"Result":{"Nodes":0,"Boxes":true},"State":"6925108cefdaa070"}
+{"Op":"Link","Args":{"Room":3,"Within":20},"Result":0,"State":"6925108cefdaa070"}
+{"Op":"Overlay","Args":{"Layers":["Faces","InnerEdges","OpenEdges","ConnectedInMap","ConnectedCrossMap","UserEdges","GateNodes","GateNodesUnpaired","GateCosts","GateSelected","Highlight","Blockers","RuntimeCuts","FlyingVolume","NvmGates","NvmEntities","McpRooms","McgNodes","McgEdges"],"Hidden":[0],"Moved":-1,"Room":4,"Entity":-1,"Node":6,"Edge":0},"Result":[{"Layer":"Faces","Key":513,"FaceCount":19,"Lines":0,"Hash":"261b9de999395467"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":49,"Hash":"91b8660dabf94e3d"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":85,"Hash":"eb8d95ed7fc421e3"},{"Layer":"Faces","Key":0,"FaceCount":38,"Lines":0,"Hash":"a9dc12986f0235de"},{"Layer":"Faces","Key":32,"FaceCount":10,"Lines":0,"Hash":"3427ca9cc3fc4475"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":138,"Hash":"9beeaa216d27ac71"},{"Layer":"Faces","Key":16897,"FaceCount":1,"Lines":0,"Hash":"6dc53b750e8707f9"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":18,"Hash":"3e3a63215dd051a1"},{"Layer":"Faces","Key":16384,"FaceCount":4,"Lines":0,"Hash":"4928c5ce61219f15"},{"Layer":"Faces","Key":16416,"FaceCount":1,"Lines":0,"Hash":"9c03e82904e8099d"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":60,"Hash":"55fd187f8d7c2ca5"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":15,"Hash":"52d3c1dd445f005c"},{"Layer":"McgNodes","Key":0,"FaceCount":0,"Lines":18,"Hash":"09232a83f59969c6"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":4,"Hash":"5e51df0ed40bd7a7"}],"State":"6925108cefdaa070"}
+{"Op":"AddFace","Args":{"Room":5,"Corners":[{"V":13},{"V":-1,"P":[6.708,-0.8545,-0.489]},{"V":9}]},"Result":{"Face":18,"Joined":1,"NewVertices":1,"DataFrom":13},"State":"81e491a659387adf"}
+{"Op":"Pick","Args":{"Hidden":[1,3],"Moved":2,"Origin":[1.9523332,7.1373334,16.272333],"Direction":[2.04,-9,-4.861]},"Result":{"Room":2,"Triangle":13,"Hash":"790145f5439cbaf3","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"e489a8ba889c8565"}]},"State":"81e491a659387adf"}
+{"Op":"NodesOnGates","Args":{"Room":5,"Within":1.125},"Result":[],"State":"81e491a659387adf"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":14,"By":[-1.166,0.754,-0.098]},{"Vertex":11,"By":[0.01,0.569,0.362]},{"Vertex":14,"By":[-0.011,0.093,-0.126]},{"Vertex":4,"By":[0.117,0.135,0.07]},{"Vertex":5,"By":[-0.048,0.161,-0.013]}]},"Result":{"Nodes":0,"Boxes":true},"State":"ff426982260de9a9"}
+{"Op":"AddRoom","Args":{"Room":1,"Position":[-27.617,-25.297,28.737],"Rotation":[-22.515,127.154,105.501]},"State":"e5f51226751d1372"}
+{"Op":"RemoveEdge","Args":{"Edge":1},"State":"bac7ed2c05d98abb"}
+{"Op":"FindGates","Args":{"Room":2},"State":"bac7ed2c05d98abb"}
+{"Op":"PickNode","Args":{"Origin":[-10.356,2.001,5.0039997],"Direction":[-9.549,1.2335,1.6514999],"Within":3.881},"Result":-1,"State":"bac7ed2c05d98abb"}
+{"Op":"AddNode","Args":{"At":[9.496667,0.076333344,5.225333]},"State":"a233e2fa66b7d364"}
+{"Op":"MarkGates","Args":{"Room":1,"Tolerance":1},"Result":1,"State":"fc9656e3789b7524"}
+{"Op":"RemoveFace","Args":{"Room":1,"Face":8},"Result":{"VerticesRemoved":0,"Opened":3},"State":"2e43be6e84a5d784"}
+{"Op":"Link","Args":{"Room":2,"Within":2},"Result":0,"State":"2e43be6e84a5d784"}
+{"Op":"RemoveEdge","Args":{"Edge":0},"State":"6da3a2990ca4a64b"}
+{"Op":"MarkGates","Args":{"Room":1,"Tolerance":0.05},"Result":0,"State":"6da3a2990ca4a64b"}
+{"Op":"Link","Args":{"Room":5,"Within":2},"Result":0,"State":"6da3a2990ca4a64b"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Overlay","Args":{"Layers":["InnerEdges","OpenEdges","ConnectedInMap","UserEdges","BlockedUserEdges","GateNodes","GateNodesBroken","GateCosts","GateSelected","Highlight","Blockers","RuntimeCuts","NvmGates","NvmEntities","McpRooms","McgNodes","McgEdges","McgSelected"],"Hidden":[],"Moved":4,"Room":2,"Entity":2,"Node":5,"Edge":1},"Result":[{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":122,"Hash":"60e061022c31ebfa"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":68,"Hash":"bd4930cebcf8d039"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"7e3277551af9d8fd"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":168,"Hash":"285e36dc1b96fc1d"},{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":18,"Hash":"578330062655a215"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":72,"Hash":"8260063b51395425"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":5,"Hash":"5b548f08dd3ca661"},{"Layer":"McgNodes","Key":0,"FaceCount":0,"Lines":12,"Hash":"502e7f4b87aed852"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":4,"Hash":"9bd7609b4edf2043"}],"State":"0e2a94269186b8e1"}
+{"Op":"MoveNode","Args":{"Node":6,"To":[62.158,5.861,62.705]},"State":"b663a770b7be9234"}
+{"Op":"Move","Args":{"Room":2,"Moves":[{"Vertex":16,"By":[-0.154,-0.033,-0.09]},{"Vertex":11,"By":[0.203,1.075,1.686]},{"Vertex":13,"By":[1.143,-1.692,0.901]},{"Vertex":10,"By":[-1.764,-1.35,-1.283]},{"Vertex":0,"By":[0.101,-0.036,-0.022]},{"Vertex":3,"By":[0.127,-0.044,-0.159]},{"Vertex":23,"By":[0.164,0.081,0.099]}]},"Result":{"Nodes":0,"Boxes":true},"State":"6c3c393d273b6d73"}
+{"Op":"AddNode","Args":{"At":[8.990667,-0.6396667,1.5363333]},"State":"bf2820a738b0f4d9"}
+{"Op":"MoveNode","Args":{"Node":6,"To":[57.066,7.7460003,60.805]},"State":"a80fc8e15d7a8fa2"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"a80fc8e15d7a8fa2"}
+{"Op":"NewNames","Args":{"Taken":["n0011B0","x9000"]},"Result":["n0012B0","n0012B0A18"],"State":"a80fc8e15d7a8fa2"}
+{"Op":"RemoveEdge","Args":{"Edge":4},"State":"0ef1cfccde575701"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":2,"Origin":[12.033334,7.4396667,3.1466665],"Direction":[-0.255,0.31,-0.832]},"State":"0ef1cfccde575701"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":-1,"P":[4.8240004,-0.742,4.8059998]},{"V":12},{"V":16}]},"Error":"MAP_Navigation_Face_Error_Edge_Taken","State":"0ef1cfccde575701"}
+{"Op":"RemoveFace","Args":{"Room":1,"Face":11},"Result":{"VerticesRemoved":0,"Opened":3},"State":"881f3ddcd3e88f76"}
+{"Op":"NewNames","Args":{"Taken":["n12"]},"Result":["n0010B0","n0010B0A18"],"State":"881f3ddcd3e88f76"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"AddFace","Args":{"Room":5,"Corners":[{"V":7},{"V":11},{"V":-1,"P":[3.75,0.001,7.499]}]},"Result":{"Face":18,"Joined":1,"NewVertices":1,"DataFrom":10},"State":"5b46b5a663a53a18"}
+{"Op":"RemoveFace","Args":{"Room":5,"Face":6},"Result":{"VerticesRemoved":0,"Opened":3},"State":"3271df4061614281"}
+{"Op":"Entity","Args":{"Room":3,"Entity":1,"Id":1058,"Triangles":[0]},"State":"1cf365ac7ba69e84"}
+{"Op":"Overlay","Args":{"Layers":["Faces","InnerEdges","OpenEdges","ConnectedCrossMap","UserEdges","BlockedUserEdges","GateNodes","GateNodesUnpaired","GateNodesBroken","GateSelected","Highlight","RuntimeCuts","FlyingVolume","NvmGates","NvmEntities","McpRooms","McgNodes","McgEdges"],"Hidden":[],"Moved":-1,"Room":3,"Entity":0,"Node":-1,"Edge":5},"Result":[{"Layer":"Faces","Key":0,"FaceCount":52,"Lines":0,"Hash":"315dec80e8e7099e"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":118,"Hash":"7ae5a97b784edbc7"},{"Layer":"Faces","Key":16897,"FaceCount":2,"Lines":0,"Hash":"c74e17dd6561f0aa"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":76,"Hash":"b025bd6f0e0b1409"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"7e3277551af9d8fd"},{"Layer":"Faces","Key":513,"FaceCount":25,"Lines":0,"Hash":"7284b68de215bc5e"},{"Layer":"Faces","Key":16384,"FaceCount":8,"Lines":0,"Hash":"ae3173530be3d71d"},{"Layer":"Faces","Key":32,"FaceCount":15,"Lines":0,"Hash":"cadff1eb8780c6c2"},{"Layer":"Faces","Key":16416,"FaceCount":2,"Lines":0,"Hash":"b9f4e9de45153b52"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":177,"Hash":"718422858b1338d9"},{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"2aa12116720190ad"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":72,"Hash":"8260063b51395425"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":5,"Hash":"6872990fa20087c8"},{"Layer":"McgNodes","Key":0,"FaceCount":0,"Lines":12,"Hash":"502e7f4b87aed852"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":1,"Hash":"b1f75d69456aff85"}],"State":"1cf365ac7ba69e84"}
+{"Op":"NewNames","Args":{"Taken":["N0008b0"]},"Result":["n0010B0","n0010B0A18"],"State":"1cf365ac7ba69e84"}
+{"Op":"Move","Args":{"Room":2,"Moves":[{"Vertex":2,"By":[1.873,0.226,-0.48]}]},"Result":{"Nodes":0,"Boxes":false},"State":"3ac677b05582ddbd"}
+{"Op":"UpdateBinder","Args":{"Order":"Sorted","Fresh":[],"Edited":["n0000B0A18","n0002B0A18","N0004b0A18","n0009B0X10"],"Added":["N0004b0A18"],"Removed":[]},"Result":{"Files":["40 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0000B0A18.nvm","41 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0001B0A18.nvm","42 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0002B0A18.nvm","43 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\N0004b0A18.nvm","44 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0009B0X10.nvm"],"Hash":"59ca060099c5c0a2"},"State":"3ac677b05582ddbd"}
+{"Op":"Gate","Args":{"Room":1,"At":[10.564667,2.011,4.8526664],"Node":1},"Result":{"Near":[],"Node":[[0,20],[0,28]]},"State":"3ac677b05582ddbd"}
+{"Op":"RemoveEdge","Args":{"Edge":2},"State":"2968323be448683b"}
+{"Op":"AddEdge","Args":{"A":0,"B":0,"Room":1,"Cost":25.13},"State":"1874de960b4da30e"}
+{"Op":"RemoveNode","Args":{"Node":5},"State":"57bb8e179891e595"}
+{"Op":"Vertices","Args":{"Room":3,"Near":[10.781667,-1.072,10.410667],"By":[0.761,0.348,0.073],"Origin":[11.139667,6.928,10.736668],"Direction":[-0.3579998,-8,-0.3260002]},"Result":{"MovedCount":4,"Hash":"6d7fe401a4543004","Hit":{"Face":3,"Corner":2,"Hash":"d98669ae31f2e488"}},"State":"57bb8e179891e595"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"RemoveFace","Args":{"Room":2,"Face":2},"Result":{"VerticesRemoved":0,"Opened":3},"State":"fe02d7158b13c076"}
+{"Op":"Vertices","Args":{"Room":3,"Near":[8.472334,0.604,9.114334],"By":[0.231,0.372,-0.557],"Origin":[7.7123337,8.604,8.8723345],"Direction":[0.7600002,-8,0.24199963]},"Result":{"MovedCount":3,"Hash":"5095c17d378549f4","Hit":{"Face":2,"Corner":4,"Hash":"b12088ffa49a0d7b"}},"State":"fe02d7158b13c076"}
+{"Op":"RemoveFace","Args":{"Room":1,"Face":8},"Result":{"VerticesRemoved":0,"Opened":3},"State":"2b949a0c5dcf6652"}
+{"Op":"Link","Args":{"Room":5,"Within":0.5},"Result":0,"State":"2b949a0c5dcf6652"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":-1,"P":[1.379,-0.984,8.519]},{"V":1},{"V":4}]},"Result":{"Face":8,"Joined":1,"NewVertices":1,"DataFrom":2},"State":"435f6a6f9f750425"}
+{"Op":"Vertices","Args":{"Room":0,"Near":[1.3176668,0.12133333,6.3686666],"By":[0.687,-0.096,0.534],"Origin":[1.4516668,8.121333,6.340667],"Direction":[-0.13400006,-8,0.027999878]},"Result":{"MovedCount":9,"Hash":"df430282da1536a6","Hit":{"Face":3,"Corner":6,"Hash":"a86d15c677e26f2b"}},"State":"435f6a6f9f750425"}
+{"Op":"Link","Args":{"Room":1,"Within":0.5},"Result":0,"State":"435f6a6f9f750425"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":0},{"V":1},{"V":9}]},"Result":{"Face":9,"Joined":2,"NewVertices":0,"DataFrom":8},"State":"dde2058119655140"}
+{"Op":"RemoveFace","Args":{"Room":2,"Face":25},"Result":{"VerticesRemoved":0,"Opened":3},"State":"1f5e32b25e2a0b2e"}
+{"Op":"Move","Args":{"Room":2,"Moves":[{"Vertex":9,"By":[-1.79,1.335,0.053]},{"Vertex":11,"By":[-0.843,1.521,0.841]},{"Vertex":6,"By":[0.071,0.141,0.003]},{"Vertex":14,"By":[-0.777,0.52,0.549]},{"Vertex":21,"By":[-0.168,0.154,0.043]}]},"Result":{"Nodes":2,"Boxes":true},"State":"a43f37d2b1fe5192"}
+{"Op":"AddFace","Args":{"Room":0,"Corners":[{"V":24},{"V":23},{"V":-1,"P":[8,0.001,7]}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"a43f37d2b1fe5192"}
+{"Op":"Move","Args":{"Room":0,"Moves":[{"Vertex":4,"By":[-1.627,1.691,1.478]},{"Vertex":6,"By":[-1.881,-1.484,-0.778]}]},"Result":{"Nodes":0,"Boxes":true},"State":"da452bd13dff5e79"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Entity","Args":{"Room":1,"Entity":-1,"Id":4044,"Triangles":[5]},"State":"bd9ccc469d9632f6"}
+{"Op":"MoveNode","Args":{"Node":1,"To":[8.119,0.922,9.227]},"State":"1d459c8eaee7c95e"}
+{"Op":"FindGates","Args":{"Room":4},"State":"1d459c8eaee7c95e"}
+{"Op":"Pick","Args":{"Hidden":[0,1,2],"Moved":1,"Origin":[10.578334,-8.096,1.6356667],"Direction":[-3.5760002,9,0.706]},"State":"1d459c8eaee7c95e"}
+{"Op":"MarkGates","Args":{"Room":3,"Tolerance":0.005},"Result":0,"State":"1d459c8eaee7c95e"}
+{"Op":"Pick","Args":{"Hidden":[0,2,3],"Moved":-1,"Origin":[-5.240333,-10.286,13.422667],"Direction":[4.857,9,-4.552]},"State":"1d459c8eaee7c95e"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":3},{"V":6},{"V":7}]},"Error":"MAP_Navigation_Face_Error_Edge_Taken","State":"1d459c8eaee7c95e"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"1d459c8eaee7c95e"}
+{"Op":"AddRoom","Args":{"Room":2,"Position":[-9.29,-0.684,14.412],"Rotation":[-69.61,82.361,54.29]},"State":"be8d19e1a515f0d7"}
+{"Op":"AddRoom","Args":{"Room":0,"Position":[-14.883,-8.144,-17.557],"Rotation":[55.79,73.268,-163.199]},"State":"cca6a156163d4cce"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomCount":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpRoomCount m18_00_00_00.mcp 8|6 m18_00_00_00  "],"Hash":"10891f31fc479bd7"},"State":"cca6a156163d4cce"}
+{"Op":"Move","Args":{"Room":0,"Moves":[{"Vertex":2,"By":[-0.129,0.155,0.092]},{"Vertex":24,"By":[-0.11,-0.123,0.099]},{"Vertex":24,"By":[-0.148,0.168,-0.059]},{"Vertex":2,"By":[0.168,-0.073,-0.062]},{"Vertex":2,"By":[-0.931,-1.267,1.731]},{"Vertex":3,"By":[0.084,-0.166,0.015]}]},"Result":{"Nodes":2,"Boxes":true},"State":"bc0472fc58053d93"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"RemoveFace","Args":{"Room":0,"Face":19},"Result":{"VerticesRemoved":0,"Opened":3},"State":"0bd17accf0ba90fe"}
+{"Op":"AddEdge","Args":{"A":1,"B":3,"Room":6,"Cost":23.433},"State":"9c3dd44c635359ee"}
+{"Op":"Entity","Args":{"Room":2,"Entity":1,"Id":4645,"Triangles":[]},"State":"ce7a0eddfb06123a"}
+{"Op":"NewNames","Args":{"Taken":["n0011B0","x9000"]},"Result":["n0012B0","n0012B0A18"],"State":"ce7a0eddfb06123a"}
+{"Op":"RemoveNode","Args":{"Node":2},"State":"aa83095bb4437aa7"}
+{"Op":"NodesOnGates","Args":{"Room":4,"Within":4.096},"Result":[],"State":"aa83095bb4437aa7"}
+{"Op":"RemoveRoom","Args":{"Room":4},"State":"62071886a4c99264"}
+{"Op":"RemoveRoom","Args":{"Room":2},"State":"a0188a9dca4f679e"}
+{"Op":"AddEdge","Args":{"A":6,"B":6,"Room":3,"Cost":28.902},"State":"77cdccc36b009993"}
+{"Op":"RemoveFace","Args":{"Room":3,"Face":3},"Result":{"VerticesRemoved":0,"Opened":3},"State":"4298ef82891e10f6"}
+{"Op":"AddEdge","Args":{"A":2,"B":1,"Room":0,"Cost":26.042},"State":"7cf4bec4fb5207b0"}
+{"Op":"UpdateBinder","Args":{"Order":"Reversed","Fresh":["n0000B0A18","n0002B0A18","n0009B0X10"],"Edited":["n0000B0A18","n0002B0A18","n0009B0X10"],"Added":["n0000B0A18","n0002B0A18","n0009B0X10"],"Removed":["n0001B0A18"]},"Result":{"Files":["41 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\N0004b0A18.nvm","42 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0000B0A18.nvm","43 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0002B0A18.nvm","44 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0009B0X10.nvm"],"Hash":"2b5300f06d9b265e"},"State":"7cf4bec4fb5207b0"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Link","Args":{"Room":2,"Within":20},"Result":15,"State":"e5ead195639511f2"}
+{"Op":"Link","Args":{"Room":3,"Within":20},"Result":0,"State":"e5ead195639511f2"}
+{"Op":"UpdateBinder","Args":{"Order":"Reversed","Fresh":[],"Edited":["n0000B0A18","n0001B0A18"],"Added":["n0009B0X10"],"Removed":["n0000B0A18","n0002B0A18","N0004b0A18"]},"Result":{"Files":["40 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0009B0X10.nvm","41 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0001B0A18.nvm"],"Hash":"4070af2247866c2f"},"State":"e5ead195639511f2"}
+{"Op":"AddRoom","Args":{"Room":3,"Position":[-17.508,-27.473,-19.875],"Rotation":[41.815,-31.381,176.926]},"State":"9f341fb076e26d15"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeOffGate":1,"McpRoomCount":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpRoomCount m18_00_00_00.mcp 7|6 m18_00_00_00  ","Warning McgNodeOffGate m18_00_00_00.mcg 5|14.1 m18_00_00_00  "],"Hash":"2ed9d8ffb9895605"},"State":"9f341fb076e26d15"}
+{"Op":"NodesOnGates","Args":{"Room":1,"Within":2.265},"Result":[],"State":"9f341fb076e26d15"}
+{"Op":"AddRoom","Args":{"Room":2,"Position":[-17.65,29.244,12.477],"Rotation":[-87.453,90.499,-141.098]},"State":"cf272b53df509042"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":8,"By":[-0.155,-0.039,0.008]},{"Vertex":4,"By":[0.283,0.853,-1.956]},{"Vertex":0,"By":[1.894,0.851,1.865]},{"Vertex":8,"By":[-0.062,0.063,-0.032]},{"Vertex":7,"By":[0.959,-1.229,-0.998]},{"Vertex":7,"By":[0.151,1.258,1.602]},{"Vertex":6,"By":[-1.88,1.382,-1.152]}]},"Result":{"Nodes":0,"Boxes":true},"State":"6d6c68c8cb61567e"}
+{"Op":"Vertices","Args":{"Room":0,"Near":[6.6656666,-0.766,6.3593335],"By":[0.045,-0.162,0.266],"Origin":[7.103667,7.234,5.8233337],"Direction":[-0.4380002,-8,0.5359998]},"Result":{"MovedCount":9,"Hash":"cd9f25cb6800d567","Hit":{"Face":29,"Corner":17,"Hash":"b5d16dd73a5066ac"}},"State":"6d6c68c8cb61567e"}
+{"Op":"RemoveNode","Args":{"Node":5},"State":"96f8b4bd7ff25fb3"}
+{"Op":"RemoveNode","Args":{"Node":4},"State":"9b77e5dcec40dce0"}
+{"Op":"Overlay","Args":{"Layers":["Faces","InnerEdges","OpenEdges","ConnectedInMap","ConnectedCrossMap","BlockedUserEdges","GateNodes","GateNodesBroken","GateCosts","Highlight","Blockers","FlyingVolume","NvmGates","McgEdges","McgSelected"],"Hidden":[],"Moved":2,"Room":1,"Entity":1,"Node":4,"Edge":4},"Result":[{"Layer":"Faces","Key":0,"FaceCount":52,"Lines":0,"Hash":"40219b2278a20592"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":122,"Hash":"ed891ff9ad7b5245"},{"Layer":"Faces","Key":16897,"FaceCount":2,"Lines":0,"Hash":"0d1afa463e06242b"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":68,"Hash":"b77cd75b2c3f879d"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"b21b523424ba1cfd"},{"Layer":"Faces","Key":513,"FaceCount":25,"Lines":0,"Hash":"2a2f1ea8683ec95c"},{"Layer":"Faces","Key":16384,"FaceCount":8,"Lines":0,"Hash":"4e064feb1fd9bd35"},{"Layer":"Faces","Key":32,"FaceCount":15,"Lines":0,"Hash":"2d7bb058eac19372"},{"Layer":"Faces","Key":16416,"FaceCount":2,"Lines":0,"Hash":"d0b40d813dd39fb3"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":11,"Hash":"7e9d88537ca58321"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":4,"Hash":"1c9a3f51831625e2"}],"State":"9b77e5dcec40dce0"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":3},{"V":9},{"V":0}]},"Error":"MAP_Navigation_Face_Error_Vertex","State":"0e2a94269186b8e1"}
+{"Op":"AddFace","Args":{"Room":0,"Corners":[{"V":0},{"V":3},{"V":2}]},"Error":"MAP_Navigation_Face_Error_Edge_Taken","State":"0e2a94269186b8e1"}
+{"Op":"FindGates","Args":{"Room":2},"State":"0e2a94269186b8e1"}
+{"Op":"FindGates","Args":{"Room":2},"State":"0e2a94269186b8e1"}
+{"Op":"Pick","Args":{"Hidden":[0],"Moved":5,"Origin":[8.820667,8.121667,0.2553332],"Direction":[0.571,0.223,0.944]},"State":"0e2a94269186b8e1"}
+{"Op":"AddNode","Args":{"At":[13.294334,0.2,13.521333]},"State":"d81feb062102ee50"}
+{"Op":"Link","Args":{"Room":0,"Within":2},"Result":0,"State":"d81feb062102ee50"}
+{"Op":"Gate","Args":{"Room":3,"At":[12.920667,-0.31,10.839666],"Node":3},"Result":{"Near":[],"Node":[[0,20],[0,28]]},"State":"d81feb062102ee50"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":5},{"V":0},{"V":1}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"d81feb062102ee50"}
+{"Op":"UpdateBinder","Args":{"Order":"Reversed","Fresh":["n0002B0A18"],"Edited":["n0001B0A18","n0002B0A18","n0009B0X10"],"Added":["n0002B0A18"],"Removed":["n0000B0A18","n0002B0A18"]},"Result":{"Files":["40 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0009B0X10.nvm","41 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\N0004b0A18.nvm","42 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0001B0A18.nvm","43 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0002B0A18.nvm"],"Hash":"af528210e054e0c0"},"State":"d81feb062102ee50"}
+{"Op":"Link","Args":{"Room":0,"Within":20},"Result":15,"State":"d53681d2307090b7"}
+{"Op":"Link","Args":{"Room":2,"Within":20},"Result":21,"State":"ea9a7501ede0666c"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Entity","Args":{"Room":2,"Entity":-1,"Id":422,"Triangles":[12,23]},"State":"280a41cb0f6aec77"}
+{"Op":"Link","Args":{"Room":3,"Within":0.5},"Result":0,"State":"280a41cb0f6aec77"}
+{"Op":"Link","Args":{"Room":2,"Within":20},"Result":15,"State":"7d28f9ad3742bad0"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":6},{"V":7},{"V":6}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"7d28f9ad3742bad0"}
+{"Op":"MarkGates","Args":{"Room":0,"Tolerance":0.05},"Result":0,"State":"7d28f9ad3742bad0"}
+{"Op":"AddNode","Args":{"At":[6.7156663,0.79866666,12.000333]},"State":"90f64cf677557510"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":6},{"V":7},{"V":-1,"P":[8.001,0,1.999]}]},"Result":{"Face":8,"Joined":1,"NewVertices":1,"DataFrom":5},"State":"35fd40a49a6eb471"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeOffGate":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning McgNodeOffGate m18_00_00_00.mcg 5|14.1 m18_00_00_00  "],"Hash":"593174eedd1385f8"},"State":"35fd40a49a6eb471"}
+{"Op":"PickNode","Args":{"Origin":[15.936001,-0.26200002,1.8449998],"Direction":[-12.267,1.095,6.256],"Within":0.303},"Result":-1,"State":"35fd40a49a6eb471"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":6},{"V":9},{"V":3}]},"Error":"MAP_Navigation_Face_Error_Edge_Taken","State":"35fd40a49a6eb471"}
+{"Op":"Gate","Args":{"Room":1,"At":[10.963667,-1.321,4.7036667],"Node":0},"Result":{"Near":[],"Node":[[0,23]]},"State":"35fd40a49a6eb471"}
+{"Op":"MarkGates","Args":{"Room":0,"Tolerance":0.05},"Result":0,"State":"35fd40a49a6eb471"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"PickNode","Args":{"Origin":[26.967001,-17.456999,19.946001],"Direction":[2.9945002,-8.973,0.26500034],"Within":3.639},"Result":-1,"State":"0e2a94269186b8e1"}
+{"Op":"UpdateBinder","Args":{"Order":"Empty","Fresh":[],"Edited":["N0004b0A18"],"Added":["n0000B0A18","n0002B0A18"],"Removed":["n0009B0X10"]},"Result":{"Files":["0 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0000B0A18.nvm","1 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0002B0A18.nvm"],"Hash":"1df6ffb5354a8b23"},"State":"0e2a94269186b8e1"}
+{"Op":"AddRoom","Args":{"Room":5,"Position":[-3.207,-3.418,1.712],"Rotation":[-163.569,27.998,-153.826]},"State":"798717a526fd9bda"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":6},{"V":7},{"V":8}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"798717a526fd9bda"}
+{"Op":"Overlay","Args":{"Layers":["Faces","InnerEdges","OpenEdges","ConnectedCrossMap","UserEdges","BlockedUserEdges","GateNodesUnpaired","GateNodesBroken","Highlight","Blockers","RuntimeCuts","FlyingVolume","NvmGates","NvmEntities","McpRooms","McgEdges"],"Hidden":[3,4,5],"Moved":-1,"Room":1,"Entity":2,"Node":7,"Edge":-1},"Result":[{"Layer":"Faces","Key":0,"FaceCount":36,"Lines":0,"Hash":"c1984cd9645c9402"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":93,"Hash":"5c4c5de84f03c8aa"},{"Layer":"Faces","Key":16897,"FaceCount":2,"Lines":0,"Hash":"c74e17dd6561f0aa"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":48,"Hash":"ad3864d91007a53d"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"7e3277551af9d8fd"},{"Layer":"Faces","Key":513,"FaceCount":18,"Lines":0,"Hash":"440052b328dc7701"},{"Layer":"Faces","Key":16384,"FaceCount":8,"Lines":0,"Hash":"ae3173530be3d71d"},{"Layer":"Faces","Key":32,"FaceCount":12,"Lines":0,"Hash":"b289c9859bd3b406"},{"Layer":"Faces","Key":16416,"FaceCount":2,"Lines":0,"Hash":"b9f4e9de45153b52"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":126,"Hash":"19d139034e080709"},{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":12,"Hash":"4b146a26e3a74ffd"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":36,"Hash":"de937357c47d26a5"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":6,"Hash":"0a5462f6e4e2d008"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":3,"Hash":"7f78b83795ef8ca6"}],"State":"798717a526fd9bda"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomCount":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpRoomCount m18_00_00_00.mcp 7|6 m18_00_00_00  "],"Hash":"3170ce7587ed1038"},"State":"798717a526fd9bda"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":20},{"V":21},{"V":-1,"P":[10.902,1.612,-1.618]}]},"Result":{"Face":30,"Joined":1,"NewVertices":1,"DataFrom":23},"State":"ed5b1388c033a012"}
+{"Op":"MarkGates","Args":{"Room":5,"Tolerance":1},"Result":0,"State":"ed5b1388c033a012"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":1,"By":[-0.164,0.104,0.109]},{"Vertex":6,"By":[1.205,1.638,0.305]},{"Vertex":0,"By":[1.056,1.346,0.924]},{"Vertex":4,"By":[-0.163,0.145,-0.135]},{"Vertex":1,"By":[0.11,-0.188,0.006]}]},"Result":{"Nodes":0,"Boxes":true},"State":"e35666ba1503a881"}
+{"Op":"Pick","Args":{"Hidden":[2],"Moved":5,"Origin":[14.119,-9.799666,9.959001],"Direction":[-3.6999998,9,-1.3409996]},"Result":{"Room":3,"Triangle":2,"Hash":"ab47c0dcab3cfafa","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"7876d14bf5287a3d"}]},"State":"e35666ba1503a881"}
+{"Op":"Vertices","Args":{"Room":0,"Near":[1.2613333,-1.0996666,8.001333],"By":[0.533,-0.635,0.123],"Origin":[1.3503333,6.9003334,8.988333],"Direction":[-0.08899999,-8,-0.9869995]},"Result":{"MovedCount":6,"Hash":"838745c213d4206b","Hit":{"Face":6,"Corner":9,"Hash":"5395e9e8a11de066"}},"State":"e35666ba1503a881"}
+{"Op":"AddFace","Args":{"Room":0,"Corners":[{"V":5},{"V":6},{"V":9}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"e35666ba1503a881"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"AddFace","Args":{"Room":0,"Corners":[{"V":6},{"V":2},{"V":5}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"0e2a94269186b8e1"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":6,"By":[-0.021,0.037,-0.124]},{"Vertex":15,"By":[0.115,0.141,-0.145]},{"Vertex":3,"By":[0.061,-0.793,0.363]},{"Vertex":3,"By":[0.003,0.039,0.079]},{"Vertex":2,"By":[-0.112,0.09,0.021]},{"Vertex":0,"By":[-1.908,1.083,-0.292]},{"Vertex":8,"By":[0.162,0.168,-0.019]}]},"Result":{"Nodes":0,"Boxes":true},"State":"9da7f4c5d513958a"}
+{"Op":"FindGates","Args":{"Room":2},"State":"9da7f4c5d513958a"}
+{"Op":"Entity","Args":{"Room":2,"Entity":3,"Id":2104,"Triangles":[20,11,8,11]},"State":"23a780332375e0b0"}
+{"Op":"AddNode","Args":{"At":[36.052334,8.688354,1.372997]},"State":"eb73ac44a89aeaab"}
+{"Op":"RemoveFace","Args":{"Room":3,"Face":7},"Result":{"VerticesRemoved":0,"Opened":2},"State":"c9e9624d3f53ba85"}
+{"Op":"RemoveRoom","Args":{"Room":0},"State":"b0692f658d9d9a25"}
+{"Op":"RemoveEdge","Args":{"Edge":0},"State":"e728f494761501fa"}
+{"Op":"Move","Args":{"Room":0,"Moves":[{"Vertex":15,"By":[-1.7,0.386,1.402]},{"Vertex":0,"By":[-1.96,-1.755,0.827]},{"Vertex":6,"By":[-0.483,1.308,-0.231]}]},"Result":{"Nodes":0,"Boxes":true},"State":"b98bad612fb3951e"}
+{"Op":"MoveNode","Args":{"Node":2,"To":[3.3109999,-0.18,8.593]},"State":"e7fbae3b246f3d3a"}
+{"Op":"AddNode","Args":{"At":[9.963333,0.706,3.3136663]},"State":"e5d2e0b232f32e60"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"RemoveNode","Args":{"Node":6},"State":"14a723794f4666ba"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":7},{"V":8},{"V":-1,"P":[2.001,-0.1605,6.999]}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"14a723794f4666ba"}
+{"Op":"MarkGates","Args":{"Room":4,"Tolerance":1},"Result":0,"State":"14a723794f4666ba"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"14a723794f4666ba"}
+{"Op":"PickNode","Args":{"Origin":[59.516,-19.522,54.541],"Direction":[-0.5625,-9.8585,-2.8535004],"Within":3.209},"Result":-1,"State":"14a723794f4666ba"}
+{"Op":"MoveNode","Args":{"Node":5,"To":[19.168,-0.643,19.915]},"State":"0d0ddb867341fb15"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":12},{"V":-1,"P":[5.778,0.083,6.237]},{"V":14}]},"Result":{"Face":18,"Joined":1,"NewVertices":1,"DataFrom":15},"State":"f081aac434e259f8"}
+{"Op":"RemoveEdge","Args":{"Edge":1},"State":"41a23ef87f1f653b"}
+{"Op":"Gate","Args":{"Room":1,"At":[7.320333,0.21033333,-0.21333337],"Node":3},"Result":{"Near":[],"Node":[[0,20],[0,28]]},"State":"41a23ef87f1f653b"}
+{"Op":"AddEdge","Args":{"A":5,"B":5,"Room":7,"Cost":3.178},"State":"6440d141d226c51f"}
+{"Op":"RemoveEdge","Args":{"Edge":1},"State":"6eaa48711167a5ed"}
+{"Op":"NodesOnGates","Args":{"Room":2,"Within":2.493},"Result":[2,3],"State":"6eaa48711167a5ed"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"RemoveFace","Args":{"Room":2,"Face":26},"Result":{"VerticesRemoved":0,"Opened":3},"State":"7e63c99b665ea067"}
+{"Op":"AddEdge","Args":{"A":6,"B":1,"Room":7,"Cost":24.202},"State":"8a24f0b2b5d06d56"}
+{"Op":"MarkGates","Args":{"Room":3,"Tolerance":0.05},"Result":0,"State":"8a24f0b2b5d06d56"}
+{"Op":"Overlay","Args":{"Layers":["Faces","InnerEdges","OpenEdges","ConnectedInMap","UserEdges","BlockedUserEdges","GateNodes","GateNodesUnpaired","GateNodesBroken","GateCosts","GateSelected","Highlight","Blockers","FlyingVolume","NvmGates","NvmEntities","McpRooms","McgNodes","McgEdges","McgSelected"],"Hidden":[0,3],"Moved":-1,"Room":5,"Entity":1,"Node":1,"Edge":-1},"Result":[{"Layer":"Faces","Key":513,"FaceCount":17,"Lines":0,"Hash":"717a3e6d78822f86"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":45,"Hash":"e846134902834fb5"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":75,"Hash":"6ba57115689ec127"},{"Layer":"Faces","Key":0,"FaceCount":33,"Lines":0,"Hash":"d4e0cbfb6f80f86a"},{"Layer":"Faces","Key":32,"FaceCount":9,"Lines":0,"Hash":"268f33f86c1aff70"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":114,"Hash":"4bb43f9bcee8c07d"},{"Layer":"Faces","Key":16897,"FaceCount":1,"Lines":0,"Hash":"6dc53b750e8707f9"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":18,"Hash":"3e3a63215dd051a1"},{"Layer":"Faces","Key":16384,"FaceCount":4,"Lines":0,"Hash":"4928c5ce61219f15"},{"Layer":"Faces","Key":16416,"FaceCount":1,"Lines":0,"Hash":"9c03e82904e8099d"},{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":18,"Hash":"223bd858ba572811"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":48,"Hash":"5d7721a146ed7b1d"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":3,"Hash":"bd2c4873f2293d62"}],"State":"8a24f0b2b5d06d56"}
+{"Op":"UpdateBinder","Args":{"Order":"Reversed","Fresh":[],"Edited":["n0000B0A18","n0001B0A18","n0009B0X10"],"Added":["n0002B0A18"],"Removed":["n0000B0A18"]},"Result":{"Files":["40 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0009B0X10.nvm","41 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\N0004b0A18.nvm","42 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0002B0A18.nvm","43 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0001B0A18.nvm"],"Hash":"a3814bb6dc2dc374"},"State":"8a24f0b2b5d06d56"}
+{"Op":"MoveNode","Args":{"Node":2,"To":[2.029,0.85,7.407]},"State":"a04ccd2fb48f98bb"}
+{"Op":"NewNames","Args":{"Taken":[]},"Result":["n0010B0","n0010B0A18"],"State":"a04ccd2fb48f98bb"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":16},{"V":17},{"V":-1,"P":[6,0.065,4.999]}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"a04ccd2fb48f98bb"}
+{"Op":"MarkGates","Args":{"Room":0,"Tolerance":0.005},"Result":0,"State":"a04ccd2fb48f98bb"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":5},{"V":0},{"V":1}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"a04ccd2fb48f98bb"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":1,"Origin":[1.6506667,-10.916333,10.569667],"Direction":[-0.072,0.506,-0.318]},"Result":{"Room":0,"Triangle":3,"Hash":"f61a92a478a8cba0","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"c50da42ece6f9d4d"}]},"State":"a04ccd2fb48f98bb"}
+{"Op":"AddNode","Args":{"At":[8.615333,-0.641,7.4816666]},"State":"66f963342f27b2bd"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Link","Args":{"Room":5,"Within":20},"Result":0,"State":"0e2a94269186b8e1"}
+{"Op":"NewNames","Args":{"Taken":["n9999B0","n0000B0","n0001B0"]},"Result":["n0003B0","n0003B0A18"],"State":"0e2a94269186b8e1"}
+{"Op":"Entity","Args":{"Room":1,"Entity":3,"Id":2641,"Triangles":[4,16,15,10,7]},"State":"2371102bda9e79bf"}
+{"Op":"RemoveFace","Args":{"Room":1,"Face":2},"Result":{"VerticesRemoved":0,"Opened":3},"State":"98881c38071a1cb2"}
+{"Op":"Link","Args":{"Room":2,"Within":20},"Result":15,"State":"59b74c08e4f32e15"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":6},{"V":7},{"V":9}]},"Error":"MAP_Navigation_Face_Error_Vertex","State":"59b74c08e4f32e15"}
+{"Op":"UpdateBinder","Args":{"Order":"Sorted","Fresh":["n0000B0A18","N0004b0A18"],"Edited":["n0001B0A18","N0004b0A18","n0009B0X10"],"Added":["n0000B0A18","N0004b0A18"],"Removed":[]},"Result":{"Files":["41 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0000B0A18.nvm","42 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0001B0A18.nvm","43 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0002B0A18.nvm","44 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\N0004b0A18.nvm","45 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0009B0X10.nvm"],"Hash":"20f04ee886b2ace0"},"State":"59b74c08e4f32e15"}
+{"Op":"Link","Args":{"Room":0,"Within":2},"Result":0,"State":"59b74c08e4f32e15"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":0,"By":[-1.162,-0.516,1.068]},{"Vertex":0,"By":[-0.022,0.24,0.502]},{"Vertex":7,"By":[1.404,0.256,-0.391]},{"Vertex":7,"By":[-0.176,0.034,0.097]},{"Vertex":8,"By":[0.097,0.163,0.092]}]},"Result":{"Nodes":0,"Boxes":true},"State":"e356e84c67d2791b"}
+{"Op":"AddRoom","Args":{"Room":0,"Position":[-10.402,-8.73,-9.048],"Rotation":[52.713,-106.009,33.254]},"State":"a3b13f08b640ecb9"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeOffGate":1,"McpRoomCount":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpRoomCount m18_00_00_00.mcp 7|6 m18_00_00_00  ","Warning McgNodeOffGate m18_00_00_00.mcg 5|14.1 m18_00_00_00  "],"Hash":"2ed9d8ffb9895605"},"State":"a3b13f08b640ecb9"}
+{"Op":"AddNode","Args":{"At":[2.0683334,0.70233333,15.249334]},"State":"fa7c59f02ac1090f"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"AddRoom","Args":{"Room":3,"Position":[6.337,20.478,-0.365],"Rotation":[-38.911,-159.72,-67.25]},"State":"ece95491f85cfd2d"}
+{"Op":"Overlay","Args":{"Layers":["InnerEdges","OpenEdges","ConnectedCrossMap","UserEdges","BlockedUserEdges","GateNodes","GateNodesUnpaired","GateNodesBroken","GateSelected","Highlight","Blockers","FlyingVolume","NvmGates","NvmEntities","McpRooms","McgEdges"],"Hidden":[],"Moved":1,"Room":1,"Entity":0,"Node":0,"Edge":-1},"Result":[{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":122,"Hash":"4737556dd6af7849"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":68,"Hash":"bd1c6e042e1ed6b9"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"7e3277551af9d8fd"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":174,"Hash":"621d2645a5c0ebc5"},{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":12,"Hash":"442e2c15f6cc38e1"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":84,"Hash":"88095de2aad05a6d"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":6,"Hash":"0a5462f6e4e2d008"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":3,"Hash":"dab236138c760cf4"}],"State":"ece95491f85cfd2d"}
+{"Op":"Gate","Args":{"Room":1,"At":[7.720667,0.34033334,0.50633335],"Node":2},"Result":{"Near":[],"Node":[[0,6]]},"State":"ece95491f85cfd2d"}
+{"Op":"RemoveRoom","Args":{"Room":4},"State":"6356e90b86aa8ff6"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":6,"By":[1.116,1.807,-0.918]},{"Vertex":8,"By":[0.051,-0.128,-0.134]},{"Vertex":4,"By":[-0.632,0.675,1.802]}]},"Result":{"Nodes":0,"Boxes":true},"State":"97ffcc4f5358948a"}
+{"Op":"RemoveEdge","Args":{"Edge":5},"State":"5a4fb23fcc655c13"}
+{"Op":"Link","Args":{"Room":2,"Within":2},"Result":0,"State":"5a4fb23fcc655c13"}
+{"Op":"PickNode","Args":{"Origin":[-5.2269998,3.988,18.466],"Direction":[-6.5195,1.6919999,5.8485],"Within":2.766},"Result":-1,"State":"5a4fb23fcc655c13"}
+{"Op":"AddRoom","Args":{"Room":0,"Position":[-25.381,4.126,15.166],"Rotation":[-34.211,-30.957,81.905]},"State":"08095993c0384c8e"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":4,"By":[-1.713,-1.956,-0.714]},{"Vertex":6,"By":[-0.128,-1.512,1.674]},{"Vertex":0,"By":[0.389,0.045,-1.434]},{"Vertex":1,"By":[-1.732,-1.614,1.785]},{"Vertex":5,"By":[-1.037,-0.031,-1.152]},{"Vertex":6,"By":[1.664,0.182,1.007]},{"Vertex":0,"By":[0.937,0.811,-0.479]}]},"Result":{"Nodes":0,"Boxes":true},"State":"c08821fc088e51cb"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":14},{"V":12},{"V":13}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"c08821fc088e51cb"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":20},{"V":15},{"V":21}]},"Error":"MAP_Navigation_Face_Error_Edge_Taken","State":"c08821fc088e51cb"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":0,"Room":1,"I":3,"Value":900},"State":"a0b5584a077c0ffd"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":1,"I":1,"Value":900},"State":"48d3879379f176c9"}
+{"Op":"Spoil","Args":{"Kind":15,"Room":0,"I":2,"Value":5},"State":"3e088564c6668598"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeEdgeMismatch":1,"McgNodeOffGate":1,"NvmNeighbourNotShared":1,"NvmPartFileMissing":1,"NvmVertexRange":1},"Some":["Error NvmVertexRange n0001B0A18.nvm 3|2, 900, 5|16 m18_00_00_00 3 1","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 2 m18_00_00_00  ","Warning McgNodeOffGate m18_00_00_00.mcg 1|1233.7 m18_00_00_00  "],"Hash":"04d9c6566c5dbc8d"},"State":"3e088564c6668598"}
+{"Op":"RemoveFace","Args":{"Room":4,"Face":0},"Error":"MAP_Navigation_Face_Error_File","State":"3e088564c6668598"}
+{"Op":"Gate","Args":{"Room":0,"At":[1.9173332,-2.7503333,3.8216665],"Node":7},"Result":{"Near":[],"Node":[]},"State":"3e088564c6668598"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":3,"Room":3,"I":0,"Value":1},"State":"9ea6b1910e67aee4"}
+{"Op":"Spoil","Args":{"Kind":0,"Room":3,"I":0,"Value":2},"State":"8642dc233054f09f"}
+{"Op":"Validate","Result":{"Codes":{"NvmNeighbourNotShared":1,"NvmPartFileMissing":1,"NvmTreeExtraTriangle":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning NvmNeighbourNotShared N0004b0A18.nvm 3|0 m18_00_00_00 3 3","Warning NvmTreeExtraTriangle N0004b0A18.nvm 7 m18_00_00_00  3"],"Hash":"a43d8e2be42f597d"},"State":"8642dc233054f09f"}
+{"Op":"RemoveFace","Args":{"Room":2,"Face":23},"Error":"MAP_Navigation_Face_Error_Mcg","State":"8642dc233054f09f"}
+{"Op":"Entity","Args":{"Room":2,"Entity":-1,"Id":4411,"Triangles":[]},"State":"faf43be228909c91"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":6,"Room":1,"I":1,"Value":2},"State":"5bab9fb58905a6be"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning McpRoomBox m18_00_00_00.mcp 1|n0000B0_0001 m18_00_00_00  2"],"Hash":"4360fd648a1a9b0e"},"State":"5bab9fb58905a6be"}
+{"Op":"Pick","Args":{"Hidden":[0],"Moved":-1,"Origin":[0.9343333,-10.024667,0.06366667],"Direction":[3.901,9,0.3]},"State":"5bab9fb58905a6be"}
+{"Op":"Vertices","Args":{"Room":2,"Near":[6.2416663,-0.803,15.431334],"By":[0.078,0.153,-0.884],"Origin":[6.986666,7.197,15.836333],"Direction":[-0.7449999,-8,-0.40499973]},"Result":{"MovedCount":8,"Hash":"3cb6bbb306773d8c"},"State":"5bab9fb58905a6be"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":5,"Room":1,"I":6,"Value":0},"State":"834421846d321166"}
+{"Op":"Spoil","Args":{"Kind":3,"Room":1,"I":0,"Value":1},"State":"7211ab843e5e95dd"}
+{"Op":"Validate","Result":{"Codes":{"McpConnectionAsymmetric":1,"NvmPartFileMissing":1,"NvmTreeExtraTriangle":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning NvmTreeExtraTriangle n0001B0A18.nvm 1 m18_00_00_00  1","Error McpConnectionAsymmetric m18_00_00_00.mcp 6|0 m18_00_00_00  "],"Hash":"f9a3ac7aa28c125f"},"State":"7211ab843e5e95dd"}
+{"Op":"RemoveNode","Args":{"Node":7},"State":"399a8e92ed454352"}
+{"Op":"Link","Args":{"Room":3,"Within":20},"Result":0,"State":"399a8e92ed454352"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":3,"Room":5,"I":0,"Value":5},"State":"09dd4db68859d28e"}
+{"Op":"Spoil","Args":{"Kind":15,"Room":0,"I":0,"Value":1},"State":"09dd4db68859d28e"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1,"NvmTreeExtraTriangle":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning NvmTreeExtraTriangle n0001B0A18.nvm 1 m18_00_00_00  1"],"Hash":"05756e3b13bfcc6f"},"State":"09dd4db68859d28e"}
+{"Op":"AddEdge","Args":{"A":1,"B":5,"Room":5,"Cost":1.083},"State":"648807b4d221de1d"}
+{"Op":"NewNames","Args":{"Taken":["n9999B0"]},"Result":["n0003B0","n0003B0A18"],"State":"648807b4d221de1d"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":15,"Room":3,"I":1,"Value":0},"State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":12,"Room":0,"I":0,"Value":1},"State":"13de48cd731de528"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"13de48cd731de528"}
+{"Op":"AddEdge","Args":{"A":7,"B":0,"Room":6,"Cost":19.903},"State":"87fd77317eee8844"}
+{"Op":"Entity","Args":{"Room":5,"Entity":1,"Id":1655,"Triangles":[2,1,12,10,5,0]},"State":"32350981209f2d4f"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":1,"I":4,"Value":2},"State":"6d071c5a8f05a9c9"}
+{"Op":"Spoil","Args":{"Kind":1,"Room":5,"I":15,"Value":1},"State":"4cc2c14e95d5c14c"}
+{"Op":"Validate","Result":{"Codes":{"NvmNeighbourNotShared":1,"NvmNeighbourOneWay":2,"NvmPartFileMissing":1},"Some":["Error NvmNeighbourOneWay n0001B0A18.nvm 12|15 m18_00_00_00 12 1","Warning NvmNeighbourNotShared n0001B0A18.nvm 15|1 m18_00_00_00 15 1","Error NvmNeighbourOneWay n0001B0A18.nvm 15|1 m18_00_00_00 15 1"],"Hash":"0bcce2f0caa1501f"},"State":"4cc2c14e95d5c14c"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":18},{"V":3},{"V":19}]},"Result":{"Face":30,"Joined":1,"NewVertices":0,"DataFrom":20},"State":"22150a6001611a19"}
+{"Op":"Link","Args":{"Room":4,"Within":0.5},"Result":0,"State":"22150a6001611a19"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":4,"Room":5,"I":0,"Value":900},"State":"2bd0707243c312e1"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":2,"NvmPartFileMissing":1,"NvmVertexOutsideRoot":1},"Some":["Error NvmVertexOutsideRoot n0001B0A18.nvm 16 m18_00_00_00  1","Warning McpRoomBox m18_00_00_00.mcp 1|n0001B0_0000 m18_00_00_00  1","Warning McpRoomBox m18_00_00_00.mcp 5|n0001B0_0001 m18_00_00_00  5"],"Hash":"b60f9e4cf58b8dc9"},"State":"2bd0707243c312e1"}
+{"Op":"Overlay","Args":{"Layers":["Faces","InnerEdges","ConnectedInMap","ConnectedCrossMap","UserEdges","BlockedUserEdges","GateNodes","GateNodesUnpaired","GateNodesBroken","GateCosts","GateSelected","Highlight","RuntimeCuts","FlyingVolume","NvmGates","NvmEntities","McgNodes","McgEdges"],"Hidden":[],"Moved":2,"Room":5,"Entity":-1,"Node":2,"Edge":6},"Result":[{"Layer":"Faces","Key":0,"FaceCount":52,"Lines":0,"Hash":"d554b7144651aaaf"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":122,"Hash":"89ff161b20e4c625"},{"Layer":"Faces","Key":16897,"FaceCount":2,"Lines":0,"Hash":"0d1afa463e06242b"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"b21b523424ba1cfd"},{"Layer":"Faces","Key":513,"FaceCount":25,"Lines":0,"Hash":"186cd85820c78d7b"},{"Layer":"Faces","Key":16384,"FaceCount":8,"Lines":0,"Hash":"4e064feb1fd9bd35"},{"Layer":"Faces","Key":32,"FaceCount":15,"Lines":0,"Hash":"e36dcc128698c92a"},{"Layer":"Faces","Key":16416,"FaceCount":2,"Lines":0,"Hash":"d0b40d813dd39fb3"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":186,"Hash":"de450460778ced75"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":6,"Hash":"0a5462f6e4e2d008"},{"Layer":"McgNodes","Key":0,"FaceCount":0,"Lines":9,"Hash":"2cb16f5f357e3a1a"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":4,"Hash":"bc451cc793d4b3f4"}],"State":"2bd0707243c312e1"}
+{"Op":"Entity","Args":{"Room":1,"Entity":-1,"Id":863,"Triangles":[7]},"State":"bb1dd3e7dbad76ef"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":6,"Room":5,"I":5,"Value":-1},"State":"7046f26f60bb846c"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"7046f26f60bb846c"}
+{"Op":"RemoveFace","Args":{"Room":5,"Face":15},"Result":{"VerticesRemoved":0,"Opened":2},"State":"f7e3b2834694a3cc"}
+{"Op":"RemoveFace","Args":{"Room":4,"Face":1},"Error":"MAP_Navigation_Face_Error_File","State":"f7e3b2834694a3cc"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":6,"Room":2,"I":3,"Value":0},"State":"71ee2b949302c4c6"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":3,"I":1,"Value":1},"State":"cc9320f818ea46a3"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":0,"I":6,"Value":5},"State":"668135ea5e126cac"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":1,"McpRoomCount":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  ","Warning McpRoomBox m18_00_00_00.mcp 3|n0000B0_0000 m18_00_00_00  0"],"Hash":"9c9f1b361ea7aba8"},"State":"668135ea5e126cac"}
+{"Op":"AddNode","Args":{"At":[5.4243336,0.34933335,0.46566668]},"State":"40a1a666cc6255e3"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":1,"McpRoomCount":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  ","Warning McpRoomBox m18_00_00_00.mcp 3|n0000B0_0000 m18_00_00_00  0"],"Hash":"9c9f1b361ea7aba8"},"State":"40a1a666cc6255e3"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":9,"Room":0,"I":0,"Value":0},"State":"c38fa900c16ffba8"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeEdgeMismatch":2,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 0 m18_00_00_00  ","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 1 m18_00_00_00  "],"Hash":"7666c1b4109591d6"},"State":"c38fa900c16ffba8"}
+{"Op":"RemoveFace","Args":{"Room":5,"Face":17},"Result":{"VerticesRemoved":0,"Opened":3},"State":"1d79b89ea986b235"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":14,"By":[1.063,0.96,1.077]},{"Vertex":10,"By":[-0.441,1.228,0.977]}]},"Result":{"Nodes":0,"Boxes":true},"State":"77be47fdeea1e83e"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":9,"Room":2,"I":4,"Value":2},"State":"531436d8519ccae4"}
+{"Op":"Spoil","Args":{"Kind":8,"Room":5,"I":2,"Value":0},"State":"531436d8519ccae4"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeEdgeMismatch":3,"NvmPartFileMissing":1},"Some":["Error McgNodeEdgeMismatch m18_00_00_00.mcg 1-2 m18_00_00_00  ","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 1 m18_00_00_00  ","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 3 m18_00_00_00  "],"Hash":"aae51b8f00ab8048"},"State":"531436d8519ccae4"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":3},{"V":9},{"V":13}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"531436d8519ccae4"}
+{"Op":"AddNode","Args":{"At":[14.594334,-0.82233334,1.5496666]},"State":"67a967a65f7c2746"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":1,"I":2,"Value":900},"State":"76d75918cd6087a1"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":0,"I":1,"Value":5},"State":"138f3167de99a841"}
+{"Op":"Spoil","Args":{"Kind":0,"Room":3,"I":6,"Value":0},"State":"02947cfd8bae6840"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeOffGate":1,"NvmEntityTriangleRange":1,"NvmNeighbourNotShared":2,"NvmPartFileMissing":1,"NvmTreeExtraTriangle":1},"Some":["Warning NvmNeighbourNotShared N0004b0A18.nvm 6|3 m18_00_00_00 6 3","Warning NvmTreeExtraTriangle N0004b0A18.nvm 6 m18_00_00_00  3","Warning McgNodeOffGate m18_00_00_00.mcg 1|8.0 m18_00_00_00  "],"Hash":"9260c5901903a0ee"},"State":"02947cfd8bae6840"}
+{"Op":"Vertices","Args":{"Room":2,"Near":[5.6693335,-0.4896667,8.309667],"By":[-0.39,0.969,0.527],"Origin":[6.6643333,7.510333,8.438666],"Direction":[-0.9949999,-8,-0.12899971]},"Result":{"MovedCount":8,"Hash":"7c5a81fb27a89cbd"},"State":"02947cfd8bae6840"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":5,"By":[1.442,-0.185,1.415]},{"Vertex":1,"By":[-1.919,-1.447,0.308]},{"Vertex":1,"By":[0.436,-0.229,-0.988]}]},"Result":{"Nodes":0,"Boxes":true},"State":"6700bad18a8d08f8"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":5,"Room":1,"I":6,"Value":1},"State":"eaa682849f2b99e3"}
+{"Op":"Validate","Result":{"Codes":{"McpConnectionAsymmetric":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpConnectionAsymmetric m18_00_00_00.mcp 6|1 m18_00_00_00  "],"Hash":"bcd65ddbe2c107d8"},"State":"eaa682849f2b99e3"}
+{"Op":"RemoveFace","Args":{"Room":5,"Face":12},"Result":{"VerticesRemoved":0,"Opened":3},"State":"c77d95a5c702d72f"}
+{"Op":"Pick","Args":{"Hidden":[],"Moved":1,"Origin":[4.6776667,8.353333,7.881666],"Direction":[0.12,-0.752,0.109]},"Result":{"Room":2,"Triangle":15,"Hash":"f7996c5230a1fb02","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"460dd9f91908cedd"}]},"State":"c77d95a5c702d72f"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":8,"Room":2,"I":5,"Value":5},"State":"64f7c15677ab376b"}
+{"Op":"Spoil","Args":{"Kind":11,"Room":2,"I":4,"Value":900},"State":"738c186708b4b74f"}
+{"Op":"Spoil","Args":{"Kind":12,"Room":5,"I":6,"Value":0},"State":"fc0ea02d8e3f37c2"}
+{"Op":"Validate","Result":{"Codes":{"McgEdgeTriangleRange":1,"McgNodeOffGate":2,"McpRoomBox":1,"NvmPartFileMissing":1},"Some":["Error McgEdgeTriangleRange m18_00_00_00.mcg 1-3|n0000B0_0000 m18_00_00_00  0","Warning McgNodeOffGate m18_00_00_00.mcg 6|69.6 m18_00_00_00  ","Warning McgNodeOffGate m18_00_00_00.mcg 7|70.3 m18_00_00_00  "],"Hash":"ee153e0dbcc02172"},"State":"fc0ea02d8e3f37c2"}
+{"Op":"AddFace","Args":{"Room":5,"Corners":[{"V":2},{"V":-1,"P":[2.247,0.7555,1.213]},{"V":0}]},"Error":"MAP_Navigation_Face_Error_Edge_Taken","State":"fc0ea02d8e3f37c2"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":0,"By":[-0.755,-0.022,1.555]},{"Vertex":12,"By":[-1.763,-0.42,-0.873]},{"Vertex":8,"By":[0.516,0.604,0.166]},{"Vertex":6,"By":[0.497,-1.108,-0.19]},{"Vertex":3,"By":[-0.142,-0.042,0.024]},{"Vertex":9,"By":[-0.016,-0.087,0.1]},{"Vertex":11,"By":[1.286,0.252,-1.215]}]},"Result":{"Nodes":0,"Boxes":true},"State":"e6339c3c29970de7"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":5,"Room":5,"I":5,"Value":0},"State":"a02c26cd144d56b0"}
+{"Op":"Spoil","Args":{"Kind":10,"Room":2,"I":5,"Value":2},"State":"c51341b02e77160a"}
+{"Op":"Validate","Result":{"Codes":{"McpConnectionAsymmetric":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpConnectionAsymmetric m18_00_00_00.mcp 5|0 m18_00_00_00  "],"Hash":"24b2a9ccc8f2e36e"},"State":"c51341b02e77160a"}
+{"Op":"NodesOnGates","Args":{"Room":5,"Within":4.611},"Result":[],"State":"c51341b02e77160a"}
+{"Op":"AddFace","Args":{"Room":1,"Corners":[{"V":11},{"V":6},{"V":7}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"c51341b02e77160a"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":3,"Room":5,"I":0,"Value":900},"State":"1e830dbc1f632612"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":5,"I":2,"Value":-1},"State":"1acab3be333e8e51"}
+{"Op":"Spoil","Args":{"Kind":3,"Room":2,"I":0,"Value":900},"State":"879c5051520799fe"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1,"NvmTreeExtraTriangle":2},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning NvmTreeExtraTriangle n0000B0A18.nvm 1 m18_00_00_00  0","Warning NvmTreeExtraTriangle n0001B0A18.nvm 1 m18_00_00_00  1"],"Hash":"1ee1cae6b7750583"},"State":"879c5051520799fe"}
+{"Op":"AddFace","Args":{"Room":5,"Corners":[{"V":5},{"V":6},{"V":7}]},"Error":"MAP_Navigation_Face_Error_Edge_Taken","State":"879c5051520799fe"}
+{"Op":"NodesOnGates","Args":{"Room":0,"Within":2.741},"Result":[0,1,2,3],"State":"879c5051520799fe"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":5,"I":4,"Value":-1},"State":"7636930060ee7301"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomCount":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  "],"Hash":"55000189b98cbbb6"},"State":"7636930060ee7301"}
+{"Op":"NodesOnGates","Args":{"Room":4,"Within":4.895},"Result":[],"State":"7636930060ee7301"}
+{"Op":"AddEdge","Args":{"A":7,"B":6,"Room":4,"Cost":4.064},"State":"af0eab3acb3a1b6d"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"0e2a94269186b8e1"}
+{"Op":"RemoveEdge","Args":{"Edge":0},"State":"6ac77e6c2abb4f4e"}
+{"Op":"Pick","Args":{"Hidden":[4,5],"Moved":1,"Origin":[2.8956664,-9.233,1.7436666],"Direction":[2.528,9,4.838]},"Result":{"Room":0,"Triangle":20,"Hash":"ee26b3538fa82d46","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"50409230b09e468d"}]},"State":"6ac77e6c2abb4f4e"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":6,"Room":5,"I":0,"Value":900},"State":"e013bea01f5e5104"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"e013bea01f5e5104"}
+{"Op":"AddFace","Args":{"Room":0,"Corners":[{"V":23},{"V":22},{"V":23}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"e013bea01f5e5104"}
+{"Op":"AddEdge","Args":{"A":7,"B":4,"Room":3,"Cost":13.238},"State":"763ea12109b8cc7a"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":5,"Room":2,"I":1,"Value":5},"State":"41bdf52130e97485"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":2,"I":0,"Value":0},"State":"e98d5602932cc1ae"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":3,"I":2,"Value":1},"State":"4d7e3c94fa9ac526"}
+{"Op":"Validate","Result":{"Codes":{"McpConnectionAsymmetric":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpConnectionAsymmetric m18_00_00_00.mcp 1|5 m18_00_00_00  "],"Hash":"0b11fc9107f33bd3"},"State":"4d7e3c94fa9ac526"}
+{"Op":"RemoveRoom","Args":{"Room":6},"State":"4d7e3c94fa9ac526"}
+{"Op":"MarkGates","Args":{"Room":3,"Tolerance":1},"Result":0,"State":"4d7e3c94fa9ac526"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":11,"Room":2,"I":4,"Value":0},"State":"0c249acdc3fbb5c0"}
+{"Op":"Spoil","Args":{"Kind":1,"Room":3,"I":0,"Value":5},"State":"324bf2b4cf7072ec"}
+{"Op":"Validate","Result":{"Codes":{"NvmNeighbourNotShared":1,"NvmNeighbourOneWay":2,"NvmPartFileMissing":1},"Some":["Warning NvmNeighbourNotShared N0004b0A18.nvm 0|5 m18_00_00_00 0 3","Error NvmNeighbourOneWay N0004b0A18.nvm 0|5 m18_00_00_00 0 3","Error NvmNeighbourOneWay N0004b0A18.nvm 1|0 m18_00_00_00 1 3"],"Hash":"4def611c25a00364"},"State":"324bf2b4cf7072ec"}
+{"Op":"RemoveEdge","Args":{"Edge":1},"State":"83de480424b89095"}
+{"Op":"RemoveNode","Args":{"Node":0},"State":"87d11ec4a553d374"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":1,"I":0,"Value":-1},"State":"dbc82d0d62615218"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"dbc82d0d62615218"}
+{"Op":"NodesOnGates","Args":{"Room":4,"Within":3.076},"Result":[],"State":"dbc82d0d62615218"}
+{"Op":"Overlay","Args":{"Layers":["Faces","InnerEdges","OpenEdges","ConnectedInMap","UserEdges","BlockedUserEdges","GateNodes","GateNodesUnpaired","GateNodesBroken","GateCosts","GateSelected","Highlight","Blockers","RuntimeCuts","FlyingVolume","NvmGates","NvmEntities","McpRooms","McgNodes","McgEdges","McgSelected"],"Hidden":[],"Moved":-1,"Room":1,"Entity":1,"Node":5,"Edge":3},"Result":[{"Layer":"Faces","Key":0,"FaceCount":52,"Lines":0,"Hash":"90dd5167a0b75b7a"},{"Layer":"InnerEdges","Key":0,"FaceCount":0,"Lines":122,"Hash":"60e061022c31ebfa"},{"Layer":"Faces","Key":16897,"FaceCount":2,"Lines":0,"Hash":"c74e17dd6561f0aa"},{"Layer":"OpenEdges","Key":0,"FaceCount":0,"Lines":68,"Hash":"bd4930cebcf8d039"},{"Layer":"NvmGates","Key":0,"FaceCount":0,"Lines":36,"Hash":"7e3277551af9d8fd"},{"Layer":"Faces","Key":513,"FaceCount":25,"Lines":0,"Hash":"7284b68de215bc5e"},{"Layer":"Faces","Key":16384,"FaceCount":8,"Lines":0,"Hash":"ae3173530be3d71d"},{"Layer":"Faces","Key":32,"FaceCount":15,"Lines":0,"Hash":"cadff1eb8780c6c2"},{"Layer":"Faces","Key":16416,"FaceCount":2,"Lines":0,"Hash":"b9f4e9de45153b52"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":168,"Hash":"4315da44aa8fbf45"},{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":18,"Hash":"c914746b86b905dd"},{"Layer":"McpRooms","Key":0,"FaceCount":0,"Lines":72,"Hash":"8260063b51395425"},{"Layer":"McgEdges","Key":0,"FaceCount":0,"Lines":5,"Hash":"6ddaa59617ec8bed"},{"Layer":"McgNodes","Key":0,"FaceCount":0,"Lines":12,"Hash":"078e639291e3c192"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":4,"Hash":"0f7dbd859fa55682"}],"State":"dbc82d0d62615218"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":14,"Room":3,"I":1,"Value":5},"State":"654d2749127aa664"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":2,"I":2,"Value":2},"State":"ce8cf791f488a567"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeEdgeMismatch":2,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McgNodeEdgeMismatch m18_00_00_00.mcg 0-1 m18_00_00_00  ","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 1 m18_00_00_00  "],"Hash":"f4f4077dad549c62"},"State":"ce8cf791f488a567"}
+{"Op":"AddEdge","Args":{"A":6,"B":6,"Room":1,"Cost":15.279},"State":"4ebdc9e0fb08848c"}
+{"Op":"Move","Args":{"Room":2,"Moves":[{"Vertex":23,"By":[0.19,-0.148,0.176]},{"Vertex":23,"By":[-0.428,-1.097,0.326]},{"Vertex":2,"By":[0.086,-0.116,-0.04]},{"Vertex":16,"By":[-0.157,-0.083,0.107]},{"Vertex":23,"By":[0.812,-1.926,-0.848]}]},"Result":{"Nodes":0,"Boxes":true},"State":"e93a91474bd61684"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":3,"I":1,"Value":900},"State":"f4fd38b67be8b1d5"}
+{"Op":"Spoil","Args":{"Kind":15,"Room":3,"I":3,"Value":5},"State":"9e3587919d137e7c"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeEdgeMismatch":1,"McgNodeOffGate":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 3 m18_00_00_00  ","Warning McgNodeOffGate m18_00_00_00.mcg 1|1233.7 m18_00_00_00  "],"Hash":"a7f62b877f53a528"},"State":"9e3587919d137e7c"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":24},{"V":23},{"V":18}]},"Result":{"Face":30,"Joined":2,"NewVertices":0,"DataFrom":28},"State":"de55cc6c54a95358"}
+{"Op":"PickNode","Args":{"Origin":[1224.178,1.224,22.635],"Direction":[16.107056,-0.78,-16.936],"Within":1.912},"Result":1,"State":"de55cc6c54a95358"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":5,"Room":1,"I":4,"Value":5},"State":"64c408e0f713c899"}
+{"Op":"Spoil","Args":{"Kind":1,"Room":0,"I":28,"Value":2},"State":"d248f0e5af4d4baa"}
+{"Op":"Validate","Result":{"Codes":{"McpConnectionAsymmetric":1,"NvmNeighbourNotShared":1,"NvmNeighbourOneWay":2,"NvmPartFileMissing":1},"Some":["Error NvmNeighbourOneWay n0000B0A18.nvm 28|2 m18_00_00_00 28 0","Error NvmNeighbourOneWay n0000B0A18.nvm 29|28 m18_00_00_00 29 0","Error McpConnectionAsymmetric m18_00_00_00.mcp 4|5 m18_00_00_00  "],"Hash":"2e110e59cbf0b952"},"State":"d248f0e5af4d4baa"}
+{"Op":"Link","Args":{"Room":0,"Within":20},"Result":9,"State":"2d7c6aafd7631fba"}
+{"Op":"RemoveFace","Args":{"Room":5,"Face":9},"Result":{"VerticesRemoved":0,"Opened":3},"State":"27d6e5d639831509"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":11,"Room":2,"I":6,"Value":2},"State":"f97ee8738472dc36"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"f97ee8738472dc36"}
+{"Op":"Link","Args":{"Room":0,"Within":0.5},"Result":0,"State":"f97ee8738472dc36"}
+{"Op":"Pick","Args":{"Hidden":[2],"Moved":-1,"Origin":[19.841333,-10.977333,4.4126663],"Direction":[-4.6049995,9,-4.114]},"State":"f97ee8738472dc36"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":0,"Room":2,"I":29,"Value":5},"State":"79e9e0b64f785048"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":0,"I":1,"Value":-1},"State":"d35f2587ba005178"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomCount":1,"NvmNeighbourNotShared":2,"NvmPartFileMissing":1,"NvmTreeExtraTriangle":1},"Some":["Warning NvmNeighbourNotShared n0000B0A18.nvm 29|28 m18_00_00_00 29 0","Warning NvmTreeExtraTriangle n0000B0A18.nvm 2 m18_00_00_00  0","Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  "],"Hash":"64c6407f6933b620"},"State":"d35f2587ba005178"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":5,"By":[-1.865,1.483,-1.52]},{"Vertex":0,"By":[0.008,-0.067,-0.18]},{"Vertex":1,"By":[-0.876,-0.905,-1.304]},{"Vertex":1,"By":[-1.606,0.556,1.37]},{"Vertex":6,"By":[-0.087,-0.093,-0.139]}]},"Result":{"Nodes":0,"Boxes":true},"State":"15fa910b5cbc12e4"}
+{"Op":"AddNode","Args":{"At":[11.693001,-0.90900004,14.669666]},"State":"b8b6dc754f91b447"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":10,"Room":3,"I":5,"Value":-1},"State":"ef22ef58c0303a85"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":0,"I":2,"Value":5},"State":"86c31699513c5581"}
+{"Op":"Spoil","Args":{"Kind":6,"Room":1,"I":2,"Value":5},"State":"49bfa0d1f24a16be"}
+{"Op":"Validate","Result":{"Codes":{"McgEdgeRoomRange":1,"McpRoomBox":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning McpRoomBox m18_00_00_00.mcp 2|n0001B0_0001 m18_00_00_00  5","Error McgEdgeRoomRange m18_00_00_00.mcg 2-3|-1 m18_00_00_00  "],"Hash":"1e8e26f1712053fe"},"State":"49bfa0d1f24a16be"}
+{"Op":"Link","Args":{"Room":3,"Within":0.5},"Result":0,"State":"49bfa0d1f24a16be"}
+{"Op":"RemoveRoom","Args":{"Room":6},"State":"49bfa0d1f24a16be"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":1,"Room":2,"I":23,"Value":1},"State":"feef8affba26c548"}
+{"Op":"Validate","Result":{"Codes":{"NvmNeighbourNotShared":1,"NvmNeighbourOneWay":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning NvmNeighbourNotShared n0000B0A18.nvm 23|1 m18_00_00_00 23 0","Error NvmNeighbourOneWay n0000B0A18.nvm 23|1 m18_00_00_00 23 0"],"Hash":"937cad3558c19088"},"State":"feef8affba26c548"}
+{"Op":"RemoveRoom","Args":{"Room":5},"State":"7e1cc8c6bc040f57"}
+{"Op":"RemoveFace","Args":{"Room":2,"Face":15},"Result":{"VerticesRemoved":0,"Opened":2},"State":"f082ebc98d02347a"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":10,"Room":3,"I":2,"Value":1},"State":"885d98cff7f05cac"}
+{"Op":"Spoil","Args":{"Kind":6,"Room":0,"I":5,"Value":0},"State":"76b507201591ad6d"}
+{"Op":"Validate","Result":{"Codes":{"McgEdgeTriangleRange":1,"McpRoomBox":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning McpRoomBox m18_00_00_00.mcp 5|n0000B0_0000 m18_00_00_00  0","Error McgEdgeTriangleRange m18_00_00_00.mcg 0-3|n0001B0_0000 m18_00_00_00  1"],"Hash":"b7939730e20702fa"},"State":"76b507201591ad6d"}
+{"Op":"Entity","Args":{"Room":1,"Entity":3,"Id":4731,"Triangles":[11,17,16,1,11]},"State":"64acf31fcc35aa05"}
+{"Op":"Link","Args":{"Room":2,"Within":0.5},"Result":0,"State":"64acf31fcc35aa05"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":4,"Room":0,"I":0,"Value":5},"State":"40033fd85291bbb9"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":0,"I":3,"Value":-1},"State":"d1502a5bcb143769"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":2,"McpRoomCount":1,"NvmPartFileMissing":1,"NvmVertexOutsideRoot":1},"Some":["Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  ","Warning McpRoomBox m18_00_00_00.mcp 0|n0000B0_0000 m18_00_00_00  0","Warning McpRoomBox m18_00_00_00.mcp 2|n0000B0_0001 m18_00_00_00  2"],"Hash":"8ee3e5e1047ba13c"},"State":"d1502a5bcb143769"}
+{"Op":"FindGates","Args":{"Room":5},"State":"d1502a5bcb143769"}
+{"Op":"Entity","Args":{"Room":5,"Entity":0,"Id":537,"Triangles":[1,8,0,2,0]},"State":"d9f0e26a850c7091"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":10,"Room":2,"I":5,"Value":5},"State":"0864ad95b4b11cdc"}
+{"Op":"Spoil","Args":{"Kind":1,"Room":5,"I":9,"Value":-1},"State":"4fed08e6cee21c22"}
+{"Op":"Validate","Result":{"Codes":{"McgEdgeTriangleRange":1,"NvmNeighbourOneWay":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error NvmNeighbourOneWay n0001B0A18.nvm 6|9 m18_00_00_00 6 1","Error McgEdgeTriangleRange m18_00_00_00.mcg 2-3|n0001B0_0001 m18_00_00_00  5"],"Hash":"8ba7cefc3d7e7cdf"},"State":"4fed08e6cee21c22"}
+{"Op":"MoveNode","Args":{"Node":0,"To":[6.671,-2.09,-1.6630001]},"State":"b7d929cd898d78de"}
+{"Op":"UpdateBinder","Args":{"Order":"Reversed","Fresh":[],"Edited":["n0001B0A18","N0004b0A18"],"Added":[],"Removed":["n0000B0A18"]},"Result":{"Files":["40 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0009B0X10.nvm","41 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\N0004b0A18.nvm","42 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0002B0A18.nvm","43 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0001B0A18.nvm"],"Hash":"b598e9a85d659e46"},"State":"b7d929cd898d78de"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":8,"Room":3,"I":0,"Value":900},"State":"96160295ed9cd7fb"}
+{"Op":"Spoil","Args":{"Kind":10,"Room":3,"I":0,"Value":-1},"State":"ff60098c153ae6ef"}
+{"Op":"Validate","Result":{"Codes":{"McgEdgeRoomRange":1,"McpRoomBox":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning McpRoomBox m18_00_00_00.mcp 0|n0000B0_0000 m18_00_00_00  0","Error McgEdgeRoomRange m18_00_00_00.mcg 0-1|-1 m18_00_00_00  "],"Hash":"5367c775e9a9de65"},"State":"ff60098c153ae6ef"}
+{"Op":"Validate","Result":{"Codes":{"McgEdgeRoomRange":1,"McpRoomBox":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning McpRoomBox m18_00_00_00.mcp 0|n0000B0_0000 m18_00_00_00  0","Error McgEdgeRoomRange m18_00_00_00.mcg 0-1|-1 m18_00_00_00  "],"Hash":"5367c775e9a9de65"},"State":"ff60098c153ae6ef"}
+{"Op":"AddEdge","Args":{"A":1,"B":3,"Room":1,"Cost":6.93},"State":"28f341fd6c1aa712"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":11,"Room":2,"I":3,"Value":2},"State":"d168c9146d01753a"}
+{"Op":"Spoil","Args":{"Kind":8,"Room":1,"I":0,"Value":5},"State":"28a6820a80d0cd15"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning McpRoomBox m18_00_00_00.mcp 0|n0000B0_0000 m18_00_00_00  0"],"Hash":"a0dd731c9d5545fe"},"State":"28a6820a80d0cd15"}
+{"Op":"RemoveRoom","Args":{"Room":4},"State":"66eec67c26e2f685"}
+{"Op":"AddFace","Args":{"Room":5,"Corners":[{"V":-1,"P":[1.557,0.154,3.078]},{"V":6},{"V":7}]},"Result":{"Face":18,"Joined":1,"NewVertices":1,"DataFrom":4},"State":"90fd3d645385688a"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":8,"Room":5,"I":0,"Value":1},"State":"e7693e189a072f7a"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":0,"I":2,"Value":0},"State":"38238ed6844070f3"}
+{"Op":"Spoil","Args":{"Kind":1,"Room":0,"I":20,"Value":5},"State":"da530671c50e31ca"}
+{"Op":"Validate","Result":{"Codes":{"NvmNeighbourNotShared":1,"NvmNeighbourOneWay":2,"NvmPartFileMissing":1},"Some":["Warning NvmNeighbourNotShared n0000B0A18.nvm 20|5 m18_00_00_00 20 0","Error NvmNeighbourOneWay n0000B0A18.nvm 20|5 m18_00_00_00 20 0","Error NvmNeighbourOneWay n0000B0A18.nvm 28|20 m18_00_00_00 28 0"],"Hash":"1868e20e265ff641"},"State":"da530671c50e31ca"}
+{"Op":"Overlay","Args":{"Layers":["Faces","ConnectedCrossMap","UserEdges","BlockedUserEdges","GateNodes","GateNodesUnpaired","GateCosts","GateSelected","Highlight","Blockers","NvmEntities","McgNodes","McgSelected"],"Hidden":[4],"Moved":0,"Room":5,"Entity":-1,"Node":4,"Edge":5},"Result":[{"Layer":"Faces","Key":0,"FaceCount":52,"Lines":0,"Hash":"9cf17e8d47adcc77"},{"Layer":"Faces","Key":16897,"FaceCount":2,"Lines":0,"Hash":"6f8d2e82d70b0313"},{"Layer":"Faces","Key":513,"FaceCount":25,"Lines":0,"Hash":"a1e4064fb4e3ca27"},{"Layer":"Faces","Key":16384,"FaceCount":8,"Lines":0,"Hash":"70b541de13e29329"},{"Layer":"Faces","Key":32,"FaceCount":15,"Lines":0,"Hash":"d82b01540992e1c2"},{"Layer":"Faces","Key":16416,"FaceCount":2,"Lines":0,"Hash":"3e094f12bbd31cdb"},{"Layer":"NvmEntities","Key":0,"FaceCount":0,"Lines":192,"Hash":"300a38a4725a2489"},{"Layer":"McgNodes","Key":0,"FaceCount":0,"Lines":12,"Hash":"502e7f4b87aed852"},{"Layer":"McgSelected","Key":0,"FaceCount":0,"Lines":4,"Hash":"eadeffeb8f68fd10"}],"State":"da530671c50e31ca"}
+{"Op":"RemoveFace","Args":{"Room":0,"Face":20},"Result":{"VerticesRemoved":0,"Opened":2},"State":"a935bc664dcb744e"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":3,"I":3,"Value":-1},"State":"9b9947cbf20ce1e7"}
+{"Op":"Spoil","Args":{"Kind":4,"Room":2,"I":0,"Value":900},"State":"449db5107574c9c4"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":5,"I":2,"Value":0},"State":"449db5107574c9c4"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":2,"NvmPartFileMissing":1,"NvmVertexOutsideRoot":1},"Some":["Error NvmVertexOutsideRoot n0000B0A18.nvm 25 m18_00_00_00  0","Warning McpRoomBox m18_00_00_00.mcp 0|n0000B0_0000 m18_00_00_00  0","Warning McpRoomBox m18_00_00_00.mcp 2|n0000B0_0001 m18_00_00_00  2"],"Hash":"f36c65d8fb8a87f9"},"State":"449db5107574c9c4"}
+{"Op":"RemoveNode","Args":{"Node":1},"State":"b42e4d5ca8ba66ff"}
+{"Op":"UpdateBinder","Args":{"Order":"Reversed","Fresh":[],"Edited":["n0000B0A18","n0002B0A18","N0004b0A18","n0009B0X10"],"Added":["n0001B0A18","N0004b0A18"],"Removed":[]},"Result":{"Files":["40 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0009B0X10.nvm","41 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\N0004b0A18.nvm","42 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0002B0A18.nvm","43 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0001B0A18.nvm","44 N:\\FRPG\\data\\INTERROOT_x64\\map\\m18_00_00_00\\n0000B0A18.nvm"],"Hash":"935e0c460122a8d0"},"State":"b42e4d5ca8ba66ff"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":3,"I":2,"Value":5},"State":"85b5f03cb78d0682"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"85b5f03cb78d0682"}
+{"Op":"RemoveNode","Args":{"Node":6},"State":"f31d03af8b1465a9"}
+{"Op":"NodesOnGates","Args":{"Room":2,"Within":4.593},"Result":[1,2,3],"State":"f31d03af8b1465a9"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":11,"Room":2,"I":5,"Value":5},"State":"e661767db21074db"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"e661767db21074db"}
+{"Op":"NodesOnGates","Args":{"Room":3,"Within":3.008},"Result":[],"State":"e661767db21074db"}
+{"Op":"RemoveEdge","Args":{"Edge":5},"State":"8915dd6eb7cd57e0"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":6,"Room":1,"I":7,"Value":1},"State":"0e2a94269186b8e1"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"0e2a94269186b8e1"}
+{"Op":"Pick","Args":{"Hidden":[4,5],"Moved":-1,"Origin":[-0.25466663,-8.652333,7.984333],"Direction":[1.166,9,-3.5359998]},"Result":{"Room":0,"Triangle":5,"Hash":"87f574169a57a576","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"1536a05db05017bd"}]},"State":"0e2a94269186b8e1"}
+{"Op":"NodesOnGates","Args":{"Room":0,"Within":0.4},"Result":[],"State":"0e2a94269186b8e1"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":14,"Room":2,"I":6,"Value":0},"State":"153fa0a3d416e56b"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeEdgeMismatch":2,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McgNodeEdgeMismatch m18_00_00_00.mcg 6-7 m18_00_00_00  ","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 6 m18_00_00_00  "],"Hash":"af1e2ed1e620ea01"},"State":"153fa0a3d416e56b"}
+{"Op":"RemoveFace","Args":{"Room":5,"Face":4},"Result":{"VerticesRemoved":1,"Opened":1},"State":"4e11f596712fc075"}
+{"Op":"FindGates","Args":{"Room":3},"State":"4e11f596712fc075"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":5,"I":7,"Value":1},"State":"9d70d9b13cdc3b53"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":3,"I":4,"Value":900},"State":"3e47327e942e0ec3"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"3e47327e942e0ec3"}
+{"Op":"RemoveFace","Args":{"Room":2,"Face":29},"Result":{"VerticesRemoved":0,"Opened":2},"State":"bb82d9fbf0f0d9de"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":6},{"V":25},{"V":5}]},"Error":"MAP_Navigation_Face_Error_Vertex","State":"bb82d9fbf0f0d9de"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":3,"Room":1,"I":0,"Value":5},"State":"09dd4db68859d28e"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1,"NvmTreeExtraTriangle":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning NvmTreeExtraTriangle n0001B0A18.nvm 1 m18_00_00_00  1"],"Hash":"05756e3b13bfcc6f"},"State":"09dd4db68859d28e"}
+{"Op":"NewNames","Args":{"Taken":["N0008b0"]},"Result":["n0010B0","n0010B0A18"],"State":"09dd4db68859d28e"}
+{"Op":"AddRoom","Args":{"Room":5,"Position":[-25.943,6.457,-22.547],"Rotation":[70.169,61.296,156.842]},"State":"740a2b1390995be6"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":1,"I":1,"Value":0},"State":"de924794e190ba1c"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"de924794e190ba1c"}
+{"Op":"Move","Args":{"Room":1,"Moves":[{"Vertex":1,"By":[-0.058,0.16,-0.059]},{"Vertex":8,"By":[-0.156,0.009,-0.102]},{"Vertex":11,"By":[-1.058,1.063,-1.466]}]},"Result":{"Nodes":0,"Boxes":true},"State":"595b080d5b683a53"}
+{"Op":"Entity","Args":{"Room":5,"Entity":-1,"Id":1048,"Triangles":[12,16,0,3]},"State":"6b79ea0ccaec3a9e"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":10,"Room":0,"I":5,"Value":5},"State":"0864ad95b4b11cdc"}
+{"Op":"Spoil","Args":{"Kind":4,"Room":5,"I":0,"Value":-1},"State":"796cde0821f492d7"}
+{"Op":"Validate","Result":{"Codes":{"McgEdgeTriangleRange":1,"McpRoomBox":2,"NvmPartFileMissing":1},"Some":["Warning McpRoomBox m18_00_00_00.mcp 1|n0001B0_0000 m18_00_00_00  1","Warning McpRoomBox m18_00_00_00.mcp 5|n0001B0_0001 m18_00_00_00  5","Error McgEdgeTriangleRange m18_00_00_00.mcg 2-3|n0001B0_0001 m18_00_00_00  5"],"Hash":"47143236373f1718"},"State":"796cde0821f492d7"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":-1,"P":[1.667,2.35,2.684]},{"V":0},{"V":11}]},"Result":{"Face":30,"Joined":1,"NewVertices":1,"DataFrom":9},"State":"0535c22209a63d0a"}
+{"Op":"RemoveRoom","Args":{"Room":1},"State":"433469abcc79fe06"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":3,"I":2,"Value":900},"State":"3b1f6d4ca28c5e75"}
+{"Op":"Spoil","Args":{"Kind":8,"Room":5,"I":3,"Value":900},"State":"bd12ecadb42a29f9"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":1,"NvmEntityTriangleRange":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error NvmEntityTriangleRange N0004b0A18.nvm 1002|1 m18_00_00_00  3","Warning McpRoomBox m18_00_00_00.mcp 3|n0004B0_0000 m18_00_00_00  3"],"Hash":"387258c68732e6d4"},"State":"bd12ecadb42a29f9"}
+{"Op":"AddEdge","Args":{"A":5,"B":6,"Room":4,"Cost":4.96},"State":"7ce5b25df8197177"}
+{"Op":"Gate","Args":{"Room":1,"At":[12.983334,-1.605,6.8343334],"Node":6},"Result":{"Near":[],"Node":[]},"State":"7ce5b25df8197177"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":1,"I":5,"Value":5},"State":"594b65907816ee44"}
+{"Op":"Spoil","Args":{"Kind":4,"Room":0,"I":0,"Value":900},"State":"50a99381a3b4ee87"}
+{"Op":"Spoil","Args":{"Kind":10,"Room":3,"I":3,"Value":5},"State":"79f4a52958234702"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":2,"McpRoomCount":1,"NvmPartFileMissing":1,"NvmVertexOutsideRoot":1},"Some":["Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  ","Warning McpRoomBox m18_00_00_00.mcp 0|n0000B0_0000 m18_00_00_00  0","Warning McpRoomBox m18_00_00_00.mcp 2|n0000B0_0001 m18_00_00_00  2"],"Hash":"8ee3e5e1047ba13c"},"State":"79f4a52958234702"}
+{"Op":"RemoveEdge","Args":{"Edge":6},"State":"6f8852227344d7ee"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":2,"McpRoomCount":1,"NvmPartFileMissing":1,"NvmVertexOutsideRoot":1},"Some":["Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  ","Warning McpRoomBox m18_00_00_00.mcp 0|n0000B0_0000 m18_00_00_00  0","Warning McpRoomBox m18_00_00_00.mcp 2|n0000B0_0001 m18_00_00_00  2"],"Hash":"8ee3e5e1047ba13c"},"State":"6f8852227344d7ee"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":5,"Room":5,"I":6,"Value":2},"State":"5d582e39ba6ae824"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":2,"I":5,"Value":-1},"State":"d63213fcaed15074"}
+{"Op":"Spoil","Args":{"Kind":4,"Room":3,"I":0,"Value":900},"State":"7ac411ee44a42131"}
+{"Op":"Validate","Result":{"Codes":{"McpConnectionAsymmetric":1,"McpRoomBox":1,"McpRoomCount":1,"NvmPartFileMissing":1,"NvmVertexOutsideRoot":1},"Some":["Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  ","Warning McpRoomBox m18_00_00_00.mcp 3|n0004B0_0000 m18_00_00_00  3","Error McpConnectionAsymmetric m18_00_00_00.mcp 6|2 m18_00_00_00  "],"Hash":"92084c7527cd2fe9"},"State":"7ac411ee44a42131"}
+{"Op":"Move","Args":{"Room":3,"Moves":[{"Vertex":5,"By":[1.858,-0.635,1.272]},{"Vertex":0,"By":[-0.997,-0.866,-1.807]},{"Vertex":2,"By":[0.404,0.189,1.621]},{"Vertex":2,"By":[-0.119,-0.004,0.02]},{"Vertex":3,"By":[-1.016,1.587,0.745]},{"Vertex":3,"By":[0.1,-0.015,-0.032]},{"Vertex":1,"By":[0.017,0.138,-0.189]}]},"Result":{"Nodes":0,"Boxes":true},"State":"8b473eb07a2838fe"}
+{"Op":"AddNode","Args":{"At":[0.9346667,-0.71533334,10.337667]},"State":"2512b42fe400d7c7"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":8,"Room":1,"I":6,"Value":900},"State":"110b85a783b10494"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"110b85a783b10494"}
+{"Op":"Move","Args":{"Room":5,"Moves":[{"Vertex":12,"By":[0.259,-1.744,0.314]},{"Vertex":10,"By":[-0.173,0.062,-0.032]},{"Vertex":13,"By":[1.15,1.453,1.312]},{"Vertex":1,"By":[0.102,0.008,0.063]},{"Vertex":10,"By":[-1.646,1.421,0.096]}]},"Result":{"Nodes":0,"Boxes":true},"State":"3774bef6c7a85026"}
+{"Op":"Move","Args":{"Room":5,"Moves":[{"Vertex":5,"By":[0.022,-0.11,0.177]},{"Vertex":12,"By":[0.77,0.559,-0.088]},{"Vertex":4,"By":[0.195,0.006,-0.135]}]},"Result":{"Nodes":0,"Boxes":true},"State":"563f947d4201a016"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":1,"Room":2,"I":5,"Value":5},"State":"adcddc08b36bc72e"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":0,"I":0,"Value":-1},"State":"83b1c7f4696cf816"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":5,"I":0,"Value":1},"State":"071ad21fa4b94f3e"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomCount":1,"NvmNeighbourOneWay":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error NvmNeighbourOneWay n0000B0A18.nvm 2|5 m18_00_00_00 2 0","Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  "],"Hash":"87d0c91b6a411ac8"},"State":"071ad21fa4b94f3e"}
+{"Op":"RemoveFace","Args":{"Room":2,"Face":24},"Result":{"VerticesRemoved":0,"Opened":3},"State":"73b5d905b7b3a488"}
+{"Op":"Pick","Args":{"Hidden":[3,5],"Moved":-1,"Origin":[3.0266664,9.8793335,3.8303332],"Direction":[0.34100008,-9,4.152]},"Result":{"Room":2,"Triangle":9,"Hash":"9adc075f272e9679","Outline":[{"Layer":"Highlight","Key":0,"FaceCount":0,"Lines":3,"Hash":"6393e47bb8c09755"}]},"State":"73b5d905b7b3a488"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":6,"Room":5,"I":2,"Value":5},"State":"318a6113a7ef3b86"}
+{"Op":"Spoil","Args":{"Kind":11,"Room":3,"I":5,"Value":1},"State":"6b2ab92d53b8d9f0"}
+{"Op":"Validate","Result":{"Codes":{"McpRoomBox":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning McpRoomBox m18_00_00_00.mcp 2|n0001B0_0001 m18_00_00_00  5"],"Hash":"b7617fc9dc279b01"},"State":"6b2ab92d53b8d9f0"}
+{"Op":"RemoveFace","Args":{"Room":5,"Face":13},"Result":{"VerticesRemoved":1,"Opened":1},"State":"2924f21f617309a4"}
+{"Op":"MarkGates","Args":{"Room":0,"Tolerance":1},"Result":5,"State":"12788b4c2c853d64"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":0,"I":1,"Value":5},"State":"c25be7740a1d9edf"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":5,"I":2,"Value":900},"State":"65ec4e191a8cb119"}
+{"Op":"Spoil","Args":{"Kind":5,"Room":2,"I":6,"Value":2},"State":"5c24635cb474e9c4"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeOffGate":1,"McpConnectionAsymmetric":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpConnectionAsymmetric m18_00_00_00.mcp 6|2 m18_00_00_00  ","Warning McgNodeOffGate m18_00_00_00.mcg 2|1228.7 m18_00_00_00  "],"Hash":"4da93018df47e711"},"State":"5c24635cb474e9c4"}
+{"Op":"RemoveRoom","Args":{"Room":0},"State":"3631c80a83228bb7"}
+{"Op":"Link","Args":{"Room":0,"Within":0.5},"Result":0,"State":"3631c80a83228bb7"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":0,"I":3,"Value":1},"State":"214829021b8f9863"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"214829021b8f9863"}
+{"Op":"PickNode","Args":{"Origin":[8.4279995,15.305,16.429],"Direction":[-1.0579996,-14.665,-9.665001],"Within":2.52},"Result":3,"State":"214829021b8f9863"}
+{"Op":"AddFace","Args":{"Room":3,"Corners":[{"V":7},{"V":6},{"V":3}]},"Error":"MAP_Navigation_Face_Error_Edge_Taken","State":"214829021b8f9863"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":13,"Room":1,"I":1,"Value":0},"State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":1,"I":6,"Value":900},"State":"09cd7e3b0f33b518"}
+{"Op":"Validate","Result":{"Codes":{"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4"],"Hash":"0590f7de37672131"},"State":"09cd7e3b0f33b518"}
+{"Op":"AddRoom","Args":{"Room":5,"Position":[-2.582,-23.967,-0.983],"Rotation":[61.373,74.668,-157.238]},"State":"949035da4a2ce49d"}
+{"Op":"AddFace","Args":{"Room":5,"Corners":[{"V":6},{"V":7},{"V":11}]},"Error":"MAP_Navigation_Face_Error_Degenerate","State":"949035da4a2ce49d"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":5,"Room":5,"I":1,"Value":0},"State":"b8ccb70fe22ff4cc"}
+{"Op":"Validate","Result":{"Codes":{"McpConnectionAsymmetric":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpConnectionAsymmetric m18_00_00_00.mcp 1|0 m18_00_00_00  "],"Hash":"4088fbaab6b3c03a"},"State":"b8ccb70fe22ff4cc"}
+{"Op":"RemoveFace","Args":{"Room":1,"Face":6},"Result":{"VerticesRemoved":0,"Opened":3},"State":"81f185c6906f24cc"}
+{"Op":"MarkGates","Args":{"Room":4,"Tolerance":0.05},"Result":0,"State":"81f185c6906f24cc"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":15,"Room":2,"I":7,"Value":1},"State":"2de00543a62eaea2"}
+{"Op":"Spoil","Args":{"Kind":2,"Room":0,"I":1,"Value":1},"State":"16b773a8213d3958"}
+{"Op":"Spoil","Args":{"Kind":3,"Room":0,"I":0,"Value":900},"State":"aded55c7601bf047"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeEdgeMismatch":1,"NvmPartFileMissing":1,"NvmTreeExtraTriangle":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Warning NvmTreeExtraTriangle n0000B0A18.nvm 1 m18_00_00_00  0","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 7 m18_00_00_00  "],"Hash":"550349f632217b17"},"State":"aded55c7601bf047"}
+{"Op":"NodesOnGates","Args":{"Room":2,"Within":3.011},"Result":[1,2,3],"State":"aded55c7601bf047"}
+{"Op":"Gate","Args":{"Room":0,"At":[-0.36333328,-1.027,0.58566666],"Node":2},"Result":{"Near":[1],"Node":[[0,6]]},"State":"aded55c7601bf047"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":15,"Room":0,"I":2,"Value":5},"State":"40c559ef83a3f734"}
+{"Op":"Spoil","Args":{"Kind":7,"Room":2,"I":2,"Value":1},"State":"25840e318ca57b75"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeEdgeMismatch":1,"McpRoomCount":1,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McpRoomCount m18_00_00_00.mcp 5|6 m18_00_00_00  ","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 2 m18_00_00_00  "],"Hash":"5bf7e824c2606c5b"},"State":"25840e318ca57b75"}
+{"Op":"NewNames","Args":{"Taken":["N0008b0"]},"Result":["n0010B0","n0010B0A18"],"State":"25840e318ca57b75"}
+{"Op":"RemoveFace","Args":{"Room":1,"Face":8},"Result":{"VerticesRemoved":0,"Opened":3},"State":"261ad7cfaa2f92cd"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":1,"Room":3,"I":2,"Value":0},"State":"7316a7c91ee4d092"}
+{"Op":"Validate","Result":{"Codes":{"NvmNeighbourNotShared":1,"NvmNeighbourOneWay":2,"NvmPartFileMissing":1},"Some":["Warning NvmNeighbourNotShared N0004b0A18.nvm 2|0 m18_00_00_00 2 3","Error NvmNeighbourOneWay N0004b0A18.nvm 2|0 m18_00_00_00 2 3","Error NvmNeighbourOneWay N0004b0A18.nvm 3|2 m18_00_00_00 3 3"],"Hash":"ea7b97c58f1d1cec"},"State":"7316a7c91ee4d092"}
+{"Op":"AddEdge","Args":{"A":0,"B":2,"Room":0,"Cost":11.838},"State":"fd633fa64df8945a"}
+{"Op":"MarkGates","Args":{"Room":1,"Tolerance":0.005},"Result":0,"State":"fd633fa64df8945a"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":14,"Room":5,"I":1,"Value":2},"State":"b21fba6258bbe8bf"}
+{"Op":"Validate","Result":{"Codes":{"McgNodeEdgeMismatch":2,"NvmPartFileMissing":1},"Some":["Error NvmPartFileMissing m18_00_00_00.nvmbnd n0009B0_0000|n0009B0 m18_00_00_00  4","Error McgNodeEdgeMismatch m18_00_00_00.mcg 0-1 m18_00_00_00  ","Error McgNodeEdgeMismatch m18_00_00_00.mcg node 1 m18_00_00_00  "],"Hash":"f4f4077dad549c62"},"State":"b21fba6258bbe8bf"}
+{"Op":"PickNode","Args":{"Origin":[-5.4659996,-13.753,26.125],"Direction":[-9.165,-6.854,8.7015],"Within":0.178},"Result":-1,"State":"b21fba6258bbe8bf"}
+{"Op":"RemoveFace","Args":{"Room":3,"Face":1},"Result":{"VerticesRemoved":0,"Opened":2},"State":"49666032b5d749f2"}
+{"Op":"Reset","State":"0e2a94269186b8e1"}
+{"Op":"Spoil","Args":{"Kind":3,"Room":3,"I":0,"Value":900},"State":"2a193038445b9be4"}
+{"Op":"Spoil","Args":{"Kind":1,"Room":0,"I":9,"Value":1},"State":"9edff9bf06635b5d"}
+{"Op":"Spoil","Args":{"Kind":6,"Room":5,"I":3,"Value":-1},"State":"4dedf97a45267d7e"}
+{"Op":"Validate","Result":{"Codes":{"NvmNeighbourNotShared":1,"NvmNeighbourOneWay":1,"NvmPartFileMissing":1,"NvmTreeExtraTriangle":1},"Some":["Warning NvmNeighbourNotShared n0000B0A18.nvm 9|1 m18_00_00_00 9 0","Error NvmNeighbourOneWay n0000B0A18.nvm 9|1 m18_00_00_00 9 0","Warning NvmTreeExtraTriangle N0004b0A18.nvm 1 m18_00_00_00  3"],"Hash":"28786707c6e2a0c1"},"State":"4dedf97a45267d7e"}
+{"Op":"MoveNode","Args":{"Node":2,"To":[3.565,0.555,8.146]},"State":"a4197131c8f83c3d"}
+{"Op":"AddFace","Args":{"Room":2,"Corners":[{"V":18},{"V":13},{"V":19}]},"Result":{"Face":30,"Joined":2,"NewVertices":0,"DataFrom":20},"State":"dea7e8965af04406"}
+{"Op":"Facing","Args":[[0.921,2.761,-4.635],[2.43,0.608,1.41],[-4.314,-3.083,-4.991],[3.001,-0.381,-2.336],[-2.418,0.872,0.798],[0.043,0.119,-0.076],[4.172,-4.249,-4.95],[3.536,1.785,0.338],[1.979,4.439,-3.998],[-1.076,-1.199,-2.537],[3.232,-4.924,-2.221],[3.135,3.054,0.134],[-1.232,2.3,3.965],[0.155,-4.134,3.984],[-0.819,-1.513,4.984]],"Result":"77cbb0f62ac9c1ff"}
+{"Op":"Facing","Args":[[4.207,2.617,1.781],[-3.666,0.454,-1.536],[-2.144,0.223,4.824],[2.385,-4.024,0.027],[-4.549,1.169,0.408],[1.762,3.116,2.546],[4.769,-0.457,4.885],[-0.553,2.818,-4.336],[-3.726,2.818,0.959],[-0.983,4.884,-3.934],[-0.645,-1.702,0.354],[2.462,-4.768,-1.615],[2.143,-2.533,2.008],[-0.231,2.22,2.557],[3.311,-4.331,-0.842]],"Result":"0e27de8222952134"}
+{"Op":"Facing","Args":[[1.849,-2.204,4.747],[-0.896,-4.132,1.635],[-1.282,0.441,4.632],[-0.24,4.799,1.117],[-4.94,2.636,2.504],[3.84,0.339,3.759],[-1.97,2.677,4.673],[-2.011,0.937,-2.976],[4.619,0.649,-4.462],[0,2.323,-2.672],[1.136,2.149,1.506],[-2.467,-4.031,-1.837],[-0.731,0.78,-4.802],[2.72,4.58,4.912],[2.83,0.472,-1.415]],"Result":"d3dc2fec69daeca7"}
+{"Op":"Facing","Args":[[-2.593,4.373,2.265],[3.38,-2.782,4.552],[2.639,1.481,4.068]],"Result":"03e84adb127ebb79"}
+{"Op":"Facing","Args":[[1.859,2.724,-0.515],[0.219,1.097,3.717],[3.119,2.304,3.624],[-2.35,4.611,2.527],[1.667,-0.659,-0.429],[4.558,3.561,0.31]],"Result":"2668261c87847940"}
+{"Op":"Facing","Args":[[4.761,0.158,-4.535],[3.438,3.593,-1.758],[-3.835,2.736,3.943],[-4.89,1.584,4.509],[-4.975,-1.535,2.108],[1.304,1.546,-3.704],[-0.021,-3.377,-4.137],[-3.206,-4.474,1.848],[-4.065,-3.584,-0.12],[-2.294,-2.076,-1.191],[-2.34,-4.009,-2.67],[3.384,4.307,3.702],[1.394,4.285,0.892],[-3.023,-0.068,-4.018],[4.176,2.194,-2.96]],"Result":"6485ced4f9bb79d1"}

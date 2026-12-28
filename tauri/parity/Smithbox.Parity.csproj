@@ -26,7 +26,7 @@
     <Compile Include="GameReadFixtures.cs" />
     <Compile Include="MsbFixtures.cs" />
     <!-- The packages of the Navigation tool: its code that needs nothing else of Smithbox, and maps to try it on -->
-    <Compile Include="NavWorld.cs" Condition="'$(Only)' == '' Or $(Only.StartsWith('MaptoolsNav'))" />
+    <Compile Include="NavWorld.cs;NavScript.cs" Condition="'$(Only)' == '' Or $(Only.StartsWith('MaptoolsNav'))" />
     <Compile Include="..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Navigation\Navigation*.cs"
              Exclude="..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Navigation\NavigationTool*.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Navigation\NavigationOverlayRenderer.cs"
              Link="Navigation\%(Filename).cs" Condition="'$(Only)' == '' Or $(Only.StartsWith('MaptoolsNav'))" />
