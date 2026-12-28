@@ -378,6 +378,10 @@ In that run, 65 of 1,632 UI tests failed. Of these, 44 used Ctrl or Home in plac
 New checks use the platform modifier. Replace uses Command+Shift+H on macOS so the shell can leave
 Command+H to Hide. The editor and shell shortcut checks passed in Chromium on Linux.
 
+The manual workflow now runs Chromium component tests on macOS. Check focus after Escape,
+movie panning, clipboard shortcuts and the 3D pointer in the native window.
+On Linux, 111 focused WebKit tests passed. They include keyboard, menu and movie controls.
+
 ## Known and still open
 
 | What | Where it belongs |

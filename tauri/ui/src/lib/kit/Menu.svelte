@@ -25,6 +25,13 @@
   let begin = $state<'first' | 'last'>('first')
   let button = $state<HTMLButtonElement>()
 
+  function toggle() {
+    // WebKit can leave focus elsewhere on click. Popup records the opener before showing its items.
+    if (!open) button?.focus({ preventScroll: true })
+    begin = 'first'
+    open = !open
+  }
+
   function key(event: KeyboardEvent) {
     if (disabled || open || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return
     event.preventDefault()
@@ -44,7 +51,7 @@
   aria-label={children ? undefined : label}
   aria-haspopup="menu"
   aria-expanded={open}
-  onclick={() => ((begin = 'first'), (open = !open))}
+  onclick={toggle}
   onkeydown={key}
 />
 <Popup bind:open anchor={button}>

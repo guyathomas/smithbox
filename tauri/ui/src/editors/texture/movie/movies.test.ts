@@ -187,7 +187,7 @@ test('the display list opens, hides and finds instances', async () => {
   expect(page.getByRole('treeitem').elements()).toHaveLength(2)
 })
 
-test('an instance is selected and moved on the stage', async () => {
+async function stageAtActualSize() {
   const { page, edits } = await setup(Viewer)
   const stage = page.getByRole('application')
   await expect.element(stage).toBeVisible()
@@ -207,6 +207,11 @@ test('an instance is selected and moved on the stage', async () => {
     )
   // No pointer of the browser has this id
   stage.element().setPointerCapture = () => {}
+  return { stage, send, edits }
+}
+
+test('an instance is selected and moved on the stage', async () => {
+  const { stage, send, edits } = await stageAtActualSize()
   send('pointerdown', 120, 65)
   send('pointermove', 121, 66)
   send('pointerup', 121, 66)
@@ -238,6 +243,42 @@ test('an instance is selected and moved on the stage', async () => {
   await expect.element(stage).toHaveAccessibleName('TEXVIEW_Movie_Window_Stage')
   expect(edits()).toHaveLength(2)
 })
+
+test.each(['MacIntel', 'Win32', 'Linux x86_64'])(
+  'Meta release only clears Space-pan on macOS (%s)',
+  async (platform) => {
+    const { stage, send, edits } = await stageAtActualSize()
+    const box = stage.element()
+    box.focus()
+    const sendKey = (type: string, key: string, code: string, metaKey = false) =>
+      box.dispatchEvent(new KeyboardEvent(type, { key, code, metaKey, bubbles: true, cancelable: true }))
+    expect(sendKey('keydown', ' ', 'Space')).toBe(false)
+    sendKey('keydown', 'Meta', 'MetaLeft', true)
+    const device = vi.spyOn(Navigator.prototype, 'platform', 'get').mockReturnValue(platform)
+    try {
+      sendKey('keyup', 'Meta', 'MetaLeft')
+    } finally {
+      device.mockRestore()
+    }
+    if (platform !== 'MacIntel') {
+      // With Space still held the drag should pan, carrying the icon to its new position.
+      send('pointerdown', 120, 65)
+      send('pointermove', 220, 65)
+      send('pointerup', 220, 65)
+      await expect.element(stage).toHaveAccessibleName('TEXVIEW_Movie_Window_Stage')
+      expect(edits()).toEqual([])
+      sendKey('keyup', ' ', 'Space')
+      send('pointerdown', 220, 65)
+      send('pointermove', 240, 75)
+      send('pointerup', 240, 75)
+    } else {
+      send('pointerdown', 120, 65)
+      send('pointermove', 140, 75)
+      send('pointerup', 140, 75)
+    }
+    await vi.waitFor(() => expect(edits()).toMatchObject([{ instance: [1, 6], edit: { kind: 'Move', x: 20, y: 10 } }]))
+  },
+)
 
 test('another frame is shown by its label', async () => {
   const { page, sent } = await setup(Viewer)

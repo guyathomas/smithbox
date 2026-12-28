@@ -70,8 +70,12 @@ jobs:
           cargo check --workspace --exclude app --locked --target aarch64-apple-darwin
 
   ui:
-    name: UI
-    runs-on: ubuntu-latest
+    name: "UI (${{ matrix.os }})"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
     defaults:
       run:
         working-directory: tauri/ui
@@ -89,26 +93,33 @@ jobs:
           pnpm exec playwright install --with-deps chromium
 
       - name: File names that Windows can tell apart
+        if: runner.os == 'Linux'
         run: sh ../ci/check-names.sh
 
       - name: Format
+        if: runner.os == 'Linux'
         run: pnpm format:check
 
       - name: Types
+        if: runner.os == 'Linux'
         run: pnpm check
 
+      # Use a Mac browser for Command shortcuts, clipboard and focus behavior.
       - name: Component tests
         run: pnpm test
 
       - name: Build
+        if: runner.os == 'Linux'
         run: pnpm build
 
       - name: Build the program without a window
+        if: runner.os == 'Linux'
         run: |
           rustup toolchain install --no-self-update
           cargo build --locked -p headless
 
       - name: Browser tests against Rust
+        if: runner.os == 'Linux'
         run: pnpm e2e
 
   native-app:

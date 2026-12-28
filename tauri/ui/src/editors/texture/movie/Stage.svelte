@@ -194,6 +194,11 @@
     event.stopPropagation()
   }
 
+  function keyUp(event: KeyboardEvent) {
+    // macOS can omit the Space keyup while Command is held.
+    if (event.key === ' ' || (event.key === 'Meta' && navigator.platform.startsWith('Mac'))) isSpace = false
+  }
+
   const cog = (): MenuItem[] => {
     const toggle = (key: string, name: 'showBounds' | 'showText' | 'wholeTrack') => ({
       label: t(key),
@@ -253,7 +258,7 @@
         onpointercancel={cancel}
         onpointerleave={() => (pointer = undefined)}
         onkeydown={key}
-        onkeyup={(event) => event.key === ' ' && (isSpace = false)}
+        onkeyup={keyUp}
         onblur={() => (isSpace = false)}
       >
         <canvas bind:this={canvas}></canvas>
