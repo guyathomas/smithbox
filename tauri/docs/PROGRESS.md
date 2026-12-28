@@ -412,6 +412,12 @@ The editor compares pending resource names and bytes to the binder it opened.
 It refuses a changed or ambiguous destination before replacing entries. W51
 includes a competing resource added from another program.
 
+## Loading Param rows from Projectile
+
+The row count can arrive before the first page. The browser test waits for the
+specific row and selection before inspecting the second occurrence. Both repeat
+runs passed with all selection checks enabled. See G179.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
