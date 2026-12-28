@@ -231,4 +231,5 @@ fn repeated_combo_step_bake_and_single_undo() {
     assert!(world.edit(|p| p.redo(history(0))).is_some());
     verify(true);
     world.call("viewport/release", json!(id)).unwrap();
+    world.check_new_clip_conflict(source, 4599);
 }

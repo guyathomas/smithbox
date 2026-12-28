@@ -8,15 +8,12 @@ use sb_core::merge::editor::{Difference, Policy, Row};
 use sb_project::vfs::{FileSystem, VfsPath};
 
 use super::{engine, Change};
-use crate::tae_data::{
-    AnimationFiles, AnimationFilesOf, BinderFormat, PendingAnimationFile, ReviewedClip, SourceRules,
-};
+use crate::tae_data::{AnimationFiles, AnimationFilesOf, BinderFormat, PendingAnimationFile, SourceRules};
 
 #[derive(Clone)]
 pub(super) struct Clip {
     pub before: Option<Arc<PendingAnimationFile>>,
     pub after: Arc<PendingAnimationFile>,
-    pub reviewed: Arc<[ReviewedClip]>,
 }
 
 pub(super) struct Inputs<'a> {
@@ -80,9 +77,8 @@ pub(super) fn compare(cx: &TaskContext, files: Inputs, policy: Policy) -> Result
         }
         let values = [vanilla.as_ref(), local.as_ref(), Some(&incoming)]
             .map(|bytes| bytes.map(|data| format!("{} bytes", data.len())));
-        let reviewed = mine.review_clip(id, &binders)?;
-        let after = Arc::new(PendingAnimationFile { id, bytes: incoming, binders });
-        let change = Change::Clip(Clip { before: pending.cloned(), after, reviewed });
+        let after = mine.pending_file(id, incoming, binders)?;
+        let change = Change::Clip(Clip { before: pending.cloned(), after });
         let detail = engine::reason(kind, vanilla.is_some(), local.is_some());
         let row = Row::new(format!("(clip) {id}"), detail, values, change);
         items.push((kind, choice, row));

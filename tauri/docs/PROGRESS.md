@@ -214,6 +214,11 @@ DS2 binder stored under a DCX name. An independent copy should block an ordinary
 Use G187 to check file creation, external changes and deletions. All 17 Lua editor tests passed.
 The recovery fixture checks both a new external script and an updated sibling.
 
+## Time Act imports and duplicates
+
+For W50, change the target slot after importing an animation, then try a duplicate and a bake.
+Check that each operation stops on conflict and keeps the unsaved edit.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

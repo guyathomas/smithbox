@@ -509,8 +509,8 @@ fn edits_of_time_acts_can_be_undone() {
     assert_eq!((undone.entry, redone.entry), (Some(old), Some(new.uid)));
 
     for bytes in [&b"first"[..], b"second"] {
-        let file = PendingAnimationFile { id: 2_003_000, bytes: bytes.to_vec(), binders: Vec::new() };
-        world.check(|project| ImportAnimationFile::new(project, VIEW, source, file.into()).map(Some));
+        let file = world.pending_clip(source, 2_003_000, bytes);
+        world.check(|project| ImportAnimationFile::new(project, VIEW, source, file).map(Some));
     }
 
     while world.undo().is_some() {}
@@ -1191,12 +1191,12 @@ fn something_new_is_selected_beside_its_file() {
     let entry = world.entries("c3000")[0].uid;
     let copied = world.animation("c3000", 3000);
     world.select(copied.uid, &[]);
+    let file = world.pending_clip(source, 3900, b"x");
     let new = world.edit(|project| {
-        let file = PendingAnimationFile { id: 3900, bytes: b"x".to_vec(), binders: Vec::new() };
         let copy = copied.copy_as(3900, "new");
         let add = AddAnimations::new(project, VIEW, entry, copy, AnimationPlace::ById)?;
         let new = add.animations()[0];
-        let import = ImportAnimationFile::new(project, VIEW, source, file.into())?;
+        let import = ImportAnimationFile::new(project, VIEW, source, file)?;
         let actions: Vec<Box<dyn Action>> = vec![Box::new(import), Box::new(add)];
         project.execute(history(VIEW), Box::new(Compound::new(Description::new("both"), actions)))?;
         Ok(new)
@@ -1217,19 +1217,19 @@ fn an_import_is_there_again_after_a_save() {
         })
     };
     let import = |text: &str| {
-        let file = PendingAnimationFile { id: 3000, bytes: text.into(), binders: Vec::new() };
-        world.act(|project| ImportAnimationFile::new(project, VIEW, source, file.into()).map(Some));
+        let file = world.pending_clip(source, 3000, text.as_bytes());
+        world.act(|project| ImportAnimationFile::new(project, VIEW, source, file).map(Some));
     };
     let redo = || world.edit(|project| project.redo(history(VIEW))).unwrap();
     import("first");
     import("second");
-    // As a save leaves it
-    world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, 3000, None));
+    assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
     world.undo().unwrap();
     assert_eq!(pending(), ["first"]);
+    assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
     redo();
     assert_eq!(pending(), ["second"]);
-    world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, 3000, None));
+    assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
     world.undo().unwrap();
     world.undo().unwrap();
     assert_eq!(pending(), [""; 0]);

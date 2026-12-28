@@ -154,12 +154,13 @@ impl Save {
         let recovery = files.files().writes_redirected();
         let mut binder = AnyBinder::open(files.files().fs(), path, &self.format)?.ok_or_else(missing)?;
         let damaged = || AppError::internal((self.text)("TAE_Save_Compression_Failed", &[]));
+        let mut clips = Vec::new();
         binder.change(&self.format, self.deflate, &damaged, |stored| {
             if self.writes_time_acts && *path == self.path {
                 self.update_time_acts(stored, bytes, recovery)?;
             }
             for file in self.pending.iter().filter(|file| file.binders.contains(path)) {
-                self.update_animation_file(stored, path, file, recovery)?;
+                clips.push((file, self.update_animation_file(stored, path, file, recovery)?));
             }
             Ok(())
         })?;
@@ -172,9 +173,10 @@ impl Save {
                 .map(|(entry, bytes)| TimeActFile { bytes: bytes.clone(), ..entry.file.clone() })
                 .collect();
         }
-        for file in self.pending.iter().filter(|file| file.binders.contains(path)) {
+        for (file, name) in clips {
             if let Some(copies) = self.reviewed.get(&file.id) {
                 if let Some(copy) = copies.lock().iter_mut().find(|copy| copy.binder == *path) {
+                    copy.name = Some(name);
                     copy.bytes = Some(file.bytes.as_slice().into());
                 }
             }
@@ -257,36 +259,34 @@ impl Save {
         path: &VfsPath,
         animation: &PendingAnimationFile,
         recovery: bool,
-    ) -> Result<()> {
+    ) -> Result<String> {
         let id = self.rules.animation_file_id(animation.id);
         let file_name = format!("{}.hkx", self.rules.animation_name(animation.id));
-        let reviewed = self
+        let before = self
             .reviewed
             .get(&animation.id)
-            .and_then(|copies| copies.lock().iter().find(|copy| copy.binder == *path).cloned());
-        let same_slot = recovery
-            && reviewed.as_ref().is_some_and(|old| old.bytes.is_some() && unique_path(files, old.name.as_deref(), id));
+            .and_then(|copies| copies.lock().iter().find(|copy| copy.binder == *path).cloned())
+            .ok_or_else(|| self.changed(&file_name))?;
+        let same_slot = recovery && before.bytes.is_some() && unique_path(files, before.name.as_deref(), id);
         let mut matching = files.iter_mut().filter(|file| file.id == id);
         if let Some(file) = matching.next() {
             let name = file.name.as_deref().unwrap_or_default();
             if matching.next().is_some() || self.rules.animation_of_file(file.id, name) != Some(animation.id) {
                 return Err(self.changed(&file_name));
             }
-            if let Some(before) = reviewed {
-                let expected_name = before.name.as_deref().map_or_else(
-                    || name[folder_of(name).len()..].eq_ignore_ascii_case(&file_name),
-                    |expected| name == expected,
-                );
-                if !expected_name
-                    || (!same_slot && before.bytes.as_deref() != Some(&file.bytes) && file.bytes != animation.bytes)
-                {
-                    return Err(self.changed(&file_name));
-                }
+            let expected_name = before.name.as_deref().map_or_else(
+                || name[folder_of(name).len()..].eq_ignore_ascii_case(&file_name),
+                |expected| name == expected,
+            );
+            if !expected_name
+                || (!same_slot && before.bytes.as_deref() != Some(&file.bytes) && file.bytes != animation.bytes)
+            {
+                return Err(self.changed(&file_name));
             }
             file.bytes.clone_from(&animation.bytes);
-            return Ok(());
+            return Ok(name.to_owned());
         }
-        if reviewed.is_some_and(|before| before.bytes.is_some()) {
+        if before.bytes.is_some() {
             return Err(self.changed(&file_name));
         }
         let name = |file: &BinderFile| file.name.clone().unwrap_or_default();
@@ -302,10 +302,10 @@ impl Save {
         let like = sibling.or(files.first());
         let (flags, compression) =
             like.map_or((FileFlags::FLAG1, DcxType::Zlib), |file| (file.flags, file.compression_type));
-        let mut file = BinderFile::new(flags, id, Some(file_name), animation.bytes.clone());
+        let mut file = BinderFile::new(flags, id, Some(file_name.clone()), animation.bytes.clone());
         file.compression_type = compression;
         insert(files, file);
-        Ok(())
+        Ok(file_name)
     }
 
     /// Only this very state counts as saved: there can be edits since.

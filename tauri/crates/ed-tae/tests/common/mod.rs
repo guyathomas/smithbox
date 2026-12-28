@@ -88,6 +88,42 @@ impl Drop for World {
 }
 
 impl World {
+    pub fn animation_files(&self, source: u32, with_shared_sets: bool) -> AnimationFiles {
+        let (of, files, format) = self.read(|project, banks| {
+            let files = project.parts.get::<ProjectModel>().unwrap().files.clone();
+            let format = Reading::of(project).unwrap().format;
+            (AnimationFilesOf::new(banks.source(source).unwrap()), files, format)
+        });
+        of.open(files.fs(), &format, with_shared_sets).unwrap()
+    }
+
+    pub fn pending_clip(&self, source: u32, id: i64, bytes: &[u8]) -> Arc<PendingAnimationFile> {
+        let files = self.animation_files(source, false);
+        files.pending_file(id, bytes.to_vec(), files.home_of(id)).unwrap()
+    }
+
+    /// Another tool took the slot after this animation was duplicated or baked.
+    pub fn check_new_clip_conflict(&self, source: u32, id: i64) {
+        use sb_containers::{binder::FileFlags, read_file, write_file, BinderFile, Bnd4};
+        let (path, number, name) = self.read(|_, banks| {
+            let source = banks.source(source).unwrap();
+            let path = source.pending()[&id].binders[0].clone();
+            (path, source.rules.animation_file_id(id), format!("{}.hkx", source.rules.animation_name(id)))
+        });
+        let target = self.folder.join(format!("project{path}"));
+        let bytes = fs::read(&target).or_else(|_| fs::read(self.folder.join(format!("game{path}")))).unwrap();
+        let (mut binder, compression) = read_file::<Bnd4>(&bytes).unwrap();
+        assert!(binder.files.iter().all(|member| member.id != number));
+        binder.files.push(BinderFile::new(FileFlags::FLAG1, number, Some(name), b"other".to_vec()));
+        let changed = write_file(&binder, compression).unwrap();
+        fs::create_dir_all(target.parent().unwrap()).unwrap();
+        fs::write(&target, &changed).unwrap();
+        let report = self.save(SaveScope::All);
+        assert_eq!(report.failed[0].error.code, sb_contract::ErrorCode::Conflict, "{report:?}");
+        assert_eq!(fs::read(target).unwrap(), changed);
+        assert!(self.read(|_, banks| banks.source(source).unwrap().pending().contains_key(&id)));
+    }
+
     pub fn new(game: ProjectType, files: &BTreeMap<String, Vec<u8>>) -> Self {
         Self::with(game, files, |_| ())
     }

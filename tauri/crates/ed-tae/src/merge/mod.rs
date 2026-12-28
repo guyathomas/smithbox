@@ -133,12 +133,6 @@ fn merge_source(project: &mut Project, view: u32, group: &EditorGroup<Merger>) -
                 }
                 let action = ImportAnimationFile::new(project, view, uid, clip.after.clone())?;
                 project.execute(view_history(view), Box::new(action))?;
-                project.parts.get_mut::<TimeActBanks>()?.remember_clip(
-                    uid,
-                    clip.after.id,
-                    &clip.reviewed,
-                    clip.before.is_some(),
-                )?;
                 count.applied += 1;
             }
         }

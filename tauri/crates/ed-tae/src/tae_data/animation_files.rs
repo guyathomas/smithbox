@@ -153,7 +153,13 @@ impl AnimationFiles {
         self.files.contains_key(&id)
     }
 
-    /// A split animation can have different contents in each binder. Only read the clips in the merge.
+    /// Records the original member of each selected binder before queuing an import.
+    pub fn pending_file(&self, id: i64, bytes: Vec<u8>, binders: Vec<VfsPath>) -> Result<Arc<PendingAnimationFile>> {
+        let reviewed = self.review_clip(id, &binders)?;
+        Ok(Arc::new(PendingAnimationFile { id, bytes, binders, reviewed }))
+    }
+
+    /// A split animation can have different contents in each binder. Read only the targeted clips.
     pub(crate) fn review_clip(&self, id: i64, binders: &[VfsPath]) -> Result<Arc<[ReviewedClip]>> {
         let locations = self.files.get(&id).into_iter().flatten();
         binders
