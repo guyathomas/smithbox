@@ -9,6 +9,7 @@ use std::sync::Arc;
 use sb_settings::settings::{FileIdentity, FileStamp};
 
 use super::disk::Disk;
+use super::journal::Publication;
 use super::VfsPath;
 
 pub(super) fn changed(path: &Path) -> io::Error {
@@ -136,6 +137,36 @@ pub(super) struct Watched {
     entry: Option<Arc<Entry>>,
 }
 
+/// A recovery copy must stay readable through every retry of the replacement.
+#[derive(Clone)]
+pub(super) struct ProtectedCopy {
+    file: Watched,
+    contents: Option<(Publication, u64)>,
+}
+
+impl ProtectedCopy {
+    pub fn new(file: Watched, bytes: &[u8]) -> io::Result<Self> {
+        let stamp = file.entry.as_ref().and_then(|entry| entry.stamp.as_ref()).ok_or_else(|| changed(&file.path))?;
+        // A rounded change time can hide a same-size edit made after the initial byte comparison.
+        let contents = if stamp.has_submillisecond_change_time() {
+            None
+        } else {
+            Some((Publication::new(&file, bytes)?, bytes.len() as u64))
+        };
+        Ok(Self { file, contents })
+    }
+
+    pub fn check(&self) -> io::Result<()> {
+        self.file.check()?;
+        if let Some((contents, size)) = &self.contents {
+            if !contents.matches(&self.file, *size)? {
+                return Err(changed(&self.file.path));
+            }
+        }
+        Ok(())
+    }
+}
+
 impl Watched {
     pub fn at(path: &Path) -> io::Result<Self> {
         let parent = path.parent().ok_or_else(|| changed(path))?;
@@ -233,14 +264,14 @@ impl Watched {
     }
 
     pub fn install(&self, target: &Self) -> io::Result<()> {
-        self.install_after(target, &[])
+        self.install_after(target, || Ok(()))
     }
 
     /// Recovery may retry a locked file. Check that the companions it
     /// would be paired with have stayed as they were when verified.
-    pub fn install_after(&self, target: &Self, companions: &[Self]) -> io::Result<()> {
+    pub fn install_after(&self, target: &Self, companions: impl Fn() -> io::Result<()>) -> io::Result<()> {
         super::operations::replace_if(&self.path, &target.path, target.present(), || {
-            companions.iter().try_for_each(Self::check)?;
+            companions()?;
             self.check()?;
             target.check()
         })

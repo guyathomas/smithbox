@@ -144,6 +144,11 @@ Check W52 with two graphs in the same file. Missing, renamed or ambiguous entrie
 Check W52 with an unopened entry. Inserting a duplicate should stop a pending deletion. Reassigning
 an ID to match a pending insertion should also stop the save. The 35 bank and 16 merge tests passed.
 
+## Protecting a backup during replacement
+
+Every save retry checks that the independent backup survives. A filesystem with coarse timestamps
+also needs a content check. All 51 VFS tests passed.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

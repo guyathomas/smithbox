@@ -43,6 +43,63 @@ fn a_reviewed_write_stays_with_its_project_path_and_redirect() {
 }
 
 #[test]
+fn a_reviewed_write_requires_the_recovery_copy_at_publication() {
+    let folder = project();
+    let files = open(&folder).0;
+    let file = path("map/a.bhd");
+    let copy = path("map/a.bhd.bak");
+    let backup = folder.path("project/map/a.bhd.bak");
+    let review = || files.review_write(std::slice::from_ref(&file)).unwrap();
+    let mut pending = review();
+    assert!(files.protect_copy(&mut pending, &file, b"old header").is_err());
+    assert!(files.protect_copy(&mut pending, &copy, b"old header").is_err());
+    fs::write(&backup, b"old header").unwrap();
+    assert!(files.protect_copy(&mut pending, &copy, b"wrong header").is_err());
+    files.protect_copy(&mut pending, &copy, b"old header").unwrap();
+    let header = folder.path(HEADER);
+    on_replace(move |target| {
+        if target == header {
+            fs::write(&backup, b"unrelated").unwrap();
+        }
+    });
+    let publish = |pending| files.write_reviewed(pending, &[(&file, b"new header")], &WriteOptions::NO_COPIES);
+    let result = publish(pending);
+    set(Fault::None);
+    assert!(result.is_err());
+    assert_eq!(folder.text(HEADER).as_deref(), Some("old header"));
+    assert_eq!(folder.text("project/map/a.bhd.bak").as_deref(), Some("unrelated"));
+    let mut retry = review();
+    folder.put("project/map/a.bhd.bak", "old header");
+    files.protect_copy(&mut retry, &copy, b"old header").unwrap();
+    publish(retry).unwrap();
+    assert_eq!(folder.text(HEADER).as_deref(), Some("new header"));
+}
+
+#[cfg(unix)]
+#[test]
+fn a_recovery_write_never_follows_an_alias_back_to_the_live_project() {
+    use std::os::unix::fs::symlink;
+
+    let folder = project();
+    let files = open(&folder).0;
+    let original = folder.tree("project");
+    assert!(files.redirect_writes(&folder.path("project")).is_err());
+    symlink("project", folder.path("alias")).unwrap();
+    assert!(files.redirect_writes(&folder.path("alias")).is_err());
+    assert!(files.redirect_writes(&folder.path("alias/map")).is_err());
+    assert!(files.redirect_writes(&folder.path("alias/new")).is_err());
+    assert!(!folder.path("project/new").exists());
+    files.redirect_writes(&folder.path("recovery")).unwrap();
+    symlink("../project/map", folder.path("recovery/map")).unwrap();
+    let file = path("map/a.bhd");
+    let review = files.review_write(std::slice::from_ref(&file)).unwrap();
+    let result = files.write_reviewed(review, &[(&file, b"new header")], &WriteOptions::NO_COPIES);
+    assert_eq!(result.unwrap_err().code, ErrorCode::Conflict);
+    assert!(files.write(&file, b"new header", &EVERYTHING).is_err());
+    assert_eq!(folder.tree("project"), original);
+}
+
+#[test]
 fn a_reviewed_write_rejects_a_new_or_changed_plain_companion() {
     let dcx = sb_containers::compress(b"new", sb_containers::DcxType::DcxDflt10000_24_9).unwrap();
     for exists in [true, false] {

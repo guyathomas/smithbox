@@ -176,11 +176,18 @@ pub struct ProjectFiles(Arc<Inner>);
 pub struct WriteReview {
     disk: Arc<Disk>,
     targets: Vec<(VfsPath, guard::Watched)>,
+    /// Independent copies needed to recover the contents being replaced.
+    copies: Vec<guard::ProtectedCopy>,
     /// Only independent, unconditional saves can be retried by the file checker.
     replayable: bool,
 }
 
 impl WriteReview {
+    /// Includes plain companions that may have to be written alongside a DCX.
+    pub fn is_vacant(&self) -> bool {
+        self.targets.iter().all(|(_, target)| !target.present())
+    }
+
     fn changed() -> AppError {
         AppError::conflict("The project files changed while preparing the edit")
     }
@@ -448,7 +455,24 @@ impl ProjectFiles {
                 Ok((path, target))
             })
             .collect::<Result<_>>()?;
-        Ok(WriteReview { disk, targets, replayable: false })
+        Ok(WriteReview { disk, targets, copies: Vec::new(), replayable: false })
+    }
+
+    /// Require a recovery copy to keep these bytes until the reviewed write
+    /// is published. A link to the original would follow its replacement.
+    pub fn protect_copy(&self, review: &mut WriteReview, path: &VfsPath, bytes: &[u8]) -> Result<()> {
+        let (disk, redirected) = self.0.project.target();
+        if redirected || !Arc::ptr_eq(&disk, &review.disk) || review.targets.iter().any(|(p, _)| p == path) {
+            return Err(WriteReview::changed());
+        }
+        self.check_unlinked(path)?;
+        let copy = guard::Watched::project(&disk, path, self.0.game_root.as_deref()).in_file(path.as_str())?;
+        if copy.regular_identity().is_none() || self.project().try_read(path)?.as_deref() != Some(bytes) {
+            return Err(WriteReview::changed());
+        }
+        copy.check_project(&disk, path).map_err(|error| WriteReview::changed().with_details(error.to_string()))?;
+        review.copies.push(guard::ProtectedCopy::new(copy, bytes).in_file(path.as_str())?);
+        Ok(())
     }
 
     /// Like [Self::write_all], requiring the same destinations in the same order as
@@ -533,6 +557,7 @@ impl ProjectFiles {
                 None => WriteReview {
                     disk: disk.clone(),
                     replayable: true,
+                    copies: Vec::new(),
                     targets: paths
                         .iter()
                         .map(|path| {
@@ -554,6 +579,14 @@ impl ProjectFiles {
                         target.check_project(&disk, path).in_file(path.as_str())?;
                     }
                 }
+            }
+            for copy in &review.copies {
+                copy.check().map_err(|error| WriteReview::changed().with_details(error.to_string()))?;
+            }
+            if is_redirected
+                && review.targets.iter().any(|(_, target)| !target.folder.resolved.starts_with(&disk.opened.resolved))
+            {
+                return Err(WriteReview::changed());
             }
             let mut files: Vec<(&VfsPath, Cow<[u8]>)> =
                 given.iter().map(|(path, data)| (*path, Cow::Borrowed(*data))).collect();
@@ -584,7 +617,7 @@ impl ProjectFiles {
                 original: options.prev && self.0.is_game_folder && !is_redirected,
                 backup: options.backup && !is_redirected,
             };
-            let result = write::write_all(&disk, &files, &copies, !is_redirected);
+            let result = write::write_all(&disk, &files, &copies, !is_redirected, &review.copies);
             for path in &paths {
                 self.0.statuses.forget(path);
             }
