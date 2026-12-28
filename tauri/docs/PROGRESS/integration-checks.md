@@ -111,6 +111,14 @@ also signals its workers to stop polling without stopping the other views on the
 W13 requires the desktop webview to stay visible and focused for the whole run. External browsers still
 produce a diagnostic report. The 73 focused Chromium tests passed. Hardware measurements are pending.
 
+## Camera movement without Pointer Lock
+
+When the desktop webview refuses Pointer Lock, Windows reads the cursor displacement and recenters it
+each frame. macOS detaches the pointer and uses WebKit's relative mouse events. The editor and Frame
+Speed release the grab on focus loss, cancellation or a stalled page. Chromium checks simulated both
+platforms. W20 still needs WebView2 and WKWebView checks for turning past screen edges, scaling and
+pointer restoration after a drag, first-person pause or window switch.
+
 ## Recover after saving only part of a map
 
 A save records each completed write to a loose collision or navigation file. If another program changes

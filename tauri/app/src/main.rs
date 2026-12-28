@@ -4,6 +4,7 @@
 compile_error!("Build the desktop UI first with `pnpm --dir ui build` in tauri/.");
 
 mod commands;
+mod cursor;
 #[cfg(target_os = "macos")]
 mod menu;
 mod placement;
@@ -45,7 +46,14 @@ fn main() {
         .manage(host.clone())
         .manage(page)
         .manage(CurrentWindow::default())
-        .invoke_handler(tauri::generate_handler![commands::call, commands::bytes, commands::events]);
+        .on_window_event(cursor::window_event)
+        .on_page_load(cursor::page_load)
+        .invoke_handler(tauri::generate_handler![
+            commands::call,
+            commands::bytes,
+            commands::events,
+            cursor::viewport_cursor
+        ]);
     #[cfg(target_os = "macos")]
     let builder = menu::add(builder, &host);
 

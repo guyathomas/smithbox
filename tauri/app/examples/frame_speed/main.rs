@@ -15,6 +15,8 @@
 compile_error!("Build the Frame Speed UI first with `pnpm --dir ui build:e2e` in tauri/.");
 
 mod commands;
+#[path = "../../src/cursor.rs"]
+mod cursor;
 mod mixed;
 #[path = "../../src/commands.rs"]
 mod page;
@@ -79,7 +81,8 @@ fn show(host: &Arc<Host>) {
         .runtime(tauri_runtime_wry::Wry::default())
         .manage(host.clone())
         .manage(page)
-        .invoke_handler(tauri::generate_handler![page::call, page::bytes, page::events])
+        .on_page_load(cursor::page_load)
+        .invoke_handler(tauri::generate_handler![page::call, page::bytes, page::events, cursor::viewport_cursor])
         .setup(move |app| {
             window(app, "main", PAGE, BROWSER_ARGS, None).maximized(true).build()?;
             // Two web views with other arguments can't share a folder
@@ -92,6 +95,7 @@ fn show(host: &Arc<Host>) {
             Ok(())
         })
         .on_window_event(|window, event| {
+            cursor::window_event(window, event);
             // The hidden one would keep the program open
             if window.label() == "main" && matches!(event, tauri::WindowEvent::Destroyed) {
                 std::process::exit(0);

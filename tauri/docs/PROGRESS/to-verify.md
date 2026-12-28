@@ -26,7 +26,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W17 | With the first viewport: undo of a step that changes several objects puts everything back. On purpose different from C# where that gets it wrong, see [undo-order.md](../undo-order.md) | every combined step in those editors |
 | W18 | Settings > System > MCP Server, turned on: the status says that it runs at `http://127.0.0.1:22730/mcp`, and the firewall doesn't ask. An assistant connects with "Copy Address", and one with "Copy Command Setup" | all MCP tools |
 | W19 | A project whose params are older than the game: the menu bar says so in one line, and the line goes away after the upgrade | nothing |
-| W20 | In the window of `Smithbox-Frame-Speed`: drag with the right and the left button and compare the feel with the C# program, also at a display scale other than 100% | renderer-presenter |
+| W20 | In `Smithbox-Frame-Speed`, drag with both mouse buttons at 100% and a second display scale. Compare turning past screen edges with C#. In WebView2 and WKWebView, check that losing focus, pausing first-person mode and switching windows all release the pointer. | renderer-presenter |
 | W21 | With the first script editor: text is applied on switching tabs, hiding the panel and Ctrl+S, and not on going to another program and back. Copy, cut and paste whole lines, also from the right-click menu; Find and Replace All with an expression | every script editor |
 | W22 | A German keyboard: `{` with AltGr, then Enter at once. An input method such as Japanese, in a script and in a text field | script editors, Text Editor |
 | W23 | Arabic game text with tags: caret, selection and wrapping | Text Editor |
@@ -70,6 +70,8 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W61 | Review the same project copy in both Release tabs. Try a custom root folder, exclusions and an existing archive. Cancel a replacement, verify the old ZIP and then extract the new release. Select a different, closed project with a single click and check its name, input files and destination before creating its ZIP. | [Project Release](../packages/core-project-release.md) |
 | W62 | Open two Param views. Put a param under two categories, change its English label, save a pin group and reopen the project. Check both headings, the other translations and the saved pins. | Param organization |
 | W63 | Select different rows in two Param views. Filter on the selection through a semijoin, then switch the selection and check Select All. Try dragging a selection to the other view. Only a drop in the source list should reorder rows. | Param searches and row moves |
+| W64 | Open two effects with similarly named nodes. Drag one node onto a parent in the same tree, undo, then try the other tree and switch effects mid-drag. Only the first drop should change a parent. | FX tree |
+| W65 | In a disposable installation folder, cancel during extraction, then retry and add an unrelated text file to the staging folder while extraction is running. Check that no incomplete version appears and that the extra file stays in place. | Installer |
 
 ## With real game files, for each game you have
 

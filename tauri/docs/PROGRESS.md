@@ -331,6 +331,12 @@ The installer reads the manifest from the verified archive. It compares written 
 disk and checks for additions, replacements and cancellation before publishing. The staged file tests
 and the distribution tests passed, including changes made while a file was being written.
 
+## Camera movement after a denied Pointer Lock
+
+On Windows and macOS a focused desktop viewport can capture movement when the browser denies
+Pointer Lock. The app and Frame Speed release it on focus loss, close or a stalled webview.
+Chromium passed 39 focused tests. W20 covers physical pointer movement and scaling.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
