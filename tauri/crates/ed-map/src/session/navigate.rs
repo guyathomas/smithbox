@@ -2,7 +2,6 @@
 
 use std::time::{Duration, Instant};
 
-use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Project, Result};
 use sb_maps::read::entity_id_u32;
 use serde::de::value::{Error, StrDeserializer};
@@ -10,7 +9,6 @@ use serde::de::IntoDeserializer;
 use serde::Deserialize;
 
 use super::loading::{load_map, remove_dead, LoadOptions, MapLoads};
-use super::selection::select;
 use super::{EntityKind, MapSession, MapViews, OpenMap};
 use crate::placement_rules::show_base;
 
@@ -168,8 +166,8 @@ fn kind_named(name: &str) -> Option<EntityKind> {
 /// `false` when the map isn't open.
 fn select_root(project: &mut Project, map: &str) -> Result<bool> {
     let Some(map) = project.parts.get::<MapSession>()?.find(map) else { return Ok(false) };
-    let (view, root, name) = (map.view(), map.root(), map.name().to_owned());
-    MapViews::go_to(project, view, &name, root)?;
+    let root = map.root();
+    MapViews::go_to(project, root)?;
     Ok(true)
 }
 
@@ -196,8 +194,8 @@ fn select_in(project: &mut Project, name: &str, target: &LinkTarget) -> Result<(
     let not_open = || AppError::not_found(format!("Could not select {target}: map {name} is not loaded."));
     let map = session.find(name).ok_or_else(not_open)?;
     let missing = || AppError::not_found(format!("Could not find {target} in {name}."));
-    let (view, object) = (map.view(), target.find(map).ok_or_else(missing)?);
-    MapViews::go_to(project, view, name, object)
+    let object = target.find(map).ok_or_else(missing)?;
+    MapViews::go_to(project, object)
 }
 
 /// Nothing is loading any more: does what the last link waits for (`UpdatePendingSelection`).
@@ -251,7 +249,7 @@ fn select_first_match(project: &mut Project, view: u32, field: &str, value: &str
     let mut first = None;
     search(&access, &*query.filter(), &open_sources(&editor), 1, &(), &mut |found| first = found.entry.id)?;
     if let Some(id) = first {
-        select(project, view, &[id], SelectMode::Replace)?;
+        MapViews::go_to(project, id)?;
     }
     Ok(())
 }

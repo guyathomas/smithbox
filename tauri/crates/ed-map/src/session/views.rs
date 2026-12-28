@@ -6,7 +6,7 @@ use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Event, HistoryId, Part, Project, Result};
 
 use super::navigate::PendingLink;
-use super::EDITOR;
+use super::{MapSession, EDITOR};
 use crate::page::{MapJump, Page};
 
 /// The history of a view. A map is open in one view, so its steps are all there.
@@ -160,9 +160,13 @@ impl MapViews {
         self.jump = None;
     }
 
-    pub(super) fn go_to(project: &mut Project, view: u32, map: &str, object: u32) -> Result<()> {
+    /// Reveal and frame an already resolved object in its owning map and view.
+    /// Looking it up again by name could select a different occurrence.
+    pub fn go_to(project: &mut Project, object: u32) -> Result<()> {
+        let owner = project.parts.get::<MapSession>()?.map_of(object)?;
+        let (view, map) = (owner.view(), owner.name().to_owned());
         Self::update(project, view, |shown| {
-            shown.show_map(Some(map));
+            shown.show_map(Some(&map));
             shown.select(&[object], SelectMode::Replace);
         })?;
         let request = project.new_id();

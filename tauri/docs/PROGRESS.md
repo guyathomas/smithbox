@@ -244,6 +244,11 @@ See G156. The 33 Param and four Projectile browser checks passed.
 With truncation off, a long alias follows the general word wrap setting and the container list adjusts
 the positions of the following rows. The 23 Chromium checks include toggling the preference. See G151.
 
+## Map search results
+
+A jump to a live map result keeps the selected object even when a second object has the same name.
+Results from closed maps still support lookup by name. See G164.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

@@ -29,6 +29,9 @@ visual-model-search-massedit.
 - `MapWriteClaim` keeps closed maps from being loaded while the task writes their files. Both mass edit tools check
   the approved file list before claiming it. A map closed while the task runs is skipped if it was outside that list.
 - `searchValue`, `searchField` and `searchMaps` of `find.ts` open the tool with something filled in.
+- Clicking a Search or Mass Edit result, or following `propsearch` with `selectFirstResult`, reveals the object in
+  Map Contents and requests camera framing in its owning view. For live results the object ID distinguishes
+  same-named entries, including when highlighting the selected result. A closed map loads before the jump.
 - `World::with` of the tests of `ed-map` takes the commands of another crate.
 
 ## Different on purpose
@@ -47,7 +50,8 @@ visual-model-search-massedit.
 
 `cargo test -p ed-maptools`, `pnpm vitest run src/editors/map/query`, and `e2e/map-query-massedit.spec.ts`: a search in all maps, a jump to
 a result, the same value from the menu of a field, an edit of a loaded and two other maps, and undo.
-The Rust tests also close maps before and during a write and rename a live target while a file is being saved.
+The Rust tests also check repeated jumps to the second of two same-named parts, close maps before and during
+a write and rename a live target while a file is being saved.
 `cargo test -p sb-maps --test query_core` covers saved duplicates and C# comparisons.
 
 ## To check with real files
