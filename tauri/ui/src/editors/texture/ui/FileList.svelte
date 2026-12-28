@@ -3,10 +3,10 @@
   import { resource, type ListRow } from '$lib/api'
   import {
     Alias,
+    aliasMode,
     EmptyState,
     ErrorPanel,
     IconButton,
-    look,
     Select,
     t,
     tooltip,
@@ -35,7 +35,7 @@
   const { api, view, answer, shared } = textures
   const panel = $derived(textures.panel)
   const settings = useSettings()
-  const truncate = $derived(!!settings.values.TextureViewer_File_List_Truncate_Aliases)
+  const aliasStyle = $derived(aliasMode(settings.values.TextureViewer_File_List_Truncate_Aliases))
   const title = $derived(t('TEXVIEW_ContainerList_Header_Containers'))
   let list = $state<ReturnType<typeof VirtualList>>()
   let search = $state.raw(everything)
@@ -140,7 +140,7 @@
           {row.cells[0]}
         </VanillaMark>{/if}
     </span>
-    <Alias text={row.cells[1] ?? ''} mode={truncate ? 'cut' : undefined} />
+    <Alias text={row.cells[1] ?? ''} mode={aliasStyle} />
   </span>
 {/snippet}
 
@@ -184,7 +184,7 @@
       args={{ view: view.view, category, ...search }}
       label={title}
       row={container}
-      wrap={!truncate && look.Interface_Alias_Wordwrap_General}
+      wrap={aliasStyle === 'wrap'}
       multiple={false}
       outdated={textures.filesOutdated}
       menu={(row) => (row ? containerMenu(rowOf(row), settings, actions) : [])}

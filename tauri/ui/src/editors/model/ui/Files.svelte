@@ -1,7 +1,19 @@
 <!-- The files with models, by what they are for (`ModelSourceList.cs`). It also starts what a click or a link asks for. -->
 <script lang="ts">
   import { ApiError, resource, type ListRow } from '$lib/api'
-  import { Alias, EmptyState, ErrorPanel, Progress, t, Tabs, TextField, VirtualList, type MenuItem } from '$lib/kit'
+  import {
+    Alias,
+    aliasMode,
+    look,
+    EmptyState,
+    ErrorPanel,
+    Progress,
+    t,
+    Tabs,
+    TextField,
+    VirtualList,
+    type MenuItem,
+  } from '$lib/kit'
   import { Job, report } from '$lib/shell'
   import type { ModelList } from '../../../bindings/ed-model/ui_lists'
   import Header from './Header.svelte'
@@ -87,6 +99,9 @@
       },
     ]
   }
+  const aliasStyle = $derived(
+    aliasMode(settings.values.ModelEditor_Source_List_Truncate_Aliases, look.Interface_Alias_Wordwrap_Model_Editor),
+  )
 </script>
 
 {#snippet alias()}
@@ -105,7 +120,7 @@
 
 {#snippet row(row: ListRow)}
   <span class="name">{row.cells[0]}{row.cells[2] ? '*' : ''}</span>
-  <Alias text={row.cells[1] ?? ''} mode={settings.values.ModelEditor_Source_List_Truncate_Aliases ? 'cut' : 'full'} />
+  <Alias text={row.cells[1] ?? ''} mode={aliasStyle} />
 {/snippet}
 
 {#if file.error && !file.value}
@@ -131,6 +146,7 @@
     {/if}
     {#if sidecar && indexing.error}<ErrorPanel error={indexing.error} compact />{/if}
     <VirtualList
+      wrap={aliasStyle === 'wrap'}
       bind:this={list}
       source="model/files"
       args={{ view: view.view, list: shown, ...search }}

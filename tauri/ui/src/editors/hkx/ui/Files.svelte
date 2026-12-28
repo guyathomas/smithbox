@@ -4,6 +4,8 @@
   import { platform, resource, type ListRow } from '$lib/api'
   import {
     Alias,
+    aliasMode,
+    look,
     EmptyState,
     ErrorPanel,
     IconButton,
@@ -201,6 +203,7 @@
       item('HAVOK_FileView_ContextAction_Export', () => run(exportFiles()), { tip: t('HAVOK_UI_Export_TT') }),
     ]
   }
+  const aliasStyle = $derived(aliasMode(isCut, !isBehavior && look.Interface_Alias_Wordwrap_General))
 </script>
 
 {#snippet rename()}
@@ -218,7 +221,7 @@
 
 {#snippet file({ cells, vanilla }: ListRow)}
   <VanillaMark status={vanilla}>{cells[0]}{cells[2] ? '*' : ''}</VanillaMark>
-  <Alias text={cells[1] ?? ''} mode={isCut ? 'cut' : 'full'} />
+  <Alias text={cells[1] ?? ''} mode={aliasStyle} />
 {/snippet}
 
 {#if havok.info.error && !info}
@@ -254,6 +257,7 @@
       <ErrorPanel error={info.error} compact />
     {/if}
     <VirtualList
+      wrap={aliasStyle === 'wrap'}
       bind:this={list}
       source={isBehavior ? 'havok/behavior-files' : 'havok/files'}
       args={{ view: view.view, ...search }}

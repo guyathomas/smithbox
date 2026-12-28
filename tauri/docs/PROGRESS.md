@@ -270,6 +270,12 @@ on a map with no light file, and multiple light files require an explicit choice
 The help button now hides and reveals the instructions, including when no map is loaded. Reopening
 the tool restores the choice from the map settings. See G168.
 
+## Word wrap in editor lists
+
+Long names follow the corresponding setting for map names, model sources or general aliases.
+In Map Contents, a map name and an object alias can wrap independently. The two Time Act list
+menus share the Model Editor preference. Truncation still takes precedence. See G167.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

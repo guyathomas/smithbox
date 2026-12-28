@@ -116,6 +116,38 @@ test('what makes a list outdated', () => {
   expect(sourcesOutdated(1)({ ...change, project: 2 })).toBeUndefined()
 })
 
+test('source aliases share the model wrap setting and truncation takes priority', async () => {
+  const settings = {
+    TimeActEditor_Source_List_Display_Aliases: true,
+    TimeActEditor_Source_List_Truncate_Aliases: false,
+    Interface_Alias_Wordwrap_Model_Editor: true,
+  }
+  const { page, mock, sent } = await setup(
+    SourceList,
+    {},
+    {
+      'settings/get': () => ({ ...settings }),
+      'settings/set': ({ values }) => {
+        Object.assign(settings, values)
+        mock.emit({ kind: 'settings-changed', keys: Object.keys(values) })
+        return null
+      },
+    },
+  )
+  const name = page.getByText('Player', { exact: true })
+  const cog = page.getByRole('button', { name: 'EDITOR_CogMenu_TT' })
+  const wrap = screen.getByRole('menuitemcheckbox', { name: 'TAE_SourceWindow_Wrap_Aliases' })
+  await expect.element(name).toHaveClass('wrap')
+  await cog.click()
+  await expect.element(wrap).toBeChecked()
+  await wrap.click()
+  await expect.element(name).toHaveClass('full')
+  expect(sent('settings/set')).toEqual([{ values: { Interface_Alias_Wordwrap_Model_Editor: false } }])
+  await screen.getByRole('menuitemcheckbox', { name: 'EDITOR_Alias_Truncate' }).click()
+  await expect.element(name).toHaveClass('cut')
+  await expect.element(wrap).toHaveAttribute('aria-disabled', 'true')
+})
+
 test('the sources by tab, while they are still being found', async () => {
   const { page, sent, row } = await setup(SourceList, { scanned: 2 })
   await expect.element(page.getByText('2 of 5')).toBeVisible()

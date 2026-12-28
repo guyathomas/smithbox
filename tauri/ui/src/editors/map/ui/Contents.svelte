@@ -5,6 +5,8 @@
   import {
     afterSelecting,
     Alias,
+    aliasMode,
+    look,
     EmptyState,
     ErrorPanel,
     HelpButton,
@@ -314,7 +316,10 @@
   })
 
   const helpTexts = $derived(searchHelp())
-  const cut = $derived(settings.values.MapEditor_Map_Contents_Truncate_Aliases ? 'cut' : 'full')
+  const mapAliases = $derived(
+    aliasMode(settings.values.MapEditor_Map_Contents_Truncate_Aliases, look.Interface_Alias_Wordwrap_Map_Editor),
+  )
+  const objectAliases = $derived(aliasMode(settings.values.MapEditor_Map_Contents_Truncate_Aliases))
 </script>
 
 {#snippet entry(row: ListRow)}
@@ -323,7 +328,7 @@
   <span class={['label', { hidden, none: row.heading && row.open === null }]}>
     <VanillaMark status={row.vanilla}>{label}{unsaved ? '*' : ''}</VanillaMark>
   </span>
-  <Alias text={alias ?? ''} mode={cut} />
+  <Alias text={alias ?? ''} mode={what === 'map' ? mapAliases : objectAliases} />
   {#if what === 'object' && settings.values.MapEditor_MapContentList_DisplayVisibilityIcon}
     <span class="eye">
       <IconButton
@@ -374,6 +379,7 @@
       <p {@attach tooltip(problemText(problem))}>{problemText(problem)}</p>
     {/each}
     <Tree
+      wrap={mapAliases === 'wrap' || objectAliases === 'wrap'}
       bind:this={list}
       source="map/contents"
       {active}

@@ -131,7 +131,7 @@ test('the file list keeps the alias length preference while aliases are hidden',
   const alias = page.getByText('Estate')
   const options = page.getByRole('button', { name: /GPARAM_List_Options/ })
   const toggle = screen.getByRole('menuitemcheckbox', { name: 'EDITOR_Alias_Truncate' })
-  await expect.element(alias).toHaveClass('full')
+  await expect.element(alias).toHaveClass('wrap')
   await options.click()
   await toggle.click()
   await expect.element(alias).toHaveClass('cut')

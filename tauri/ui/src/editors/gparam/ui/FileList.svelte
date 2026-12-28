@@ -3,6 +3,7 @@
   import type { ListRow } from '$lib/api'
   import {
     Alias,
+    aliasMode,
     confirm,
     Dialog,
     EmptyState,
@@ -96,12 +97,13 @@
       ]),
     ],
   })
+  const aliasStyle = $derived(aliasMode(settings.values.GparamEditor_File_List_Truncate_Aliases))
 </script>
 
 {#snippet file(row: ListRow)}
   <span class="file">
     <VanillaMark status={row.vanilla}>{row.cells[0]}</VanillaMark>
-    <Alias text={row.cells[1] ?? ''} mode={settings.values.GparamEditor_File_List_Truncate_Aliases ? 'cut' : 'full'} />
+    <Alias text={row.cells[1] ?? ''} mode={aliasStyle} />
   </span>
 {/snippet}
 
@@ -127,6 +129,7 @@
     </Header>
     <div class="list">
       <VirtualList
+        wrap={aliasStyle === 'wrap'}
         bind:this={list}
         source="gparam/files"
         args={{ view: view.view }}

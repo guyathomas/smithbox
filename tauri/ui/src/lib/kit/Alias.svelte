@@ -1,11 +1,11 @@
 <!-- The name beside an id, as GUI.DisplaySectionAlias: cut short at the edge, wrapped, or in full. -->
 <script lang="ts">
-  import { look } from './backend.svelte'
+  import { aliasMode } from './backend.svelte'
   import { tooltip } from './tooltip'
 
   interface Props {
     text: string
-    /** Left out: wrapped or in full, by the user's setting. Rows of a VirtualList need `cut`. */
+    /** Defaults to the general wrap setting. Enable resizing on the parent list for wrapped rows. */
     mode?: 'cut' | 'wrap' | 'full'
     /** Another variable of the theme, such as `--ImGui_ParamRef_Text`. */
     color?: string
@@ -14,7 +14,7 @@
   let { text, mode, color = '--ImGui_AliasName_Text' }: Props = $props()
 
   let short = $state(false)
-  const shown = $derived(mode ?? (look.Interface_Alias_Wordwrap_General ? 'wrap' : 'full'))
+  const shown = $derived(mode ?? aliasMode())
 
   const measure = (event: Event & { currentTarget: HTMLElement }) => {
     const { scrollWidth, clientWidth } = event.currentTarget
@@ -44,6 +44,7 @@
   }
 
   .wrap {
+    white-space: normal;
     overflow-wrap: anywhere;
   }
 

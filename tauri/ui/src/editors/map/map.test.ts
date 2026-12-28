@@ -10,7 +10,7 @@ import { openPanel, shell } from '$lib/shell'
 import { EditorDock } from '$lib/shell/dock.svelte'
 import { projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
-import { setTexts } from '$lib/kit'
+import { look, setLook, setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import Create from '../maptools/creation/Create.svelte'
 import LightShell from '../maptools/light-shell/LightShell.svelte'
@@ -215,6 +215,23 @@ test('Light Shell help follows the saved visibility choice even without a loaded
     { values: { MapEditor_LightShell_Help_Seen: false } },
     { values: { MapEditor_LightShell_Help_Seen: true } },
   ])
+})
+
+test('map names and object aliases can wrap independently in the same tree', async ({ onTestFinished }) => {
+  const previous = {
+    Interface_Alias_Wordwrap_General: look.Interface_Alias_Wordwrap_General,
+    Interface_Alias_Wordwrap_Map_Editor: look.Interface_Alias_Wordwrap_Map_Editor,
+  }
+  onTestFinished(() => setLook(previous))
+  setLook({ Interface_Alias_Wordwrap_General: true, Interface_Alias_Wordwrap_Map_Editor: false })
+  await setup(Contents)
+  const map = screen.getByText('Castle', { exact: true })
+  const enemy = screen.getByText('Ape', { exact: true })
+  await expect.element(map).toHaveClass('full')
+  await expect.element(enemy).toHaveClass('wrap')
+  setLook({ Interface_Alias_Wordwrap_General: false, Interface_Alias_Wordwrap_Map_Editor: true })
+  await expect.element(map).toHaveClass('wrap')
+  await expect.element(enemy).toHaveClass('full')
 })
 
 test('maps show their state, and a double click loads one', async () => {

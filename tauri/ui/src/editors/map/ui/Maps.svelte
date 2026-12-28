@@ -4,6 +4,8 @@
   import {
     afterSelecting,
     Alias,
+    aliasMode,
+    look,
     confirm,
     EmptyState,
     ErrorPanel,
@@ -124,6 +126,9 @@
     await api.call('map/list/load', { ...args, row: row.id })
     for (const map of maps) await api.call('map/load-related', { view: view.view, map })
   }
+  const aliasStyle = $derived(
+    aliasMode(settings.values.MapEditor_Map_List_Truncate_Aliases, look.Interface_Alias_Wordwrap_Map_Editor),
+  )
 </script>
 
 {#snippet entry(row: ListRow)}
@@ -134,7 +139,7 @@
   >
     <span class="name"><VanillaMark status={row.vanilla}>{name}{unsaved ? '*' : ''}</VanillaMark></span>
     {#if marker}<span class="marker">{marker}</span>{/if}
-    <Alias text={alias ?? ''} mode={settings.values.MapEditor_Map_List_Truncate_Aliases ? 'cut' : 'full'} />
+    <Alias text={alias ?? ''} mode={aliasStyle} />
   </div>
 {/snippet}
 
@@ -192,6 +197,7 @@
       <p role="status">{shown ? t('MAP_List_Match_Count', shown, total) : t('MAP_List_No_Matches')}</p>
     {/if}
     <VirtualList
+      wrap={aliasStyle === 'wrap'}
       bind:this={list}
       source="map/list"
       {args}

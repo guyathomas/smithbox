@@ -2,7 +2,18 @@
 <script lang="ts">
   import { tick, untrack } from 'svelte'
   import type { ListRow } from '$lib/api'
-  import { Alias, confirm, EmptyState, ErrorPanel, IconButton, t, Tabs, tooltip, VirtualList } from '$lib/kit'
+  import {
+    Alias,
+    aliasMode,
+    confirm,
+    EmptyState,
+    ErrorPanel,
+    IconButton,
+    t,
+    Tabs,
+    tooltip,
+    VirtualList,
+  } from '$lib/kit'
   import { mergeFromFile } from '$lib/merge/from-file'
   import { defineMenus, openTool, settingsOf } from '$lib/shell'
   import { linkedView } from '$lib/shell/linked-view'
@@ -91,6 +102,12 @@
       },
     ],
   })
+  const aliasStyle = $derived(
+    aliasMode(
+      settings.values.TimeActEditor_Source_List_Truncate_Aliases,
+      settings.values.Interface_Alias_Wordwrap_Model_Editor ?? true,
+    ),
+  )
 </script>
 
 {#snippet line(row: ListRow)}
@@ -99,7 +116,7 @@
     {name}{star}{other && ` [${other}]`}
   </span>
   {#if settings.values.TimeActEditor_Source_List_Display_Aliases}
-    <Alias text={alias} mode={settings.values.TimeActEditor_Source_List_Truncate_Aliases ? 'cut' : 'full'} />
+    <Alias text={alias} mode={aliasStyle} />
   {/if}
 {/snippet}
 
@@ -130,6 +147,7 @@
     >
       {#snippet children(kind)}
         <VirtualList
+          wrap={aliasStyle === 'wrap'}
           bind:this={list}
           source="tae/sources"
           args={{ view: view.view, kind, filter: filter.text, exact: filter.exact }}

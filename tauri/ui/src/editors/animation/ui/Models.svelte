@@ -2,7 +2,7 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { resource, type ListRow } from '$lib/api'
-  import { Alias, EmptyState, ErrorPanel, IconButton, Progress, t, Tabs, VirtualList } from '$lib/kit'
+  import { Alias, aliasMode, EmptyState, ErrorPanel, IconButton, Progress, t, Tabs, VirtualList } from '$lib/kit'
   import type { AnimatedKind } from '../../../bindings/ed-animation/bank'
   import Header from '../../hkx/ui/Header.svelte'
   import { modelsCog } from './menus'
@@ -54,15 +54,13 @@
   const none = $derived(
     shared.tab === 'Character' ? 'ANIM_Characters_None' : usesAssets ? 'ANIM_Assets_None' : 'ANIM_Objects_None',
   )
+  const aliasStyle = $derived(aliasMode(settings.values.Interface_AnimationEditor_Characters_Truncate_Aliases))
 </script>
 
 {#snippet model(row: ListRow)}
   <span class="name">{row.cells[0]}</span>
   {#if settings.values.Interface_AnimationEditor_Characters_Display_Aliases ?? true}
-    <Alias
-      text={row.cells[1] ?? ''}
-      mode={settings.values.Interface_AnimationEditor_Characters_Truncate_Aliases ? 'cut' : 'full'}
-    />
+    <Alias text={row.cells[1] ?? ''} mode={aliasStyle} />
   {/if}
 {/snippet}
 
@@ -111,6 +109,7 @@
       </div>
     {/if}
     <VirtualList
+      wrap={aliasStyle === 'wrap'}
       bind:this={list}
       bind:count
       source="animation/models"
