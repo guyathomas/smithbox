@@ -108,8 +108,7 @@ impl Localization {
     fn load_from(folders: &[PathBuf], startup: &mut Startup, culture: impl FnOnce() -> String) -> Self {
         let languages = read_languages(folders);
         if !startup.SetProgramLanguage {
-            let parent = parent_culture(&culture());
-            if let Some(language) = languages.iter().find(|language| language.ui_culture == parent) {
+            if let Some(language) = first_language(&languages, &culture()) {
                 startup.Program_Language = language.name.clone();
             }
             startup.SetProgramLanguage = true;
@@ -181,14 +180,26 @@ fn files_in(folder: &Path) -> Vec<PathBuf> {
     files
 }
 
-/// `CultureInfo.Parent.Name`. The C# program compares the languages with that only, so a system in Chinese (`zh-CN`,
-/// whose parent is `zh-Hans`) starts in English.
-fn parent_culture(culture: &str) -> String {
-    match culture {
-        "zh-CN" | "zh-SG" => "zh-Hans".to_owned(),
-        "zh-TW" | "zh-HK" | "zh-MO" => "zh-Hant".to_owned(),
-        _ => culture.rsplit_once('-').map_or("", |(parent, _)| parent).to_owned(),
+/// Prefer an exact match on the first start. Windows reports a script as the
+/// parent of a Chinese region, while the bundled translation uses just "zh".
+fn first_language<'a>(languages: &'a [Language], culture: &str) -> Option<&'a Language> {
+    let normalized = culture.to_ascii_lowercase();
+    let mut candidate = normalized.as_str();
+    while !candidate.is_empty() {
+        if let Some(language) = languages.iter().find(|language| {
+            !language.folder.is_empty()
+                && language.name != TEST_LANGUAGE
+                && language.ui_culture.eq_ignore_ascii_case(candidate)
+        }) {
+            return Some(language);
+        }
+        candidate = match candidate {
+            "zh-cn" | "zh-sg" => "zh-hans",
+            "zh-tw" | "zh-hk" | "zh-mo" => "zh-hant",
+            _ => candidate.rsplit_once('-').map_or("", |(parent, _)| parent),
+        };
     }
+    None
 }
 
 /// `CultureInfo.CurrentUICulture.Name`
@@ -502,6 +513,24 @@ mod tests {
     }
 
     #[test]
+    fn first_start_prefers_a_region_then_a_script_then_the_language() {
+        let language = |name: &str| Language {
+            name: name.to_owned(),
+            folder: name.to_owned(),
+            ui_culture: name.to_owned(),
+            ..Language::default()
+        };
+        let available = ["zh", "zh-Hans", "zh-Hant", "zh-CN", "de"].map(language);
+        let chosen = |culture| first_language(&available, culture).map(|l| l.name.as_str());
+        assert_eq!(chosen("zh-cn"), Some("zh-CN"));
+        assert_eq!(chosen("zh-SG"), Some("zh-Hans"));
+        assert_eq!(chosen("zh-HK"), Some("zh-Hant"));
+        assert_eq!(chosen("zh-Hant-TW"), Some("zh-Hant"));
+        assert_eq!(chosen("de-CH"), Some("de"));
+        assert_eq!(chosen(""), None);
+    }
+
+    #[test]
     fn a_text_comes_from_the_language_then_english_then_is_the_key() {
         let languages = r#"{ "Languages": [null, { "Name": "Chinese", "Folder": "Chinese", "UICulture": "zh" },
             { "Name": "Deutsch", "Folder": "German", "UICulture": "de" }, { "Name": "Test Language", "Folder": "Empty" }] }"#;
@@ -538,9 +567,12 @@ mod tests {
         assert_eq!(load(&mut startup, "de-AT").get("one"), "1");
         assert_eq!(startup.Program_Language, "Klingon");
 
-        // As C#: the parent of zh-CN is zh-Hans
         let mut startup = Startup::default();
-        assert_eq!(load(&mut startup, "zh-CN").language, "English");
+        assert_eq!(load(&mut startup, "zh-CN").language, "Chinese");
+        assert_eq!(load(&mut startup, "de-DE").language, "Chinese");
+        assert_eq!(load(&mut Startup::default(), "zh-Hans-CN").language, "Chinese");
+        assert_eq!(load(&mut Startup::default(), "de").language, "Deutsch");
+        assert_eq!(load(&mut Startup::default(), "ko-KR").language, "English");
 
         startup.Program_Language = TEST_LANGUAGE.to_owned();
         let keys = load(&mut startup, "");

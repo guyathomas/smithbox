@@ -271,6 +271,11 @@ A param can appear in multiple categories. Its menu and marks refer to the same 
 Switch categories and use arrow keys from a repeated entry. With several rows selected,
 check the hidden count and narrow the selection with and without a separate pinned list. See G191.
 
+## Language at first launch
+
+On a new setup, check Simplified Chinese and English locales. A language already chosen
+in preferences takes precedence over the system setting. See G192.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
