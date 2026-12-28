@@ -7,18 +7,21 @@ use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::Arc;
 
 use common::{binder, content, tpf, World};
-use ed_texture::bank::{pending_file, SavedWithTextures};
+use ed_texture::bank::{pending_file, SavedWithTextures, StoredTpfs};
 use sb_assets::Tpf;
 use sb_containers::binder::FileFlags;
-use sb_containers::{BinderFile, Bnd4, DcxType};
+use sb_containers::{BinderFile, Bnd4, Bxf4, DcxType};
 use sb_contract::*;
 use sb_io::SoulsFile;
-use sb_project::vfs::ProjectFiles;
+use sb_project::vfs::{ProjectFiles, VfsPath};
 use serde_json::json;
 
 const PATH: &str = "/chr/c9990.texbnd.dcx";
 const DISK: &str = "project/chr/c9990.texbnd.dcx";
 const OTHER: &str = "/chr/c9991.texbnd.dcx";
+// Listed in ER's dictionary even if the project contains only the data half.
+const HEADER: &str = "/menu/71_maptile.tpfbhd";
+const DATA: &str = "/menu/71_maptile.tpfbdt";
 
 fn files() -> BTreeMap<String, Vec<u8>> {
     let first = binder(&[("c9990", tpf(&["a", "b"])), ("AM_C9990_d", tpf(&["c"])), ("other", tpf(&["d"]))]);
@@ -47,6 +50,10 @@ fn on_disk(world: &World, path: &str) -> Vec<(String, Vec<String>)> {
 fn change_disk(world: &World, change: impl FnOnce(&mut Vec<BinderFile>)) {
     let mut binder = read(world, DISK);
     change(&mut binder.files);
+    put_binder(world, &binder);
+}
+
+fn put_binder(world: &World, binder: &Bnd4) {
     let data = sb_containers::compress(&binder.to_bytes().unwrap(), DcxType::DcxDflt11000_44_9).unwrap();
     world.put(DISK, &data);
 }
@@ -96,6 +103,23 @@ fn only_edited_files_are_written_anew() {
     let names: Vec<_> = on_disk(&world, DISK).into_iter().map(|(name, _)| name).collect();
     assert_eq!(names, ["c9990.tpf", "AM_C9990_d.tpf", "other.tpf", "foreign.tpf", "notes.txt"]);
     assert_eq!(on_disk(&world, DISK)[1].1, ["c"]);
+}
+
+#[test]
+fn an_unrelated_tpf_emptied_outside_this_editor_stays_empty() {
+    let world = world();
+    world.open(PATH);
+    rename(&world, PATH, 0, "pending");
+    change_disk(&world, |files| files[1].bytes.clear());
+    let before = read(&world, DISK).files[1].clone();
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let saved = read(&world, DISK);
+    assert_eq!(saved.files[1], before);
+    assert_eq!(on_disk(&world, DISK)[0].1, ["pending", "b"]);
+    // The open document still has the old contents. Editing those next must conflict.
+    rename(&world, PATH, 1, "second");
+    assert_external_edit_preserved(&world);
 }
 
 #[test]
@@ -163,13 +187,54 @@ fn transferred_entries_in_binders_without_ids_can_be_edited_again() {
     let world = world();
     let mut binder = read(&world, DISK);
     binder.format.remove(sb_containers::binder::Format::IDS);
-    world.put(DISK, &sb_containers::compress(&binder.to_bytes().unwrap(), DcxType::DcxDflt11000_44_9).unwrap());
+    put_binder(&world, &binder);
     insert_shared_tpf(&world);
     assert!(world.save().failed.is_empty());
     rename(&world, PATH, 3, "changed");
     assert!(world.save().failed.is_empty());
     assert_eq!(on_disk(&world, DISK)[3].1, ["changed"]);
     assert!(read(&world, DISK).files.iter().all(|file| file.id == -1));
+}
+
+#[test]
+fn an_id_table_cannot_appear_or_disappear_during_an_edit_or_recovery() {
+    use sb_containers::binder::Format;
+    for had_ids in [true, false] {
+        let world = world();
+        let mut binder = read(&world, DISK);
+        binder.format.set(Format::IDS, had_ids);
+        put_binder(&world, &binder);
+        world.open(PATH);
+        rename(&world, PATH, 0, "pending");
+        let mut changed = read(&world, DISK);
+        changed.format.set(Format::IDS, !had_ids);
+        put_binder(&world, &changed);
+        assert_external_edit_preserved(&world);
+        changed.files[0].bytes = tpf(&["external"]).to_bytes().unwrap();
+        put_binder(&world, &changed);
+        redirect(&world);
+        assert_external_edit_preserved(&world);
+        assert!(!world.folder.join(format!("recovered{PATH}")).exists());
+    }
+}
+
+#[test]
+fn a_packed_binder_losing_its_ids_cannot_redirect_an_edit() {
+    let world = packed_world(None);
+    world.open(HEADER);
+    rename(&world, HEADER, 0, "pending");
+    let (header, data) = packed("project");
+    let mut changed = Bxf4::read(&header, &data).unwrap();
+    changed.format.remove(sb_containers::binder::Format::IDS);
+    let (header, data) = changed.write().unwrap();
+    world.put(&format!("project{HEADER}"), &header);
+    world.put(&format!("project{DATA}"), &data);
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.disk(&format!("project{HEADER}")), header);
+    assert_eq!(world.disk(&format!("project{DATA}")), data);
+    assert_eq!(world.unsaved(), [DATA, HEADER]);
 }
 
 #[test]
@@ -190,22 +255,326 @@ fn a_transfer_cannot_reuse_an_id_added_to_the_packed_binder_by_another_instance(
     conflicting_transfer("other", 1);
 }
 
+fn entry(name: &str, number: i32, texture: &str) -> BinderFile {
+    BinderFile::new(FileFlags::FLAG1, number, Some(format!(r"N:\GR\{name}.tpf")), tpf(&[texture]).to_bytes().unwrap())
+}
+
+fn packed(other: &str) -> (Vec<u8>, Vec<u8>) {
+    Bxf4 { files: vec![entry("existing", 0, "original"), entry("other", 1, other)], ..Bxf4::default() }.write().unwrap()
+}
+
+fn packed_world(omit: Option<&str>) -> World {
+    let (header, data) = packed("vanilla");
+    let mut files = BTreeMap::from([(format!("game{HEADER}"), header), (format!("game{DATA}"), data)]);
+    let (header, data) = packed("project");
+    for (path, bytes) in [(HEADER, header), (DATA, data)] {
+        if Some(path) != omit {
+            files.insert(format!("project{path}"), bytes);
+        }
+    }
+    World::new(ProjectType::ER, &files)
+}
+
+fn move_aside(world: &World, path: &str) {
+    let from = world.folder.join(format!("project{path}"));
+    std::fs::rename(&from, world.folder.join(format!("project{path}.old"))).unwrap();
+}
+
+#[test]
+fn losing_one_half_of_a_project_binder_never_mixes_it_with_game_bytes() {
+    for missing in [HEADER, DATA] {
+        let world = packed_world(None);
+        world.open(HEADER);
+        rename(&world, HEADER, 0, "pending");
+        move_aside(&world, missing);
+        let remaining = if missing == DATA { HEADER } else { DATA };
+        let survivor = format!("project{remaining}");
+        if remaining == DATA {
+            world.put(&survivor, &packed("outside").1);
+        }
+        let before = world.disk(&survivor);
+        for recovery in [false, true] {
+            if recovery {
+                redirect(&world);
+            }
+            let report = world.save();
+            assert_eq!(report.failed.len(), 1, "{missing} {report:?}");
+            assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+            assert_eq!(world.unsaved(), [DATA, HEADER]);
+            assert_eq!(world.disk(&survivor), before);
+            assert!(!world.folder.join(format!("project{missing}")).exists());
+            assert!(!world.folder.join(format!("recovered{HEADER}")).exists());
+            assert!(!world.folder.join(format!("recovered{DATA}")).exists());
+        }
+    }
+}
+
+#[test]
+fn losing_both_halves_rebuilds_the_edited_pair_including_unchanged_project_textures() {
+    for initial in [None, Some(HEADER)] {
+        let world = packed_world(initial);
+        world.open(HEADER);
+        rename(&world, HEADER, 0, "pending");
+        if initial.is_none() {
+            move_aside(&world, HEADER);
+        }
+        move_aside(&world, DATA);
+        let report = world.save();
+        assert!(report.failed.is_empty(), "{report:?}");
+        let binder =
+            Bxf4::read(&world.disk(&format!("project{HEADER}")), &world.disk(&format!("project{DATA}"))).unwrap();
+        assert_eq!(binder.files[0].bytes, tpf(&["pending"]).to_bytes().unwrap());
+        assert_eq!(binder.files[1].bytes, tpf(&["project"]).to_bytes().unwrap());
+    }
+}
+
+#[test]
+fn rebuilding_a_lost_pair_preserves_project_ids_and_flags_through_a_second_save() {
+    let world = packed_world(None);
+    let mut edited = entry("existing", 100, "original");
+    edited.flags |= FileFlags::FLAG2;
+    let expected_flags = edited.flags;
+    let (header, data) = Bxf4 { files: vec![edited], ..Bxf4::default() }.write().unwrap();
+    world.put(&format!("project{HEADER}"), &header);
+    world.put(&format!("project{DATA}"), &data);
+    let (header, data) = Bxf4 {
+        files: vec![
+            entry("existing", 0, "original"),
+            entry("removed", 1, "vanilla"),
+            BinderFile::new(FileFlags::FLAG1, 2, Some("game-only.bin".to_owned()), vec![4]),
+        ],
+        ..Bxf4::default()
+    }
+    .write()
+    .unwrap();
+    world.put(&format!("game{HEADER}"), &header);
+    world.put(&format!("game{DATA}"), &data);
+    world.open(HEADER);
+    move_aside(&world, HEADER);
+    move_aside(&world, DATA);
+    for texture in ["first", "second"] {
+        rename(&world, HEADER, 0, texture);
+        let report = world.save();
+        assert!(report.failed.is_empty(), "{report:?}");
+        let binder =
+            Bxf4::read(&world.disk(&format!("project{HEADER}")), &world.disk(&format!("project{DATA}"))).unwrap();
+        assert_eq!(binder.files.len(), 1);
+        let file = &binder.files[0];
+        assert_eq!((file.id, file.flags), (100, expected_flags));
+        assert_eq!(Tpf::from_bytes(&file.bytes).unwrap().textures[0].name, texture);
+    }
+}
+
+#[test]
+fn lost_binder_refuses_to_drop_non_texture_bytes_loaded_or_preserved_by_a_previous_save() {
+    for added_later in [false, true] {
+        let world = packed_world(None);
+        if added_later {
+            world.open(HEADER);
+        }
+        let (header, data) = packed("project");
+        let mut binder = Bxf4::read(&header, &data).unwrap();
+        binder.files.push(BinderFile::new(FileFlags::FLAG1, 2, Some("notes.bin".to_owned()), vec![5]));
+        let (header, data) = binder.write().unwrap();
+        world.put(&format!("project{HEADER}"), &header);
+        world.put(&format!("project{DATA}"), &data);
+        if !added_later {
+            world.open(HEADER);
+        }
+        rename(&world, HEADER, 0, "first");
+        assert!(world.save().failed.is_empty());
+        rename(&world, HEADER, 0, "second");
+        move_aside(&world, HEADER);
+        move_aside(&world, DATA);
+        let report = world.save();
+        assert_eq!(report.failed.len(), 1, "{report:?}");
+        let error = &report.failed[0].error;
+        assert_eq!(error.code, ErrorCode::Conflict);
+        assert!(error.details.as_deref().unwrap_or_default().contains("Restore the complete project binder"));
+        assert_eq!(world.unsaved(), [DATA, HEADER]);
+        assert!(!world.folder.join(format!("project{HEADER}")).exists());
+        assert!(!world.folder.join(format!("project{DATA}")).exists());
+    }
+}
+
+#[test]
+fn an_external_sibling_can_be_preserved_but_never_recreated_from_stale_editor_data() {
+    for revision in ["texture", "unreadable", "empty", "flags", "id"] {
+        let world = packed_world(None);
+        world.open(HEADER);
+        rename(&world, HEADER, 0, "first");
+        let (header, data) = packed("project");
+        let mut binder = Bxf4::read(&header, &data).unwrap();
+        let sibling = &mut binder.files[1];
+        match revision {
+            "texture" => sibling.bytes = tpf(&["outside"]).to_bytes().unwrap(),
+            "unreadable" => sibling.bytes = b"TPF\0broken".to_vec(),
+            "empty" => sibling.bytes.clear(),
+            "flags" => sibling.flags |= FileFlags::FLAG2,
+            "id" => sibling.id += 100,
+            _ => unreachable!(),
+        }
+        let (header, data) = binder.write().unwrap();
+        world.put(&format!("project{HEADER}"), &header);
+        world.put(&format!("project{DATA}"), &data);
+        for next in ["second", "third"] {
+            let report = world.save();
+            assert!(report.failed.is_empty(), "{revision} {report:?}");
+            let saved =
+                Bxf4::read(&world.disk(&format!("project{HEADER}")), &world.disk(&format!("project{DATA}"))).unwrap();
+            assert_eq!(saved.files[1], binder.files[1]);
+            rename(&world, HEADER, 0, next);
+        }
+        move_aside(&world, HEADER);
+        move_aside(&world, DATA);
+        let report = world.save();
+        assert_eq!(report.failed.len(), 1, "{revision} {report:?}");
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(world.unsaved(), [DATA, HEADER]);
+        assert!(!world.folder.join(format!("project{HEADER}")).exists());
+        assert!(!world.folder.join(format!("project{DATA}")).exists());
+    }
+}
+
+#[test]
+fn a_lost_named_pair_keeps_its_own_format_and_both_compression_layers() {
+    use sb_containers::binder::Format;
+
+    let world = packed_world(None);
+    // The game's ID table matches, but its format cannot retain names.
+    let game = Bxf4 { format: Format::IDS, extended: 0, ..Bxf4::default() };
+    let (header, data) = game.write().unwrap();
+    world.put(&format!("game{HEADER}"), &header);
+    world.put(&format!("game{DATA}"), &data);
+    let mut file = entry("named", 100, "original");
+    file.flags |= FileFlags::COMPRESSED;
+    file.compression_type = DcxType::DcxDflt10000_44_9;
+    file.bytes = sb_containers::compress(&file.bytes, DcxType::DcxDflt11000_44_9).unwrap();
+    let original = Bxf4 {
+        files: vec![file],
+        version: "07D7R6".to_owned(),
+        format: Format::DEFAULT | Format::LONG_OFFSETS,
+        unicode: false,
+        ..Bxf4::default()
+    };
+    let (header, data) = original.write().unwrap();
+    world.put(&format!("project{HEADER}"), &header);
+    world.put(&format!("project{DATA}"), &data);
+    let stored = StoredTpfs::open(&world.cx(), &VfsPath::new(HEADER).unwrap()).unwrap();
+    let transfer = stored.read(&stored.files()[0]).unwrap();
+    assert_eq!(transfer.binder_compression, DcxType::DcxDflt10000_44_9);
+    assert_eq!(transfer.compression, DcxType::DcxDflt11000_44_9);
+    world.open(HEADER);
+    move_aside(&world, HEADER);
+    move_aside(&world, DATA);
+    for name in ["first", "second"] {
+        rename(&world, HEADER, 0, name);
+        let report = world.save();
+        assert!(report.failed.is_empty(), "{report:?}");
+        let saved =
+            Bxf4::read(&world.disk(&format!("project{HEADER}")), &world.disk(&format!("project{DATA}"))).unwrap();
+        assert_eq!(saved.version, original.version);
+        assert_eq!(saved.format, original.format);
+        assert_eq!(saved.unicode, original.unicode);
+        let member = &saved.files[0];
+        assert_eq!(member.name, original.files[0].name);
+        assert_eq!(member.id, 100);
+        assert_eq!(member.flags, original.files[0].flags);
+        assert_eq!(member.compression_type, DcxType::DcxDflt10000_44_9);
+        let (codec, bytes) = content(&member.bytes);
+        assert_eq!(codec, DcxType::DcxDflt11000_44_9);
+        assert_eq!(Tpf::from_bytes(&bytes).unwrap().textures[0].name, name);
+    }
+}
+
+#[test]
+fn a_missing_project_only_binder_preserves_the_saved_member_codec_and_header() {
+    let world = world();
+    let mut binder = read(&world, DISK);
+    binder.files[1].flags |= FileFlags::COMPRESSED;
+    binder.files[1].compression_type = DcxType::DcxDflt10000_44_9;
+    put_binder(&world, &binder);
+    let stored = StoredTpfs::open(&world.cx(), &VfsPath::new(PATH).unwrap()).unwrap();
+    let transfer = stored.read(&stored.files()[1]).unwrap();
+    assert_eq!(transfer.binder_compression, DcxType::DcxDflt10000_44_9);
+    assert_eq!(transfer.compression, DcxType::None);
+    world.open(PATH);
+    // Another writer changed the container header. A normal save retains it.
+    binder.version = "07D7R6".to_owned();
+    put_binder(&world, &binder);
+    rename(&world, PATH, 0, "first");
+    assert!(world.save().failed.is_empty());
+    move_aside(&world, PATH);
+    rename(&world, PATH, 0, "second");
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let saved = read(&world, DISK);
+    assert_eq!(saved.version, binder.version);
+    assert_eq!(saved.files[1], binder.files[1]);
+    assert_eq!(on_disk(&world, DISK)[0].1, ["second", "b"]);
+    assert_eq!(content(&world.disk(DISK)).0, DcxType::DcxDflt11000_44_9);
+}
+
+#[test]
+fn a_project_override_added_after_discovery_supplies_the_actual_opened_members() {
+    let path = "/chr/c2010_h.texbnd.dcx";
+    let data = |name: &str| binder(&[("existing", tpf(&["original"])), ("other", tpf(&[name]))]);
+    let world = World::new(ProjectType::ER, &BTreeMap::from([(format!("game{path}"), data("game"))]));
+    let disk = format!("project{path}");
+    world.put(&disk, &data("project"));
+    world.open(path);
+    assert_eq!(world.get("texture/container/state", json!({ "path": path }))["isOwn"], true);
+    rename(&world, path, 0, "edited");
+    move_aside(&world, path);
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let saved = on_disk(&world, &disk);
+    assert_eq!(saved[0].1, ["edited"]);
+    assert_eq!(saved[1].1, ["project"]);
+}
+
+#[test]
+fn a_partial_overlay_can_be_read_and_copied_verbatim_but_not_rebuilt_by_a_dirty_save() {
+    for missing in [HEADER, DATA] {
+        let world = packed_world(Some(missing));
+        world.open(HEADER);
+        rename(&world, HEADER, 0, "pending");
+        let report = world.save();
+        assert_eq!(report.failed.len(), 1, "{missing} {report:?}");
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert!(!world.folder.join(format!("project{missing}")).exists());
+        world.undo();
+        world.get("texture/container/copy-to-project", json!({ "path": HEADER }));
+        assert_eq!(world.disk(&format!("project{missing}")), world.disk(&format!("game{missing}")));
+        let other = if missing == HEADER { DATA } else { HEADER };
+        let original = packed("project");
+        assert_eq!(world.disk(&format!("project{other}")), if other == DATA { original.1 } else { original.0 });
+    }
+}
+
+#[test]
+fn copying_a_packed_binder_cannot_replace_a_racing_project_half() {
+    let world = packed_world(Some(HEADER));
+    let target = world.folder.join(format!("project{DATA}"));
+    hook(&world, move |path| {
+        if path == HEADER {
+            std::fs::write(&target, b"outside").unwrap();
+        }
+        Ok(())
+    });
+    let error = world.call("texture/container/copy-to-project", json!({ "path": HEADER })).unwrap_err();
+    assert_eq!(error.code, ErrorCode::Conflict);
+    assert!(!world.folder.join(format!("project{HEADER}")).exists());
+    assert_eq!(world.disk(&format!("project{DATA}")), b"outside");
+}
+
 fn conflicting_transfer(name: &str, id: i32) {
     use ed_texture::bank::CopiedTpf;
     use ed_texture::edit::{add_copied_tpfs, history};
-    use sb_containers::Bxf4;
     use sb_edit::Edit;
 
     const HEADER: &str = "/map/m10/m10_0000.tpfbhd";
     const DATA: &str = "/map/m10/m10_0000.tpfbdt";
-    let entry = |name: &str, number, texture| {
-        BinderFile::new(
-            FileFlags::FLAG1,
-            number,
-            Some(format!(r"N:\GR\{name}.tpf")),
-            tpf(&[texture]).to_bytes().unwrap(),
-        )
-    };
     let mut binder = Bxf4 { files: vec![entry("existing", 0, "original")], ..Bxf4::default() };
     let (header, data) = binder.write().unwrap();
     let header_path = format!("project{HEADER}");
@@ -344,6 +713,124 @@ fn an_external_edit_to_the_same_tpf_blocks_save_until_the_original_is_restored()
     world.put(DISK, &original);
     assert!(world.save().failed.is_empty());
     assert_eq!(on_disk(&world, DISK)[0].1, ["pending", "b"]);
+}
+
+#[test]
+fn a_binder_replaced_during_encoding_is_left_intact() {
+    let world = world();
+    world.open(PATH);
+    rename(&world, PATH, 0, "pending");
+    let mut external = read(&world, DISK);
+    external.files[2].bytes = tpf(&["their new texture"]).to_bytes().unwrap();
+    let external = external.to_bytes().unwrap();
+    let live = world.folder.join(DISK);
+    let revision = external.clone();
+    hook(&world, move |path| {
+        if path == PATH {
+            std::fs::write(&live, &revision).unwrap();
+        }
+        Ok(())
+    });
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(world.disk(DISK), external);
+    assert_eq!(world.unsaved(), [PATH]);
+}
+
+fn redirect(world: &World) {
+    let folder = world.folder.join("recovered");
+    world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().redirect_writes(&folder).unwrap());
+}
+
+#[test]
+fn an_externally_changed_loose_tpf_can_be_saved_only_to_recovery() {
+    let path = "/menu/hi/01_common.tpf.dcx";
+    let disk = format!("project{path}");
+    let mut files = files();
+    files.insert(format!("game{path}"), tpf(&["a", "b"]).to_bytes().unwrap());
+    let world = World::new(ProjectType::ER, &files);
+    world.open(path);
+    rename(&world, path, 0, "pending");
+    let external = tpf(&["external"]).to_bytes().unwrap();
+    world.put(&disk, &external);
+    assert_eq!(world.save().failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.disk(&disk), external);
+    assert_eq!(world.unsaved(), [path]);
+    redirect(&world);
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    assert_eq!(world.disk(&disk), external);
+    let copy = world.disk(&format!("recovered{path}"));
+    let saved = Tpf::from_bytes(&content(&copy).1).unwrap();
+    assert_eq!(saved.textures[0].name, "pending");
+    assert_eq!(saved.textures[1].name, "b");
+}
+
+#[test]
+fn recovery_writes_a_changed_tpf_beside_the_external_revision_and_keeps_other_tpfs() {
+    let world = world();
+    world.open(PATH);
+    rename(&world, PATH, 0, "pending");
+    change_disk(&world, |files| {
+        files[0].bytes = tpf(&["external"]).to_bytes().unwrap();
+        files[2].bytes = tpf(&["theirs"]).to_bytes().unwrap();
+    });
+    assert_external_edit_preserved(&world);
+    let original = world.disk(DISK);
+    redirect(&world);
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    assert_eq!(world.disk(DISK), original);
+    let copy = on_disk(&world, &format!("recovered{PATH}"));
+    assert_eq!(copy[0].1, ["pending", "b"]);
+    assert_eq!(copy[2].1, ["theirs"]);
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn recovery_cannot_reclaim_a_deleted_tpf_recreated_with_its_old_id_and_name() {
+    let world = world();
+    world.open(PATH);
+    let mut other = read(&world, DISK).files[1].clone();
+    world.get("texture/tpf/delete", json!({ "view": 0, "tpf": world.tpf(PATH, 1).0 }));
+    assert!(world.save().failed.is_empty());
+    other.name = other.name.map(|name| name.to_lowercase());
+    other.bytes = tpf(&["external"]).to_bytes().unwrap();
+    change_disk(&world, |files| files.push(other));
+    world.undo();
+    assert_external_edit_preserved(&world);
+    redirect(&world);
+    assert_external_edit_preserved(&world);
+    assert!(!world.folder.join("recovered").join(PATH.trim_start_matches('/')).exists());
+}
+
+#[test]
+fn recovery_still_checks_tpf_identity_and_deletion() {
+    for scenario in ["duplicates", "renumbered", "deletion", "flags"] {
+        let world = if scenario == "duplicates" {
+            with_duplicate_tpfs()
+        } else {
+            let world = world();
+            world.open(PATH);
+            world
+        };
+        if scenario == "deletion" {
+            world.get("texture/tpf/delete", json!({ "view": 0, "tpf": world.tpf(PATH, 0).0 }));
+        } else {
+            rename(&world, PATH, 0, "pending");
+        }
+        change_disk(&world, |files| {
+            files[0].bytes = tpf(&["external"]).to_bytes().unwrap();
+            match scenario {
+                "renumbered" => files[0].id += 300,
+                "flags" => files[0].flags ^= FileFlags::FLAG1,
+                _ => {}
+            }
+        });
+        redirect(&world);
+        assert_external_edit_preserved(&world);
+        assert!(!world.folder.join("recovered").join(PATH.trim_start_matches('/')).exists());
+    }
 }
 
 #[test]

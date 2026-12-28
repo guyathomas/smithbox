@@ -22,14 +22,15 @@ pub fn copy_to_project(cx: &TaskContext, path: &VfsPath) -> Result<()> {
         }
         let reader = Reader::new(project)?;
         let paths = super::paths_of(path);
-        let (source, saved, words) = (path.clone(), paths.clone(), reader.words.clone());
+        let (targets, saved, words) = (paths.clone(), paths.clone(), reader.words.clone());
         let write = move |files: &sb_edit::SaveFiles| {
+            // A partial override can be copied verbatim. Check both destinations
+            // before reading either, so a newer project half will survive.
+            let review = files.files().review_write(&targets)?;
             let fs = files.files().fs();
-            let data = reader.data(fs, &source)?;
-            match data_path(&source) {
-                Some(packed) => files.write_pair((&source, &data), (&packed, &reader.data(fs, &packed)?)),
-                None => files.write(&source, &data),
-            }
+            let data = targets.iter().map(|path| reader.data(fs, path)).collect::<Result<Vec<_>>>()?;
+            let writes: Vec<_> = targets.iter().zip(data.iter().map(AsRef::as_ref)).collect();
+            files.write_reviewed(review, &writes)
         };
         let name = path.as_str().to_owned();
         let copied = words.format("TEXVIEW_Copy_Log_Copied_To_Project", &[&name]);
@@ -97,7 +98,10 @@ pub fn copy_as(cx: &TaskContext, source: &VfsPath, name: &str) -> Result<VfsPath
         let write = move |files: &sb_edit::SaveFiles| {
             let name = NewName { path, old: &container.entry.name, new: &new_name };
             // A second writer can create the target after the name check, even while the copy is encoded.
-            build(&reader, &container, Some(&name))?.iter().try_for_each(|(path, data)| files.write_new(path, data))
+            build(&reader, &container, Some(&name))?
+                .parts
+                .iter()
+                .try_for_each(|(path, data)| files.write_new(path, data))
         };
         // The source is read again, and nobody may write it meanwhile
         let paths = vec![target.clone(), source.clone()];

@@ -291,6 +291,12 @@ The projectile navigation test now follows the repository formatter. Its workflo
 All 37 Param list browser tests passed, including a change of membership with an unchanged
 search count. The UI build, formatter and type check passed after the fixture update.
 
+## Texture binders and external edits
+
+A split binder can be saved when both project files are available. If only one is present,
+restore the other before retrying. If both disappear, the editor uses the project header,
+member IDs and compression. It refuses a stale reconstruction. Check both halves in G196.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
