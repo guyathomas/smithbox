@@ -9,7 +9,6 @@ use super::{
 use sb_contract::{AppError, Result};
 use std::{
     collections::HashSet,
-    fs::File,
     io::{Read, Seek},
     path::{Path, PathBuf},
 };
@@ -34,7 +33,7 @@ pub(crate) fn install_with_check(
     offer: &Offer,
     parent: &Path,
     mut progress: impl FnMut(f32) -> Result<()>,
-    check_cancelled: impl FnOnce() -> Result<()>,
+    mut check_cancelled: impl FnMut() -> Result<()>,
 ) -> Result<PathBuf> {
     if !parent.is_absolute() || !parent.is_dir() {
         return Err(AppError::invalid("Choose an existing folder for the new installation."));
@@ -79,7 +78,7 @@ pub(crate) fn extract(
     target: &str,
     tag: &str,
     mut progress: impl FnMut(usize, usize) -> Result<()>,
-    before_publish: impl FnOnce() -> Result<()>,
+    before_publish: impl FnMut() -> Result<()>,
 ) -> Result<PathBuf> {
     let layout = Layout::for_platform(target)?;
     let mut archive = ZipArchive::new(file).map_err(zip_error)?;
@@ -95,6 +94,7 @@ pub(crate) fn extract(
     let mut unique = HashSet::new();
     let prefix = format!("{PRODUCT}/");
     let mut stage = stage::Stage::new(parent)?;
+    let mut manifest = Vec::new();
     let mut total = 0;
     for index in 0..count {
         progress(index, count)?;
@@ -120,7 +120,16 @@ pub(crate) fn extract(
         total += size;
         stage.write(path, |dest| {
             // The declared size is not a license for the decoder to write more.
-            if layout.copy_checked(path, entry.by_ref().take(size + 1), dest)? != size {
+            let mut input = entry.by_ref().take(size + 1);
+            let written = if path == MANIFEST {
+                // Parse the bounded bytes from the verified archive. Never reopen
+                // a path in the staging directory to choose the destination.
+                input.read_to_end(&mut manifest)?;
+                layout.copy_checked(path, manifest.as_slice(), dest)?
+            } else {
+                layout.copy_checked(path, input, dest)?
+            };
+            if written != size {
                 return Err(invalid(path));
             }
             #[cfg(unix)]
@@ -134,8 +143,7 @@ pub(crate) fn extract(
     }
     layout.check(&files)?;
     progress(count, count)?;
-    stage.verify()?;
-    let manifest: Manifest = serde_json::from_reader(File::open(stage.path().join(MANIFEST))?)
+    let manifest: Manifest = serde_json::from_slice(&manifest)
         .map_err(|e| AppError::invalid("Invalid release manifest.").with_details(e.to_string()))?;
     manifest.validate(target, tag)?;
     let destination = parent.join(format!("{PRODUCT}-{}", manifest.version));

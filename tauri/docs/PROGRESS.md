@@ -325,6 +325,12 @@ checks cover saved pins, duplicate category entries and filtered selections. See
 The drag source includes its tree and effect. A drop after switching effects or onto another view
 leaves both trees unchanged. All 18 FX tree tests passed in Chromium.
 
+## Checking the installer’s working folder
+
+The installer reads the manifest from the verified archive. It compares written bytes with files on
+disk and checks for additions, replacements and cancellation before publishing. The staged file tests
+and the distribution tests passed, including changes made while a file was being written.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
