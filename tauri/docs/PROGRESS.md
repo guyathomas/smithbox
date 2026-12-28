@@ -303,6 +303,12 @@ Move an edited layout binder aside. Check that saving twice retains the project 
 other members of the last saved binder. A duplicate ID or an ambiguous name should be reported.
 See G196.
 
+## Idle redraw while adapting exposure
+
+The renderer test checks that a change in scene brightness keeps requesting frames until exposure
+settles. It measures the change on each draw so slow software rendering can reach the target in fewer frames.
+Both the exposure test and the eight-sample temporal history test passed on lavapipe.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
