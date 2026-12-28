@@ -1333,6 +1333,7 @@ fn the_capture_mode_of_a_user(prefers_loose: bool) {
             minutes.len() >= 2
                 && minutes.bytes().all(|b| b.is_ascii_digit())
                 && seconds.len() == 2
+                && seconds.bytes().all(|b| b.is_ascii_digit())
                 && seconds.parse::<u8>().is_ok_and(|n| n < 60)
         })) && log.trim_end().ends_with("Done"),
         "{log}"
