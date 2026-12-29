@@ -1,3 +1,5 @@
+#[path = "project_model/backups.rs"]
+mod backup_cleanup;
 mod common;
 
 use std::collections::BTreeMap;

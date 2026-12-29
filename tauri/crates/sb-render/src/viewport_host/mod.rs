@@ -103,13 +103,13 @@ impl Stage {
     /// Lets the page show what these load below the picture, and list them in the resource monitor. An editor does it once,
     /// with the resources that its viewport draws from.
     pub fn show_resources(&self, resources: &Arc<Resources>) {
-        self.viewport.show_resources(resources);
         let (host, viewport) = (Arc::downgrade(&self.host), self.viewport.downgrade());
-        resources.on_progress(move |_| {
+        let watch = resources.watch_progress(move |_| {
             if let Some((host, viewport)) = host.upgrade().zip(viewport.upgrade()) {
                 viewport.tell(&host, ViewportChange::Loads);
             }
         });
+        self.viewport.show_resources(resources, watch);
     }
 }
 
@@ -221,10 +221,12 @@ pub(crate) fn edit_settings(shared: &Shared, edit: impl FnOnce(&mut Settings)) -
 
 /// The end of a viewport that was closed or whose graphics card is lost. It doesn't wait for its threads, so it can be called
 /// with the project locked, which one of them may be waiting for.
-pub fn close(host: &Host, id: ViewportId) {
+/// To wait for both workers, drop other `Arc<Viewport>` references before calling this and join the closer outside any
+/// project lock.
+pub fn close(host: &Host, id: ViewportId) -> std::thread::JoinHandle<()> {
     host.shared.get::<ViewportHandles>().remove(id);
     let viewports = host.shared.get::<Viewports>();
-    std::thread::spawn(move || viewports.close(id));
+    std::thread::spawn(move || viewports.close(id))
 }
 
 /// Viewports show many of the settings

@@ -6,6 +6,8 @@ export interface Painter {
   available(): boolean
   /** Shows a picture over the whole canvas, which gets `size` pixels. */
   paint(picture: Picture, size: readonly [number, number]): void
+  /** Draw the same picture again from its resident textures. WebGL only. */
+  redraw?(): void
   /** Waits until what was painted is done. Slow: only for measuring. */
   finish(): void
   /** A page can only have a few with WebGL, and a new one would take it from the oldest. */
@@ -56,6 +58,12 @@ class Plane {
     readonly unit: number,
   ) {}
 
+  close() {
+    this.gl.deleteTexture(this.#texture)
+    this.#texture = null
+    this.#shape = ''
+  }
+
   upload(width: number, height: number, stride: number, pixels: Uint8Array, rgba: boolean) {
     const { gl } = this
     gl.activeTexture(gl.TEXTURE0 + this.unit)
@@ -81,11 +89,12 @@ class Plane {
 
 function webglPainter(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): Painter {
   let planes: Plane[] = []
+  let program: WebGLProgram | null = null
   let isPlanes: WebGLUniformLocation | null = null
   let half: WebGLUniformLocation | null = null
 
   function prepare() {
-    const program = gl.createProgram()
+    program = gl.createProgram()
     for (const [type, source] of [
       [gl.VERTEX_SHADER, VERTEX],
       [gl.FRAGMENT_SHADER, FRAGMENT],
@@ -94,6 +103,8 @@ function webglPainter(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): Pa
       gl.shaderSource(shader, source)
       gl.compileShader(shader)
       gl.attachShader(program, shader)
+      // The program keeps its attached shaders until it is deleted.
+      gl.deleteShader(shader)
     }
     gl.linkProgram(program)
     if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost()) {
@@ -131,11 +142,21 @@ function webglPainter(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): Pa
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
+    redraw() {
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
+    },
     finish() {
       gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4))
     },
     close() {
       canvas.removeEventListener('webglcontextrestored', prepare)
+      if (gl.isContextLost()) return
+      // Release the textures and backing store even when the browser keeps
+      // the detached canvas alive or doesn't provide WEBGL_lose_context.
+      for (const plane of planes) plane.close()
+      gl.useProgram(null)
+      gl.deleteProgram(program)
+      canvas.width = canvas.height = 1
       gl.getExtension('WEBGL_lose_context')?.loseContext()
     },
   }

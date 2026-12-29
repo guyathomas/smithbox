@@ -58,6 +58,9 @@ test('it shows the pictures and follows its size', async () => {
   await vi.waitFor(() => expect(FakeSocket.last.requests.at(-1)!.size).toEqual([150, 100]))
   await screen.unmount()
   expect(FakeSocket.last.readyState).toBe(3)
+  expect(FakeSocket.last.onopen).toBeNull()
+  expect(FakeSocket.last.onmessage).toBeNull()
+  expect(FakeSocket.last.onclose).toBeNull()
 })
 
 test('it hands on what the user does', async () => {
@@ -149,6 +152,48 @@ test('viewports that were closed take nothing from one that is open', async () =
   }
   await pause(100)
   expect(lost).not.toHaveBeenCalled()
+})
+
+test('closing a viewport redraws the surviving picture once from its own textures', async () => {
+  const onpicture = vi.fn()
+  const { canvas } = await show({ onpicture })
+  const first = FakeSocket.last
+  first.give(plain([200, 100, 50]))
+  const other = await show()
+  FakeSocket.last.give(plain([1, 2, 3]))
+
+  const gl = canvas.getContext('webgl2')!
+  const upload = vi.spyOn(gl, 'texSubImage2D')
+  const draw = gl.drawArrays.bind(gl)
+  const seen: number[][] = []
+  vi.spyOn(gl, 'drawArrays').mockImplementation((mode, start, count) => {
+    draw(mode, start, count)
+    // The drawing buffer can be discarded after presentation.
+    seen.push(middle(canvas))
+  })
+  await other.screen.unmount()
+  await pause(100)
+  expect(seen).toEqual([[200, 100, 50]])
+  expect(upload).not.toHaveBeenCalled()
+  expect(onpicture).toHaveBeenCalledOnce()
+  expect(first.readyState).toBe(FakeSocket.OPEN)
+})
+
+test('a sibling closing leaves hidden, empty and lost contexts alone', async () => {
+  const hidden = await show()
+  FakeSocket.last.give(plain([200, 100, 50]))
+  hidden.target.style.visibility = 'hidden'
+  const empty = await show()
+  const lost = await show()
+  FakeSocket.last.give(plain([1, 2, 3]))
+  const other = await show()
+
+  const card = lost.canvas.getContext('webgl2')!
+  card.getExtension('WEBGL_lose_context')!.loseContext()
+  await vi.waitFor(() => expect(card.isContextLost()).toBe(true))
+  const draws = [hidden, empty, lost].map(({ canvas }) => vi.spyOn(canvas.getContext('webgl2')!, 'drawArrays'))
+  await other.screen.unmount()
+  for (const draw of draws) expect(draw).not.toHaveBeenCalled()
 })
 
 test('where the browser does not tell the exact size, the scale of the screen is watched', async () => {

@@ -171,7 +171,9 @@ jobs:
           cargo test --release --locked -p app
 
       - name: Build the program that measures the 3D view
-        run: cargo build --release --locked -p app --example frame_speed
+        run: |
+          cargo build --release --locked -p app --example frame_speed
+          cargo test --release --locked -p app --example frame_speed
 
       - name: Assemble the Windows frame speed download
         if: runner.os == 'Windows'

@@ -553,7 +553,29 @@ fn send(gpu: &Gpu, shared: &Mailbox, pending: &Receiver<Pending>, free: &Sender<
 #[cfg(test)]
 mod tests {
     use super::super::protocol::Modifiers;
+    use super::super::Viewports;
     use super::*;
+
+    #[test]
+    fn checking_a_viewport_under_a_project_lock_never_takes_ownership() {
+        let views = Viewports::default();
+        let id = ViewportId(1);
+        let viewport = Arc::new(Viewport { id, shared: Arc::default(), threads: Vec::new() });
+        let weak = Arc::downgrade(&viewport);
+        views.open.lock().insert(id, viewport);
+        assert!(views.is_open(id));
+        views
+            .with_viewport(id, |viewport| {
+                assert_eq!(weak.strong_count(), 1, "only the registry should own the viewport");
+                assert!(views.open.try_lock().is_none(), "close must wait for the check to finish");
+                viewport.shared.close();
+            })
+            .unwrap();
+        assert!(!views.is_open(id), "a stopped worker can still be registered");
+        views.close(id);
+        assert!(weak.upgrade().is_none());
+        assert!(!views.is_open(id));
+    }
 
     #[test]
     fn moves_in_a_row_are_joined() {

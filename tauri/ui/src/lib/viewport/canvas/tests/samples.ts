@@ -5,6 +5,8 @@ export type Color = readonly [number, number, number]
 export interface Sample {
   number?: number
   input?: number
+  /** A changing component of the camera's view for orbit tests. */
+  turn?: number
   width: number
   height: number
   format?: 'rgba' | 'planes'
@@ -22,7 +24,9 @@ export function encode(sample: Sample): ArrayBuffer {
   const data = new ArrayBuffer(header + stride * height + (isYuv ? stride * rows : 0))
   const words = new Uint32Array(data, 0, 11)
   words.set([header, number, input, width, height, isYuv ? 1 : 0, stride, isFinal ? 1 : 0, 1500, 2500, 0])
-  new Float32Array(data, 44, 32).set(Array.from({ length: 32 }, (_, i) => i / 4))
+  const camera = new Float32Array(data, 44, 32)
+  camera.set(Array.from({ length: 32 }, (_, i) => i / 4))
+  if (sample.turn !== undefined) camera[0] = sample.turn
   const pixels = new Uint8Array(data, header)
   const light = ([r, g, b]: Color) => 0.2126 * r + 0.7152 * g + 0.0722 * b
   for (let y = 0; y < height; y++) {

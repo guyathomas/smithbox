@@ -83,7 +83,7 @@ impl Opened {
 
 impl Drop for Opened {
     fn drop(&mut self) {
-        close(&self.host, sb_render::presenter::ViewportId(self.id));
+        join_close(close(&self.host, sb_render::presenter::ViewportId(self.id)));
     }
 }
 

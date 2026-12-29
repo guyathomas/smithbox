@@ -102,6 +102,8 @@ The single-editor merges follow the existing `script-text-merge` example. Verify
 
 - The full check (`sh tauri/ci/check.sh`) takes a little over an hour, half of it for the tests, and needs 40 GB of free disk. Two packages that
   belong together in one pull request need it once.
-- The test program `viewport_host` of `sb-render` can crash with signal 11 when it ends, after all its tests have passed, if only some of them
-  are run. The whole program has not done it. Nobody has looked into it.
+- Some earlier filtered runs of `sb-render`’s `viewport_host` ended with signal 11 after reporting success.
+  The tests now wait for the close worker to finish before releasing the GPU. The earlier crash did
+  not reproduce in 18 baseline processes. The full test binary and 30 filtered processes passed after
+  adding the wait. If it recurs, record the filter, graphics backend and driver.
 - `traps.md` has the rest.

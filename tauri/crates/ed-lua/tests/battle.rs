@@ -210,7 +210,8 @@ fn a_script_model_in_the_project_folder_is_discovered_without_npc_params() {
     let paused = cx.read(|p| viewport::pause(p, 0)).unwrap();
     assert!(viewport::open_capture(&cx, 0).is_err());
     assert!(cx.read(|p| Ok(paused.current(p))).unwrap());
-    w.apply(&w.shown(), &format!("{GOAL}\n-- changed during capture"));
+    assert_eq!(w.shown()["script"], script);
+    w.apply(&script, &format!("{GOAL}\n-- changed during capture"));
     assert!(!cx.read(|p| Ok(paused.current(p))).unwrap());
     cx.read(|p| paused.restore(p)).unwrap();
     cx.edit(|p| sb_render::editor::release(p, id)).unwrap();

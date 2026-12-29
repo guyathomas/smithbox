@@ -31,7 +31,20 @@ Frame Speed uses the editor's transport and requests frames at the display refre
 2. In `Renderer/Context/VulkanGraphicsContext.cs`, sample the same clock immediately after `_gd.SubmitCommands(mainWindowCommandList, fence)` and before `_gd.SwapBuffers()`. For each motion consumed by that frame, append `Stopwatch.GetElapsedTime(motion, submitted).TotalMilliseconds` to the timings. Clear the per-frame list after each submission. Keep the work in memory during the orbit.
 3. Exclude the first 700 ms of motion. Measure at least three seconds of continuous turning, including all events combined in a frame once each. Sort the timings and take the middle value, averaging the two middle values for an even sample count. Record the duration, sample count, map, resolution, build and median. A frame interval, a GPU timer or an estimate from fps cannot supply this value.
 
-The webview starts its clock at entry of each simulated move into the viewport client. It stops that clock when the first canvas submission covering the move returns. The C# and webview timings both exclude monitor scanout. The report shows median and nearest-rank p95, elapsed time and sample counts. Delivered fps counts display frames containing a new picture. Multiple submissions between two display frames contribute at most one.
+The webview starts timing each simulated move when the viewport client receives it. Timing ends
+when the first canvas submission covering that move returns. In C#, the frame limit can delay
+the event pump before timing starts. The webview can wait for the next animation frame after
+timing starts. Both numbers measure application handling through submission. They exclude monitor
+scanout and cannot tell you the physical delay from mouse to screen.
+
+The report shows median and nearest-rank p95, elapsed time and sample counts. Delivered fps counts
+display frames containing a new view of the orbit. Several submissions in a display frame count once.
+The benchmark checks the geometry upload, triangle count, picture sequence, resolution, format and
+camera motion. A full-resolution picture at rest does not raise the moving rate.
+
+The benchmark draws untextured stones in one indirect batch. It exercises frame delivery without
+the full cost of map materials, labels, overlays and postprocessing. Check a representative map at
+the same resolution before attributing a slowdown in the editor to the webview.
 
 ## Reading the report
 

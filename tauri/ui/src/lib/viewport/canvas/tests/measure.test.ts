@@ -4,7 +4,7 @@ import { mockBackend } from '$lib/api/mock'
 import { measure, middle, setups } from '../measure/measure'
 import { write, type Report } from '../measure/report'
 import { addedDelay, assess, production } from '../measure/gate'
-import { FakeSocket } from './samples'
+import { FakeSocket, type Sample } from './samples'
 
 /** Draws as Rust does: when the page can take a picture and something has moved. Each takes 5 ms. */
 class Quick extends FakeSocket {
@@ -20,7 +20,7 @@ class Quick extends FakeSocket {
     if (pictures === undefined) return
     this.#allowed = pictures
     this.#input = input
-    this.#changed ||= events.length > 0
+    this.#changed ||= events.some((event) => event.kind === 'move')
     this.#draw()
   }
 
@@ -31,10 +31,30 @@ class Quick extends FakeSocket {
     const input = this.#input
     setTimeout(() => {
       this.#busy = false
-      this.give({ number: ++this.#given, input, width: 64, height: 36 })
+      const isFinal = this.#given === 0
+      this.give({
+        number: ++this.#given,
+        input,
+        turn: input,
+        width: 64,
+        height: 36,
+        isFinal,
+        format: isFinal ? 'rgba' : 'planes',
+      })
       this.#draw()
     }, 5)
   }
+}
+
+function changeReplies(change: (sample: Partial<Sample>) => Partial<Sample>) {
+  vi.stubGlobal(
+    'WebSocket',
+    class extends Quick {
+      override give(sample: Partial<Sample>) {
+        super.give(change(sample))
+      }
+    },
+  )
 }
 
 beforeEach(() => {
@@ -83,6 +103,65 @@ test('pictures that come quickly are as many as the frames of the screen', async
   expect(result.inputs).toBeGreaterThan(0)
   expect(result.fps).toBeCloseTo((1000 * result.pictures) / result.elapsed)
   expect([result.draw, result.wait]).toEqual([1.5, 2.5])
+})
+
+test.for([
+  ['scaled down', { width: 32, height: 18 }, 'resolution'],
+  ['wrong format', { format: 'rgba' }, 'format'],
+  ['duplicate number', { number: 1 }, 'sequence'],
+  ['skipped number', { number: 3 }, 'sequence'],
+  ['future input', { input: 999 }, 'sequence'],
+  ['static camera', { turn: 0 }, 'moving view'],
+  ['non-finite camera', { turn: NaN }, 'invalid view'],
+  ['marked at rest', { isFinal: true, format: 'rgba' }, 'moving view'],
+] as const)('an orbit cannot be verified with a bad moving picture (%s)', async ([, fault, reason]) => {
+  useDisplayClock()
+  changeReplies((sample) => (sample.number === 2 ? { ...sample, ...fault } : sample))
+  const setup = { ...setups[0]!, size: [64, 36] as [number, number] }
+  const pending = measure(1, document.createElement('canvas'), setup, { warmUp: 60, duration: 300 })
+  const rejected = expect(pending).rejects.toThrow(reason)
+  await vi.advanceTimersByTimeAsync(700)
+  await rejected
+  expect(FakeSocket.last.readyState).toBe(3)
+})
+
+test('an orbit cannot count a move twice after its input number goes backwards', async () => {
+  useDisplayClock()
+  changeReplies((sample) => (sample.number === 5 ? { ...sample, input: 0 } : sample))
+  const setup = { ...setups[0]!, size: [64, 36] as [number, number] }
+  const pending = measure(1, document.createElement('canvas'), setup, { warmUp: 60, duration: 300 })
+  const rejected = expect(pending).rejects.toThrow('sequence')
+  await vi.advanceTimersByTimeAsync(700)
+  await rejected
+})
+
+test('full-size still pictures are valid between scaled turns and cannot inflate the moving rate', async () => {
+  useDisplayClock()
+  let shown = 0
+  changeReplies((sample) => {
+    if (sample.number! % 2) {
+      return { ...sample, input: shown, turn: shown, isFinal: true, format: 'rgba' }
+    }
+    shown = sample.input!
+    return { ...sample, width: 32, height: 18 }
+  })
+  const setup = { ...setups[0]!, scale: 0.5, size: [64, 36] as [number, number] }
+  const pending = measure(1, document.createElement('canvas'), setup, { warmUp: 60, duration: 300 })
+  await vi.advanceTimersByTimeAsync(700)
+  const result = await pending
+  expect(result.fps).toBeGreaterThan(20)
+  expect(result.fps).toBeLessThan(40)
+  expect(result.inputs).toBeGreaterThan(result.pictures)
+})
+
+test('a stream acknowledging no moves cannot supply orbit timings', async () => {
+  useDisplayClock()
+  changeReplies((sample) => ({ ...sample, input: 0, turn: 0, isFinal: true, format: 'rgba' }))
+  const setup = { ...setups[0]!, size: [64, 36] as [number, number] }
+  const pending = measure(1, document.createElement('canvas'), setup, { warmUp: 60, duration: 300 })
+  const rejected = expect(pending).rejects.toThrow('No measured moves')
+  await vi.advanceTimersByTimeAsync(700)
+  await rejected
 })
 
 test('an interrupted stream does not count as a slow orbit', async () => {
@@ -236,6 +315,7 @@ test('diagnostic, interrupted and unpaired samples cannot approve or reject the 
     { wrongPixels: null },
     { opened: { ...opened, debugBuild: true } },
     { opened: { ...opened, objects: 100 } },
+    { opened: { ...opened, triangles: 0 } },
     { opened: { ...opened, adapterType: 'Cpu' } },
     { opened: { ...opened, adapterType: 'VirtualGpu' } },
     { results: [{ setup: orbit.setup, error: 'The canvas lost its drawing context' }] },

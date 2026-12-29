@@ -22,7 +22,7 @@ export interface Result {
   elapsed: number
   pictures: number
   inputs: number
-  /** Frames of the screen with a new picture, per second. */
+  /** Frames of the screen with a new view of the orbit, per second. */
   fps: number
   /** From a move entering the client to submission of its first canvas paint. */
   latency: number
@@ -73,6 +73,21 @@ export async function refreshRate(): Promise<number> {
   return 1000 / middle(times.slice(1).map((time, i) => time - times[i]!))
 }
 
+/** The presenter can send a full RGBA picture at rest, even in a scaled
+ * planes run. Only new turns of the orbit count toward the moving rate. */
+function checkPicture(picture: Picture, last: Picture | undefined, setup: Setup, moved: boolean) {
+  const { width, height, isFinal, view } = picture
+  const scale = isFinal ? 1 : (setup.scale ?? 1)
+  const [w, h] = setup.size
+  if (width !== Math.round(w * scale) || height !== Math.round(h * scale))
+    return 'The picture size did not match the requested resolution'
+  if (picture.format !== (!isFinal && setup.planes ? 'planes' : 'rgba'))
+    return 'The picture format did not match the requested delivery path'
+  if (!view.every(Number.isFinite)) return 'The camera supplied an invalid view'
+  if (moved && (isFinal || !last || view.every((value, index) => value === last.view[index])))
+    return 'A move was acknowledged without a new moving view'
+}
+
 /** Turns the camera for a while, as a user does who drags. */
 export async function measure(
   viewport: ViewportId,
@@ -92,15 +107,18 @@ export async function measure(
   const lostContext = () => (lost = true)
   canvas.addEventListener('webglcontextlost', lostContext)
   canvas.addEventListener('contextlost', lostContext)
-  function checkCanvas() {
+  // Socket callbacks run outside the measurement promise. Surface any bad
+  // sample on its next tick, even if good pictures arrived in the meantime.
+  let invalid: string | undefined
+  function checkOrbit() {
+    if (invalid) throw new Error(invalid)
     if (lost || !painter.available()) throw new Error('The canvas lost its drawing context during the orbit')
   }
-  /** When each input happened, and up to which one was shown. */
-  const happened: number[] = []
-  let shown = 0
+  /** Input numbers start at 1. Only moves have a time to measure. */
+  const happened: (number | undefined)[] = [undefined]
   let last: Picture | undefined
   let isMeasured = false
-  let measuringSince = Infinity
+  let firstMeasuredInput = Infinity
   let isNew = false
   const [latencies, draws, waits]: [number[], number[], number[]] = [[], [], []]
 
@@ -109,28 +127,36 @@ export async function measure(
     ahead,
     only: commands ? 'commands' : 'socket',
     paint(picture) {
+      if (invalid) return
+      const shown = last?.input ?? 0
+      const covered = picture.input
+      if (picture.number !== (last?.number ?? 0) + 1 || covered < shown || covered >= happened.length) {
+        invalid = 'The picture or input acknowledgements arrived out of sequence'
+        return
+      }
+      const moved = covered > shown && happened[covered] !== undefined
+      invalid = checkPicture(picture, last, setup, moved)
+      if (invalid) return
       painter.paint(picture, size)
       const now = performance.now()
-      const covered = Math.min(picture.input, happened.length - 1)
-      if (isMeasured) {
+      if (isMeasured && moved) {
         // Include all the moves coalesced into this frame, except the ones
         // made during warmup. Each move is counted once, on its first paint.
-        for (let input = shown + 1; input <= covered; input++) {
-          const moved = happened[input]
-          if (moved !== undefined && moved >= measuringSince && moved <= now) latencies.push(now - moved)
+        for (let input = Math.max(shown + 1, firstMeasuredInput); input <= covered; input++) {
+          const time = happened[input]
+          if (time !== undefined && time <= now) latencies.push(now - time)
         }
         draws.push(picture.drawTime)
         waits.push(picture.waitTime)
+        isNew = true
       }
-      shown = Math.max(shown, covered)
       last = picture
-      isNew = true
     },
   })
   const modifiers = { ctrl: false, shift: false, alt: false }
   const at: [number, number] = [0, 0]
   const act = (event: Parameters<typeof client.add>[0]) => {
-    const now = performance.now()
+    const now = event.kind === 'move' ? performance.now() : undefined
     happened[client.add(event)] = now
   }
   let moving = true
@@ -139,7 +165,7 @@ export async function measure(
     client.resize(...size)
     const started = performance.now()
     while (!last) {
-      checkCanvas()
+      checkOrbit()
       if (performance.now() - started > 15_000) throw new Error('No picture came')
       await pause(20)
     }
@@ -149,13 +175,13 @@ export async function measure(
     const shownAt: number[] = []
     for (;;) {
       const now = await frame()
-      checkCanvas()
+      checkOrbit()
       if (client.interrupted) throw new Error('The connection broke during the orbit')
       if (isNew && isMeasured) shownAt.push(now)
       isNew = false
       if (now >= begin && !isMeasured) {
         isMeasured = true
-        measuringSince = performance.now()
+        firstMeasuredInput = happened.length
         first = now
       }
       if (isMeasured && now - first >= duration) {
@@ -174,6 +200,7 @@ export async function measure(
     isMeasured = false
     moving = false
     act({ kind: 'up', button: 0, at, modifiers })
+    if (!latencies.length) throw new Error('No measured moves reached the canvas during the orbit')
 
     const paints: number[] = []
     for (let i = 0; i < 12; i++) {
@@ -182,7 +209,7 @@ export async function measure(
       painter.paint(last, size)
       painter.finish()
       paints.push(performance.now() - start)
-      checkCanvas()
+      checkOrbit()
     }
     const marks = [first, ...shownAt, previous]
     return {

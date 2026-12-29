@@ -16,7 +16,7 @@ use ed_map::session::{history, load_map, FileKind, LoadOptions, MapSession};
 use ed_maptools::collision_world::reader::*;
 use ed_maptools::collision_world::*;
 use sb_containers::binder::FileFlags;
-use sb_containers::{BinderFile, Bnd4, Bxf4, ReadOptions};
+use sb_containers::{compress, BinderFile, Bnd4, Bxf4, DcxType, ReadOptions};
 use sb_contract::*;
 use sb_edit::Edit;
 use sb_fields::Value as Field;
@@ -365,8 +365,11 @@ impl Open {
         map.rebuild_models(MAP);
 
         let layer = |letter: char, numbers: &[&str]| {
-            let names: Vec<_> = numbers.iter().map(|n| format!("N:\\GR\\{letter}10_00_00_00_{n}.hkx")).collect();
-            let files: Vec<_> = names.iter().map(|name| (name.as_str(), collision_file("er"))).collect();
+            // MapHavokBanks.cs uses a single folder and keeps both suffixes in the editable file name.
+            let names: Vec<_> = numbers.iter().map(|n| format!("{MAP}\\{letter}10_00_00_00_{n}.hkx.dcx")).collect();
+            let mode = if letter == 'l' { DcxType::DcxDflt11000_44_9 } else { DcxType::DcxDflt10000_24_9 };
+            let packed = compress(&collision_file("er"), mode).unwrap();
+            let files: Vec<_> = names.iter().map(|name| (name.as_str(), packed.clone())).collect();
             let (header, data) = Bxf4 { files: binder(&files), ..Bxf4::default() }.write().unwrap();
             let path = format!("map/m10/{MAP}/{letter}10_00_00_00.hkx");
             [(format!("{path}bhd"), header), (format!("{path}bdt"), data)]
@@ -498,8 +501,9 @@ fn only_what_changed_is_made_again() {
     assert_eq!(moved.meshes()[2].world.translation().x, 2500.0);
 
     // An edit of a collision that isn't saved, and its undo
-    let name = "l10_00_00_00_000100";
-    read_files(&open.cx(), open.map, FileKind::Collision, None).unwrap();
+    let name = "l10_00_00_00_000100.hkx.dcx";
+    let loaded = read_files(&open.cx(), open.map, FileKind::Collision, None).unwrap();
+    assert!(loaded.iter().any(|(file, _)| file == name));
     let (read, _) = open.build();
     edit(&|project| {
         let other = sb_havok::HavokDocument::read(&collision_file("er_edited"), &sb_havok::profile::ER, None)?;

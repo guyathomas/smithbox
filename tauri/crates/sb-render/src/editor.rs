@@ -147,7 +147,7 @@ struct Lease {
 impl Drop for Lease {
     fn drop(&mut self) {
         if let Some(host) = self.host.upgrade() {
-            viewport_host::close(&host, self.id)
+            viewport_host::close(&host, self.id);
         }
     }
 }

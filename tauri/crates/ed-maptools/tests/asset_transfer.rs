@@ -144,13 +144,37 @@ fn files() -> Vec<(String, Vec<u8>)> {
 
 #[test]
 fn ds3_piece_picker_lists_distinct_model_folders_without_requiring_matching_msbs() {
-    // The files include two pieces of m30, one of m31 and no MSBs. A submap shares m30's assets.
+    use sb_project::project_model::{FileKind, ProjectModel};
+    use std::collections::BTreeSet;
+
+    // Use folders outside the DS3 dictionary so its own pieces cannot satisfy the assertion.
+    // Two pieces share m90, one is in m91 and the only MSB is a submap sharing m90's assets.
+    let (target, source) = ("m90_00_00_00", "m91_00_00_00");
     let mut files = files_of("ds3");
-    files.push(map_file("m30_00_01_00", &[]));
+    for (path, _) in &mut files {
+        *path = path.replace(TARGET, target).replace(SOURCE, source);
+    }
+    files.push(map_file("m90_00_01_00", &[]));
     let project = World::with(ProjectType::DS3, &files, &[], register);
+
+    // Like C#'s ProjectFileLocator, the locator includes validated game files even without game archives.
+    let dictionary = |p: &Project| {
+        let model = p.parts.get::<ProjectModel>()?;
+        Ok(model
+            .locator
+            .list(FileKind::MapPieces)
+            .iter()
+            .filter(|entry| !entry.is_added)
+            .map(|entry| entry.folder().strip_prefix("/map/").unwrap().to_owned())
+            .collect::<BTreeSet<_>>())
+    };
+    let mut expected = project.host.read_project(project.id, dictionary).unwrap();
+    assert!(expected.insert(target.to_owned()));
+    assert!(expected.insert(source.to_owned()));
+
     let folders = project.call("map/browser/piece-folders", Value::Null).unwrap();
     let names: Vec<_> = folders.as_array().unwrap().iter().map(|item| text(&item["map"])).collect();
-    assert_eq!(names, [TARGET, SOURCE]);
+    assert_eq!(names, expected.into_iter().collect::<Vec<_>>());
 }
 
 fn world() -> World {
