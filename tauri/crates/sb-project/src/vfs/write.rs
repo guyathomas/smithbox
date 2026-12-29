@@ -55,8 +55,10 @@ impl Leftovers {
     fn create(&mut self, path: &Path, write: impl FnOnce(&mut fs::File) -> io::Result<()>) -> io::Result<Watched> {
         let folder = Directory::at(path.parent().ok_or_else(|| changed(path))?)?;
         let mut file = fs::File::create_new(path)?;
-        let identity = sb_settings::settings::FileIdentity::of(&file)?;
         let result = write(&mut file);
+        // On macOS restoring the source's older modification time can move the copy's
+        // creation time back too. Read its final identity from the handle we created.
+        let identity = sb_settings::settings::FileIdentity::of(&file)?;
         drop(file);
         folder.check()?;
         let staged = Watched::at(path)?;
