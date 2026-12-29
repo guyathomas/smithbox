@@ -1,8 +1,6 @@
 # Progress
 
-What is done, what is being worked on and what comes next. Every pull request of the rewrite updates this file, so main always
-says where the work is. The order and content of the packages is in [waves.md](waves.md) and [packages.tsv](packages.tsv);
-how to continue the work is in [HANDOVER.md](HANDOVER.md).
+Each pull request updates this page. See [waves](waves.md), [packages](packages.tsv) and [how to continue](HANDOVER.md).
 
 **Implementation status**
 
@@ -84,6 +82,9 @@ Shared by several areas:
 - How every editor reads and compresses the games' files: `containers_game`, `read_options`, `save_compression` and `compress_for_save` in `sb_project::project_model`
 
 ## Local integration
+
+On macOS, saves check a backup's identity after copying the original file's modification time.
+The regression checks the dated backup, `.bak` and `.prev` ([W66](PROGRESS/to-verify.md)).
 
 [Earlier integration runs](PROGRESS/integration-checks.md#earlier-integration-runs) cover changes to
 lighting, camera framing, file ownership and merge tools. All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples)

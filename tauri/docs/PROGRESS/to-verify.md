@@ -72,6 +72,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W63 | Select different rows in two Param views. Filter on the selection through a semijoin, then switch the selection and check Select All. Try dragging a selection to the other view. Only a drop in the source list should reorder rows. | Param searches and row moves |
 | W64 | Open two effects with similarly named nodes. Drag one node onto a parent in the same tree, undo, then try the other tree and switch effects mid-drag. Only the first drop should change a parent. | FX tree |
 | W65 | In a disposable installation folder, cancel during extraction, then retry and add an unrelated text file to the staging folder while extraction is running. Check that no incomplete version appears and that the extra file stays in place. | Installer |
+| W66 | On macOS, enable backups and edit a copy of an old animation binder. Undo, redo and export. Reopen the binder and check the original bytes and modification time in `.prev` and the dated backup. The automated test also forces a held export before retrying. | Project saves |
 
 ## With real game files, for each game you have
 

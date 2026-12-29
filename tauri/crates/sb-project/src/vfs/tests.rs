@@ -78,6 +78,30 @@ fn leftovers(folder: &TempFolder) -> Vec<String> {
 }
 
 #[test]
+fn copying_an_older_file_keeps_its_time_and_contents_in_every_backup() {
+    use std::time::{Duration, UNIX_EPOCH};
+
+    let folder = project();
+    let time = UNIX_EPOCH + Duration::from_secs(1_000_000_000);
+    fs::File::options().write(true).open(folder.path(HEADER)).unwrap().set_modified(time).unwrap();
+    let (files, _) = open_with_game(&folder, "project");
+    files.write(&path("map/a.bhd"), b"new header", &EVERYTHING).unwrap();
+
+    assert_eq!(folder.text(HEADER).as_deref(), Some("new header"));
+    let dated = folder.names("project/.backup");
+    assert_eq!(dated.len(), 1);
+    for backup in [
+        folder.path("project/.backup").join(&dated[0]),
+        folder.path("project/map/a.bhd.bak"),
+        folder.path("project/map/a.bhd.prev"),
+    ] {
+        assert_eq!(fs::read(&backup).unwrap(), b"old header");
+        assert_eq!(backup.metadata().unwrap().modified().unwrap(), time);
+    }
+    assert!(leftovers(&folder).is_empty());
+}
+
+#[test]
 fn a_pair_that_fails_at_any_step_is_all_old_or_all_new() {
     for options in [EVERYTHING, WriteOptions::NO_COPIES] {
         let mut failed = 0;
