@@ -13,8 +13,10 @@ use sb_io::Result;
 use sb_project::project_model::FileEntry;
 use std::borrow::Cow;
 
+pub(super) use ffx::apply_with_records;
 pub use ffx::{apply, BinderEdit, EditReport, IdScheme, NewEffect, RecordAdd, TableRecords};
 pub use fxr3::{add_effect as add_fxr3_effect, remove_effect as remove_fxr3_effect, resource_list, NewList};
+pub(super) use fxr3::{restore_effect as restore_fxr3_effect, take_effect as take_fxr3_effect};
 pub use resources::{add_resource, resource_key, NewResource, ResourceKey, KIND_BAND};
 pub use table::EffectTable;
 

@@ -160,6 +160,71 @@ fn stale_changes_are_left_out_while_independent_edits_and_resource_lists_apply()
 }
 
 #[test]
+fn replacing_a_list_rechecks_its_bytes_and_undo_removes_only_the_new_list() {
+    let list = "sfx/list/f000000001.ffxreslist";
+    let base = binder(&[(1, 3)], &[(list, b"old")]);
+    let w = world(&[
+        ("game", A, base.clone()),
+        ("project", A, base.clone()),
+        ("mod", A, binder(&[(1, 5), (2, 6)], &[(list, b"new")])),
+    ]);
+    let target = format!("project{A}");
+    apply(&w, &analyse(&w, "", false)).unwrap();
+    for other in [
+        binder(&[(1, 3)], &[]),
+        binder(&[(1, 3)], &[(list, b"changed")]),
+        binder(&[(1, 3)], &[(list, b"old"), ("other/F000000001.ffxreslist", b"old")]),
+    ] {
+        w.write(&target, &other);
+        let report = w.save();
+        assert!(report.saved.is_empty());
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(w.file(&target), other);
+        assert!(w.is_unsaved(w.main(1)));
+    }
+    w.write(&target, &base);
+    assert_eq!(w.save_all(), [A]);
+    assert_eq!(w.bytes_in(&target, "f000000001.ffxreslist"), b"new");
+    assert!(w.names_in(&target).iter().any(|name| name == "f000000002.ffxreslist"));
+    w.undo();
+    assert_eq!(w.save_all(), [A]);
+    assert_eq!(w.bytes_in(&target, "f000000001.ffxreslist"), b"old");
+    assert_eq!(w.names_in(&target), ["f000000001.fxr", "f000000001.ffxreslist"]);
+}
+
+#[test]
+fn undo_after_saving_the_last_effects_deletion_restores_its_actual_list() {
+    let list = "custom/fx/F000000001.ffxreslist";
+    let bytes = b"only-in-the-list.tif\r\n";
+    let mut original = Bnd4::from_bytes(&binder(&[(1, 0)], &[(list, bytes)])).unwrap();
+    original.files[1].id = 400017;
+    original.files[1].flags |= sb_containers::binder::FileFlags::COMPRESSED;
+    let w = world(&[("game", A, original.to_bytes().unwrap()), ("mod", A, binder(&[], &[]))]);
+    let target = format!("project{A}");
+    apply(&w, &analyse(&w, "", true)).unwrap();
+    assert_eq!(w.save_all(), [A]);
+    let empty = w.file(&target);
+    assert!(w.names_in(&target).is_empty());
+    w.undo();
+
+    // Another file may have taken the old list's ID. A failed attempt must leave undo intact for a retry.
+    let changed = bnd4(&[(400017, "other.bin", b"independent")]);
+    w.write(&target, &changed);
+    let report = w.save();
+    assert!(report.saved.is_empty());
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(w.file(&target), changed);
+    assert!(w.is_unsaved(w.main(1)));
+    w.write(&target, &empty);
+    assert_eq!(w.save_all(), [A]);
+    let restored = Bnd4::from_bytes(&w.file(&target)).unwrap();
+    assert_eq!(restored.files.len(), 2);
+    assert_eq!(restored.files[1], original.files[1]);
+    let reopened = World::new(ProjectType::ER, &w.files());
+    reopened.read(|bank| assert_eq!(bank.get(1).unwrap().resource_list().content.as_deref(), Some(bytes.as_slice())));
+}
+
+#[test]
 fn whole_source_only_removes_membership_in_shipped_binders_and_never_defaults_to_removing_edits() {
     let w = world(&[
         ("game", A, binder(&[(1, 3), (2, 4), (3, 5)], &[])),
@@ -279,6 +344,58 @@ fn changed_resource_source_cannot_publish_different_bytes_or_partial_effect_edit
     apply(&w, &plan).unwrap();
     assert_eq!(current(&w, 1).sfx_references, [6]);
     w.read(|bank| assert_eq!(bank.pending_resources().len(), 0));
+}
+
+#[test]
+fn a_held_effect_addition_is_removed_by_undo_after_saving() {
+    let w = world(&[("game", A, binder(&[(1, 3)], &[])), ("mod", A, binder(&[(1, 4), (2, 5)], &[]))]);
+    let target = format!("project{A}");
+    apply(&w, &analyse(&w, "", false)).unwrap();
+    w.project_files().before_checked_write(|_, check| {
+        assert!(matches!(check, sb_project::vfs::WriteCheck::Edit));
+        Err(sb_contract::AppError::new(ErrorCode::Held, "Review the effect binder"))
+    });
+    let report = w.save();
+    assert_eq!(report.failed[0].error.code, ErrorCode::Held);
+    assert!(!w.folder.join(&target).exists());
+    assert!(w.is_unsaved(w.main(2)));
+    w.before_write(|_| Ok(()));
+    assert_eq!(w.save_all(), [A]);
+    assert_eq!(w.bytes_in(&target, "f000000002.fxr"), fx(2, 5));
+    let saved = w.file(&target);
+    w.undo();
+    // The merge never created a resource list. Undo may not delete a later addition by another editor.
+    let changed = binder(&[(1, 4), (2, 5)], &[("sfx/list/F000000002.ffxreslist", b"independent")]);
+    w.write(&target, &changed);
+    let report = w.save();
+    assert!(report.saved.is_empty());
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(w.file(&target), changed);
+    w.write(&target, &saved);
+    assert_eq!(w.save_all(), [A]);
+    assert_eq!(w.names_in(&target), ["f000000001.fxr"]);
+    assert_eq!(w.bytes_in(&target, "f000000001.fxr"), fx(1, 3));
+}
+
+#[test]
+fn an_external_effect_with_a_newly_merged_id_keeps_its_bytes() {
+    let base = binder(&[(1, 3)], &[]);
+    let w =
+        world(&[("game", A, base.clone()), ("project", A, base.clone()), ("mod", A, binder(&[(1, 4), (2, 5)], &[]))]);
+    let target = format!("project{A}");
+    apply(&w, &analyse(&w, "", false)).unwrap();
+    for name in ["sfx/effect/f000000002.fxr", "other/F02.FXR", "sfx/list/F000000002.ffxreslist"] {
+        let changed = binder(&[(1, 3)], &[(name, &fx(2, 9))]);
+        w.write(&target, &changed);
+        let report = w.save();
+        assert!(report.saved.is_empty());
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(w.file(&target), changed);
+        assert!(w.is_unsaved(w.main(2)));
+    }
+    w.write(&target, &base);
+    assert_eq!(w.save_all(), [A]);
+    assert_eq!(w.bytes_in(&target, "f000000002.fxr"), fx(2, 5));
 }
 
 #[test]

@@ -1,12 +1,16 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, OnceLock};
 
+use parking_lot::Mutex;
 use sb_contract::{AppError, DocId, Result};
 use sb_edit::IdBlocks;
 use sb_scripts::fmg::{Entry, Fmg};
 
 use super::names::Naming;
 use super::no_entry;
+
+/// Only repeated (ID, path) pairs need the last saved bytes to identify an occurrence.
+pub(super) type SavedOccurrence = Arc<Mutex<Vec<u8>>>;
 
 /// An FMG of a [`TextBank`](super::TextBank), with an id for each entry. Cheap to clone: a copy is what a save or a
 /// comparison works with outside of any lock.
@@ -18,6 +22,9 @@ pub struct FmgDoc {
     pub fmg_id: i32,
     /// `WeaponName.fmg`; for a file of its own that without the extension.
     pub name: String,
+    /// Exact name inside the binder, including its folders. Loose FMGs use their display name.
+    pub(super) member_path: String,
+    pub(super) occurrence: Option<SavedOccurrence>,
     pub naming: Naming,
     fmg: Arc<Fmg>,
     /// The id of each entry, in their order.
@@ -33,11 +40,13 @@ pub struct FmgDoc {
 pub(super) type Placed = (usize, u32);
 
 impl FmgDoc {
-    pub(super) fn new(fmg_id: i32, name: String, naming: Naming, fmg: Arc<Fmg>) -> Self {
+    pub(super) fn new(fmg_id: i32, member_path: String, naming: Naming, fmg: Arc<Fmg>) -> Self {
         Self {
             id: DocId(0),
             fmg_id,
-            name,
+            name: member_path.rsplit(['/', '\\']).next().unwrap_or_default().to_owned(),
+            member_path,
+            occurrence: None,
             naming,
             fmg,
             entries: Arc::default(),

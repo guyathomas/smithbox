@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { editorProject } from './editor-project'
+import { approveRetry, editorProject } from './editor-project'
 
 // The tree of an effect, its values and its curves, from a click to a save. The file is made by
 // crates/ed-fx/tests/ui_tree.rs: 300 starts 507023, and 301 has curves
@@ -116,7 +116,8 @@ test('the parts of an effect are changed', async ({ page }) => {
   const saved = project.path('sfx/sfxbnd_commoneffects.ffxbnd.dcx')
   await page.keyboard.press('Control+s')
   // The values in the made-up effects are rightly refused
-  await dialog.getByRole('button', { name: 'Save Anyway' }).click()
+  await approveRetry(page, 'sfx/sfxbnd_commoneffects.ffxbnd.dcx')
+  await page.keyboard.press('Control+s')
   await expect(() => expect(readFileSync(saved).length).toBeGreaterThan(1000)).toPass({ timeout: 60_000 })
   expect(problems).toEqual([])
 })

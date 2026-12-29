@@ -38,6 +38,8 @@ export function editorProject({ name, editor, panels = editor, files, game, enab
   let server: ReturnType<typeof startHeadless> | undefined
 
   async function start(): Promise<string> {
+    // Reopening a saved project must read it from disk, with no cached documents or undo history.
+    await server?.stop()
     server = startHeadless(join(folder, 'data'))
     return server.address
   }

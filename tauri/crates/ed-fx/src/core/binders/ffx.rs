@@ -56,6 +56,16 @@ pub struct EditReport {
 
 /// Changes the files of a binder.
 pub fn apply(files: &mut Vec<BinderFile>, edit: &BinderEdit) -> EditReport {
+    apply_with_records(files, edit, &mut BTreeMap::new())
+}
+
+/// For IDs created in the editor, keep the rows this binder actually received. An entry with
+/// no rows yet means every matching row already in a table belongs to someone else.
+pub(crate) fn apply_with_records(
+    files: &mut Vec<BinderFile>,
+    edit: &BinderEdit,
+    added: &mut BTreeMap<i32, TableRecords>,
+) -> EditReport {
     let mut report = EditReport::default();
     // Judged once, from the binder as it was
     let scheme = IdScheme::of(files);
@@ -83,22 +93,35 @@ pub fn apply(files: &mut Vec<BinderFile>, edit: &BinderEdit) -> EditReport {
         }
     }
     if !edit.add_records.is_empty() || !edit.remove_records.is_empty() {
-        edit_tables(files, edit, &mut report);
+        edit_tables(files, edit, &mut report, added);
     }
     report
 }
 
-fn edit_tables(files: &mut [BinderFile], edit: &BinderEdit, report: &mut EditReport) {
+fn edit_tables(
+    files: &mut [BinderFile],
+    edit: &BinderEdit,
+    report: &mut EditReport,
+    added: &mut BTreeMap<i32, TableRecords>,
+) {
+    // A same-named second table in this binder makes the row's origin ambiguous.
+    let mut names = BTreeMap::new();
+    if !added.is_empty() {
+        for file in files.iter().filter(|file| EffectTable::is_table(name(file))) {
+            *names.entry(text::fold(name(file))).or_insert(0usize) += 1;
+        }
+    }
     for file in files.iter_mut().filter(|file| EffectTable::is_table(name(file))) {
-        let Some(mut table) = EffectTable::read(&file.bytes) else {
+        let table_name = text::fold(name(file));
+        let unique = names.get(&table_name).is_none_or(|count| *count == 1);
+        let Some(mut table) = EffectTable::read(&file.bytes).filter(|_| unique) else {
             report.unread_tables.push(name(file).to_owned());
             continue;
         };
-        let table_name = text::fold(name(file));
         // An effect that gets another id has its record copied from one that is removed here
         let before = table.clone();
         for id in &edit.remove_records {
-            if let Some(record) = table.remove(*id) {
+            if let Some(record) = remove_record(&mut table, &table_name, *id, added) {
                 report.removed_records.entry(*id).or_default().insert(table_name.clone(), record);
                 report.records_removed += 1;
             }
@@ -106,17 +129,37 @@ fn edit_tables(files: &mut [BinderFile], edit: &BinderEdit, report: &mut EditRep
         for add in &edit.add_records {
             let kept = add.kept.and_then(|kept| kept.get(&table_name));
             let is_replacing = add.is_replacing && kept.is_some_and(|kept| kept.len() == table.record_size());
-            if let Some(other) = is_replacing.then(|| table.remove(add.id)).flatten() {
+            if let Some(other) = is_replacing.then(|| remove_record(&mut table, &table_name, add.id, added)).flatten() {
                 report.removed_records.entry(add.id).or_default().insert(table_name.clone(), other);
             }
             let copy = || before.records().get(&add.copy_of?);
             let record = kept.or_else(copy).cloned().unwrap_or_else(|| before.commonest());
             // A kept one of another size, from another table with the name, is of no use
             let is_added = table.add(add.id, &record) || table.add(add.id, &table.commonest());
+            if let Some(rows) = added.get_mut(&add.id).filter(|_| is_added) {
+                rows.insert(table_name.clone(), table.records()[&add.id].clone());
+            }
             report.records_added += usize::from(is_added);
         }
         file.bytes = table.to_bytes();
     }
+}
+
+/// Deleting an indexed effect retains the usual DS2 behavior. For an ID the editor added,
+/// leave both pre-existing rows and any later external replacements intact.
+fn remove_record(
+    table: &mut EffectTable,
+    name: &str,
+    id: i32,
+    added: &mut BTreeMap<i32, TableRecords>,
+) -> Option<Vec<u8>> {
+    if let Some(rows) = added.get_mut(&id) {
+        let saved = rows.remove(name)?;
+        if table.records().get(&id) != Some(&saved) {
+            return None;
+        }
+    }
+    table.remove(id)
 }
 
 /// How a binder numbers its files. It is judged from the files, not from the game.
@@ -262,6 +305,23 @@ mod tests {
 
     fn ids(files: &[BinderFile]) -> Vec<(i32, &str)> {
         files.iter().map(|file| (file.id, name(file))).collect()
+    }
+
+    #[test]
+    fn a_second_copy_of_a_ds2_table_makes_the_edited_row_ambiguous() {
+        let mut files = binder(&[(50_000, "sfxDebugParameter.sfxparam"), (50_001, "SfxDebugParameter.SFXPARAM")]);
+        let row = vec![7, 0, 0, 0, 42, 0, 0, 0];
+        let mut table = b"sfxd\x01\0\0\0\x01\0\0\0\x20\0\0\0".to_vec();
+        table.resize(32, 0);
+        table.extend_from_slice(&row);
+        for file in &mut files {
+            file.bytes.clone_from(&table);
+        }
+        let mut added = BTreeMap::from([(7, TableRecords::from([(text::fold(name(&files[0])), row)]))]);
+        let edit = BinderEdit { remove_records: vec![7], ..Default::default() };
+        let report = apply_with_records(&mut files, &edit, &mut added);
+        assert_eq!(report.unread_tables.len(), 2);
+        assert!(files.iter().all(|file| file.bytes == table));
     }
 
     /// C# fails here.

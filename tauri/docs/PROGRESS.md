@@ -85,36 +85,27 @@ Shared by several areas:
 
 ## Local integration
 
-The entries below record local checks, some of which ran before the merge of #140 through #145. Release builds and tests with game files are tracked separately.
+These checks include runs before #140 through #145 merged.
 
-For the integration with `5285a76cf`, all 119 navigation and geometry tests passed. The model editor passed
-46 browser tests and eight scene tests with Mesa. The recorded animation sessions matched exactly using
+At `5285a76cf`, 119 navigation and geometry tests, 46 Model browser tests and eight Mesa scene tests passed. The recorded animation sessions matched exactly using
 Debian 12's math library. Debian 13 rounded one value differently at step 27. File lists and the world map now use one document owner each. Their component and browser workflows passed with synthetic projects.
 
 The nine merge tools passed 89 focused Rust integration tests before #146.
-The first run passed Linux and Windows lint and found three browser failures. Separate runs passed after the overlay
-and animation tests waited for their panels and the viewport test counted the frames delivered in the measured interval.
-The second run passed the Linux, Windows and macOS code checks, UI types, browser unit tests and UI build.
-A subsequent check exposed three timing failures in Chromium and a slow edit of long event scripts. The three
-browser suites passed twice after the fixes, with 83 tests each time. The 13 event logic tests passed their original
-time limits with batched duplication and reused input sizes. On the next run all 1,797 Chromium tests in 129
-files passed on the merge tools branch at `6d8458a51`. Linux lint and the Windows and macOS cross-checks also passed.
-The Rust run on that branch had 4,200 passes, six failures and 23 ignored tests including
-documentation tests. The two Dark Souls II slope comparisons and two animation samples
-passed when rerun with Debian 12's math library. The navigation checks now compare
-slopes within two units in the last place. Height and mesh comparisons are unchanged.
-The fog tests distinguish Mesa versions. The exposure test measures the change and
-waits for redraws to stop when the exposure settles. With 510 ms between frames it
-settled in two samples, within 0.00022 EV of the target.
-On `6d8458a51`, 91 of 93 browser workflows passed. The Model test missed the selected bone
-and the Material test expected Search to be open. The current viewport passed the centering
-check. The Material test now selects Search. It checks that approval leaves the binder untouched
-and that repeating the save writes the edited file. Cutscene and merge tests also cover this
-two-step save when the editor needs to recheck the original inputs.
+The browser checks wait for panels and count the frames delivered in the measured interval.
+The 13 event logic tests passed their original time limits with batched duplication and reused
+input sizes. On the merge tools branch at `6d8458a51`, all 1,797 Chromium tests passed in 129
+files. Linux lint and the Windows and macOS cross-checks also passed.
+The Rust run there had 4,200 passes, six failures and 23 ignored tests. Two Dark Souls II slope
+comparisons and two animation samples passed on Debian 12. The slope checks now allow two units
+in the last place. Height and mesh checks are unchanged. Fog checks distinguish Mesa versions.
+Exposure settled within 0.00022 EV of the target with 510 ms between frames and redraws stopped.
 
-The timeline drag test advances animation frames until the scroll limit and checks that scrolling stops on release.
-Game File Check waits for a fresh reply after a reload. The code editor checks nested folds, shortcuts and the menu
-separately and verifies the document remains unchanged after each.
+Of 93 browser workflows, 91 passed on that branch. Focused reruns passed after fixing centering
+on a Model bone and opening Material Search explicitly. Material, Cutscene and FX checks cover
+approving a held write and repeating the save in the editor.
+
+Browser tests cover scrolling on a timeline drag, reloading Game File Check, and using shortcuts
+and nested folds without modifying the document.
 
 A map port switches between a source and a destination. Smithbox keeps their two most recent game dictionaries
 and the last two bundled versions of each alias list. Reuse requires identical contents. The file dictionary must
@@ -167,7 +158,7 @@ crate passed 24 tests. The archive installation check needs the packaged desktop
 The [Material Editor](packages/visual-material-ui.md) can preview edits on models and maps.
 In [Model Properties](packages/visual-model-ui-props.md) the eye next to an EDGE entry selects the
 points and frames the entry. The [companion file](packages/map-companion-banks.md) and list writers
-now check for external edits before replacing files. Additional integration tests are running.
+now check for external edits before replacing files.
 
 | Packages | Local work and verification |
 |---|---|
@@ -280,7 +271,7 @@ a deletion, separate copies for damaged data and a backup path that is a symboli
 
 ### File recovery and Param tools
 
-The [editor checks](PROGRESS/editor-checks.md) include G183 through G196. The nine merge
+The [editor checks](PROGRESS/editor-checks.md) include undo after approval. The nine merge
 workflows passed together in headless Chromium. In the file system tests, a changed target
 can stop a group of writes or a restore, and the backup keeps the original data.
 Recovery tests check that only edited maps and Param binders are copied, that both
@@ -317,6 +308,23 @@ real vgmstream decoder on synthetic sound banks.
 Texture saves check both halves of a split binder. Restore a missing half before retrying.
 If both halves are missing, the editor needs every original member to reconstruct the file.
 Changed ID tables and name collisions are reported before replacing the target.
+
+After approving a held FX save, save again in the editor. Undo can then remove a merged effect.
+Smithbox checks for new IDs and changes to resource lists before writing. Dark Souls II undo
+keeps unrelated table rows. FX shows separate tools for effect resources and viewport resources.
+The 19 FX merge tests and the three focused Chromium workflows passed.
+
+AC Assembly, Model and Animation also repeat the original save or export after
+approval. Tests check design undo, grass and collision edits, and the animation work folder.
+
+The file checker rechecks the destination before repeating an independent save.
+
+Text saves preserve unrelated FMGs. Repeated IDs follow full paths. Identical paths also need
+the last saved bytes to match. Approve a retry and save again for those binders.
+Demon's Souls saves check for independent changes to the plain binder. The Text suite passed 45 tests.
+
+Param saves preserve changed siblings in packed and loose files. Tests cover normalization,
+repairs to row sizes and loose extraction in Dark Souls II. The five Dark Souls II save checks passed.
 
 ## Integration and release
 

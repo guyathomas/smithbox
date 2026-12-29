@@ -1,7 +1,7 @@
 use super::{Job, Removal, ResourceWrite, Save, SavedEffect, Write};
 use crate::core::binders::{
-    add_fxr3_effect, add_resource, apply, remove_fxr3_effect, resource_list, BinderEdit, NewEffect, NewList,
-    NewResource, RecordAdd, SfxBinder, TableRecords,
+    add_fxr3_effect, add_resource, apply_with_records, resource_list, restore_fxr3_effect, take_fxr3_effect,
+    BinderEdit, NewEffect, NewList, NewResource, RecordAdd, SfxBinder, TableRecords,
 };
 use crate::core::loading::failure;
 use crate::core::resources::StoredResource;
@@ -23,10 +23,26 @@ pub struct Outcome {
     /// Effects that are still in it although they are to leave it, because they got into no other binder.
     pub not_removed: HashSet<DocId>,
     pub removed_records: BTreeMap<i32, TableRecords>,
+    pub added_records: BTreeMap<i32, TableRecords>,
     /// A table that is damaged was left as it is.
     pub has_unread_tables: bool,
     /// With the full names they got.
     pub resources: Vec<(Arc<PendingResource>, StoredResource)>,
+    pub lists: BTreeMap<String, StoredResource>,
+    pub removed_lists: Vec<(DocId, BinderFile)>,
+}
+
+/// Match lists the same way as the FXR3 writer, including files in a different subfolder.
+fn touched_lists<'a>(job: &'a Job, files: &'a [BinderFile]) -> impl Iterator<Item = (String, &'a str, &'a [u8])> {
+    let files = if job.lists.is_empty() { &[] } else { files };
+    files.iter().filter_map(move |file| {
+        let name = file.name.as_deref()?;
+        if !text::ends_with(name, ".ffxreslist") {
+            return None;
+        }
+        let key = text::fold(text::file_name(name));
+        job.lists.contains_key(&key).then_some((key, name, file.bytes.as_slice()))
+    })
 }
 
 /// An effect that goes into the binder, with its bytes.
@@ -59,13 +75,10 @@ impl Save {
         let des = self.is_ffx && !self.has_plain_twins;
         let implicit = des.then(|| super::twin(path)).flatten();
         let other = twin.or(implicit.as_ref());
-        // An effect or table edit can overwrite a plain binder just as a resource import can.
-        let review = if job.resources.is_empty() && other.is_none() {
-            None
-        } else {
-            let paths: Vec<_> = std::iter::once(path.clone()).chain(twin.cloned()).collect();
-            Some(project.review_write(&paths)?)
-        };
+        // Even a single binder needs the editor's on_saved callback to track which
+        // effects reached disk. Replaying held bytes alone would break undo of an addition.
+        let paths: Vec<_> = std::iter::once(path.clone()).chain(twin.cloned()).collect();
+        let review = project.review_write(&paths)?;
         let data = project.fs().read(path)?;
         let (plain, compression) = sb_containers::unwrap_dcx(&data, &self.options).in_file(path.as_str())?;
         let recovering = project.writes_redirected();
@@ -83,10 +96,26 @@ impl Save {
         let mut binder = SfxBinder::read_plain(&plain, self.is_ffx, &self.options).in_file(path.as_str())?;
         drop(plain);
         drop(data);
+        if self.is_ffx {
+            // FFX determines its ID scheme from the original binder, before removals.
+            self.check_additions(job, &ready, &removals, binder.files())?;
+        } else {
+            // Removing an effect also removes its list, even if that list arrived after the last save.
+            self.check_lists(job, &ready, binder.files(), recovering)?;
+            // Recreating an effect can reuse only names its removal actually frees.
+            for removal in &removals {
+                let (_, list) = take_fxr3_effect(binder.files_mut(), &removal.place.name, &removal.stem);
+                if let Some(list) = list {
+                    outcome.removed_lists.push((removal.doc, list));
+                }
+            }
+            self.check_additions(job, &ready, &[], binder.files())?;
+        }
         self.check_resources(job, binder.files(), recovering)?;
         let missing = match self.is_ffx {
             true => self.edit_ffx(job, &removals, &ready, binder.files_mut(), &mut outcome, files),
-            false => edit_fxr3(&removals, &ready, binder.files_mut()),
+            false => edit_fxr3(&ready, binder.files_mut())
+                .map_err(|name| AppError::conflict((self.text)("FX_Data_Resource_Conflict", &[name, path.as_str()])))?,
         };
         for effect in missing {
             let message = (self.text)("FX_Data_Failed_Find_Effect", &[&effect.stem, path.as_str()]);
@@ -94,15 +123,17 @@ impl Save {
             outcome.not_written.insert(effect.doc);
         }
         outcome.resources = add_resources(job, binder.files_mut());
+        for (key, name, bytes) in touched_lists(job, binder.files()) {
+            outcome.lists.insert(key, StoredResource::new(name.into(), Some(bytes)));
+        }
 
         let plain = binder.to_bytes()?;
         drop(binder);
         let plain_twin = twin.map(|twin| (twin, plain.clone()));
         let data = compress_for_save(plain, compression, &self.text)?;
-        let is_written = match (review, &plain_twin) {
-            (Some(review), Some((twin, plain))) => files.write_reviewed(review, &[(path, &data), (twin, plain)]),
-            (Some(review), None) => files.write_reviewed(review, &[(path, &data)]),
-            (None, _) => files.write(path, &data),
+        let is_written = match &plain_twin {
+            Some((twin, plain)) => files.write_reviewed(review, &[(path, &data), (twin, plain)]),
+            None => files.write_reviewed(review, &[(path, &data)]),
         };
         // One of a pair may be written when the other fails
         if is_written.is_ok() || plain_twin.is_some() {
@@ -184,7 +215,8 @@ impl Save {
                 })
                 .collect(),
         };
-        let report = apply(binder, &edit);
+        outcome.added_records.clone_from(&job.added_records);
+        let report = apply_with_records(binder, &edit, &mut outcome.added_records);
         for table in &report.unread_tables {
             let message = (self.text)("FX_Data_Failed_Table", &[table, job.binder.path.as_str()]);
             tracing::error!("{message}");
@@ -198,6 +230,70 @@ impl Save {
         outcome.removed_records = report.removed_records;
         let is_missing = |ready: &&&Ready<'a>| report.missing.iter().any(|name| **name == *ready.write.name);
         known.iter().filter(is_missing).map(|ready| &*ready.write.effect).collect()
+    }
+
+    /// Recheck new effect IDs in the binder we are about to edit. An effect can
+    /// be deleted and recreated in one save, but a new file from another editor must survive.
+    fn check_additions(
+        &self,
+        job: &Job,
+        ready: &[Ready<'_>],
+        removals: &[&Removal],
+        files: &[BinderFile],
+    ) -> Result<()> {
+        let additions: BTreeMap<_, _> = ready
+            .iter()
+            .filter(|item| !item.write.is_on_disk)
+            .map(|item| (item.write.effect.effect_id, &item.write.effect.stem))
+            .collect();
+        if additions.is_empty() {
+            return Ok(());
+        }
+        let mut removed = BTreeMap::new();
+        for removal in removals {
+            *removed.entry(text::fold(&removal.place.name)).or_insert(0usize) += 1;
+        }
+        for name in files.iter().filter_map(|file| file.name.as_deref()) {
+            let list = !self.is_ffx && text::ends_with(name, ".ffxreslist");
+            let extension = if list { ".ffxreslist" } else { self.effect_extension };
+            let Some(id) = crate::core::binders::effect_id(name, extension) else { continue };
+            let Some(stem) = additions.get(&id) else { continue };
+            // A new FXR3 would adopt a matching resource list and delete it on undo.
+            if list && !text::is_same(text::file_stem(name), stem) {
+                continue;
+            }
+            // FFX removes all copies at once. Only count copies the editor knew about.
+            if let Some(count) = removed.get_mut(&text::fold(name)).filter(|count| **count > 0) {
+                *count -= 1;
+                continue;
+            }
+            let path = job.binder.path.as_str();
+            return Err(AppError::conflict((self.text)("FX_Data_Effect_Conflict", &[name, path])));
+        }
+        Ok(())
+    }
+
+    fn check_lists(&self, job: &Job, ready: &[Ready<'_>], files: &[BinderFile], recovering: bool) -> Result<()> {
+        let mut seen = HashSet::new();
+        for (key, name, bytes) in touched_lists(job, files) {
+            let previous = job.lists[&key].as_ref();
+            if !seen.insert(key) || !previous.is_some_and(|known| known.can_replace(name, bytes, recovering)) {
+                let path = job.binder.path.as_str();
+                return Err(AppError::conflict((self.text)("FX_Data_Resource_Conflict", &[name, path])));
+            }
+        }
+        // An ordinary edit can still save to a binder without lists. A replacement
+        // would silently lose the new contents if the original member disappeared.
+        for effect in ready.iter().map(|item| &item.write.effect) {
+            if effect.is_replacing_list && effect.resource_list.content.is_some() {
+                let key = text::fold(&format!("{}.ffxreslist", effect.stem));
+                if let Some(Some(known)) = job.lists.get(&key).filter(|_| !seen.contains(&key)) {
+                    let path = job.binder.path.as_str();
+                    return Err(AppError::conflict((self.text)("FX_Data_Resource_Conflict", &[&known.name, path])));
+                }
+            }
+        }
+        Ok(())
     }
 
     /// add_resource replaces every matching basename. A merge only reviews one resource of each name,
@@ -234,21 +330,28 @@ impl Save {
     }
 }
 
-/// Changes a binder of the newer games. Gives the effects that it should have and doesn't.
-fn edit_fxr3<'a>(removals: &[&Removal], ready: &[Ready<'a>], files: &mut Vec<BinderFile>) -> Vec<&'a SavedEffect> {
-    // First, so that an effect that was deleted and made again gets a new file
-    for removal in removals {
-        remove_fxr3_effect(files, &removal.place.name, &removal.stem);
-    }
+/// Gives the effects that the binder should have and doesn't, or the name of a list whose ID is taken.
+fn edit_fxr3<'a>(
+    ready: &[Ready<'a>],
+    files: &mut Vec<BinderFile>,
+) -> std::result::Result<Vec<&'a SavedEffect>, &'a str> {
     let mut missing = Vec::new();
     for Ready { write, bytes, resources } in ready {
         let effect = &*write.effect;
         match files.iter_mut().find(|file| file.name.as_deref() == Some(&*write.name)) {
             Some(file) => file.bytes = bytes.to_vec(),
             None if !write.is_on_disk => {
-                let list =
-                    NewList { content: effect.resource_list.content.as_deref(), copy_of: effect.list_from.as_deref() };
-                add_fxr3_effect(files, &write.name, &effect.stem, bytes.to_vec(), list);
+                if let Some(kept) = &write.removed_list {
+                    if !restore_fxr3_effect(files, &write.name, &effect.stem, bytes.to_vec(), kept) {
+                        return Err(kept.name.as_deref().unwrap_or(&effect.stem));
+                    }
+                } else {
+                    let list = NewList {
+                        content: effect.resource_list.content.as_deref(),
+                        copy_of: effect.list_from.as_deref(),
+                    };
+                    add_fxr3_effect(files, &write.name, &effect.stem, bytes.to_vec(), list);
+                }
             }
             None => {
                 missing.push(effect);
@@ -262,7 +365,7 @@ fn edit_fxr3<'a>(removals: &[&Removal], ready: &[Ready<'a>], files: &mut Vec<Bin
             complete_list(&mut files[list].bytes, resources);
         }
     }
-    missing
+    Ok(missing)
 }
 
 /// Adds the resources that an effect refers to and its list doesn't have. The list also has some that are only in the

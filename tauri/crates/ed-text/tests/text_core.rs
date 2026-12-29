@@ -1789,6 +1789,242 @@ fn a_file_that_was_changed_since() {
     assert_eq!(fs::read(&path).unwrap(), b"nothing");
 }
 
+fn edit_binder(bytes: &[u8], edit: impl FnOnce(&mut Bnd4)) -> Vec<u8> {
+    let (plain, compression) = sb_containers::decompress(bytes).unwrap();
+    let mut binder = Bnd4::from_bytes(&plain).unwrap();
+    edit(&mut binder);
+    sb_containers::compress(&binder.to_bytes().unwrap(), compression).unwrap()
+}
+
+#[test]
+fn a_save_and_undo_keep_another_writers_fmgs() {
+    let world = World::of(&fixture("er"));
+    let path = world.folder.join(format!("project{ITEM}"));
+    let original = fs::read(&path).unwrap();
+    let title = |binder: &Bnd4| {
+        let file = binder.files.iter().find(|file| file.id == 10).unwrap();
+        Fmg::from_bytes(&file.bytes).unwrap().text(100).map(str::to_owned)
+    };
+    let before = title(&binder(&original));
+    set(&world, ITEM, 10, 0, "local");
+    let external = edit_binder(&original, |binder| {
+        let sibling = binder.files.iter_mut().find(|file| file.id == 11).unwrap();
+        let mut fmg = Fmg::from_bytes(&sibling.bytes).unwrap();
+        fmg.set_text(100, Some("outside".into()));
+        sibling.bytes = fmg.to_bytes().unwrap();
+        sibling.bytes.extend_from_slice(b"preserve this padding");
+        let mut new = sibling.clone();
+        new.id = 9001;
+        new.name = Some("Added.fmg".into());
+        binder.files.push(new);
+        binder.files.reverse();
+    });
+    fs::write(&path, &external).unwrap();
+    let others = |binder: Bnd4| binder.files.into_iter().filter(|file| file.id != 10).collect::<Vec<_>>();
+    let expected = others(binder(&external));
+    let save = |text: Option<&str>| {
+        let report = world.save(&[ITEM]);
+        assert_eq!(report.saved.len(), 1, "{report:?}");
+        assert!(world.unsaved().is_empty());
+        let current = binder(&fs::read(&path).unwrap());
+        assert_eq!(title(&current).as_deref(), text);
+        assert_eq!(others(current), expected);
+    };
+    save(Some("local"));
+    world.edit(|project| project.undo(HISTORY));
+    save(before.as_deref());
+    world.set(|all| all.TextEditor_Allow_Unmodified_Save = true);
+    save(before.as_deref());
+}
+
+#[test]
+fn a_des_save_preserves_an_independent_or_racing_plain_binder() {
+    const ITEM_DES: &str = "/msg/na_english/item.msgbnd.dcx";
+    let world = World::of(&fixture("des"));
+    world.read_all();
+    let packed = format!("project{ITEM_DES}");
+    let twin = world.folder.join("project/msg/na_english/item.msgbnd");
+    let original = world.file(&packed);
+    let (plain, _) = sb_containers::decompress(&original).unwrap();
+    let mut other = sb_containers::Bnd3::from_bytes(&plain).unwrap();
+    let sibling = other.files.iter_mut().find(|file| file.id == 11).unwrap();
+    let mut fmg = Fmg::from_bytes(&sibling.bytes).unwrap();
+    fmg.set_text(100, Some("outside".into()));
+    sibling.bytes = fmg.to_bytes().unwrap();
+    let external = other.to_bytes().unwrap();
+    set(&world, ITEM_DES, 10, 0, "local");
+
+    let conflict = || {
+        let report = world.save(&[ITEM_DES]);
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{report:?}");
+        assert_eq!(world.unsaved(), [format!("{ITEM_DES}|10")]);
+        assert_eq!(world.file(&packed), original);
+        assert_eq!(fs::read(&twin).unwrap(), external);
+    };
+    fs::write(&twin, &external).unwrap();
+    conflict();
+
+    fs::write(&twin, &plain).unwrap();
+    let (target, bytes) = (twin.clone(), external.clone());
+    hook(&world, move |_| Ok(fs::write(&target, &bytes)?));
+    conflict();
+
+    hook(&world, |_| Ok(()));
+    fs::write(&twin, &plain).unwrap();
+    assert_eq!(world.save(&[ITEM_DES]).saved.len(), 1);
+    assert!(world.unsaved().is_empty());
+    let (saved, _) = sb_containers::decompress(&world.file(&packed)).unwrap();
+    assert_eq!(fs::read(&twin).unwrap(), saved);
+    let binder = sb_containers::Bnd3::from_bytes(&saved).unwrap();
+    let local = binder.files.iter().find(|file| file.id == 10).unwrap();
+    assert_eq!(Fmg::from_bytes(&local.bytes).unwrap().text(100), Some("local"));
+}
+
+#[test]
+fn a_same_named_fmg_in_another_folder_does_not_inherit_edits() {
+    let world = World::of(&fixture("er"));
+    let path = world.folder.join(format!("project{ITEM}"));
+    set(&world, ITEM, 10, 0, "local");
+    let external = edit_binder(&fs::read(&path).unwrap(), |binder| {
+        let file = binder.files.iter_mut().find(|file| file.id == 10).unwrap();
+        file.name = Some("another/Fmg_10.fmg".to_owned());
+    });
+    fs::write(&path, &external).unwrap();
+    let report = world.save(&[ITEM]);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{report:?}");
+    assert_eq!(fs::read(&path).unwrap(), external);
+    assert_eq!(world.unsaved(), [format!("{ITEM}|10")]);
+}
+
+#[test]
+fn simultaneous_edits_of_repeated_fmgs_need_identifiable_slots() {
+    for same_path in [false, true] {
+        let mut files = fixture::<Case>("damaged").files();
+        let original = edit_binder(&files[&format!("game{ITEM}")], |binder| {
+            let mut pair = binder.files.iter_mut().filter(|file| file.id == 7777);
+            let first = r"one\Shared.fmg";
+            let second = if same_path { first } else { "two/Shared.fmg" };
+            pair.next().unwrap().name = Some(first.to_owned());
+            pair.next().unwrap().name = Some(second.to_owned());
+        });
+        files.insert(format!("project{ITEM}"), original.clone());
+        let world = World::new(ProjectType::ER, &files, |_| {});
+        load(&world.cx()).unwrap();
+        let changes = world.read(|_, banks| {
+            let pair = container_at(banks, ITEM).fmgs().iter().filter(|fmg| fmg.fmg_id == 7777);
+            pair.map(|fmg| {
+                assert_eq!(fmg.name, "Shared.fmg");
+                (fmg.uids()[0], Some(format!("local {}", fmg.entries()[0].id)))
+            })
+            .collect()
+        });
+        world.edit(|project| {
+            let action = SetTexts::new(project, changes)?.unwrap();
+            project.execute(HISTORY, Box::new(action))
+        });
+        let path = world.folder.join(format!("project{ITEM}"));
+        let reordered = edit_binder(&original, |binder| binder.files.reverse());
+        fs::write(&path, &reordered).unwrap();
+        if same_path {
+            let report = world.save(&[ITEM]);
+            assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{report:?}");
+            assert_eq!(fs::read(&path).unwrap(), reordered);
+            assert_eq!(world.unsaved().len(), 2);
+            fs::write(&path, &original).unwrap();
+            world.read(|project, _| {
+                project.parts.get::<ProjectFiles>().unwrap().before_checked_write(|_, check| {
+                    assert!(matches!(check, sb_project::vfs::WriteCheck::Edit));
+                    Err(AppError::new(ErrorCode::Held, "review"))
+                });
+            });
+            assert_eq!(world.save(&[ITEM]).failed[0].error.code, ErrorCode::Held);
+            assert_eq!(fs::read(&path).unwrap(), original);
+            hook(&world, |_| Ok(()));
+        }
+        let before = binder(if same_path { &original } else { &reordered });
+        assert_eq!(world.save(&[ITEM]).saved.len(), 1);
+        assert!(world.unsaved().is_empty());
+        let after = binder(&fs::read(&path).unwrap());
+        for (old, new) in before.files.iter().zip(&after.files) {
+            if old.id == 7777 {
+                assert_eq!(old.name, new.name);
+                let id = Fmg::from_bytes(&old.bytes).unwrap().entries[0].id;
+                let actual = Fmg::from_bytes(&new.bytes).unwrap();
+                assert_eq!(actual.text(id).unwrap(), format!("local {id}"));
+            } else {
+                assert_eq!(old, new);
+            }
+        }
+        world.edit(|project| project.undo(HISTORY));
+        assert_eq!(world.save(&[ITEM]).saved.len(), 1);
+        assert_eq!(binder(&fs::read(&path).unwrap()).files, before.files);
+    }
+}
+
+#[test]
+fn repeated_fmg_ids_follow_names_and_refuse_an_ambiguous_reorder() {
+    for (same_name, reorder) in [(false, true), (true, false), (true, true)] {
+        let mut files = fixture::<Case>("damaged").files();
+        let original = edit_binder(&files[&format!("game{ITEM}")], |binder| {
+            if same_name {
+                let mut pair = binder.files.iter_mut().filter(|file| file.id == 7777);
+                let name = pair.next().unwrap().name.clone();
+                pair.next().unwrap().name = name;
+            }
+        });
+        files.insert(format!("project{ITEM}"), original.clone());
+        let world = World::new(ProjectType::ER, &files, |_| {});
+        load(&world.cx()).unwrap();
+        let entry = world.read(|_, banks| container_at(banks, ITEM).fmgs()[2].uids()[0]);
+        world.edit(|project| {
+            let action = SetTexts::new(project, vec![(entry, Some("local".into()))])?.unwrap();
+            project.execute(HISTORY, Box::new(action))
+        });
+        let path = world.folder.join(format!("project{ITEM}"));
+        let latest = edit_binder(&original, |binder| {
+            if reorder {
+                binder.files.reverse();
+            }
+        });
+        fs::write(&path, &latest).unwrap();
+        let report = world.save(&[ITEM]);
+        let written = fs::read(&path).unwrap();
+        if same_name && reorder {
+            assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+            assert_eq!(written, latest);
+            assert_eq!(world.unsaved(), [format!("{ITEM}|7777")]);
+        } else {
+            assert_eq!(report.saved.len(), 1, "{report:?}");
+            for (before, after) in binder(&latest).files.iter().zip(binder(&written).files) {
+                if before.id == 7777 && Fmg::from_bytes(&before.bytes).unwrap().text(300).is_some() {
+                    assert_eq!(Fmg::from_bytes(&after.bytes).unwrap().text(300), Some("local"));
+                } else {
+                    assert_eq!(*before, after);
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn a_binder_changed_during_publication_stays_unsaved() {
+    let world = World::of(&fixture("er"));
+    let path = world.folder.join(format!("project{ITEM}"));
+    let external = edit_binder(&fs::read(&path).unwrap(), |binder| binder.files.reverse());
+    set(&world, ITEM, 10, 0, "local");
+    let bytes = external.clone();
+    world.read(|project, _| {
+        project.parts.get::<ProjectFiles>().unwrap().before_checked_write(move |_, check| {
+            assert!(matches!(check, sb_project::vfs::WriteCheck::Save(_)));
+            Ok(fs::write(&path, &bytes)?)
+        });
+    });
+    let report = world.save(&[ITEM]);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{report:?}");
+    assert_eq!(world.file(&format!("project{ITEM}")), external);
+    assert_eq!(world.unsaved(), [format!("{ITEM}|10")]);
+}
+
 /// `FMG.Write` sorts the list that the C# editor shows, so that a save moves the entries there. Here only the file is sorted.
 #[test]
 fn a_save_leaves_the_order_of_the_list() {

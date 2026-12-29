@@ -1,6 +1,7 @@
 use super::binders::TableRecords;
 use super::format::{Content, Packed};
 use super::text;
+use sb_containers::BinderFile;
 use sb_contract::{AppError, DocId, VanillaStatus};
 use sb_fxmodel::fx_model::FxEffect;
 use sb_project::project_model::FileEntry;
@@ -90,6 +91,8 @@ pub struct FxEntry {
     pub(super) resource_list: ResourceList,
     /// A save wrote `resource_list` over what the binders had, so they have to follow it from now on.
     pub(super) is_list_replaced: bool,
+    /// The exact member removed from each binder, until undo restores it. The last list has no sibling to copy.
+    pub(super) removed_lists: BTreeMap<VfsPath, Arc<BinderFile>>,
     pub(super) record: RecordState,
     /// Goes up when `record` is set, so that a save that is running doesn't take a new request for the one it did.
     pub(super) record_requests: u32,

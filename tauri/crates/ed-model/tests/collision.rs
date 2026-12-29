@@ -141,6 +141,39 @@ fn missing_layer_from_model_and_remap_either_layer() {
 }
 
 #[test]
+fn a_held_collision_layer_refreshes_its_digest_on_retry_and_undo() {
+    let w = World::of(
+        ProjectType::ER,
+        &[(ASSET, binder(&[(MODEL, model())])), (LOW, asset_layer("l")), (HIGH, asset_layer("h"))],
+        &[],
+    );
+    let id = w.show(0, MODEL).unwrap().unwrap();
+    open(&w, id);
+    let before = page(&w)["layers"][0]["counts"].clone();
+    run(&w, json!({"kind":"Remap","from":before[0]["material"],"to":85,"layers":["High"]})).unwrap();
+    w.expect_held_save(HIGH);
+    assert!(w.is_unsaved(id));
+    assert!(!w.folder.join("project").join(HIGH).exists());
+    save(&w);
+    assert!(!w.is_unsaved(id));
+    let edited = w.saved(HIGH);
+    assert_ne!(Bnd4::from_bytes(&edited).unwrap().files[0].bytes.as_slice(), ER);
+
+    assert!(w.edit(|p| p.undo(history(0))).is_some());
+    save(&w);
+    assert_ne!(w.saved(HIGH), edited);
+    assert!(!w.folder.join("project").join(LOW).exists());
+    let reopened = World::of(
+        ProjectType::ER,
+        &[(ASSET, binder(&[(MODEL, model())])), (LOW, asset_layer("l"))],
+        &[(HIGH, w.saved(HIGH))],
+    );
+    let id = reopened.show(0, MODEL).unwrap().unwrap();
+    open(&reopened, id);
+    assert_eq!(page(&reopened)["layers"][0]["counts"], before);
+}
+
+#[test]
 fn a_modified_embedded_file_is_never_overwritten() {
     let (w, id) = object();
     let material = page(&w)["layers"][0]["counts"][0]["material"].clone();

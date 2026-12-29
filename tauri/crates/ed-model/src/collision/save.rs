@@ -7,7 +7,10 @@ use indexmap::IndexMap;
 use sb_containers::{dcx, BinderFile, DcxType};
 use sb_contract::{AppError, DocId, Result};
 use sb_edit::SaveFiles;
-use sb_project::{project_model::names::pure_file_name, vfs::VfsPath};
+use sb_project::{
+    project_model::names::pure_file_name,
+    vfs::{VfsPath, WriteReview},
+};
 use sha2::{Digest, Sha256};
 
 pub fn digest(bytes: &[u8]) -> [u8; 32] {
@@ -66,7 +69,7 @@ impl Writes {
         let fs = files.files().fs();
         let mut prepared = Vec::new();
         for (path, changes) in self.layers.drain(..) {
-            let mut binder = ModelBinder::read(fs, &path, reading)?;
+            let (mut binder, review) = ModelBinder::read_for_save(files, &path, reading)?;
             let mut notes = Vec::new();
             let mut owners = Vec::new();
             for (doc, write, other) in changes {
@@ -107,7 +110,7 @@ impl Writes {
                 target.files_mut().push(entry);
             }
             if let Some(binder) = binder {
-                prepared.push((owners, Prepared { path, binder, notes }));
+                prepared.push((owners, Prepared { path, binder, review, notes }));
             }
         }
         Ok(prepared)
@@ -147,11 +150,12 @@ fn renamed(path: &str, name: &str) -> Result<String> {
 pub(crate) struct Prepared {
     path: VfsPath,
     binder: ModelBinder,
+    review: WriteReview,
     notes: Vec<Note>,
 }
 impl Prepared {
     pub fn write(self, files: &SaveFiles) -> Result<()> {
-        self.binder.write(files, &self.path)?;
+        self.binder.write_reviewed(files, &self.path, self.review)?;
         self.notes.into_iter().for_each(Note::written);
         Ok(())
     }

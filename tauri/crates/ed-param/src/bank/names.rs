@@ -149,6 +149,7 @@ pub(super) fn write(files: &SaveFiles, params: &[(String, Arc<Param>)], are_comp
     let project = files.files().project();
     for (name, param) in params {
         let [path, copy] = paths(name)?;
+        let review = files.files().review_save(&path)?;
         let old = project.try_read(&path)?;
         let mut old_ids = Vec::new();
         let mut known = match old.as_deref().map(read_json::<RowNames>) {
@@ -158,8 +159,9 @@ pub(super) fn write(files: &SaveFiles, params: &[(String, Arc<Param>)], are_comp
             }
             Some(Err(_)) => {
                 let data = old.as_deref().unwrap_or_default();
+                let backup = files.files().review_save(&copy)?;
                 if !data.is_empty() && !project.exists(&copy) {
-                    files.files().write(&copy, data, &WriteOptions::NO_COPIES)?;
+                    files.files().write_reviewed(backup, &[(&copy, data)], &WriteOptions::NO_COPIES)?;
                 }
                 Names::new()
             }
@@ -187,7 +189,7 @@ pub(super) fn write(files: &SaveFiles, params: &[(String, Arc<Param>)], are_comp
         if old.as_deref() != Some(text.as_bytes()) {
             files
                 .files()
-                .write(&path, text.as_bytes(), &WriteOptions::NO_COPIES)
+                .write_reviewed(review, &[(&path, text.as_bytes())], &WriteOptions::NO_COPIES)
                 .map_err(|error| AppError { message: format!("{path}: {}", error.message), ..error })?;
         }
     }

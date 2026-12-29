@@ -86,6 +86,9 @@ pub struct FxBank {
     /// Every binder that could have an effect.
     binders: Vec<FileEntry>,
     table_binders: Vec<FileEntry>,
+    /// IDs created in this session without an existing effect. Only the DS2 rows we actually added
+    /// belong to them. An existing row may have no effect at all.
+    added_records: HashMap<i32, KeptRecords>,
     /// How many saves of effects have begun: see [`saves`](Self::saves).
     saves: AtomicU32,
     pending: Vec<Waiting>,
@@ -114,6 +117,7 @@ impl FxBank {
             resource_files: HashMap::new(),
             binders: Vec::new(),
             table_binders: Vec::new(),
+            added_records: HashMap::new(),
             saves: AtomicU32::new(0),
             pending: Vec::new(),
             samples: Samples::default(),

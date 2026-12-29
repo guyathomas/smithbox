@@ -8,7 +8,7 @@
     { "Key": "MODEL_DisplayRotation_Speed", "Text": "Speed (°/s)" },
     { "Key": "VIEWPORT_Editor_Camera", "Text": "Camera" },
     { "Key": "VIEWPORT_Editor_Grids", "Text": "Grids" },
-    { "Key": "VIEWPORT_Editor_Resources", "Text": "Resources" },
+    { "Key": "VIEWPORT_Editor_Resources", "Text": "Viewport resources" },
     { "Key": "VIEWPORT_Editor_Frame_Active", "Text": "Frame active map" },
     { "Key": "VIEWPORT_Editor_Map_Count", "Text": "{0} of {1} objects visible" },
     { "Key": "VIEWPORT_Editor_Map_Meshes", "Text": "{0} objects with loaded meshes" },

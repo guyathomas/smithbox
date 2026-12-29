@@ -122,12 +122,14 @@ fn pending_file(
     let shared = outcome.clone();
     // The document stays unsaved: it is about the work files
     PendingFile::new(name, Vec::new(), vec![path], move |files| {
+        // A held export must run again to update the work manifest and retire obsolete undo steps.
+        let review = files.files().review_write(std::slice::from_ref(&job.path))?;
         let (data, done) = job.build(files).map_err(|error| {
             let message = (job.text)("ANIM_Save_Failed", &[job.path.as_str()]);
             AppError { message, ..error.clone().with_details(error.to_string()) }
         })?;
         if let Some(data) = data {
-            files.write(&job.path, &data)?;
+            files.write_reviewed(review, &[(&job.path, &data)])?;
             written.lock().push(noted);
         }
         let mut outcome = shared.lock();
