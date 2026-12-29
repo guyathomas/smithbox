@@ -1,4 +1,4 @@
-import { expect, test, vi } from 'vitest'
+import { expect, onTestFinished, test, vi } from 'vitest'
 import { page as screen, userEvent } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import { ApiError } from '$lib/api'
@@ -91,6 +91,33 @@ test('confirm waits for the answer, and a dangerous one begins at Cancel', async
   await userEvent.keyboard('{Enter}')
   expect(await second).toBe(true)
   await expect.element(screen.getByRole('dialog')).not.toBeInTheDocument()
+})
+
+test('a menu opened without browser focus returns to its button and lets an action focus a dialog', async () => {
+  const { page, button, onselect } = await setup()
+  const field = document.createElement('input')
+  document.body.append(field)
+  onTestFinished(() => field.remove())
+  // Like a click in WebKit, dispatching the click alone leaves the previous field focused.
+  const click = (name: string) =>
+    button(name)
+      .element()
+      .dispatchEvent(new MouseEvent('click', { bubbles: true }))
+  const copy = page.getByRole('menuitem', { name: 'Copy' })
+  field.focus()
+  click('Actions')
+  await expect.element(copy).toHaveFocus()
+  await userEvent.keyboard('{Escape}')
+  await expect.element(button('Actions')).toHaveFocus()
+
+  onselect.mockImplementationOnce(() => click('Open'))
+  field.focus()
+  click('Actions')
+  await expect.element(copy).toHaveFocus()
+  await userEvent.keyboard('{Enter}')
+  await expect.element(page.getByLabelText('Name')).toHaveFocus()
+  await button('Cancel').click()
+  await expect.element(button('Actions')).toHaveFocus()
 })
 
 test('menu by keyboard', async () => {

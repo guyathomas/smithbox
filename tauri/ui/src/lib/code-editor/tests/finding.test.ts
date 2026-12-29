@@ -1,7 +1,7 @@
 /** The find bar, with real keys. */
 import { expect, test, vi } from 'vitest'
 import type { CompletionItem, EditStatus } from '../types'
-import { doc, keys, later, open } from './drive'
+import { doc, keys, later, open, replaceKeys } from './drive'
 
 const ctrl = (key: string) => `{ControlOrMeta>}${key}{/ControlOrMeta}`
 const shift = (key: string) => `{Shift>}${key}{/Shift}`
@@ -111,17 +111,59 @@ test('an expression that takes too long is given up, and the next one works', as
   expect(shown()).toMatch(/<<!>>$/)
 })
 
+test.each([
+  { platform: 'MacIntel', label: 'Cmd+Shift+H', modifiers: { metaKey: true, shiftKey: true } },
+  { platform: 'Win32', label: 'Ctrl+H', modifiers: { ctrlKey: true } },
+])('Replace in the menu, text and find bar on $platform', async ({ platform, label, modifiers }) => {
+  const os = vi.spyOn(Navigator.prototype, 'platform', 'get').mockReturnValue(platform)
+  try {
+    const { click, field, replacement, screen, text } = await openFound('one two')
+    await click(0, { button: 'right' })
+    const replace = screen.getByRole('menuitem', { name: /^CODE_Menu_Replace/ })
+    await expect.element(replace.getByText(label, { exact: true })).toBeVisible()
+    await keys('{Escape}')
+    await click(0)
+
+    // A page test has no native Hide menu. Check that neither keyboard owner consumes Command+H.
+    const handled = (target: Element, held: KeyboardEventInit) => {
+      const event = new KeyboardEvent('keydown', {
+        key: held.shiftKey ? 'H' : 'h',
+        code: 'KeyH',
+        keyCode: 72,
+        bubbles: true,
+        cancelable: true,
+        ...held,
+      })
+      target.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    expect(handled(text.element(), { metaKey: true })).toBe(false)
+    await expect.element(field).not.toBeInTheDocument()
+    expect(handled(text.element(), modifiers)).toBe(true)
+    await expect.element(replacement).toBeVisible()
+    await expect.element(field).toHaveFocus()
+    await keys(ctrl('f'))
+    await expect.element(replacement).not.toBeInTheDocument()
+    expect(handled(field.element(), { metaKey: true })).toBe(false)
+    await expect.element(replacement).not.toBeInTheDocument()
+    expect(handled(field.element(), modifiers)).toBe(true)
+    await expect.element(replacement).toBeVisible()
+  } finally {
+    os.mockRestore()
+  }
+})
+
 test('replace goes on to the next, and everything is one step', async () => {
   const { click, press, status, replacement, shown, oncommit, other, field } = await openFound('ab ab\nab')
   await click(0)
-  await keys(ctrl('h') + 'ab')
+  await keys(replaceKeys + 'ab')
   await replacement.fill('abc')
   expect(shown()).toBe('<<ab>> ab\nab')
   await press('CODE_Replace_One')
   expect(shown()).toBe('abc <<ab>>\nab')
   await keys('{Escape}' + ctrl('z'))
   expect(shown()).toBe('<<ab>> ab\nab')
-  await keys(ctrl('h'))
+  await keys(replaceKeys)
   await expect.element(replacement).toHaveValue('abc')
   await expect.element(field).toHaveFocus()
   await press('CODE_Replace_All')
@@ -139,7 +181,7 @@ test('replace goes on to the next, and everything is one step', async () => {
 test('replacing by an expression, one and all', async () => {
   const { click, press, status, replacement, field, shown } = await openFound('a1 b2 c3')
   await click(0)
-  await keys(ctrl('h'))
+  await keys(replaceKeys)
   await press('CODE_Find_Regex_TT')
   await field.fill('([a-z])(\\d)')
   await replacement.fill('$2${1}$$')
@@ -158,7 +200,7 @@ async function openForExpression(props: Parameters<typeof open>[0] = {}) {
     ...props,
   })
   await page.click(0)
-  await keys(ctrl('h'))
+  await keys(replaceKeys)
   await page.press('CODE_Find_Regex_TT')
   await page.field.fill('a\\d')
   await page.replacement.fill('Z')

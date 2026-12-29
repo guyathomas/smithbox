@@ -422,3 +422,27 @@ Project Merge shows the name of the project being opened. In Chromium two
 source folders shared a conflicting file. The output kept the chosen version
 and both unique files. The report recorded the choice and both sources stayed
 unchanged. The two panel tests also passed. See W53.
+
+## Earlier integration runs
+
+These were development runs on different revisions. Some predate #140 through #145.
+
+At `5285a76cf`, 119 navigation and geometry tests, 46 Model browser tests and eight Mesa scene tests passed. The [animation tests](../packages/renderer-animation.md#linux-animation-samples) match one complete C# recording on Linux.
+All 44 pose and playback checks passed with both glibc 2.36 and 2.41. File lists and the world map now use one document owner each. Their component and browser workflows passed with synthetic projects.
+
+The nine merge tools passed 89 focused Rust integration tests before #146.
+The browser checks wait for panels and count the frames delivered in the measured interval.
+The 13 event logic tests passed their original time limits with batched duplication and reused
+input sizes. On the merge tools branch at `6d8458a51`, all 1,797 Chromium tests passed in 129
+files. Linux lint and the Windows and macOS cross-checks also passed.
+The Rust run on that branch had 4,200 passes, six failures and 23 ignored tests. Two Dark Souls II slope
+comparisons and two animation samples passed on Debian 12. The slope checks now allow two units
+in the last place. Height and mesh checks are unchanged. Fog checks distinguish Mesa versions.
+Exposure settled within 0.00022 EV of the target with 510 ms between frames and redraws stopped.
+
+Of 93 browser workflows, 91 passed on that branch. Focused reruns passed after fixing centering
+on a Model bone and opening Material Search explicitly. Material, Cutscene and FX checks cover
+approving a held write and repeating the save in the editor.
+
+Browser tests cover scrolling on a timeline drag, reloading Game File Check, and using shortcuts
+and nested folds without modifying the document.

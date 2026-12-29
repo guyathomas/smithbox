@@ -5,14 +5,15 @@
 import { expect, test } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { lua } from '../lua'
-import { doc, keys, open } from './drive'
+import { doc, keys, open, replaceKeys } from './drive'
 
 const settled = () => new Promise((done) => setTimeout(done, 60))
 const F = '{ControlOrMeta>}{Shift>}[BracketLeft]{/Shift}{/ControlOrMeta}'
 
 test('redo puts the caret after what it brings back', async () => {
   const { click, shown } = await open({ doc: doc('one two three') })
-  await click(4, { clickCount: 2 })
+  await click(5, { clickCount: 2 })
+  expect(shown()).toBe('one <<two>> three')
   await keys('new{ControlOrMeta>}zy{/ControlOrMeta}')
   expect(shown()).toBe('one new| three')
   // However often, and whatever was selected meanwhile
@@ -29,7 +30,8 @@ test('the undo of the browser itself is that of the editor', async () => {
     view().contentDOM.dispatchEvent(event)
     return event.defaultPrevented
   }
-  await click(4, { clickCount: 2 })
+  await click(5, { clickCount: 2 })
+  expect(shown()).toBe('one <<two>> three')
   await keys('new')
   expect(ask('historyUndo')).toBe(true)
   expect(shown()).toBe('one <<two>> three')
@@ -129,7 +131,7 @@ test('shift+click goes on from the match while the find bar has the keyboard', a
 test('a held Enter replaces one match', async () => {
   const { click, screen, view } = await open({ doc: doc('a a a a a a') })
   await click(0)
-  await keys('{ControlOrMeta>}h{/ControlOrMeta}')
+  await keys(replaceKeys)
   await screen.getByPlaceholder('CODE_Find_Hint').fill('a')
   await screen.getByPlaceholder('CODE_Replace_Hint').fill('b')
   await keys('{Enter>4/}')
@@ -171,7 +173,8 @@ test.each(['{Alt>}', '{Control>}{Alt>}'])('keys while %s is still held', async (
 
 test('a Backspace over a selection and those after it are one step', async () => {
   const { click, shown } = await open({ doc: doc('one two three') })
-  await click(4, { clickCount: 2 })
+  await click(5, { clickCount: 2 })
+  expect(shown()).toBe('one <<two>> three')
   await keys('{Backspace}{Backspace}{ControlOrMeta>}z{/ControlOrMeta}')
   expect(shown()).toBe('one <<two>> three')
 })

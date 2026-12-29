@@ -1,5 +1,22 @@
 import { expect, test, type Locator } from '@playwright/test'
 
+test('Command+Shift+H opens Replace on macOS and Command+H leaves it closed', async ({ page }) => {
+  // Exercise the Mac keymap even on the Linux browser runner. No native menu is present here.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'platform', { value: 'MacIntel' }))
+  await page.goto('/code-editor.html')
+  const text = page.getByRole('textbox', { name: 'AI script' })
+  const bar = page.getByRole('search')
+  await text.click()
+  await text.press('Meta+h')
+  await expect(bar).toHaveCount(0)
+  await text.press('Meta+Shift+h')
+  await expect(bar.getByRole('textbox')).toHaveCount(2)
+  await page.keyboard.press('Meta+f')
+  await expect(bar.getByRole('textbox')).toHaveCount(1)
+  await page.keyboard.press('Meta+Shift+h')
+  await expect(bar.getByRole('textbox')).toHaveCount(2)
+})
+
 test('the script editor', async ({ page }) => {
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))

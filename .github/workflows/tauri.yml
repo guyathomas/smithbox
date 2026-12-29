@@ -1,7 +1,7 @@
-# Tests the Rust rewrite (tauri/) and builds the Windows program to download. The C# application is built by dotnet-desktop.yml.
+# Tests the Rust rewrite (tauri/) and checks its portable builds. The C# application is built by dotnet-desktop.yml.
 #
 # Started by hand only (Actions, Tauri, "Run workflow"): pull requests are checked locally with tauri/ci/check.sh. Run it when a
-# Windows build is needed; it is also the only run of the tests on Windows.
+# native build is needed. The artifacts expire and there is no release upload.
 
 name: Tauri
 
@@ -19,10 +19,16 @@ jobs:
   test:
     name: "Test (${{ matrix.os }})"
     runs-on: ${{ matrix.os }}
+    # Hundreds of integration test executables share the runner disk with the cross-check.
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_PROFILE_TEST_STRIP: symbols
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest, macos-15]
     defaults:
       run:
         working-directory: tauri
@@ -35,7 +41,7 @@ jobs:
       - name: Format
         run: cargo fmt --all --check
 
-      # The program with the window is linted on Linux and built by the windows-app job
+      # The program with the window is linted on Linux and built by the native-app job
       - name: Install WebKitGTK
         if: runner.os == 'Linux'
         run: |
@@ -64,8 +70,12 @@ jobs:
           cargo check --workspace --exclude app --locked --target aarch64-apple-darwin
 
   ui:
-    name: UI
-    runs-on: ubuntu-latest
+    name: "UI (${{ matrix.os }})"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
     defaults:
       run:
         working-directory: tauri/ui
@@ -83,31 +93,48 @@ jobs:
           pnpm exec playwright install --with-deps chromium
 
       - name: File names that Windows can tell apart
+        if: runner.os == 'Linux'
         run: sh ../ci/check-names.sh
 
       - name: Format
+        if: runner.os == 'Linux'
         run: pnpm format:check
 
       - name: Types
+        if: runner.os == 'Linux'
         run: pnpm check
 
+      # Use a Mac browser for Command shortcuts, clipboard and focus behavior.
       - name: Component tests
         run: pnpm test
 
       - name: Build
+        if: runner.os == 'Linux'
         run: pnpm build
 
       - name: Build the program without a window
+        if: runner.os == 'Linux'
         run: |
           rustup toolchain install --no-self-update
           cargo build --locked -p headless
 
       - name: Browser tests against Rust
+        if: runner.os == 'Linux'
         run: pnpm e2e
 
-  windows-app:
-    name: Windows program
-    runs-on: windows-latest
+  native-app:
+    name: "Native program (${{ matrix.target }})"
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: windows-x86_64
+          - os: ubuntu-latest
+            target: linux-x86_64
+          - os: macos-15
+            target: macos-aarch64
     defaults:
       run:
         shell: bash
@@ -118,6 +145,16 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+
+      - name: Install the Linux desktop libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev libxdo-dev libasound2-dev
+
+      - name: Install the decoder build tools
+        if: runner.os == 'macOS'
+        run: brew install cmake pkg-config
 
       - name: Build the page
         working-directory: tauri/ui
@@ -130,41 +167,78 @@ jobs:
       - name: Build the program, and the bridge for MCP clients
         run: |
           rustup toolchain install --no-self-update
-          cargo build --release --locked -p app -p sb-servers
+          cargo build --release --locked -p app -p sb-servers -p sb-release --bin smithbox --bin smithbox-mcp --bin smithbox-package
           cargo test --release --locked -p app
 
       - name: Build the program that measures the 3D view
+        run: cargo build --release --locked -p app --example frame_speed
+
+      - name: Assemble the Windows frame speed download
+        if: runner.os == 'Windows'
         run: |
-          cargo build --release --locked -p app --example frame_speed
           mkdir -p package-speed/Smithbox-Frame-Speed
           cp target/release/examples/frame_speed.exe package-speed/Smithbox-Frame-Speed/Smithbox-Frame-Speed.exe
           cp ../LICENSE package-speed/Smithbox-Frame-Speed/
           cp -r ../src/Smithbox.Data/Licenses package-speed/Smithbox-Frame-Speed/
 
       - uses: actions/upload-artifact@v6
+        if: runner.os == 'Windows'
         with:
           name: Smithbox-Frame-Speed
           path: tauri/package-speed
           if-no-files-found: error
           retention-days: 14
 
-      # The program looks for `Assets` beside itself, so the folder works wherever it is unpacked
-      - name: Put the folder together
+      # The archive preserves the executable bit when downloaded from Actions.
+      - name: Assemble the macOS or Linux frame speed download
+        if: runner.os != 'Windows'
         run: |
-          out=package/Smithbox-Tauri
-          data=../src/Smithbox.Data
-          mkdir -p "$out/Assets"
-          cp target/release/smithbox.exe "$out/Smithbox.exe"
-          cp target/release/smithbox-mcp.exe "$out/Smithbox.Mcp.exe"
-          for folder in PARAM Aliases "File Dictionaries" "UXM Dictionaries" Localization Themes Fonts FMG MSB "Texture Indexes" "Texture Upgrades" "Material Definitions" "Game Link" "Character Reloader"; do
-            cp -r "$data/Assets/$folder" "$out/Assets/"
-          done
-          if [ -d assets ]; then cp -r assets "$out/Assets/Tauri"; fi
-          cp ../LICENSE "$out/"
-          cp -r "$data/Licenses" "$out/"
+          mkdir -p package-speed/Smithbox-Frame-Speed
+          cp target/release/examples/frame_speed package-speed/Smithbox-Frame-Speed/Smithbox-Frame-Speed
+          cp ../LICENSE package-speed/Smithbox-Frame-Speed/
+          cp -R ../src/Smithbox.Data/Licenses package-speed/Smithbox-Frame-Speed/
+          test -x package-speed/Smithbox-Frame-Speed/Smithbox-Frame-Speed
+          COPYFILE_DISABLE=1 tar -czf target/Smithbox-Frame-Speed-${{ matrix.target }}.tar.gz -C package-speed Smithbox-Frame-Speed
 
-      # Unpacks to one folder, Smithbox-Tauri
       - uses: actions/upload-artifact@v6
+        if: runner.os != 'Windows'
+        with:
+          name: Smithbox-Frame-Speed-${{ matrix.target }}
+          path: tauri/target/Smithbox-Frame-Speed-${{ matrix.target }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      # The program looks for `Assets` beside itself, so the folder works wherever it is unpacked
+      - name: Verify the native build, installer and sound decoder
+        run: bash packaging/package-native.sh target/release target/portable
+
+      - uses: actions/upload-artifact@v6
+        if: runner.os == 'macOS'
+        with:
+          name: Smithbox-Tauri-decoder-sources
+          path: tauri/target/portable/Smithbox-Tauri-decoder-sources.tar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Smithbox-Tauri-${{ matrix.target }}
+          path: tauri/target/portable/Smithbox-Tauri-${{ matrix.target }}.sbpackage
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+      # Keep the existing Windows developer download, with the exact verified files.
+      - name: Prepare the Windows folder
+        if: runner.os == 'Windows'
+        run: |
+          mkdir package
+          mv target/portable/test/Smithbox-Tauri-* package/Smithbox-Tauri
+
+      - uses: actions/upload-artifact@v6
+        if: runner.os == 'Windows'
         with:
           name: Smithbox-Tauri
           path: tauri/package

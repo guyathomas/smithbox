@@ -241,9 +241,10 @@ mod tests {
 
     #[test]
     fn only_own_pages_may_connect() {
-        for origin in ["http://tauri.localhost", "tauri://localhost", "http://127.0.0.1:5173"] {
+        for origin in ["http://tauri.localhost", "tauri://localhost"] {
             assert!(is_own_page(origin), "{origin}");
         }
+        assert_eq!(is_own_page("http://127.0.0.1:5173"), cfg!(debug_assertions));
         for origin in [
             "",
             "null",

@@ -1,6 +1,6 @@
 # To verify by the maintainer
 
-Nothing here holds up the work. Everything was compared with what the C# writes from made-up data, on Linux. "Rests on it" is
+These checks can follow integration. The [progress record](../PROGRESS.md) lists the comparisons with C# on synthetic data and the Linux tests for each area. "Rests on it" is
 what would have to change if the check fails. Each pull request adds its own lines.
 
 ## On Windows, with the program
@@ -26,7 +26,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W17 | With the first viewport: undo of a step that changes several objects puts everything back. On purpose different from C# where that gets it wrong, see [undo-order.md](../undo-order.md) | every combined step in those editors |
 | W18 | Settings > System > MCP Server, turned on: the status says that it runs at `http://127.0.0.1:22730/mcp`, and the firewall doesn't ask. An assistant connects with "Copy Address", and one with "Copy Command Setup" | all MCP tools |
 | W19 | A project whose params are older than the game: the menu bar says so in one line, and the line goes away after the upgrade | nothing |
-| W20 | In `Smithbox-Frame-Speed`, drag with both mouse buttons at 100% and a second display scale. Compare turning past screen edges with C#. In WebView2 and WKWebView, check that losing focus, pausing first-person mode and switching windows all release the pointer. | renderer-presenter |
+| W20 | In `Smithbox-Frame-Speed`, drag with each mouse button after the run at 100% and a second display scale. Compare turning past screen edges with C#. In WebView2 and WKWebView, check that losing focus and switching windows release the pointer. In the Map Editor, also pause first-person mode and check the pointer is free. | renderer-presenter |
 | W21 | With the first script editor: text is applied on switching tabs, hiding the panel and Ctrl+S, and not on going to another program and back. Copy, cut and paste whole lines, also from the right-click menu; Find and Replace All with an expression | every script editor |
 | W22 | A German keyboard: `{` with AltGr, then Enter at once. An input method such as Japanese, in a script and in a text field | script editors, Text Editor |
 | W23 | Arabic game text with tags: caret, selection and wrapping | Text Editor |

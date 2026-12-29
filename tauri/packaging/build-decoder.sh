@@ -12,8 +12,14 @@ if [[ -n ${SMITHBOX_DECODER_ARCHIVES:-} ]]; then
     cache=$(cd "$SMITHBOX_DECODER_ARCHIVES" && pwd)
 fi
 mkdir -p "$(dirname "$1")"
-mkdir "$1"
-cd "$1"
+output="$(cd "$(dirname "$1")" && pwd -P)/$(basename "$1")"
+# FFmpeg refuses to configure an out-of-tree build with spaces in the source path.
+if [[ $output == *[[:space:]]* ]]; then
+    echo "FFmpeg needs a build directory without whitespace in its full path: $output" >&2
+    exit 2
+fi
+mkdir "$output"
+cd "$output"
 mkdir downloads sources pkg-empty
 while read -r name digest url || [[ -n "$name" ]]; do
     archive="downloads/$name.tar"
@@ -37,10 +43,14 @@ done
 # r2168 passes -static to FFmpeg's compiler probe even with BUILD_STATIC=OFF.
 # macOS supplies no static system runtime. Keep --enable-static and
 # --disable-shared for the codec archives, with the host's normal linker.
+# FFmpeg's --disable-everything still detects Apple video frameworks. The
+# audio-only CLI links the archives without those frameworks.
 recipe=sources/vgmstream/cmake/dependencies/ffmpeg.cmake
 cp "$recipe" "$recipe.upstream"
 sed -e '/^[[:space:]]*--extra-libs=-static[[:space:]]*$/d' \
+    -e 's/--disable-everything$/--disable-everything --disable-autodetect/' \
     -e '/^[[:space:]]*--extra-cflags=--static[[:space:]]*$/d' "$recipe.upstream" > "$recipe"
+grep -F -- '--disable-autodetect' "$recipe" >/dev/null
 
 # Static codecs with a normal system runtime. BUILD_STATIC also requests
 # a static libc on Darwin. An empty pkg-config search avoids Homebrew Opus.

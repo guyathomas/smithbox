@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { lua } from '..'
-import { doc, keys, open } from './drive'
+import { doc, keys, open, replaceKeys } from './drive'
 
 const ctrl = (key: string) => `{ControlOrMeta>}${key}{/ControlOrMeta}`
 const shift = (key: string) => `{Shift>}${key}{/Shift}`
@@ -85,6 +85,17 @@ test('undo is still there after the text was applied and the editor was left', a
   expect(oncommit).toHaveBeenCalledTimes(2)
 })
 
+test('Command with Option moves a single caret, whereas Option alone adds one', async () => {
+  const { click, shown } = await open({ doc: doc('one two') })
+  await click(0)
+  await click(4, { modifiers: ['Alt', 'Meta'] })
+  await keys('x')
+  expect(shown()).toBe('one x|two')
+  await click(0, { modifiers: ['Alt'] })
+  await keys('y')
+  expect(shown()).toBe('y|one xy|two')
+})
+
 test('every caret takes part', async () => {
   const { click, shown } = await open({ doc: doc('ab\nab\nab') })
   await click(1)
@@ -145,7 +156,7 @@ test('read-only: caret and selection work, changing does not', async () => {
   await expect.element(text).toHaveFocus()
   await keys(shift('{ArrowRight}'))
   expect(shown()).toBe('o<<n>>e\ntwo')
-  await keys(ctrl('h'))
+  await keys(replaceKeys)
   await expect.element(screen.getByRole('textbox', { name: 'CODE_Find_Hint' })).toHaveFocus()
   await expect.element(screen.getByRole('textbox', { name: 'CODE_Replace_Hint' })).not.toBeInTheDocument()
 })
@@ -155,6 +166,8 @@ test('keys with Alt go no page back, and scrolling leaves the caret', async () =
   await click(1)
   await keys('{Alt>}{ArrowLeft}{/Alt}')
   expect(shown().indexOf('|')).toBe(0)
+  // Let CodeMirror reveal the caret after Alt+Left before asking it to scroll away.
+  await new Promise<void>((done) => view().requestMeasure({ read: () => done() }))
   await keys(ctrl('{ArrowDown}{ArrowDown}{ArrowDown}'))
   await expect.poll(() => Math.round(view().scrollDOM.scrollTop / view().defaultLineHeight)).toBe(3)
   expect(shown().indexOf('|')).toBe(0)

@@ -126,6 +126,8 @@ const BARE_KEYS = new Set(['F1', 'F3', 'F5', 'F6', 'F7', 'F10', 'F11'])
 /** What the webview does by itself: load the page again, find, print, zoom, go back. */
 function ofTheBrowser(event: KeyboardEvent, typing: boolean): boolean {
   if (ctrl(event) && !event.altKey) {
+    // Leave Command+H to the native Hide menu item. Control+H is still browser history.
+    if (mac && event.metaKey && !event.ctrlKey && !event.shiftKey && event.code === 'KeyH') return false
     if (import.meta.env.DEV && event.code === 'KeyR') return false
     if (CTRL_KEYS.has(event.code) || ZOOM_KEYS.has(event.code)) return true
     // The whole page would be selected

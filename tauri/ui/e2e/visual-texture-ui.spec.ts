@@ -44,11 +44,11 @@ test('from a project to the saved textures', async ({ page }) => {
   await expect(canvas).toHaveAttribute('width', '512')
   await project.picture(page, '1-viewer')
 
-  // Ctrl with the wheel, and back with the shortcut's button
+  // Zoom with the wheel and the platform modifier.
   await canvas.hover({ position: { x: 200, y: 100 } })
-  await page.keyboard.down('Control')
+  await page.keyboard.down('ControlOrMeta')
   for (let i = 0; i < 5; i++) await page.mouse.wheel(0, -100)
-  await page.keyboard.up('Control')
+  await page.keyboard.up('ControlOrMeta')
   await expect(viewer.getByText('150%')).toBeVisible()
   await project.picture(page, '2-zoom')
 

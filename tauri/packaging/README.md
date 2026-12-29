@@ -28,6 +28,10 @@ SHA-256 digest. On macOS use Xcode command line tools, CMake and pkg-config. The
 requires libraries installed by Homebrew. The local recipe builds the codecs with the CLI and checks
 the result with `lipo` and `otool`. A dependency outside the system library locations fails the build.
 
+The manual [Tauri workflow](../../.github/workflows/tauri.yml) runs this process on each host. Its artifacts
+expire after 14 days. The Windows folder artifact comes from the same installer test. No step publishes
+a GitHub release.
+
 ## Check the result
 
 `package-native.sh` already runs [verify-native.sh](verify-native.sh). To repeat the check on a package
@@ -61,7 +65,8 @@ the Windows DLLs and the upstream Linux build.
 
 The Apple silicon build also produces `Smithbox-Tauri-decoder-sources.tar`. Keep it with the matching
 package. It contains the original downloads, [source URLs and SHA-256 checksums](decoder-sources.txt)
-and the build script. To rebuild from that archive, extract it in a new folder and run there
+and the build script. To rebuild from that archive, extract it in a new folder whose full path
+contains no spaces, as required by FFmpeg. From that folder run
 
 ```sh
 SMITHBOX_DECODER_ARCHIVES="$PWD/downloads" bash build-decoder.sh rebuilt
@@ -69,12 +74,16 @@ SMITHBOX_DECODER_ARCHIVES="$PWD/downloads" bash build-decoder.sh rebuilt
 
 The script verifies the archives, supplies the r2168 version header and updates the old CELT platform
 detection files from the bundled vgmstream tree. It removes the static system runtime flags from
-FFmpeg's compiler check while keeping the codec libraries static. Linux can run the source recipe for verification with a
+FFmpeg's compiler check while keeping the codec libraries static. It disables automatic detection
+of optional libraries so the audio decoder does not depend on Apple video frameworks.
+Linux can run the source recipe for verification with a
 C toolchain, CMake, pkg-config, NASM and the Autotools prerequisites.
 
 ## Measuring viewport performance
 
-Build the stand-alone benchmark after building the UI. Use `cargo build --locked --release -p app --example frame_speed`.
+The manual Tauri build also creates a stand-alone benchmark. On Windows download
+`Smithbox-Frame-Speed`. On Linux or Apple silicon macOS download `Smithbox-Frame-Speed-linux-x86_64`
+or `Smithbox-Frame-Speed-macos-aarch64` and unpack the enclosed tar archive to keep the executable bit.
 The benchmark uses a synthetic scene. It requires no game installation.
 
 Run `Smithbox-Frame-Speed` on the physical graphics adapter used for editing. Keep the window visible

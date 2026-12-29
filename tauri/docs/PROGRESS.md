@@ -85,27 +85,12 @@ Shared by several areas:
 
 ## Local integration
 
-These checks include runs before #140 through #145 merged.
+[Earlier integration runs](PROGRESS/integration-checks.md#earlier-integration-runs) cover changes to
+lighting, camera framing, file ownership and merge tools. All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples)
+passed with both glibc 2.36 and 2.41.
 
-At `5285a76cf`, 119 navigation and geometry tests, 46 Model browser tests and eight Mesa scene tests passed. The recorded animation sessions matched exactly using
-Debian 12's math library. Debian 13 rounded one value differently at step 27. File lists and the world map now use one document owner each. Their component and browser workflows passed with synthetic projects.
-
-The nine merge tools passed 89 focused Rust integration tests before #146.
-The browser checks wait for panels and count the frames delivered in the measured interval.
-The 13 event logic tests passed their original time limits with batched duplication and reused
-input sizes. On the merge tools branch at `6d8458a51`, all 1,797 Chromium tests passed in 129
-files. Linux lint and the Windows and macOS cross-checks also passed.
-The Rust run there had 4,200 passes, six failures and 23 ignored tests. Two Dark Souls II slope
-comparisons and two animation samples passed on Debian 12. The slope checks now allow two units
-in the last place. Height and mesh checks are unchanged. Fog checks distinguish Mesa versions.
-Exposure settled within 0.00022 EV of the target with 510 ms between frames and redraws stopped.
-
-Of 93 browser workflows, 91 passed on that branch. Focused reruns passed after fixing centering
-on a Model bone and opening Material Search explicitly. Material, Cutscene and FX checks cover
-approving a held write and repeating the save in the editor.
-
-Browser tests cover scrolling on a timeline drag, reloading Game File Check, and using shortcuts
-and nested folds without modifying the document.
+At `c7dc0ff15`, Linux lint and the Windows and macOS cross-checks passed. Chromium passed
+2,121 component tests in 174 files. The platform cross-checks exclude the desktop app.
 
 A map port switches between a source and a destination. Smithbox keeps their two most recent game dictionaries
 and the last two bundled versions of each alias list. Reuse requires identical contents. The file dictionary must
@@ -152,8 +137,8 @@ passed. In the Param Editor, Jump opens bullet and spell rows in the Projectile 
 references into FaceGen. The 33 list tests include a character reassigned while its menu was open.
 
 The character-scaling and model snapshot suites passed 19 and 3 tests respectively. All 33 checks of
-held saves and recovery passed, along with the six GPARAM and Time Act viewport tests. The release
-crate passed 24 tests. The archive installation check needs the packaged desktop build.
+held saves and recovery passed, along with the six GPARAM and Time Act viewport tests.
+For installer and package checks, see [integration and release](#integration-and-release).
 
 The [Material Editor](packages/visual-material-ui.md) can preview edits on models and maps.
 In [Model Properties](packages/visual-model-ui-props.md) the eye next to an EDGE entry selects the
@@ -315,7 +300,8 @@ keeps unrelated table rows. FX shows separate tools for effect resources and vie
 The 19 FX merge tests and the three focused Chromium workflows passed.
 
 AC Assembly, Model and Animation also repeat the original save or export after
-approval. Tests check design undo, grass and collision edits, and the animation work folder.
+approval. The AC Assembly workflow passed with eight captures. Collision tests wait for the
+four remapped faces. Grass, collision and animation work folder checks passed in Chromium.
 
 The file checker rechecks the destination before repeating an independent save.
 
@@ -333,6 +319,11 @@ checks written bytes against the extracted files, checks the directory contents 
 again about cancellation before moving the folder. Linux verification passed 19 unit
 tests and 11 distribution tests with synthetic packages. The native package is a separate check.
 
+The manual [Tauri workflow](../../.github/workflows/tauri.yml) builds Smithbox, MCP and Frame Speed
+on Windows x86-64, Linux x86-64 and Apple silicon macOS. It checks installation and audio decoding.
+The artifacts expire after 14 days. Publishing a release is a separate step.
+
+The Linux trial package at `4ff7d6c19` passed installation and decoded the audio sample.
 The integration follows #146 (`39e08f1bc`). The [remaining work](plan-remaining.md)
 includes native builds and checks with installed games.
 
@@ -343,8 +334,9 @@ The lists W (on Windows, with the program), G (with real game files) and O (with
 
 ## What the local checks can't show
 
-Pull requests are checked on Linux only. The code for Windows and macOS is type-checked there, but its tests don't run, so a run of
-`tauri.yml` comes before every build that the maintainer gets. Earlier runs found faults that Linux didn't show:
+On Linux the Windows and macOS cross-checks exclude the desktop app. W13 needs the desktop
+release and a C# run with matching frame limits. Run `tauri.yml` before distributing a build.
+Native builds have caught issues that passed the Linux checks.
 
 - names of files that differ only in case, and files that are in use or just being removed
 - line endings and `\` in paths that tests compare
@@ -368,9 +360,13 @@ What differs there, for who writes tests:
 - a file that was deleted is told as created or renamed once more
 - WebKit puts the focus into text fields that a pressed pointer enters
 
-`pnpm test` has 65 failures of 1,632 there, with and without the fixes of that day. 44 press Ctrl or Home where a Mac uses Command. The other
-21 were not all explained: the clipboard, Shift+F10 for a menu, and the locked pointer of the 3D view don't work in the test browser
-on a Mac.
+In that run, 65 of 1,632 UI tests failed. Of these, 44 used Ctrl or Home in place of Command.
+New checks use the platform modifier. Replace uses Command+Shift+H on macOS so the shell can leave
+Command+H to Hide. The editor and shell shortcut checks passed in Chromium on Linux.
+
+The manual workflow now runs Chromium component tests on macOS. Check focus after Escape,
+movie panning, clipboard shortcuts and the 3D pointer in the native window.
+On Linux, 111 focused WebKit tests passed. They include keyboard, menu and movie controls.
 
 ## Known and still open
 
