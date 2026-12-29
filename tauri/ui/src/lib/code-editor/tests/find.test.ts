@@ -41,8 +41,23 @@ test.each([
   expect(places(findRegex(text, query(wanted, { regex: true, ...options })))).toBe(expected)
 })
 
-test.each(['(', '[a', '(?i)a', '\\Aa', 'a\\z', '(?>a)', '\\p{IsGreek}'])('%j is no expression here', (text) => {
+test.each(['(', '[a', '(?i)a', '\\q', '(?>a)', '\\p{IsGreek}'])('%j is no expression here', (text) => {
   expect(() => findRegex('a', query(text, { regex: true }))).toThrow()
+})
+
+test.each([
+  ['\\Aa', '0-1 6-7'],
+  ['a\\z', '4-5 6-7'],
+])('%j anchors each line in browsers that support it', (pattern, expected) => {
+  const search = () => findRegex('ab\nba\na', query(pattern, { regex: true }))
+  try {
+    new RegExp(pattern, 'giu')
+  } catch {
+    // Without Unicode mode the same escape could silently match a letter.
+    expect(search).toThrow(SyntaxError)
+    return
+  }
+  expect(places(search())).toBe(expected)
 })
 
 test.each([
