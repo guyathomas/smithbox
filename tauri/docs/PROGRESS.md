@@ -89,8 +89,9 @@ Shared by several areas:
 lighting, camera framing, file ownership and merge tools. All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples)
 passed with both glibc 2.36 and 2.41.
 
-At `c7dc0ff15`, Linux lint and the Windows and macOS cross-checks passed. Chromium passed
-2,121 component tests in 174 files. The platform cross-checks exclude the desktop app.
+The tree merged at `702693584` passed 5,415 Rust tests, 2,160 Chromium component tests and 147 browser workflows.
+Linux tests used glibc 2.36's math library to match the C# samples. The Windows and macOS cross-checks exclude
+the desktop app. The script search tests now cover browsers that support `\A` and `\z` and those that reject them.
 
 A map port switches between a source and a destination. Smithbox keeps their two most recent game dictionaries
 and the last two bundled versions of each alias list. Reuse requires identical contents. The file dictionary must
