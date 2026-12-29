@@ -27,14 +27,19 @@ jobs also test the full mod output folder. See
 - [Windows](https://github.com/guyathomas/smithbox/actions/runs/52422928688/job/162163186197) passed the
   seven animation session cases that previously failed on line endings. Running all targets exposed the
   save issues above and separate failures in Cutscene, Havok template paths, Map placement, Param upgrade
-  paths, Time Act animation bytes and event flags. Recheck the editor save cases on Windows after the
-  rename fix. The targeted file tests cover only part of that list.
+  paths, Time Act animation bytes and event flags. In the [run after the rename fix](https://github.com/guyathomas/smithbox/actions/runs/52435128047/job/162204188336),
+  25 previously failing tests passed. Of 245 failures, 172 were in the renderer.
+- The same run caught an equal-size edit that Param merge could overwrite when the modification time
+  was restored and the change time repeated. Param merge now checks the contents of every existing
+  destination at review and before replacement. See [W45](to-verify.md#on-windows-with-the-program).
 - On the same runner, the DirectX 12 FXC compiler rejected a loop in `LightClusterBuild` with error X3511.
   The renderer tests also reported a missing Vulkan driver, failed pixel comparisons, and subsequent tests
   failed on a poisoned lock. Reproduce the first compiler or driver error before counting later failures
   as separate defects. Check the optimized build on real hardware.
 - The macOS runner used an Apple paravirtual GPU. Particles, fog, temporal anti-aliasing and tone mapping
   differed from the reference. Compare the same samples on a physical Mac before changing any tolerance.
+  The [macOS rerun](https://github.com/guyathomas/smithbox/actions/runs/52435128047/job/162204188460)
+  also timed out waiting for a scene update.
 
 ## Other checks
 

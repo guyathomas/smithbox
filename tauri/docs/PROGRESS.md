@@ -232,7 +232,8 @@ and W20 for the remaining Windows and Mac checks.
 
 The Mac changes from #134 are on main. See [On a Mac](#on-a-mac) for what was verified there.
 
-The Param merge export confirmation is tied to a specific output and plan. The six focused merge tests,
+Param merge checks the destination bytes as well as the file identity, timestamps and plan
+before replacing an existing export. The six focused merge tests,
 27 upgrade tests and 19 delta tests passed in a local harness. Full Mod Merge checks the inventory of
 the staging folder again after checking the inputs. The 15 publication tests passed on two Linux
 filesystems. W45 and W53 cover changes made by another program while the output is being prepared.
