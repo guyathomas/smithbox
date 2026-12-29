@@ -28,7 +28,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-15]
+        # glibc 2.39 matches the Linux C# float samples. Recheck them before changing this runner.
+        # The UI and portable build still use ubuntu-latest.
+        os: [windows-latest, ubuntu-24.04, macos-15]
     defaults:
       run:
         working-directory: tauri
