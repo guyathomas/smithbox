@@ -5,14 +5,22 @@
   import type { PanelView } from '$lib/shell'
   import { PANEL } from '$lib/shell/define'
 
-  let { of: Shown, project }: { of: Component<Record<string, never>>; project: number } = $props()
+  let {
+    of: Shown,
+    project,
+    view = 0,
+  }: { of: Component<Record<string, never>>; project: number; view?: number } = $props()
 
   provideProject(untrack(() => project))
   setContext<PanelView>(PANEL, {
     editor: 'model',
     panel: 'model/files',
-    view: 0,
-    history: { editor: 'model', view: 0 },
+    get view() {
+      return view
+    },
+    get history() {
+      return { editor: 'model', view }
+    },
     active: true,
     current: true,
     describe: () => {},

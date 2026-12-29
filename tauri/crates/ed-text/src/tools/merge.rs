@@ -490,13 +490,12 @@ fn apply(project: &mut Project, args: OfMerge) -> Result<Merged> {
     let (mut added, mut changed, mut conflicts, mut stale, mut files) = (0, 0, 0, 0, HashSet::new());
     for (file, item) in merge.plan.taken() {
         let Text { id, mine, theirs, .. } = &item.of;
-        // What the user did since is left alone
-        let is_same = match mine {
-            Some((entry, text)) => {
-                banks.find(*entry).is_some_and(|(fmg, index)| fmg.id == file.fmg && fmg.entries()[index].text == *text)
-            }
-            None => banks.doc(file.fmg).is_some_and(|fmg| !fmg.has_id(*id)),
-        };
+        // Renumbering keeps the UID. Match the same first occurrence of the reviewed ID as in differences.
+        let is_same = banks.doc(file.fmg).is_some_and(|fmg| match (mine, fmg.first_with_id(*id)) {
+            (Some((entry, text)), Some(index)) => fmg.uids()[index] == *entry && fmg.entries()[index].text == *text,
+            (None, None) => true,
+            _ => false,
+        });
         if !is_same {
             stale += 1;
             continue;

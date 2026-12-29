@@ -127,6 +127,59 @@ fn later_edits_are_kept() {
     assert_eq!(world.entries()[..2], ["1 Mine now", "2 Claymore"]);
 }
 
+fn renumber(world: &World, entry: &Json, id: i32) {
+    world.call("text/entry/set-id", json!({ "view": 0, "entry": entry, "id": id, "grouped": false }));
+}
+
+#[test]
+fn renumbering_protects_a_reviewed_edit() {
+    let world = World::weapons();
+    let state = analyse(&world, &folder(&world), &[ENGLISH], "TakeTheirs");
+    renumber(&world, &world.rows()[0]["id"], 110);
+    let before = world.entries();
+    let merged = apply(&world, &state).unwrap();
+    assert_eq!(merged["messages"].as_array().unwrap().len(), 3, "{merged}");
+    assert_eq!(world.entries(), ["2 Claymore", "3 <null>", "7 New Blade", "8 Bow", "110 Dagger", "1000 Up <...>"]);
+    undo(&world);
+    assert_eq!(world.entries(), before);
+}
+
+#[test]
+fn renumbering_protects_a_reviewed_removal() {
+    let world = World::weapons();
+    let state = analyse(&world, &folder(&world), &[ENGLISH], "KeepMine");
+    let removed = rows(&world, &state, "Removed");
+    choose(&world, &state, json!([removed[0]["id"]]), "Theirs").unwrap();
+    renumber(&world, &world.rows()[4]["id"], 110);
+    let before = world.entries();
+    let merged = apply(&world, &state).unwrap();
+    assert_eq!(merged["messages"].as_array().unwrap().len(), 3, "{merged}");
+    assert_eq!(world.entries(), ["1 Knife", "2 Blade", "3 <null>", "7 New Blade", "8 Bow", "110 Up <...>"]);
+    undo(&world);
+    assert_eq!(world.entries(), before);
+}
+
+#[test]
+fn a_reviewed_edit_requires_the_same_first_duplicate() {
+    let world = World::weapons();
+    world.settings(|settings| settings.TextEditor_Text_Entry_Allow_Duplicate_ID = true);
+    let entry = world.rows()[0]["id"].clone();
+    let copy = json!({ "view": 0, "entries": [{ "entry": entry, "id": 1 }], "grouped": false });
+    world.call("text/entry/duplicate", copy);
+    let state = analyse(&world, &folder(&world), &[ENGLISH], "KeepMine");
+    // Moving the original away and back puts it after the duplicate, with unchanged ID, UID and text.
+    renumber(&world, &entry, 110);
+    renumber(&world, &entry, 1);
+    assert_eq!(world.rows()[1]["id"], entry);
+    let merged = apply(&world, &state).unwrap();
+    assert_eq!(merged["messages"].as_array().unwrap().len(), 3, "{merged}");
+    assert_eq!(world.entries()[..2], ["1 Dagger", "1 Dagger"]);
+    // A fresh review can still update the first entry alone.
+    let state = analyse(&world, &folder(&world), &[ENGLISH], "KeepMine");
+    apply(&world, &state).unwrap();
+    assert_eq!(world.entries()[..2], ["1 Knife", "1 Dagger"]);
+}
+
 #[test]
 fn a_row_shows_its_entry() {
     let world = World::new();

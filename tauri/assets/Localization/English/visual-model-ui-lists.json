@@ -12,6 +12,7 @@
     { "Key": "MODEL_Contents_Loading", "Text": "Loading {0}." },
     { "Key": "MODEL_Contents_Search_TT", "Text": "Filter the contents by name.\n\nCommands:\nref: lists only dummies with these reference IDs, e.g. ref:220 or ref:200-299, 310." },
     { "Key": "MODEL_Contents_Visibility", "Text": "Show or hide {0}" },
-    { "Key": "MODEL_Contents_Visibility_TT", "Text": "Show or hide this model object.\n\nWith Shift, all objects of its kind." }
+    { "Key": "MODEL_Contents_Visibility_TT", "Text": "Show or hide this model object.\n\nWith Shift, all objects of its kind." },
+    { "Key": "MODEL_Contents_Visibility_Key_TT", "Text": "Show or hide this model object.\n\nHold {0} or Shift while clicking to change all objects of this kind." }
   ]
 }

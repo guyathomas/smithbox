@@ -3,7 +3,6 @@
 //! versions after the operation. A low detail twin is committed as a pair.
 use super::{
     colour::{self, Shift},
-    fork,
     lineage::{Lineage, Record},
     names::{self, Layout},
     object,
@@ -12,7 +11,7 @@ use super::{
 };
 use ed_texture::bank::TextureBank;
 use sb_assets::{tpf::Texture, Tpf};
-use sb_containers::{read_file_with, unwrap_dcx, write_file};
+use sb_containers::{read_file_with, write_file};
 use sb_contract::{event::TexturesSaved, Action, AppError, Changes, Description, Event, Project, Result, TaskContext};
 use sb_edit::Edit;
 use sb_project::{
@@ -116,6 +115,7 @@ struct File {
     path: VfsPath,
     before: Snapshot,
     after: Snapshot,
+    object: Option<object::Locations>,
 }
 
 impl File {
@@ -135,43 +135,40 @@ fn object_file(cx: &TaskContext, data: &Data, record: &Record, set: &Set, shift:
     let target = data.layout.normalize(&record.variant)?;
     let path = VfsPath::new(&data.layout.model(&target))?;
     let bytes = data.model.files.project().read(&path)?;
-    let (raw, _) = unwrap_dcx(&bytes, &data.options)?;
-    let binder = fork::Binder::read(&raw, &data.options)?;
-    let (current, _) =
-        object::own(&binder, &data.options)?.ok_or_else(|| AppError::not_found("No textures in this object"))?;
     let mut paths = BTreeMap::new();
     for (old, new) in &set.textures {
-        let path =
-            get(&record.texture_sources, new).ok_or_else(|| AppError::not_found(format!("No source for {new}")))?;
+        let mut sources = record.texture_sources.iter().filter(|(name, _)| name.eq_ignore_ascii_case(new));
+        let (_, path) = sources.next().ok_or_else(|| AppError::not_found(format!("No source for {new}")))?;
+        if sources.next().is_some() {
+            return Err(AppError::conflict(format!("Multiple object texture sources for {new}")));
+        }
         let path = VfsPath::new(path)?;
         if !["tpf", "dcx", "bhd", "objbnd", "texbnd"].iter().any(|ext| path.has_extension(ext)) {
             return Err(AppError::invalid("Invalid source texture container"));
         }
-        paths.insert(old.to_ascii_lowercase(), vec![path.as_str().to_owned()]);
+        if paths.insert(old.to_ascii_lowercase(), vec![path.as_str().to_owned()]).is_some() {
+            return Err(AppError::conflict(format!("Duplicate object texture source {old}")));
+        }
     }
     let source = sources::read(cx, data, &paths)?;
     let mut next = BTreeMap::new();
     for (old, new) in &set.textures {
         let img = &source.get(&old.to_ascii_lowercase()).ok_or_else(|| AppError::not_found(old))?.texture;
-        let mut replacement = if shift.uses(colour::suffix(new)) {
+        let replacement = if shift.uses(colour::suffix(new)) {
             shift.apply(&Tpf { platform: img.platform, ..Tpf::default() }, img)?
         } else {
             img.clone()
         };
-        replacement.name = new.clone();
-        next.insert(new.to_ascii_lowercase(), replacement);
-    }
-    let updated = object::replace(&bytes, &next, &data.options)?;
-    let mut changed = current.clone();
-    for t in &mut changed.textures {
-        if let Some(img) = next.remove(&t.name.to_ascii_lowercase()) {
-            *t = img;
+        if next.insert(new.to_ascii_lowercase(), replacement).is_some() {
+            return Err(AppError::conflict(format!("Duplicate object texture target {new}")));
         }
     }
+    let updated = object::replace(&bytes, &next, &data.options)?;
     Ok(File {
         path,
-        before: Snapshot::new(bytes, current.textures),
-        after: Snapshot::new(updated.into(), changed.textures),
+        before: Snapshot::new(bytes, updated.before),
+        after: Snapshot::new(updated.bytes.into(), updated.after),
+        object: Some(updated.locations),
     })
 }
 
@@ -204,6 +201,7 @@ fn asset_files(data: &Data, set: &Set, shift: &Shift) -> Result<Vec<File>> {
             path,
             before: Snapshot::new(bytes, now.textures),
             after: Snapshot::new(result.into(), package.textures),
+            object: None,
         });
     }
     Ok(files)
@@ -251,6 +249,9 @@ impl Step {
                 if let Some(container) = bank.find(path) {
                     if p.documents().is_unsaved(container.doc) {
                         return Err(AppError::conflict(format!("Unsaved textures in {path}")));
+                    }
+                    if let Some(locations) = &item.object {
+                        locations.verify(container, &item.image(!forward).textures)?;
                     }
                 }
             }

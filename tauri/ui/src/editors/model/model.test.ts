@@ -10,6 +10,7 @@ import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import { fakeProps } from '$lib/props/testing'
 import { openPanel, shell } from '$lib/shell'
+import { loadKeybinds } from '$lib/shell/shortcuts.svelte'
 import { openTools } from '$lib/shell/state.svelte'
 import type { PropertiesInfo } from '../../bindings/ed-model/ui_props'
 import Panel from './Panel.test.svelte'
@@ -238,6 +239,67 @@ test('a file that cannot be read', async () => {
   await vi.waitFor(() => expect(sent('model/view/choose')).toEqual([{ view: 0, file: 1, load: { kind: 'first' } }]))
 })
 
+test('the eye honors a remapped Apply to All chord only while held', async () => {
+  let bound = true
+  const { page, sent } = await setup(Contents, {
+    'model/contents/set-visible': nothing,
+    'settings/keybinds': () => ({
+      keys: bound
+        ? [
+            {
+              id: 'Apply_to_All',
+              category: 'Contextual',
+              categoryTitle: '',
+              title: '',
+              help: '',
+              hidden: false,
+              defaults: [],
+              bindings: [
+                { code: 'KeyJ', key: 92, alt: true, ctrl: false, shift: false, text: 'Alt+J' },
+                { code: 'Space', key: 51, alt: false, ctrl: false, shift: false, text: 'Space' },
+              ],
+            },
+          ]
+        : [],
+      mouse: [],
+    }),
+  })
+  await loadKeybinds()
+  const eye = page.getByRole('button', { name: 'Show or hide Hand' })
+  const press = (type: string, target: Element = document.body) =>
+    target.dispatchEvent(new KeyboardEvent(type, { code: 'KeyJ', key: 'j', altKey: true, bubbles: true }))
+  const click = () => eye.click({ modifiers: ['Alt'] })
+  try {
+    await expect.element(eye).toBeVisible()
+    press('keydown')
+    await click()
+    await eye.click()
+    press('keyup')
+    await click()
+    press('keydown')
+    window.dispatchEvent(new Event('blur'))
+    await click()
+    press('keydown', page.getByRole('textbox').first().element())
+    await click()
+    const requests = sent('model/contents/set-visible')
+    expect(requests).toMatchObject([true, false, false, false, false].map((sameKind) => ({ object: 21, sameKind })))
+    expect(sent('list/select')).toEqual([])
+
+    // The tree also handles Space itself and stops the keydown from bubbling.
+    const tree = page.getByRole('tree').element()
+    const space = (type: string) =>
+      tree.dispatchEvent(new KeyboardEvent(type, { code: 'Space', key: ' ', bubbles: true }))
+    space('keydown')
+    await eye.click()
+    space('keyup')
+    await eye.click()
+    expect(sent('model/contents/set-visible').slice(-2)).toMatchObject([{ sameKind: true }, { sameKind: false }])
+  } finally {
+    bound = false
+    await loadKeybinds()
+  }
+})
+
 test('objects are hidden one by one or by kind', async () => {
   const { page, sent } = await setup(Contents, { 'model/contents/set-visible': nothing })
   const seen = () => sent('model/contents/set-visible').at(-1)
@@ -322,13 +384,11 @@ test("what differs from the game's model is asked for once and coloured", async 
   await expect.element(page.getByText('Master', { exact: true })).toHaveAttribute('data-vanilla', 'Modified')
 })
 
-test('the menus of the contents', async () => {
+test('the Contents node menu reorders and adds objects', async () => {
   const { page, sent } = await setup(Contents, {
     'model/object/add-dummy': () => changes,
     'model/object/add-bone': () => changes,
-    'model/object/add-material': () => changes,
     'model/object/move': () => changes,
-    'model/view/reload': nothing,
   })
   const row = (name: RegExp) => page.getByRole('treeitem').filter({ hasText: name })
   await row(/Hand/).click({ button: 'right' })
@@ -343,14 +403,22 @@ test('the menus of the contents', async () => {
   await item('MODEL_Tools_Action_Add_Title').click()
   await item('MODEL_Tools_Action_Add_Bone').click()
   await vi.waitFor(() => expect(sent('model/object/add-bone')).toEqual([{ view: 0 }]))
+})
 
-  await row(/c1000\*/).click({ button: 'right' })
+test('the Contents root menu adds materials and asks before reloading a modified model', async () => {
+  const { page, sent } = await setup(Contents, {
+    'model/object/add-material': () => changes,
+    'model/view/reload': nothing,
+  })
+  const root = page.getByRole('treeitem').filter({ hasText: /c1000\*/ })
+  await root.click({ button: 'right' })
   await item('MODEL_Tools_Action_Add_Title').click()
   await item('MODEL_Tools_Action_Add_Material').click()
   await vi.waitFor(() => expect(sent('model/object/add-material')).toEqual([{ view: 0 }]))
 
-  await row(/c1000\*/).click({ button: 'right' })
+  await root.click({ button: 'right' })
   await item('MODEL_Root_Reload').click()
+  expect(sent('model/view/reload')).toHaveLength(0)
   await screen.getByRole('button', { name: 'MODEL_Root_Reload_Confirm_Yes' }).click()
   await vi.waitFor(() => expect(sent('model/view/reload')).toEqual([{ view: 0 }]))
 })
