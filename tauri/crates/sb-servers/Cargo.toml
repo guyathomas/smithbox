@@ -1,6 +1,6 @@
 [package]
 name = "sb-servers"
-description = "The servers other programs reach Smithbox by: MCP, and later Soapstone"
+description = "The servers other programs reach Smithbox by: MCP and Soapstone"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -23,17 +23,52 @@ sb-core.workspace = true
 sb-params.workspace = true
 ed-param.workspace = true
 ed-text.workspace = true
+ed-gparam.workspace = true
+ed-material.workspace = true
+ed-texture.workspace = true
+ed-facegen.workspace = true
+ed-preview.workspace = true
+ed-sound.workspace = true
+ed-projectile.workspace = true
+ed-emevd.workspace = true
+ed-esd.workspace = true
+ed-lua.workspace = true
+ed-tae.workspace = true
+ed-havok.workspace = true
+ed-animation.workspace = true
+ed-cutscene.workspace = true
+ed-fx.workspace = true
+ed-map.workspace = true
+ed-model.workspace = true
+sb-maps.workspace = true
+sb-msb.workspace = true
+sb-viewport = { path = "../sb-viewport" }
+sb-havok.workspace = true
+sb-fx.workspace = true
+sb-fxmodel = { path = "../sb-fxmodel" }
+sb-fields.workspace = true
+sb-resources.workspace = true
+sb-scripts.workspace = true
+sb-sound.workspace = true
+sb-render.workspace = true
+sb-texture = { path = "../sb-texture" }
+png = "0.18"
 base64.workspace = true
 chrono.workspace = true
+fancy-regex.workspace = true
 http-body-util.workspace = true
 hyper.workspace = true
 hyper-util.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
+prost = "0.14"
 rmcp = { workspace = true, features = ["server", "transport-streamable-http-server"] }
 serde.workspace = true
 serde_json.workspace = true
 tokio = { workspace = true, features = ["io-std", "io-util", "macros", "net"] }
+tokio-stream = { version = "0.1", features = ["net"] }
 tokio-util.workspace = true
+tonic = { version = "0.14", default-features = false, features = ["codegen", "server"] }
+tonic-prost = "0.14"
 tracing.workspace = true
 ts-rs.workspace = true

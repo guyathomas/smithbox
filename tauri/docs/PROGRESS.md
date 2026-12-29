@@ -373,6 +373,24 @@ Compare an individual clip and a chained attack using G125 and G128.
 The [battle simulator](packages/script-lua-viewport.md) reads an edited goal and displays character, target, movement
 and attack state. G130 covers changes to the active goal and scene.
 
+## Developer panel
+
+[Developer tools](packages/havok-dev-tools.md) are available in Projects when enabled in Settings. G131 covers
+creating output, checking the sources and retrying with an occupied destination.
+
+## MCP tools for editors
+
+The MCP host exposes [data](packages/core-mcp-tools-data.md), [script](packages/core-mcp-tools-scripts.md) and
+[scene](packages/core-mcp-tools-scene.md) commands through the editor services. The 76 MCP host integration tests
+passed with software Vulkan, including camera restoration and the checks on writing. G126 and G134 cover use with
+a client and real project files.
+
+## Soapstone clients
+
+Enable [Soapstone](packages/core-soapstone.md) explicitly in Settings to let a local client navigate and edit
+supported project data. The older C# startup setting alone does not grant access. The linked C# wire fixtures
+and HTTP/2 checks cover the protocol. Check a client against a project copy as described in W58.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

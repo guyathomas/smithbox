@@ -20,7 +20,7 @@ The server follows the settings `Mcp_*` while it runs, and tells its clients (`t
 what is offered. It has one thread with a small tokio runtime. Each tool runs on a thread of its own, may wait and read files, and may
 panic.
 
-## A later package adds its tools
+## Registering editor tools
 
 In a module of its own, without a change to the host:
 
@@ -66,13 +66,19 @@ impl EditorPart for MapPart {
 }
 ```
 
-Params (`params.rs`) and texts (`text.rs`) have their part. Once there are text views, `text.rs` has to take the history of the active one.
+## Registered providers
 
-## Not offered yet
+The full catalogue has 179 tools. The MCP settings and loaded editors determine which ones appear for a project.
+The host also supplies the prompts `edit_params`, `place_enemy` and `check_project`.
 
-The tools of core-mcp-tools-data, -scripts and -scene, `query_maps`, `compare_captures`, `list_captures`; all resources; the prompts `edit_params`,
-`place_enemy` and `check_project`. The instructions say that only listed tools exist. A tool that is asked for another editor answers that
-this version of Smithbox doesn't have its part yet.
+* [Data](core-mcp-tools-data.md) covers params, text, GPARAM, materials, faces, projectiles, sounds and textures.
+  It also registers param reference resources, image comparisons and the named capture list.
+* [Scripts](core-mcp-tools-scripts.md) covers ten editors and the EMEVD, ESD and Time Act reference resources.
+* [Scenes](core-mcp-tools-scene.md) covers map queries and edits, FLVER inspection and editing, and eleven editor
+  viewport captures.
+
+Text actions use the active Text Editor view's history. A tool that reads a language or file before editing rechecks
+the original project when it returns to the editor.
 
 ## Different from the C# program
 

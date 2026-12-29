@@ -6,15 +6,20 @@
 
 mod access;
 mod capture_mode;
+mod captures;
 mod catalog;
+pub mod data;
 mod editors;
 mod handler;
 mod http;
 mod instructions;
 mod params;
 mod prompts;
+pub mod scene;
+pub mod scripts;
 mod server;
 mod sessions;
+mod source;
 mod text;
 mod tool;
 mod tools;
@@ -29,7 +34,7 @@ use ts_rs::TS;
 
 pub use capture_mode::capture;
 pub use catalog::{Resource, ToolSource, GROUPS};
-pub use editors::{Checked, EditorPart, Issue, EDITORS};
+pub use editors::{Checked, EditorPart, Issue, IssueSeverity, EDITORS};
 pub use server::{start, Limits};
 pub use tool::{Hints, Kind, Reply, Tool, ToolCall, ToolError, ToolResult};
 

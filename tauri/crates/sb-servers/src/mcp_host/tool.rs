@@ -286,13 +286,21 @@ impl ToolCall {
     /// turned them off while this waited. A tool asks [`require_edits`](Self::require_edits) before anything else, so that
     /// this is what the client hears first.
     pub fn edit<R>(&self, edit: impl FnOnce(&mut Project) -> ToolResult<R>) -> ToolResult<R> {
+        self.navigate(|project| {
+            self.require_edits()?;
+            edit(project)
+        })
+    }
+
+    /// Navigation tools may change only what the editor shows. Keep the same
+    /// selected-project check, timeout and serialization as document edits.
+    pub(super) fn navigate<R>(&self, edit: impl FnOnce(&mut Project) -> ToolResult<R>) -> ToolResult<R> {
         let mut edit = Some(edit);
         self.in_turn(|id| {
             let mut edit = |project: &mut Project| {
                 if !self.begin(id)? {
                     return Ok(None);
                 }
-                self.require_edits()?;
                 edit.take().map(|edit| edit(project)).transpose()
             };
             self.host.edit_project(id, |project| Ok(edit(project)))
@@ -326,6 +334,21 @@ impl ToolCall {
     fn begin(&self, id: ProjectId) -> ToolResult<bool> {
         self.turn.begin()?;
         Ok(self.project()? == id)
+    }
+
+    /// Later stages of an operation are pinned to the project where files
+    /// were resolved. Document identifiers restart on a project switch.
+    pub(super) fn read_at<R>(&self, id: ProjectId, read: impl FnOnce(&Project) -> ToolResult<R>) -> ToolResult<R> {
+        self.read(|p| {
+            current(p, id)?;
+            read(p)
+        })
+    }
+    pub(super) fn edit_at<R>(&self, id: ProjectId, edit: impl FnOnce(&mut Project) -> ToolResult<R>) -> ToolResult<R> {
+        self.edit(|p| {
+            current(p, id)?;
+            edit(p)
+        })
     }
 
     pub fn require_edits(&self) -> ToolResult<()> {
@@ -389,7 +412,7 @@ impl From<Value> for Reply {
     }
 }
 
-fn remove_nulls(value: &mut Value) {
+pub(super) fn remove_nulls(value: &mut Value) {
     match value {
         Value::Object(map) => {
             map.retain(|_, value| !value.is_null());
@@ -430,4 +453,11 @@ impl fmt::Display for ToolError {
             Self::Failed(error) => error.fmt(f),
         }
     }
+}
+
+pub(super) fn current(project: &Project, id: ProjectId) -> ToolResult<()> {
+    if project.id != id {
+        return Err(ToolError::new("The selected project changed. Try again."));
+    }
+    Ok(())
 }

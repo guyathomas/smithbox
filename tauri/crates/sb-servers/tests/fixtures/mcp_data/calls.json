@@ -1,0 +1,1278 @@
+[
+  {
+    "Project": "ready"
+  },
+  {
+    "Settings": {
+      "Mcp_Allow_Edits": true,
+      "Mcp_Allow_Saving": false
+    }
+  },
+  {
+    "Call": "list_projectiles",
+    "Arguments": {},
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "params": [
+        {
+          "param": "Bullet",
+          "kind": "bullet",
+          "rows": 9
+        }
+      ]
+    }
+  },
+  {
+    "Call": "list_projectiles",
+    "Arguments": {
+      "param": "Bullet",
+      "filter": "10",
+      "offset": 2
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "Bullet",
+      "total": 4,
+      "offset": 2,
+      "rows": [
+        {
+          "id": 100,
+          "name": "Bullet 100 2"
+        },
+        {
+          "id": 101,
+          "name": "Bullet 101 0"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "get_projectile",
+    "Arguments": {
+      "param": "Bullet",
+      "row": 101
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "Bullet",
+      "row": 101,
+      "name": "Bullet 101 0",
+      "kind": "bullet",
+      "attack": {
+        "id": 300,
+        "param": "AtkParam_Pc",
+        "exists": true,
+        "name": "Renamed"
+      },
+      "children": [
+        {
+          "field": "HitBulletID",
+          "id": 300,
+          "exists": true,
+          "name": "Renamed"
+        }
+      ],
+      "flight": {
+        "RowId": 101,
+        "Name": "Bullet 101 0",
+        "Attack": {
+          "RowId": 300,
+          "Flat": {
+            "Physical": 0,
+            "Magic": 0,
+            "Fire": 0,
+            "Lightning": 0,
+            "Dark": 0,
+            "Stamina": 0,
+            "IsZero": true
+          },
+          "Correction": {
+            "Physical": 1,
+            "Magic": 0,
+            "Fire": 0,
+            "Lightning": 0,
+            "Dark": 0,
+            "Stamina": 0,
+            "IsZero": false
+          },
+          "Radius": 0
+        },
+        "DamageInterval": 0,
+        "Life": 1.25,
+        "LifeRandom": 0,
+        "Range": 1.25,
+        "GravityInRange": 0,
+        "GravityOutRange": 0,
+        "GravityStartTime": 0,
+        "AccelInRange": 0,
+        "AccelOutRange": 0,
+        "AccelStartTime": 0,
+        "AccelEndTime": 3.4028235E+38,
+        "InitialSpeed": 0,
+        "MaxSpeed": 0,
+        "MinSpeed": 0,
+        "ExternalForce": 0,
+        "Radius": 0,
+        "RadiusMax": 0,
+        "SpreadTime": 0,
+        "HomingRate": 0,
+        "HomingBeginDistance": 0,
+        "HomingBeginTime": 0,
+        "HomingEndDistance": 0,
+        "HomingStopRange": 0,
+        "HomingStopAngle": 0,
+        "HomingOffset": 0,
+        "HomingHeightOffset": 0,
+        "NoLockTargetDistance": 0,
+        "VolleyCount": 1,
+        "VolleyInterval": 0,
+        "VolleyAngleY": 0,
+        "VolleyAngleX": 0,
+        "ShotsPerVolley": 1,
+        "ShotAngleY": 0,
+        "ShotAngleX": 0,
+        "AngleY": 0,
+        "AngleX": 0,
+        "AngleYRandom": 0,
+        "AngleXRandom": 0,
+        "ChainChildren": [
+          300
+        ],
+        "ChainCondition": 0,
+        "ChainDelay": 0,
+        "IntervalChildren": [],
+        "IntervalMin": 0,
+        "IntervalMax": 0,
+        "IntervalWait": 0,
+        "IntervalLimit": 0,
+        "Howitzer": false,
+        "HowitzerAngleMin": 0,
+        "HowitzerAngleMax": 0,
+        "HowitzerSpeedMin": 0,
+        "HowitzerSpeedMax": 0,
+        "EmitPosition": 0,
+        "EmitRadius": 0,
+        "Posture": 0,
+        "ChildAimedFromOwner": false,
+        "ChildInheritsSpeed": false,
+        "PenetratesMap": false,
+        "PenetratesCharacter": false,
+        "Ignored": 0,
+        "BatchInterval": 0,
+        "LockAngle": 0,
+        "LeadsTarget": false,
+        "DistanceUpRate": 1,
+        "DamageFalloff": {
+          "Physical": 0,
+          "Magic": 0,
+          "Fire": 0,
+          "Lightning": 0,
+          "Dark": 0,
+          "Stamina": 0,
+          "IsZero": true
+        }
+      }
+    }
+  },
+  {
+    "Call": "simulate_projectile",
+    "Arguments": {
+      "param": "Bullet",
+      "row": 101,
+      "sampleEvery": 0.25,
+      "target": true,
+      "targetPosition": "1, 1, 3"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "Bullet",
+      "row": 101,
+      "name": "Bullet 101 0",
+      "duration": 2.517,
+      "projectiles": 3,
+      "warnings": "SelfReference",
+      "bounds": {
+        "min": "0, 0.5, 0",
+        "max": "1.5, 1.5, 3.5"
+      },
+      "settings": {
+        "launchHeight": 1.5,
+        "orientation": "Forward",
+        "groundCollision": true,
+        "target": "1, 1, 3, Still",
+        "surface": "Map",
+        "seed": 1
+      },
+      "tracks": [
+        {
+          "index": 0,
+          "row": 101,
+          "name": "Bullet 101 0",
+          "origin": "Root",
+          "generation": 0,
+          "spawn": 0,
+          "end": 1.25,
+          "ended": "Expired",
+          "from": "0, 1.5, 0",
+          "to": "0, 1.5, 0",
+          "travelled": 0,
+          "radius": "0",
+          "attack": 300,
+          "path": [
+            "0s: 0, 1.5, 0",
+            "0.25s: 0, 1.5, 0",
+            "0.5s: 0, 1.5, 0",
+            "0.75s: 0, 1.5, 0",
+            "1s: 0, 1.5, 0",
+            "1.25s: 0, 1.5, 0"
+          ]
+        },
+        {
+          "index": 1,
+          "row": 300,
+          "name": "Renamed",
+          "origin": "Chain",
+          "parent": 0,
+          "generation": 1,
+          "spawn": 1.25,
+          "end": 2.5,
+          "ended": "Expired",
+          "from": "0, 1.5, 0",
+          "to": "0, 1.5, 0",
+          "travelled": 0,
+          "radius": "0",
+          "attack": 100,
+          "path": [
+            "1.25s: 0, 1.5, 0",
+            "1.5s: 0, 1.5, 0",
+            "1.75s: 0, 1.5, 0",
+            "2s: 0, 1.5, 0",
+            "2.25s: 0, 1.5, 0",
+            "2.5s: 0, 1.5, 0"
+          ]
+        },
+        {
+          "index": 2,
+          "row": 100,
+          "name": "Bullet 100 0",
+          "origin": "Chain",
+          "parent": 1,
+          "generation": 2,
+          "spawn": 2.5,
+          "end": 2.517,
+          "ended": "Expired",
+          "from": "0, 1.5, 0",
+          "to": "0, 1.5, 0",
+          "travelled": 0,
+          "radius": "0",
+          "attack": 100,
+          "path": [
+            "2.5s: 0, 1.5, 0",
+            "2.517s: 0, 1.5, 0"
+          ]
+        }
+      ],
+      "hits": [],
+      "totalHits": 0
+    }
+  },
+  {
+    "Call": "simulate_projectile",
+    "Arguments": {
+      "param": "Bullet",
+      "row": 101,
+      "orientation": "bad"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'simulate_projectile': orientation must be one of: forward, down, up."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "list_params",
+    "Arguments": {
+      "filter": "AtK"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "count": 2,
+      "params": [
+        {
+          "name": "AtkParam_Npc",
+          "rows": 9,
+          "modified": false
+        },
+        {
+          "name": "AtkParam_Pc",
+          "rows": 9,
+          "modified": false
+        }
+      ]
+    }
+  },
+  {
+    "Call": "list_rows",
+    "Arguments": {
+      "param": "Bullet",
+      "offset": 1,
+      "limit": 4
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "total": 9,
+      "offset": 1,
+      "rows": [
+        {
+          "id": 100,
+          "name": "Bullet 100 0"
+        },
+        {
+          "id": 100,
+          "name": "Bullet 100 1"
+        },
+        {
+          "id": 100,
+          "name": "Bullet 100 2"
+        },
+        {
+          "id": 101,
+          "name": "Bullet 101 0"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "describe_param",
+    "Arguments": {
+      "param": "Bullet",
+      "fieldFilter": "life"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "paramName": "Bullet",
+      "rows": 9,
+      "fieldCount": 4,
+      "fields": [
+        {
+          "name": "life",
+          "displayName": "寿命[s]",
+          "type": "f32",
+          "description": "飛び道具が存在し続けられる時間（-1なら無限）.",
+          "default": "-1",
+          "min": "-1",
+          "max": "99999"
+        },
+        {
+          "name": "dmgHitRecordLifeTime",
+          "displayName": "ダメージヒット履歴の生存時間[s]",
+          "type": "f32",
+          "description": "ダメージヒット履歴の生存時間[sec](<=0.0f：無期限)",
+          "default": "0",
+          "min": "0",
+          "max": "9999"
+        },
+        {
+          "name": "bulletSfxDeleteType_byLifeDead",
+          "displayName": "寿命時の弾丸SFX消滅タイプ",
+          "type": "s8",
+          "description": "寿命時の弾丸SFX消滅タイプ",
+          "default": "0",
+          "min": "0",
+          "max": "1"
+        },
+        {
+          "name": "lifeRandomRange",
+          "displayName": "寿命乱数[s]",
+          "type": "f32",
+          "description": "「寿命[s]」に対して、設定した時間の振れ幅を持つ乱数秒を加える",
+          "default": "0",
+          "min": "0",
+          "max": "999"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "get_row",
+    "Arguments": {
+      "param": "Bullet",
+      "id": 100,
+      "occurrence": 2,
+      "fields": [
+        "life",
+        "HitBulletID"
+      ]
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "id": 100,
+      "name": "Bullet 100 2",
+      "fields": [
+        {
+          "name": "life",
+          "value": "0"
+        },
+        {
+          "name": "HitBulletID",
+          "value": "100"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "get_row",
+    "Arguments": {
+      "param": "Bullet",
+      "id": 100,
+      "occurrence": 3
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "An error occurred invoking 'get_row': Row ID 100 appears 3 time(s); occurrence must be 0 to 2."
+          }
+        ],
+        "isError": true
+      }
+    },
+    "Value": null
+  },
+  {
+    "Call": "find_rows",
+    "Arguments": {
+      "param": "Bullet",
+      "query": "id 101"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "total": 1,
+      "rows": [
+        {
+          "id": 101,
+          "name": "Bullet 101 0"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "set_fields",
+    "Arguments": {
+      "param": "Bullet",
+      "id": 101,
+      "values": {
+        "life": "2.5",
+        "dist": "3"
+      }
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "changed": 2,
+      "changes": [
+        {
+          "field": "life",
+          "from": "1.25",
+          "to": "2.5"
+        },
+        {
+          "field": "dist",
+          "from": "1.25",
+          "to": "3"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "get_row",
+    "Arguments": {
+      "param": "Bullet",
+      "id": 101,
+      "fields": [
+        "life",
+        "dist"
+      ]
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "id": 101,
+      "name": "Bullet 101 0",
+      "fields": [
+        {
+          "name": "life",
+          "value": "2.5"
+        },
+        {
+          "name": "dist",
+          "value": "3"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "undo",
+    "Arguments": {
+      "editor": "params"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "undone": "AI edit: 2 field(s) of BULLET_PARAM_ST row 101"
+    }
+  },
+  {
+    "Call": "duplicate_row",
+    "Arguments": {
+      "param": "Bullet",
+      "sourceId": 101,
+      "newId": 999,
+      "newName": "Another"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "id": 999,
+      "name": "Another",
+      "copiedFrom": 101
+    }
+  },
+  {
+    "Call": "set_row_id_and_name",
+    "Arguments": {
+      "param": "Bullet",
+      "id": 999,
+      "newId": 998,
+      "name": "Renamed"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "changed": true,
+      "param": "BULLET_PARAM_ST",
+      "id": 998,
+      "fromId": 999,
+      "name": "Renamed",
+      "fromName": "Another"
+    }
+  },
+  {
+    "Call": "delete_rows",
+    "Arguments": {
+      "param": "Bullet",
+      "ids": [
+        100,
+        100,
+        998
+      ]
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "deleted": 4,
+      "ids": [
+        100,
+        998
+      ]
+    }
+  },
+  {
+    "Call": "list_rows",
+    "Arguments": {
+      "param": "Bullet"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "total": 6,
+      "offset": 0,
+      "rows": [
+        {
+          "id": 0,
+          "name": "Bullet 0 0"
+        },
+        {
+          "id": 101,
+          "name": "Bullet 101 0"
+        },
+        {
+          "id": 200
+        },
+        {
+          "id": 300,
+          "name": "Renamed"
+        },
+        {
+          "id": 450,
+          "name": "Bullet 450 0"
+        },
+        {
+          "id": 2147483000,
+          "name": "Bullet 2147483000 0"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "add_row",
+    "Arguments": {
+      "param": "Bullet",
+      "id": 999,
+      "name": "Default"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "id": 999,
+      "name": "Default"
+    }
+  },
+  {
+    "Call": "get_row",
+    "Arguments": {
+      "param": "Bullet",
+      "id": 999,
+      "fields": [
+        "life",
+        "dist",
+        "HitBulletID"
+      ]
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "id": 999,
+      "name": "Default",
+      "fields": [
+        {
+          "name": "life",
+          "value": "-1"
+        },
+        {
+          "name": "dist",
+          "value": "0"
+        },
+        {
+          "name": "HitBulletID",
+          "value": "-1"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "run_mass_edit",
+    "Arguments": {
+      "script": "param Bullet: id 999: life: = 3;"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "success": true,
+      "result": "PARAM_MassEdit_Result_Success_Cells_Affected\n  PARAM_MassEdit_Result_Param_Stats"
+    }
+  },
+  {
+    "Call": "get_row",
+    "Arguments": {
+      "param": "Bullet",
+      "id": 999,
+      "fields": [
+        "life"
+      ]
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "param": "BULLET_PARAM_ST",
+      "id": 999,
+      "name": "Default",
+      "fields": [
+        {
+          "name": "life",
+          "value": "3"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "list_text_files",
+    "Arguments": {
+      "language": "engus"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "count": 3,
+      "files": [
+        {
+          "path": "/msg/engus/item.msgbnd.dcx",
+          "language": "English",
+          "fmgs": 4,
+          "modified": false
+        },
+        {
+          "path": "/msg/engus/menu.msgbnd.dcx",
+          "language": "English",
+          "fmgs": 1,
+          "modified": false
+        },
+        {
+          "path": "/msg/engus/own.msgbnd.dcx",
+          "language": "English",
+          "fmgs": 1,
+          "modified": false
+        }
+      ]
+    }
+  },
+  {
+    "Call": "list_fmgs",
+    "Arguments": {
+      "file": "/msg/engus/item.msgbnd.dcx"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "path": "/msg/engus/item.msgbnd.dcx",
+      "language": "English",
+      "fmgs": [
+        {
+          "id": 10,
+          "name": "GoodsName.fmg",
+          "entries": 7,
+          "modified": false
+        },
+        {
+          "id": 20,
+          "name": "GoodsInfo.fmg",
+          "entries": 1,
+          "modified": false
+        },
+        {
+          "id": 30,
+          "name": "Twice.fmg",
+          "entries": 5,
+          "modified": false
+        },
+        {
+          "id": 40,
+          "name": "Extra.fmg",
+          "entries": 1,
+          "modified": false
+        }
+      ]
+    }
+  },
+  {
+    "Call": "get_text",
+    "Arguments": {
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "ids": [
+        100,
+        102,
+        999
+      ]
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "path": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "entries": [
+        {
+          "id": 100,
+          "found": true,
+          "text": "Better sword"
+        },
+        {
+          "id": 102,
+          "found": true
+        },
+        {
+          "id": 999,
+          "found": false
+        }
+      ]
+    }
+  },
+  {
+    "Call": "get_text",
+    "Arguments": {
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "offset": 1,
+      "limit": 3
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "path": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "total": 7,
+      "offset": 1,
+      "entries": [
+        {
+          "id": 101,
+          "text": "a text now"
+        },
+        {
+          "id": 102
+        },
+        {
+          "id": 200,
+          "text": "Shield\nof two lines"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "search_text",
+    "Arguments": {
+      "language": "frafr",
+      "query": "BOUCLIER"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "total": 1,
+      "returned": 1,
+      "results": [
+        {
+          "path": "/msg/frafr/item.msgbnd.dcx",
+          "fmg": "GoodsName.fmg",
+          "fmgId": 10,
+          "id": 200,
+          "text": "autre bouclier"
+        }
+      ]
+    }
+  },
+  {
+    "Call": "set_text",
+    "Arguments": {
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "id": 100,
+      "text": "A new sword"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "changed": true,
+      "added": false,
+      "path": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "id": 100,
+      "from": "Better sword",
+      "to": "A new sword"
+    }
+  },
+  {
+    "Call": "duplicate_text",
+    "Arguments": {
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "id": 100,
+      "newId": 999
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "path": "/msg/engus/item.msgbnd.dcx",
+      "copiedFrom": 100,
+      "id": 999,
+      "fmgs": [
+        "GoodsName.fmg",
+        "GoodsInfo.fmg"
+      ]
+    }
+  },
+  {
+    "Call": "change_text_id",
+    "Arguments": {
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "id": 999,
+      "newId": 998
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "changed": true,
+      "path": "/msg/engus/item.msgbnd.dcx",
+      "fromId": 999,
+      "id": 998,
+      "fmgs": [
+        "GoodsName.fmg",
+        "GoodsInfo.fmg"
+      ]
+    }
+  },
+  {
+    "Call": "delete_text",
+    "Arguments": {
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "id": 998
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "path": "/msg/engus/item.msgbnd.dcx",
+      "id": 998,
+      "deleted": [
+        "GoodsName.fmg",
+        "GoodsInfo.fmg"
+      ]
+    }
+  },
+  {
+    "Call": "undo",
+    "Arguments": {
+      "editor": "text"
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "undone": "(unnamed action)"
+    }
+  },
+  {
+    "Call": "get_text",
+    "Arguments": {
+      "file": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "10",
+      "ids": [
+        998,
+        999
+      ]
+    },
+    "OnlyHere": null,
+    "Answer": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": ""
+          }
+        ]
+      }
+    },
+    "Value": {
+      "path": "/msg/engus/item.msgbnd.dcx",
+      "fmg": "GoodsName.fmg",
+      "entries": [
+        {
+          "id": 998,
+          "found": true,
+          "text": "A new sword"
+        },
+        {
+          "id": 999,
+          "found": false
+        }
+      ]
+    }
+  }
+]

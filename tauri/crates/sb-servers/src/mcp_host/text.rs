@@ -10,8 +10,12 @@ use super::editors::EditorPart;
 use super::tool::{ToolCall, ToolError, ToolResult};
 use super::tools::vanilla::{listed, refused};
 
-/// There are no views yet. With them it has to be that of the active one, as in C#.
 const HISTORY: HistoryId = HistoryId { editor: "text", view: 0 };
+
+pub(super) fn history(project: &Project) -> HistoryId {
+    let view = project.parts.get::<ed_text::ui::TextViews>().map_or(0, |v| v.active());
+    HistoryId { view, ..HISTORY }
+}
 
 pub(super) struct TextPart;
 
@@ -34,8 +38,8 @@ impl EditorPart for TextPart {
         }
     }
 
-    fn history(&self, _project: &Project, _call: &ToolCall) -> ToolResult<HistoryId> {
-        Ok(HISTORY)
+    fn history(&self, project: &Project, _call: &ToolCall) -> ToolResult<HistoryId> {
+        Ok(history(project))
     }
 
     fn words(&self) -> (&'static str, &'static str) {
@@ -43,8 +47,8 @@ impl EditorPart for TextPart {
     }
 
     fn compare(&self, call: &ToolCall) -> ToolResult<Value> {
-        self.read_file(call)?;
-        call.read(|project| {
+        let id = self.read_file(call)?;
+        call.read_at(id, |project| {
             self.require(project)?;
             let banks = project.parts.get::<TextBanks>()?;
             let (container, doc) = require_fmg(banks, call)?;
@@ -68,8 +72,8 @@ impl EditorPart for TextPart {
     }
 
     fn revert(&self, call: &ToolCall) -> ToolResult<Value> {
-        self.read_file(call)?;
-        call.edit(|project| {
+        let id = self.read_file(call)?;
+        call.edit_at(id, |project| {
             self.require(project)?;
             project.take_back()?;
             revert(project, call)
@@ -80,16 +84,16 @@ impl EditorPart for TextPart {
 impl TextPart {
     /// Reads the file that the call names, and the game's copy, if nobody has yet: those of other languages load after the
     /// project.
-    fn read_file(&self, call: &ToolCall) -> ToolResult<()> {
-        let unread = call.read(|project| {
+    pub(super) fn read_file(&self, call: &ToolCall) -> ToolResult<sb_contract::ProjectId> {
+        let (project, unread) = call.read(|project| {
             self.require(project)?;
             let container = require_file(&project.parts.get::<TextBanks>()?.primary, call.text("file"))?;
-            Ok((!container.is_read()).then_some((project.id, container.id)))
+            Ok((project.id, (!container.is_read()).then_some(container.id)))
         })?;
-        if let Some((project, container)) = unread {
+        if let Some(container) = unread {
             read_containers(&TaskContext::detached(call.host(), Some(project)), &[container])?;
         }
-        Ok(())
+        Ok(project)
     }
 }
 
@@ -98,7 +102,7 @@ fn is_same(a: &str, b: &str) -> bool {
 }
 
 /// By its path or, if only one language has it, by its name with or without the extensions.
-fn require_file<'a>(bank: &'a TextBank, name: &str) -> ToolResult<&'a Container> {
+pub(super) fn require_file<'a>(bank: &'a TextBank, name: &str) -> ToolResult<&'a Container> {
     let name = name.trim().replace('\\', "/");
     if name.is_empty() {
         return Err(ToolError::new("A text file is required. Use list_text_files to see them."));
@@ -129,20 +133,24 @@ fn require_file<'a>(bank: &'a TextBank, name: &str) -> ToolResult<&'a Container>
 }
 
 /// By its ID, or its name such as `WeaponName.fmg`.
-fn require_fmg<'a>(banks: &'a TextBanks, call: &ToolCall) -> ToolResult<(&'a Container, &'a FmgDoc)> {
+pub(super) fn require_fmg<'a>(banks: &'a TextBanks, call: &ToolCall) -> ToolResult<(&'a Container, &'a FmgDoc)> {
     let container = require_file(&banks.primary, call.text("file"))?;
+    Ok((container, table(container, call.trimmed("fmg"))?))
+}
+
+pub(super) fn table<'a>(container: &'a Container, given: Option<&str>) -> ToolResult<&'a FmgDoc> {
     let path = &container.file.path;
     if container.problem().is_some() {
         return Err(ToolError::new(format!("{path} can't be read. Check the Smithbox log.")));
     }
-    let Some(given) = call.trimmed("fmg") else {
+    let Some(given) = given else {
         return Err(ToolError::new("An FMG is required (its ID or name). Use list_fmgs to see them."));
     };
     let by_id = given.parse().ok().and_then(|id| container.fmg(id));
     let found = by_id.or_else(|| container.fmgs().iter().find(|fmg| is_same(&fmg.name, given)));
     let found = found
         .ok_or_else(|| ToolError::new(format!("FMG '{given}' not found in {path}. Use list_fmgs to see them.")))?;
-    Ok((container, found))
+    Ok(found)
 }
 
 /// `None` when the game doesn't have the FMG.
@@ -259,16 +267,17 @@ fn revert(project: &mut Project, call: &ToolCall) -> ToolResult<Value> {
     });
     let which = only.map_or_else(|| doc.name.clone(), |id| format!("{} entry {id}", doc.name));
     let description = Description::new(format!("AI edit: revert {which} to vanilla"));
+    let history = history(project);
     let steps = |project: &mut Project| {
         if let Some(action) = SetTexts::new(project, texts)? {
-            project.execute(HISTORY, Box::new(action))?;
+            project.execute(history, Box::new(action))?;
         }
         if let Some(action) = AddEntries::new(project, gone)? {
-            project.execute(HISTORY, Box::new(action))?;
+            project.execute(history, Box::new(action))?;
         }
         Ok(())
     };
-    project.group(HISTORY, description, steps).map_err(refused)?;
+    project.group(history, description, steps).map_err(refused)?;
     Ok(answer)
 }
 

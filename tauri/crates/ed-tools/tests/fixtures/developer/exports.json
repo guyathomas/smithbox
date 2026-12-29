@@ -1,0 +1,71 @@
+{
+  "Source": "#Data0\r\n/map/MapStudio/m10_03_00_00.msb.dcx\r\n/map/mapstudio/m10_03_00_00.msb.dcx\n/menu/en/Item.msgbnd.dcx\n#Data1\n/chr/c0000.anibnd.dcx\n/chr/c0001\n/chr/c0002.dcx\n#Other\n/menu/en/Item.msgbnd.dcx\n",
+  "Dictionary": {
+    "Entries": [
+      {
+        "Archive": "Data0",
+        "Path": "/map/MapStudio/m10_03_00_00.msb.dcx",
+        "Folder": "/map/MapStudio",
+        "Filename": "m10_03_00_00",
+        "Extension": "msb",
+        "Validated": false
+      },
+      {
+        "Archive": "Data0",
+        "Path": "/menu/en/Item.msgbnd.dcx",
+        "Folder": "/menu/en",
+        "Filename": "Item",
+        "Extension": "msgbnd",
+        "Validated": false
+      },
+      {
+        "Archive": "Data1",
+        "Path": "/chr/c0000.anibnd.dcx",
+        "Folder": "/chr",
+        "Filename": "c0000",
+        "Extension": "anibnd",
+        "Validated": false
+      },
+      {
+        "Archive": "Data1",
+        "Path": "/chr/c0001",
+        "Folder": "/chr",
+        "Filename": "c0001",
+        "Extension": "",
+        "Validated": false
+      },
+      {
+        "Archive": "Data1",
+        "Path": "/chr/c0002.dcx",
+        "Folder": "/chr",
+        "Filename": "c0002",
+        "Extension": "",
+        "Validated": false
+      },
+      {
+        "Archive": "Other",
+        "Path": "/menu/en/Item.msgbnd.dcx",
+        "Folder": "/menu/en",
+        "Filename": "Item",
+        "Extension": "msgbnd",
+        "Validated": false
+      }
+    ]
+  },
+  "Layouts": [
+    {
+      "Dlc": false,
+      "Count": 1072,
+      "First": "\t<SubTexture name=\"m60_10_15_02.png\" x=\"1472\" y=\"55\" width=\"496\" height=\"496\"/>",
+      "Last": "\t<SubTexture name=\"m60_44_30_00.png\" x=\"1968\" y=\"4147\" width=\"124\" height=\"124\"/>",
+      "Hash": "C1D8B61F74DC350E6A84D8BD2DF6B8924FAC50340806224D52A81431A70EF21C"
+    },
+    {
+      "Dlc": true,
+      "Count": 1680,
+      "First": "\t<SubTexture name=\"m61_08_15_02.png\" x=\"350\" y=\"1150\" width=\"496\" height=\"496\"/>",
+      "Last": "\t<SubTexture name=\"m61_59_30_00.png\" x=\"3698\" y=\"5242\" width=\"124\" height=\"124\"/>",
+      "Hash": "9F78A611C9CF5C35B4DC1A1EF2B31EC5EF2A654DED23FC1F6286EFC9DECB0B33"
+    }
+  ]
+}

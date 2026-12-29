@@ -21,7 +21,7 @@ use super::handler::Handler;
 use super::sessions::Sessions;
 
 /// As Kestrel's, so that a client can send a picture.
-const MAX_REQUEST: usize = 30_000_000;
+pub(super) const MAX_REQUEST: usize = 30_000_000;
 /// As in the C# server.
 const SESSION_IDLE: Duration = Duration::from_secs(2 * 60 * 60);
 const SESSION: &str = "mcp-session-id";
