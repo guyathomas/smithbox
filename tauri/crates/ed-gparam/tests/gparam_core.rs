@@ -1819,14 +1819,18 @@ fn which_files_are_saved() {
     let x = ids(&world, doc, 0).1[0].0;
     let rows = (0..260).map(|id| float(id, 0.0, 0.0)).collect();
     world.run(HISTORY, |project| GparamEdit::add_rows(project, x, rows)).unwrap();
+    let lighting_revision = || world.read(|project, _| ed_map::scene::rendering::revision(project));
+    let before = lighting_revision();
     let report = world.save();
     assert_eq!(
         report.failed[0].error.message,
         "x in a has 263 values, but a field can only have 255. Delete some of them."
     );
     assert!(!world.folder.join("project").join(path_of(ProjectType::ER)).exists());
+    assert_eq!(lighting_revision(), before);
     world.undo(HISTORY);
     assert_eq!(world.save().saved.len(), 1);
+    assert_eq!(lighting_revision(), before + 1);
     assert!(world.unsaved().is_empty());
 }
 

@@ -30,12 +30,12 @@ pub(super) fn read_i32(data: &[u8], offset: usize) -> Option<i32> {
 }
 
 /// The index of the animation record that a state plays. -1 for none.
-pub(super) fn animation_of(state: &State) -> i32 {
+pub fn animation_of(state: &State) -> i32 {
     read_i16(&state.body, v12::BODY_ANIMATION_INDEX).map_or(-1, i32::from)
 }
 
 /// The TAE animation that a record is for. `None` for a record without one, and when there is no such record.
-pub(super) fn tae_animation(bhv: &Bhv, record: i32) -> Option<i32> {
+pub fn tae_animation(bhv: &Bhv, record: i32) -> Option<i32> {
     let record = bhv.animations.get(usize::try_from(record).ok()?)?;
     read_i32(record, v12::ANIMATION_ID).filter(|id| *id >= 0)
 }

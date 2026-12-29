@@ -28,6 +28,27 @@ async function panel() {
   return { api, player, backend, animation, clip }
 }
 
+it('can retry a failed first status request before an animation or model is available', async () => {
+  setTexts({ EDITOR_Fault_Retry: 'Retry' })
+  const player = new Transport(projectApi(918), 4)
+  const backend = mockBackend({
+    'preview/animation/status': () => {
+      throw new ApiError({ code: 'Conflict', message: 'Preview unavailable', details: null })
+    },
+  })
+  await player.refresh()
+  await render(AnimationPanel, { player })
+  await expect.element(page.getByText('Preview unavailable')).toBeInTheDocument()
+  backend.use({
+    'preview/animation/status': () => ({ supported: true, target: 3, model: 'c0000', active: [] }),
+    'preview/animation/list': () => ({ source: 'c0000', animations: [{ id: 1, name: 'a000_000001' }] }),
+  })
+  await page.getByRole('button', { name: 'Retry' }).click()
+  await expect.element(page.getByRole('button', { name: /a000_000001/ })).toBeInTheDocument()
+  await expect.element(page.getByText('Preview unavailable')).not.toBeInTheDocument()
+  expect(player.error).toBeUndefined()
+})
+
 it('uses the decoder flag for unreadable clips and fetches a fresh catalog after stopping', async () => {
   const { player, backend, animation, clip } = await panel()
   backend.use({

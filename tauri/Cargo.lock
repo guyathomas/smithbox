@@ -1119,6 +1119,7 @@ version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
  "chrono",
+ "ed-map",
  "ed-preview",
  "ed-project",
  "flate2",
@@ -1137,9 +1138,11 @@ dependencies = [
  "sb-io",
  "sb-params",
  "sb-project",
+ "sb-render",
  "sb-resources",
  "sb-scripts",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "tracing",
@@ -1242,11 +1245,13 @@ name = "ed-facegen"
 version = "3.0.0"
 dependencies = [
  "chrono",
+ "ed-map",
  "ed-param",
  "ed-preview",
  "flate2",
  "indexmap",
  "parking_lot",
+ "sb-assets",
  "sb-containers",
  "sb-contract",
  "sb-core",
@@ -1255,7 +1260,10 @@ dependencies = [
  "sb-io",
  "sb-params",
  "sb-project",
+ "sb-render",
+ "sb-resources",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "ts-rs",
@@ -1324,6 +1332,7 @@ name = "ed-gparam"
 version = "3.0.0"
 dependencies = [
  "base64 0.22.1",
+ "ed-map",
  "indexmap",
  "parking_lot",
  "sb-containers",
@@ -1333,8 +1342,10 @@ dependencies = [
  "sb-fields",
  "sb-io",
  "sb-project",
+ "sb-render",
  "sb-scripts",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "tracing",
@@ -1345,7 +1356,9 @@ dependencies = [
 name = "ed-havok"
 version = "3.0.0"
 dependencies = [
+ "ed-map",
  "ed-param",
+ "ed-preview",
  "fancy-regex",
  "indexmap",
  "mlua",
@@ -1361,8 +1374,11 @@ dependencies = [
  "sb-maps",
  "sb-params",
  "sb-project",
+ "sb-render",
+ "sb-resources",
  "sb-scripts",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "sha2",
@@ -1642,6 +1658,7 @@ dependencies = [
 name = "ed-projectile"
 version = "3.0.0"
 dependencies = [
+ "ed-map",
  "ed-param",
  "parking_lot",
  "sb-contract",
@@ -1650,7 +1667,9 @@ dependencies = [
  "sb-io",
  "sb-params",
  "sb-project",
+ "sb-render",
  "sb-settings",
+ "sb-viewport",
  "serde",
  "serde_json",
  "ts-rs",

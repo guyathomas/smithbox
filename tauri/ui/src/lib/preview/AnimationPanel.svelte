@@ -59,7 +59,9 @@
 </script>
 
 <div class="animations">
-  {#if player.error}<ErrorPanel compact error={player.error} />{/if}
+  {#if player.error}
+    <ErrorPanel compact error={player.error} onretry={player.statusError ? () => void player.refresh() : undefined} />
+  {/if}
   {#if player.status && !player.status.supported}
     <EmptyState title={t('PREVIEW_Animation_Unsupported')} />
   {:else}

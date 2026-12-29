@@ -26,12 +26,14 @@ impl Editor for ProjectileEditor {
     fn load(&self, cx: &TaskContext) -> Result<()> {
         cx.edit(|project| {
             project.parts.insert(Simulator::default());
+            project.parts.insert(crate::ui::Search::default());
             Ok(())
         })
     }
 
     fn unload(&self, project: &mut Project) {
         project.parts.remove::<Simulator>();
+        project.parts.remove::<crate::ui::Search>();
     }
 
     // `unsaved` gives nothing: the params are listed by the Param Editor

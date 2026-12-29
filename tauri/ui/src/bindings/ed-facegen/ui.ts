@@ -60,7 +60,11 @@ other: string | null,
 /**
  * Null when no face is shown.
  */
-users: Array<FaceRow> | null, missing: Array<MissingFace>, version: number, docs: Array<DocId>, };
+users: Array<FaceRow> | null, missing: Array<MissingFace>, 
+/**
+ * Currently previewed CharaInitParam ID. A manual loadout has no selected row.
+ */
+dressed: number | null, version: number, docs: Array<DocId>, };
 
 /**
  * A row of any param.
@@ -153,6 +157,7 @@ export const kinds = {
   'facegen/param': 'edit',
   'facegen/search': 'edit',
   'facegen/references': 'query',
+  'facegen/references/dress': 'edit',
   'facegen/rows/select-all': 'edit',
   'facegen/rows/new': 'edit',
   'facegen/rows/duplicate': 'edit',
@@ -170,6 +175,7 @@ declare module '$lib/api' {
     'facegen/param': { args: ShowFaceParam; result: null }
     'facegen/search': { args: SearchFaceFields; result: null }
     'facegen/references': { args: null; result: FaceReferences }
+    'facegen/references/dress': { args: number | null; result: null }
     'facegen/rows/select-all': { args: FacesShown; result: null }
     'facegen/rows/new': { args: null; result: Changes | null }
     'facegen/rows/duplicate': { args: null; result: Changes | null }

@@ -115,6 +115,10 @@ impl Original {
 
 /// The files of a container as entries, without ids of the project.
 pub(super) fn read_entries(container: &Container) -> Vec<(BinderEntry, Stored)> {
+    entries_of(container.files())
+}
+
+pub(super) fn entries_of(files: &[BinderFile]) -> Vec<(BinderEntry, Stored)> {
     let mut seen: HashMap<Arc<str>, usize> = HashMap::new();
     let entry = |file: &BinderFile| {
         let name: Arc<str> = file.name.as_deref().unwrap_or_default().into();
@@ -131,7 +135,7 @@ pub(super) fn read_entries(container: &Container) -> Vec<(BinderEntry, Stored)> 
         };
         (entry, stored)
     };
-    container.files().iter().map(entry).collect()
+    files.iter().map(entry).collect()
 }
 
 /// Where the files of a container are in it, by name. Several can have the same one.

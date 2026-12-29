@@ -13,9 +13,8 @@
     type Range,
   } from '$lib/kit'
   import { settingsOf, useView } from '$lib/shell'
-  import { run } from '../ui/shared.svelte'
   import { usePlayback } from './playback.svelte'
-  import { externalName, filters, l } from './controls'
+  import { changeSwitch, externalName, filters, l, switches } from './controls'
 
   const api = useProject()
   const view = useView()
@@ -35,15 +34,6 @@
     'FxEditor_Playback_Length',
     'FxEditor_Playback_Speed',
   ] as const
-  const switches = [
-    'FxEditor_Viewport_Auto_Frame',
-    'FxEditor_Live_Preview',
-    'FxEditor_Preview_Motion_Follow',
-    'FxEditor_Preview_Effect_Forces',
-    'FxEditor_Preview_Wind',
-    'FxEditor_Playback_Loop',
-    ...Object.values(filters),
-  ] as const
   const prefs = settingsOf([...numbers, ...switches, 'FxEditor_Preview_Motion'])
   const values = $derived(prefs.values)
   const mode = $derived(values.FxEditor_Preview_Motion ?? 0)
@@ -54,8 +44,7 @@
   let next = $state(1)
 
   function toggle(key: (typeof switches)[number], value: boolean) {
-    if (key === 'FxEditor_Live_Preview' && !value) run(api.call('live/cancel', { editor: 'fx', view: view.view }))
-    prefs.set({ [key]: value })
+    changeSwitch(api, view.view, key, value, prefs.set)
   }
 
   function numberText(name: string, value: number) {
@@ -88,7 +77,13 @@
 {:else}
   <div class="fx-controls">
     <Section title={l('Simulation_Header')} tip={l('Simulation_Header_TT')}>
-      {#if player.error}<ErrorPanel compact error={player.error} />{/if}
+      {#if player.error}
+        <ErrorPanel
+          compact
+          error={player.error}
+          onretry={player.statusError ? () => void player?.refresh() : undefined}
+        />
+      {/if}
       {#if !status || !active}
         <p>{l('Status_None')}</p>
       {:else if status.error}

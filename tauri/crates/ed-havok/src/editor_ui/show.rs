@@ -328,3 +328,44 @@ fn show_doc(project: &mut Project, view: HistoryId, doc: DocId) {
     }
     emit(project, view, ViewChange::Active);
 }
+
+/// Follows a link to a document that has already been read. Keep the
+/// loaded file in use while another view opens a binder. An optional
+/// node is a place in the current behavior graph.
+pub fn select_loaded(
+    project: &mut Project,
+    view: HistoryId,
+    category: Category,
+    file: u32,
+    node: Option<&crate::doc_model::Place>,
+) -> Result<()> {
+    let binder = project.parts.get::<HavokBank>()?.file(file)?.0;
+    if category.editor() != view.editor
+        || binder.doc(file).is_none()
+        || !binder.files(category).any(|entry| entry.uid == file)
+        || (node.is_some() && category != Category::Behavior)
+    {
+        return Err(AppError::not_found("The open Havok file isn't in this editor"));
+    }
+    let path = binder.path.clone();
+    let wanted = ShowHavok {
+        editor: HavokEditorId::of(view.editor),
+        view: view.view,
+        category,
+        binder: path.to_string(),
+        file: Some(HavokLinkTo::File { file }),
+    };
+    choose(project, view, &wanted)?;
+    let state = project.parts.get_mut::<HavokViews>()?.get_mut(view)?;
+    state.asked = None;
+    state.error = None;
+    state.tools.target = None;
+    state.picked = vec![file];
+    project.parts.get_mut::<HavokBank>()?.show(view, Some(Shown { category, binder: path, file: Some(file) }));
+    outline::forget_closed(project);
+    emit(project, view, ViewChange::Active);
+    if let Some(place) = node {
+        behavior_ui::navigate(project, view.view, place)?;
+    }
+    Ok(())
+}

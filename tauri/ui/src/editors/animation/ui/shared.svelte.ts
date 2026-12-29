@@ -7,6 +7,7 @@ import type { AnimationClipDetails, AnimationClipsState, ClipOperation } from '.
 import type { SaveReport } from '../../../bindings/contract'
 import type { AnimationTransition } from '../../../bindings/ed-animation/tools'
 import { ToolForms } from '../tools/forms.svelte'
+import type { AnimationPicture } from '../../../bindings/ed-animation/viewport'
 import { Clock } from './player.svelte'
 
 export const run = (done: Promise<unknown>) => void done.catch(report)
@@ -131,6 +132,8 @@ export class BoneForm {
   tween = $state(50)
   plant = $state<FrameRange>({ first: 0, last: 0 })
   blend = $state(3)
+  reach = $state(false)
+  keepEnd = $state(true)
   keepTurn = $state(true)
   height = $state(0.05)
   speed = $state(0.3)
@@ -154,6 +157,7 @@ export class Shared {
   readonly scan = new Job<unknown>()
   readonly exporting = new Job<unknown>()
   readonly clip = new ClipForm()
+  viewport = $state.raw<{ id: number; picture: AnimationPicture | undefined }>()
   readonly clock = new Clock()
   /** What is picked in the timeline. */
   range = $state.raw<FrameRange>()

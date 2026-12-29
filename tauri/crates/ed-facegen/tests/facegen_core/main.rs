@@ -4,4 +4,5 @@
 mod editor;
 mod parity;
 mod ui;
+mod viewport;
 mod world;

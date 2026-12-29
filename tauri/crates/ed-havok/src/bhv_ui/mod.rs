@@ -16,6 +16,9 @@ mod records;
 mod tools;
 mod transitions;
 
+pub use meaning::{format_value, FieldsOf, Meaning};
+pub use records::{animation_of, tae_animation};
+
 use std::collections::HashSet;
 use std::sync::Arc;
 

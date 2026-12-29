@@ -1,30 +1,54 @@
 <!-- Characters, each a link to its row in the Param Editor. -->
 <script lang="ts">
-  import { Rows, t, tooltip } from '$lib/kit'
+  import { ContextMenu, Rows, tooltip, type MenuItem } from '$lib/kit'
   import type { FaceRow } from '../../../bindings/ed-facegen/facegen_core'
 
+  interface Link {
+    row: FaceRow
+    note?: string
+    current?: boolean
+    tip?: string
+  }
+
   interface Props {
-    rows: { row: FaceRow; note?: string }[]
+    rows: Link[]
     label: string
     tip: string
     onopen: (row: FaceRow) => void
+    menu?: (row: FaceRow) => MenuItem[]
     /** What a button at the end of a line does. */
     button?: import('svelte').Snippet<[number]>
   }
 
-  let { rows, label, tip, onopen, button }: Props = $props()
+  let { rows, label, tip, onopen, button, menu }: Props = $props()
 </script>
+
+{#snippet show(link: Link)}
+  <button
+    type="button"
+    class="kit-cut"
+    aria-current={link.current}
+    onclick={() => onopen(link.row)}
+    {@attach tooltip(link.tip ?? tip)}
+  >
+    {link.row.param}: {link.row.label}
+    {#if link.note}<span class="note">{link.note}</span>{/if}
+  </button>
+{/snippet}
 
 {#snippet line(at: number)}
   {const link = $derived(rows[at])}
   {#if link}
-    <span class="line">
-      <button type="button" class="kit-cut" onclick={() => onopen(link.row)} {@attach tooltip(tip)}>
-        {link.row.param}: {link.row.label}
-        {#if link.note}<span class="note">{link.note}</span>{/if}
-      </button>
+    <div class="line">
+      {#if menu}
+        <ContextMenu label={link.row.label} items={() => (link && menu ? menu(link.row) : [])}>
+          {@render show(link)}
+        </ContextMenu>
+      {:else}
+        {@render show(link)}
+      {/if}
       {@render button?.(at)}
-    </span>
+    </div>
   {/if}
 {/snippet}
 
@@ -59,6 +83,10 @@
 
   button:hover {
     text-decoration: underline;
+  }
+
+  button[aria-current='true'] {
+    background: var(--ImGui_Header);
   }
 
   .note {

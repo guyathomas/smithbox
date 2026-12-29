@@ -147,6 +147,7 @@ impl World {
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
         sb_core::register(&mut registry);
+        sb_render::register(&mut registry);
         ed_animation::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         // For the texts, too
@@ -249,6 +250,7 @@ fn model(project: &Project, game: ProjectType, folder: &Path) -> Result<(Project
 fn add(host: &Arc<Host>, game: ProjectType, folder: &Path) -> ProjectId {
     let fill = |project: &mut Project| {
         let (model, files) = model(project, game, folder)?;
+        project.parts.insert(ed_preview::composition::CharacterFiles::default());
         project.parts.insert(files);
         project.parts.insert(model);
         Ok(())

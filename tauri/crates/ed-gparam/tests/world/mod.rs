@@ -79,6 +79,14 @@ impl World {
     }
 
     pub fn of(game: ProjectType, files: &[(String, Vec<u8>)]) -> Self {
+        Self::create(game, files, false)
+    }
+
+    pub fn with_preview(game: ProjectType, files: &[(String, Vec<u8>)]) -> Self {
+        Self::create(game, files, true)
+    }
+
+    fn create(game: ProjectType, files: &[(String, Vec<u8>)], preview: bool) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let name = format!("gparam-ui-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join(name);
@@ -93,6 +101,10 @@ impl World {
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
         sb_core::register(&mut registry);
+        if preview {
+            sb_render::register(&mut registry);
+            registry.module("ed-map/scene", ed_map::scene::register);
+        }
         ed_gparam::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         sb_settings::load_from(&host.shared, &folder.join("settings"));
@@ -101,6 +113,7 @@ impl World {
             project_path: folder.join("project").display().to_string(),
             data_path: folder.join("game").display().to_string(),
             enable_gparam_editor: true,
+            enable_map_editor: preview,
             ..Descriptor::default()
         };
         let fill = |project: &mut Project| {

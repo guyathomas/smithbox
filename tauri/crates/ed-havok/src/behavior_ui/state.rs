@@ -152,6 +152,20 @@ impl Shown<'_> {
         }
     }
 
+    /// HavokBehaviorView.GetSelectedObject uses the first selected object
+    /// in multi-selection lists. Names and graph transitions aren't generators.
+    pub(crate) fn for_viewer(&self) -> Option<Place> {
+        match self.in_graph() {
+            Some(InGraph::State(place)) => Some(place),
+            Some(InGraph::Transitions(_)) => None,
+            None => match self.state.contents {
+                BehaviorContents::Outline => self.chosen(),
+                BehaviorContents::Events | BehaviorContents::Variables => None,
+                contents => self.picked(contents).into_iter().next(),
+            },
+        }
+    }
+
     /// Which rows lead to a node, from its graph on, each with what it stands for.
     fn rows_to(&self, node: &Place) -> Vec<(u32, Place)> {
         let mut path = self.behavior().outline_path(node);

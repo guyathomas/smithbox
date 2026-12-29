@@ -7,10 +7,12 @@ import { copyText } from './shared.svelte'
 
 export const settingKeys = [
   'GparamEditor_File_List_Display_Aliases',
+  'GparamEditor_File_List_Truncate_Aliases',
   'GparamEditor_File_List_Display_BB_BND_Files',
   'GparamEditor_Group_List_Display_Descriptions',
   'GparamEditor_Group_List_Display_Empty_Group',
   'GparamEditor_Field_List_Display_Descriptions',
+  'GparamEditor_Highlight_Viewport_Fields',
   'GparamEditor_Value_List_Display_Time_Of_Day_Column',
   'GparamEditor_Value_List_Display_Information_Column',
   'GparamEditor_Value_List_Display_Color_Edit_V4',
@@ -33,10 +35,18 @@ type Switch = {
   [K in keyof GparamSettings]-?: GparamSettings[K] extends boolean | undefined ? K : never
 }[keyof GparamSettings]
 
-const onOff = (settings: GparamSettings, set: SetSettings, key: Switch, text: string, tip: string): MenuItem => ({
+const onOff = (
+  settings: GparamSettings,
+  set: SetSettings,
+  key: Switch,
+  text: string,
+  tip: string,
+  enabled = true,
+): MenuItem => ({
   label: t(text),
   tip: t(tip),
   checked: settings[key] ?? false,
+  disabled: !enabled,
   onselect: () => set({ [key]: !settings[key] }),
 })
 
@@ -66,6 +76,14 @@ export const fileCog = (
     'GparamEditor_File_List_Display_Aliases',
     'GPARAM_FileList_Alias_Toggle_Show',
     'PREF_GparamEditor_File_List_Display_Aliases_TT',
+  ),
+  onOff(
+    settings,
+    set,
+    'GparamEditor_File_List_Truncate_Aliases',
+    'EDITOR_Alias_Truncate',
+    'EDITOR_Alias_Truncate_TT',
+    !!settings.GparamEditor_File_List_Display_Aliases,
   ),
   ...(panel.hasBinders
     ? [
@@ -160,6 +178,17 @@ export function partCog(
         ]
       : []),
     onOff(settings, set, descriptions, `PREF_${descriptions}`, `PREF_${descriptions}_TT`),
+    ...(kind === 'Field'
+      ? [
+          onOff(
+            settings,
+            set,
+            'GparamEditor_Highlight_Viewport_Fields',
+            'PREF_GparamEditor_Highlight_Viewport_Fields',
+            'PREF_GparamEditor_Highlight_Viewport_Fields_TT',
+          ),
+        ]
+      : []),
   ]
 }
 

@@ -71,8 +71,8 @@ Two views of one file, each with its own undo steps:
   Full Mod merge works on files that aren't open, and needs the rule for the lists (`extras.rs`) for a plain `Gparam`.
 - "Copy As" in the list of files, which writes an open file under another name, also in its binder: script-gparam-ui, with
   `to_gparam()` and `compression()`. In a binder that is the compression of the entry; the binder's own comes from reading it again.
-- After a save C# empties what the viewports keep of these files: `FogVolumeBank.ClearSettingsCache`, `GparamLightingBank.ClearCache`
-  and `ExistingViewportEnvironment.Invalidate`. Whoever ports those watches the documents, or uses `PendingFile::on_saved`.
+- A successful save runs `ed_map::scene::rendering::invalidate` through `PendingFile::on_saved`.
+  The [GPARAM viewport](script-gparam-viewport.md) also tracks edits before saving.
 - The reloader (`JSON/GparamReloaderOffsets.cs`) goes with script-gparam-reloader.
 - Dead code, not ported: `BatchChangeAction`, `EditEffectType`, `GparamEditorContext`, `GparamUtils.CreateDuplicateFileName`,
   `GparamConstructUtils.ParseFloats` and `ParseInts`, `SetValue`, `AddValue`, `GparamEnumOption.CompareTo`.

@@ -97,6 +97,7 @@ impl Driver for Gparams {
     }
 
     fn file_added(project: &mut Project, _path: &VfsPath) -> Result<()> {
+        ed_map::scene::rendering::invalidate(project);
         GparamViews::files_changed(project, None)
     }
 }

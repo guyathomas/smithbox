@@ -24,8 +24,7 @@ pub enum Which {
 
 /// The files to write (`GparamBank.SaveGraphicsParam`), for `sb_edit::save`.
 ///
-/// After a save, C# also empties what the viewports keep of these files (`FogVolumeBank.ClearSettingsCache`,
-/// `GparamLightingBank.ClearCache`, `ExistingViewportEnvironment.Invalidate`). That is for the packages that have them.
+/// Only successful writes invalidate map lighting, fog and preview environments.
 pub fn pending_files(project: &Project, which: Which) -> Result<Vec<PendingFile>> {
     let files = project.parts.get::<GparamFiles>()?;
     let documents = project.documents();
@@ -46,7 +45,10 @@ pub fn pending_files(project: &Project, which: Which) -> Result<Vec<PendingFile>
             words: project.shared.get::<Localization>(),
         };
         let path = doc.file.path.clone();
-        pending.push(PendingFile::new(path.as_str(), vec![doc.id], vec![path.clone()], move |files| save.write(files)));
+        pending.push(
+            PendingFile::new(path.as_str(), vec![doc.id], vec![path.clone()], move |files| save.write(files))
+                .on_saved(ed_map::scene::rendering::invalidate),
+        );
     }
     Ok(pending)
 }

@@ -22,6 +22,9 @@ use serde_json::{json, Value as Json};
 
 use super::words::fixture;
 
+#[path = "viewport.rs"]
+mod viewport;
+
 #[derive(Deserialize)]
 #[serde(rename_all = "PascalCase")]
 struct Fixture {
@@ -137,6 +140,7 @@ impl World {
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
         sb_core::register(&mut registry);
+        sb_render::register(&mut registry);
         ed_param::register(&mut registry);
         ed_projectile::register(&mut registry);
         let host = Host::new(Shared::default(), registry);

@@ -44,8 +44,13 @@ fn regulation(params: impl Iterator<Item = (String, Param)>) -> Vec<u8> {
 
 impl World {
     pub fn new() -> Self {
+        Self::with_files(|_| {})
+    }
+
+    pub(super) fn with_files(write: impl FnOnce(&Path)) -> Self {
         let folder = Folder::new();
         let given = given("ER", &folder.0);
+        write(&folder.0.join("game"));
         let case = csharp().games.into_iter().find(|case| case.game == "ER").unwrap();
         // The slowest part of a test is reading the params, so only those that count
         let names = ["FaceParam", "CharaInitParam", "FaceRangeParam", "CharMakeMenuTopParam"];
@@ -66,6 +71,7 @@ impl World {
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
         sb_core::register(&mut registry);
+        sb_render::register(&mut registry);
         ed_param::register(&mut registry);
         ed_facegen::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
@@ -113,7 +119,7 @@ impl World {
     }
 
     /// Runs a task to its end.
-    fn task(&self, name: &str, args: Json) -> Result<Json> {
+    pub(super) fn task(&self, name: &str, args: Json) -> Result<Json> {
         let task = serde_json::from_value(self.call(name, args)?).unwrap();
         Ok(serde_json::from_str(&self.host.shared.tasks().wait(task)?.into_json()?).unwrap())
     }
@@ -184,6 +190,7 @@ fn options() -> Json {
 #[test]
 fn bindings() {
     assert_bindings("ed-facegen/facegen_core", facegen_core::register);
+    assert_bindings("ed-facegen/viewport", ed_facegen::viewport::register);
 }
 
 #[test]

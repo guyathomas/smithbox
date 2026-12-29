@@ -22,6 +22,7 @@ pub fn register(r: &mut Registry) {
         Ok(())
     });
     r.query("facegen/references", references);
+    r.edit("facegen/references/dress", dress);
 }
 
 /// Lists the faces of a param.
@@ -131,6 +132,8 @@ pub struct FaceReferences {
     /// Null when no face is shown.
     pub users: Option<Vec<FaceRow>>,
     pub missing: Vec<MissingFace>,
+    /// Currently previewed CharaInitParam ID. A manual loadout has no selected row.
+    pub dressed: Option<i32>,
     pub version: u32,
     pub docs: Vec<DocId>,
 }
@@ -157,11 +160,35 @@ fn references(project: &Project, (): ()) -> Result<FaceReferences> {
         rows
     };
     let of_face = |id: i32| sorted(users.of(id)).into_iter().map(|user| user.row).collect();
+    let outfit = view.outfit();
     Ok(FaceReferences {
         other: referenced.filter(|_| is_other).map(|doc| doc.name.clone()),
         users: shown.filter(|_| !is_other).map(|face| of_face(face.id)),
         missing: sorted(&users.missing),
+        dressed: outfit.row.filter(|&id| !outfit.individual && id >= 0),
         version: project.version(),
         docs: docs_of_users(&params),
     })
+}
+
+/// Use the project's stable row key to check a menu opened before a face switch,
+/// reassignment or deletion. Preserve the independent parts tab and edit history.
+fn dress(project: &mut Project, row: Option<u32>) -> Result<()> {
+    let view = project.parts.get::<FaceView>()?;
+    let mut outfit = view.outfit();
+    outfit.row = match row {
+        None => None,
+        Some(key) => {
+            let user = references(project, ())?
+                .users
+                .into_iter()
+                .flatten()
+                .find(|user| user.row == key && user.param == "CharaInitParam" && user.id >= 0)
+                .ok_or_else(|| AppError::conflict("This character no longer wears the selected face"))?;
+            Some(user.id)
+        }
+    };
+    outfit.individual = false;
+    view.set_outfit(project, outfit);
+    Ok(())
 }

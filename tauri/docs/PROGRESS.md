@@ -336,6 +336,32 @@ In DS3 and Bloodborne, Map Properties can add a [light atlas entry](packages/map
 and reveal it in Map Contents. It checks the selected model, region and texture again before applying. The four picker
 tests passed in Chromium. See G144 for checks with two bakes.
 
+## Effect and animation playback
+
+The FX viewport menu and preview controls share playback state. Switching animations, scrubbing during preparation and
+retrying an unavailable clip keep the requested position consistent with the active clip.
+
+## Animation and Behavior viewports
+
+[Animation](packages/havok-anim-viewport.md) draws the character, skeleton and comparison pose. The
+[Behavior viewer](packages/havok-behavior-viewer.md) resolves a selected generator to a playable character clip.
+An external collision save invalidates a pending binder load. Compare both editors on the same character in G129.
+
+## GPARAM preview
+
+[Viewport Preview](packages/script-gparam-viewport.md) shows a map with the edited lighting and weather before saving.
+Use G132 to compare values at different times of day and verify capture and undo.
+
+## Projectile Editor
+
+The [Projectile Editor](packages/visual-projectile-ui.md) edits the selected projectile or spell and previews its
+trajectory, trail and impact. G121 covers live changes to effects and Param rows.
+
+## FaceGen viewport
+
+Each [FaceGen view](packages/visual-facegen-viewport.md) keeps its own character resources for sculpting, coloring,
+outfits and turntable controls. G123 checks that other views stay unchanged.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

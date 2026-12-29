@@ -11,7 +11,7 @@ use crate::bhv_backend::{BhvEnums, BhvField, BhvFieldType, BhvRefKind};
 pub(super) const CHANGE_STATE_MATRIX_PARAM: &str = "BehaviorChangeStateMatrixParam";
 pub(super) const SP_EFFECT_PARAM: &str = "SpEffectParam";
 
-pub(super) enum Meaning {
+pub enum Meaning {
     /// Nothing is named, or it isn't known.
     Plain(String),
     /// The name of an enum value.
@@ -31,7 +31,7 @@ impl Meaning {
 }
 
 /// The file that a field is in.
-pub(super) struct FieldsOf<'a> {
+pub struct FieldsOf<'a> {
     pub project: &'a Project,
     pub words: &'a Localization,
     pub enums: &'a BhvEnums,
@@ -96,7 +96,7 @@ impl FieldsOf<'_> {
     }
 }
 
-pub(super) fn format_value(field: &BhvField, value: f64) -> String {
+pub fn format_value(field: &BhvField, value: f64) -> String {
     match field.r#type {
         BhvFieldType::F32 => format_f32_short(value as f32, 3),
         _ => (value as i64).to_string(),

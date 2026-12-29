@@ -1,7 +1,8 @@
 <!-- The groups of the file that this view shows, or the fields of its group. A click shows what is in one. -->
 <script lang="ts">
   import { untrack } from 'svelte'
-  import type { ListRow } from '$lib/api'
+  import { resource, type ListRow } from '$lib/api'
+  import { readKeys, partTip } from '../viewport/rendered'
   import {
     afterSelecting,
     Checkbox,
@@ -47,6 +48,11 @@
   const { api, view, answer } = gparam
   const panel = $derived(gparam.panel)
   const settings = settingsOf(settingKeys)
+  const lighting = resource(() => api.call('gparam/viewport/fields'), { outdated: () => false })
+  const read = $derived(readKeys(lighting.value ?? [], kind === 'Group' ? undefined : (panel?.group?.key ?? '')))
+  const note = $derived(
+    t(kind === 'Group' ? 'GPARAM_GroupList_Shown_In_Viewport' : 'GPARAM_FieldList_Shown_In_Viewport'),
+  )
   const transfer = useTransfer(
     api,
     view,
@@ -95,7 +101,8 @@
 </script>
 
 {#snippet part(row: ListRow)}
-  <span class="kit-cut" {@attach tooltip(describes && row.cells[2] ? { text: row.cells[2], wide: true } : undefined)}>
+  {const rendered = $derived(settings.values.GparamEditor_Highlight_Viewport_Fields && read.has(row.cells[1] ?? ''))}
+  <span class="kit-cut" {@attach tooltip(partTip(describes ? row.cells[2] : undefined, rendered ? note : undefined))}>
     <VanillaMark status={row.vanilla}>{row.cells[0]}</VanillaMark>
   </span>
 {/snippet}

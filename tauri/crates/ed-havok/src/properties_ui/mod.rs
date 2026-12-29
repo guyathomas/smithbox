@@ -24,6 +24,7 @@ use sb_contract::{
 pub(crate) use behavior::options as object_options;
 pub use info::{HavokPropertiesInfo, NameHavokObject, SearchHavokProperties};
 pub(crate) use parts::PartIds;
+pub use values::Kind as ValueKind;
 
 use crate::doc_model::{gone, HavokDoc, HavokDocs, Place};
 use crate::editor_ui::HavokViews;

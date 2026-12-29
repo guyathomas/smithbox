@@ -59,9 +59,16 @@ struct Work {
 /// Opens a character, object or asset in place of the one that is open. `Conflict` when that has unsaved work. After an error
 /// it stays open.
 pub fn open(cx: &TaskContext, what: &Open) -> Result<()> {
+    open_while(cx, what, |_| Ok(()))
+}
+
+/// Read outside the project lock, then verify the initiating request and
+/// selection again before replacing the current character or its history.
+pub fn open_while(cx: &TaskContext, what: &Open, check: impl Fn(&Project) -> Result<()>) -> Result<()> {
     loop {
         wait_for_saves(cx)?;
-        let (source, ids, saves) = cx.read(|project| {
+        let (source, ids, revision) = cx.read(|project| {
+            check(project)?;
             let bank = project.parts.get::<AnimationBank>()?;
             check_unsaved(project, what)?;
             let source = Source::of(project)?;
@@ -69,21 +76,22 @@ pub fn open(cx: &TaskContext, what: &Open) -> Result<()> {
             let is_same = |open: &&OpenCharacter| open.character.name.eq_ignore_ascii_case(&what.name);
             let known = bank.open.iter().filter(is_same).flat_map(|open| open.clips.iter().chain(&open.deleted));
             let known: HashMap<_, _> = known.map(|clip| (clip.name.clone(), clip.id)).collect();
-            Ok((source, known, bank.saves))
+            Ok((source, known, bank.revision()))
         })?;
         cx.message(what.name.clone());
         // Ids are taken one by one. Few characters have more than 10,000 clips
         let mut fresh = std::iter::from_fn(|| cx.read(|project| Ok(project.ids(256))).ok()).flatten();
         let mut id = |name: &str| ids.get(name).copied().or_else(|| fresh.next()).unwrap_or_default();
-        let read = read(cx, &source, what, &mut id)?;
+        let read = read(cx, &source, what, &mut id);
 
         let is_open = cx.edit(|project| {
-            // Work that was saved meanwhile may not be in what was read
-            if project.is_saving() || project.parts.get::<AnimationBank>()?.saves != saves {
+            check(project)?;
+            // A save or character scale may have changed files during the read.
+            if project.is_saving() || project.parts.get::<AnimationBank>()?.revision() != revision {
                 return Ok(false);
             }
             check_unsaved(project, what)?;
-            show(project, what, read)?;
+            show(project, what, read?)?;
             Ok(true)
         })?;
         if is_open {
@@ -101,6 +109,53 @@ fn check_unsaved(project: &Project, what: &Open) -> Result<()> {
 }
 
 fn read(cx: &TaskContext, source: &Source, what: &Open, id: &mut dyn FnMut(&str) -> u32) -> Result<Read> {
+    let (character, time_acts) = read_files(cx, source, what)?;
+    let mut clips = character.clips(&mut *id);
+    let work = read_work(source, &character, &mut clips, id)?;
+    Ok(Read {
+        character: Arc::new(character),
+        clips,
+        work,
+        time_acts: Arc::new(time_acts),
+        gravity: GravityCheck::of(source.format.game, &source.format.words),
+    })
+}
+
+/// The character as stored in game and project files. Reading it leaves the
+/// editor's open character, work files, selection, and history alone.
+pub struct Inspection {
+    pub character: AnimationCharacter,
+    pub clips: Vec<Arc<ClipSource>>,
+    pub time_acts: TimeActs,
+}
+
+impl Inspection {
+    pub fn clip(&self, source: &ClipSource) -> Option<Arc<sb_resources::animation_data::Clip>> {
+        match source.origin {
+            super::character::Origin::File(index) => self.character.package.clip(index),
+            _ => None,
+        }
+    }
+}
+
+pub fn inspect(cx: &TaskContext, name: &str) -> Result<Inspection> {
+    let what = Open { name: name.to_owned(), kind: Some(ModelKind::Character), discard: false, clip: None };
+    loop {
+        wait_for_saves(cx)?;
+        let (source, revision) = cx.read(|p| Ok((Source::of(p)?, p.parts.get::<AnimationBank>()?.revision())))?;
+        let read = read_files(cx, &source, &what);
+        // A character can span many binders. Discard a partial read if an
+        // export replaced any of them while the loop was running.
+        if cx.read(|p| Ok(p.is_saving() || p.parts.get::<AnimationBank>()?.revision() != revision))? {
+            continue;
+        }
+        let (character, time_acts) = read?;
+        let clips = character.clips_alone();
+        return Ok(Inspection { character, clips, time_acts });
+    }
+}
+
+fn read_files(cx: &TaskContext, source: &Source, what: &Open) -> Result<(AnimationCharacter, TimeActs)> {
     let Source { format, files, locator } = source;
     let (words, fs, name) = (&format.words, files.fs(), what.name.as_str());
     let kind = what.kind.unwrap_or_else(|| kind_of(locator, name));
@@ -123,15 +178,7 @@ fn read(cx: &TaskContext, source: &Source, what: &Open, id: &mut dyn FnMut(&str)
         character.behavior_clips = behavior_clips(fs, locator, &format.options, words, &names);
     }
     cx.check()?;
-    let mut clips = character.clips(&mut *id);
-    let work = read_work(source, &character, &mut clips, id)?;
-    Ok(Read {
-        character: Arc::new(character),
-        clips,
-        work,
-        time_acts: Arc::new(time_acts),
-        gravity: GravityCheck::of(format.game, words),
-    })
+    Ok((character, time_acts))
 }
 
 /// Reads the work files. Deleted clips are taken out of the list, and new ones that weren't exported are put in.
@@ -331,6 +378,7 @@ impl Editor for AnimationEditor {
                 project.parts.get::<ProjectModel>()?;
                 self.unload(project);
                 project.parts.insert(AnimationBank::default());
+                AnimationBank::sources_changed(project);
                 emit(project, ViewChange::Active);
                 Ok(true)
             })?;

@@ -21,6 +21,7 @@ pub mod names;
 pub mod page;
 pub mod retarget;
 pub mod tools;
+pub mod viewport;
 pub mod work;
 
 use sb_contract::Registry;
@@ -33,4 +34,5 @@ pub fn register(r: &mut Registry) {
     r.module("ed-animation/keying", keying::register);
     r.module("ed-animation/tools", tools::register);
     r.module("ed-animation/fbx", fbx::register);
+    r.module("ed-animation/viewport", viewport::register);
 }

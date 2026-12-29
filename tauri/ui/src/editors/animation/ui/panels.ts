@@ -1,6 +1,14 @@
 import { definePanels } from '$lib/shell'
 
+import { viewportTools } from '$lib/viewport/panels/tools'
+viewportTools('animation')
 export default definePanels({
+  'animation/viewport': {
+    title: 'VIEWPORT_Editor_Panel',
+    dock: 'center',
+    closable: false,
+    load: () => import('../viewport/Viewport.svelte'),
+  },
   'animation/models': {
     title: 'ANIM_Window_Characters',
     dock: 'left',

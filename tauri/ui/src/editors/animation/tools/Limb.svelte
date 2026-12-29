@@ -1,5 +1,6 @@
 <!-- Holds a hand or foot where it is in the world, and finds where it stands on the ground. -->
 <script lang="ts">
+  import { settingsOf } from '$lib/shell'
   import { Button, Checkbox, Section, t } from '$lib/kit'
   import type { AnimationBoneKeys, KeyEdit } from '../../../bindings/ed-animation/keying'
   import { run, type Animations } from '../ui/shared.svelte'
@@ -14,6 +15,7 @@
   const { animations, clip, now, edit }: Props = $props()
   const { api, shared } = $derived(animations)
   const { clock, bones: form } = $derived(shared)
+  const gizmo = settingsOf(['Viewport_Gizmo_Mode'] as const)
   const last = $derived(now.frames - 1)
   const whole = $derived({ min: 0, max: last, step: 1, perUnit: 1 })
   let plants = $state(true)
@@ -54,6 +56,17 @@
   <p class="muted">
     {now.limb ? t('ANIM_Ik_Chain', ...now.limb) : t('ANIM_Ik_No_Chain', now.name)}
   </p>
+  {#if now.limb}
+    <Checkbox checked={form.reach} tip={t('ANIM_Ik_Reach_TT')} onchange={(on) => void (form.reach = on)}>
+      {t('ANIM_Ik_Reach')}
+    </Checkbox>
+    {#if form.reach && (gizmo.values.Viewport_Gizmo_Mode ?? 0) !== 0}
+      <p class="muted">{t('ANIM_Ik_Reach_Move_Only')}</p>
+    {/if}
+    <Checkbox checked={form.keepEnd} tip={t('ANIM_Ik_Keep_End_TT')} onchange={(on) => void (form.keepEnd = on)}>
+      {t('ANIM_Ik_Keep_End', now.limb[2])}
+    </Checkbox>
+  {/if}
 </Section>
 {#if now.limb}
   <Section title={t('ANIM_Ik_Plant')} tip={t('ANIM_Ik_Plant_TT')} bind:open={plants}>

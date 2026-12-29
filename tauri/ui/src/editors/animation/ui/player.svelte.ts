@@ -44,6 +44,8 @@ export class Clock {
 
   /** Begins with it, or goes on in the clip alone. */
   begin(preview: Preview | undefined) {
+    const before = this.preview
+    if (before?.lead === preview?.lead && before?.blend === preview?.blend && before?.frames === preview?.frames) return
     const { lead } = this
     this.preview = preview
     if (preview && !lead) [this.at, this.playing] = [0, true]
@@ -84,17 +86,32 @@ export class Clock {
   }
 }
 
-/** Runs the clock while a panel shows it. */
-export function useClock(clock: Clock) {
-  $effect(() => {
-    if (!clock.playing) return
+/** The viewport and timeline may be visible independently or together. */
+const drivers = new WeakMap<Clock, { refs: number; request: number }>()
+export function drive(clock: Clock) {
+  let existing = drivers.get(clock)
+  if (!existing) {
     let last = performance.now()
-    let request = requestAnimationFrame(run)
+    const driver = { refs: 0, request: requestAnimationFrame(run) }
     function run(now: number) {
       clock.run(Math.max(now - last, 0) / 1000)
       last = now
-      request = requestAnimationFrame(run)
+      driver.request = requestAnimationFrame(run)
     }
-    return () => cancelAnimationFrame(request)
+    existing = driver
+    drivers.set(clock, existing)
+  }
+  const shared = existing
+  shared.refs++
+  return () => {
+    if (--shared.refs === 0) {
+      cancelAnimationFrame(shared.request)
+      drivers.delete(clock)
+    }
+  }
+}
+export function useClock(clock: Clock) {
+  $effect(() => {
+    if (clock.playing) return drive(clock)
   })
 }
