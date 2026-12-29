@@ -29,8 +29,9 @@ Edit History, Search and Character Reloader. C#: `TimeActEditorScreen.cs`, `GUI/
 | `tae/time-act/{import,export}`, `tae/animation/{import,export}` | Tasks, with the questions as answers |
 | `tae/registration` | The link that opens the dialog of the Behavior Editor for a time act or an animation |
 
-`tae/scan` lists sources as it finds them, and its progress makes the page look again. A view whose source can't be read isn't read again until
-another one is selected.
+`tae/scan` lists sources as it finds them, and its progress makes the page look again. A failed read waits for a different source
+or a new link before retrying. The panels share one read per view. When a new `readRequest` arrives during that read, the panels
+check whether the link still needs attention before starting another task.
 
 ## Different on purpose
 

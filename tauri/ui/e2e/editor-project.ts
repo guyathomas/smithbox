@@ -1,8 +1,19 @@
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { test, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { startHeadless } from './headless'
+
+/** A reviewed write has to run in the editor again, using the same inputs and all its preconditions. */
+export async function approveRetry(page: Page, file: string) {
+  const check = page.getByRole('dialog', { name: 'Game File Check' })
+  await expect(check).toContainText(file, { timeout: 30_000 })
+  await check.getByRole('button', { name: 'Approve Retry', exact: true }).click()
+  const notice = check.getByRole('status').filter({ hasText: 'Run the original tool action again' })
+  await expect(notice).toContainText(file)
+  await check.getByRole('button', { name: 'Close', exact: true }).last().click()
+  await expect(check).toBeHidden()
+}
 
 export interface EditorProject {
   /** The name of the test. */

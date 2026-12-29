@@ -2,6 +2,7 @@
 
 mod common;
 
+use std::fs;
 use std::sync::Arc;
 
 use common::*;
@@ -151,6 +152,78 @@ fn a_link_selects_a_clip() {
     world.get("animation/open", json!({ "name": "c5000", "kind": null, "discard": false, "clip": wanted["clip"] }));
     assert_eq!(state(&world)["selected"], world.clip("a000_000000"));
     assert_eq!(world.get("animation/state", Json::Null)["wanted"], Json::Null);
+}
+
+#[test]
+fn recovery_writes_every_loaded_clip_in_the_manifest_when_the_work_folder_is_gone() {
+    let world = world();
+    let names = ["a000_003000", "a000_003001"];
+    for name in names {
+        add_keys(&world, name);
+    }
+    assert!(world.save().failed.is_empty());
+    world.reload();
+    world.open("c2050");
+
+    let clip = world.clip(names[1]);
+    let changed = rising(&world.content(clip).unwrap());
+    world.edit(|project| edit_clip(project, clip, changed, "Rise"));
+    let expected = names.map(|name| world.content(world.clip(name)).unwrap());
+    assert_eq!(entry(&world, names[0])["unsaved"], false);
+    assert_eq!(entry(&world, names[1])["unsaved"], true);
+
+    let work = ".smithbox/Animations/c2050";
+    let old = world.folder.join("project").join(work);
+    fs::rename(&old, world.folder.join("prior-work")).unwrap();
+    let folder = world.folder.join("recovered");
+    let files = world.read(|project, _| project.parts.get::<ProjectModel>().unwrap().files.clone());
+    files.redirect_writes(&folder).unwrap();
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{:?}", report.failed);
+    assert!(!world.is_unsaved());
+    assert!(!old.exists());
+    let copy = folder.join(work);
+    let manifest: Json = serde_json::from_slice(&fs::read(copy.join("Work.json")).unwrap()).unwrap();
+    assert_eq!(manifest["Clips"].as_array().unwrap().len(), names.len());
+    for name in names {
+        assert!(copy.join(format!("{name}.base.bin")).is_file());
+        assert!(copy.join(format!("{name}.keys.json")).is_file());
+    }
+
+    // Open just the recovered folder. Neither the character nor its work can
+    // fall back to the old in-memory clips.
+    fs::rename(copy, old).unwrap();
+    world.reload();
+    world.open("c2050");
+    for (name, expected) in names.into_iter().zip(expected) {
+        assert_eq!(entry(&world, name)["edited"], true);
+        assert_eq!(world.content(world.clip(name)).unwrap(), expected, "{name}");
+    }
+}
+
+#[test]
+fn recovery_reports_an_unavailable_clip_and_still_writes_the_other_edits() {
+    let world = world();
+    add_keys(&world, "a000_003000");
+    assert!(world.save().failed.is_empty());
+    let work = ".smithbox/Animations/c2050";
+    let old = world.folder.join("project").join(work);
+    fs::rename(old.join("a000_003000.base.bin"), world.folder.join("prior-base")).unwrap();
+    world.reload();
+    world.open("c2050");
+    assert_eq!(entry(&world, "a000_003000")["edited"], false);
+    add_keys(&world, "a000_003001");
+
+    let folder = world.folder.join("recovered");
+    let files = world.read(|project, _| project.parts.get::<ProjectModel>().unwrap().files.clone());
+    files.redirect_writes(&folder).unwrap();
+    assert_eq!(world.save().failed.len(), 1);
+    assert!(world.is_unsaved());
+    let copy = folder.join(work);
+    assert!(copy.join("Work.json").is_file());
+    assert!(copy.join("a000_003001.base.bin").is_file());
+    assert!(copy.join("a000_003001.keys.json").is_file());
+    assert!(!old.join("a000_003001.base.bin").exists());
 }
 
 #[test]

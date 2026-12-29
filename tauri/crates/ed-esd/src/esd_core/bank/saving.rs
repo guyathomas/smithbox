@@ -1,19 +1,20 @@
 //! Writing the containers (`EsdBank.SaveAllDirty`). A binder is read again and only its ESDs are replaced, so that what
 //! isn't one, and an ESD that couldn't be read, stays as it is.
 
+use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::sync::{Arc, OnceLock};
 
 use sb_containers::{write_file, DcxType, ReadOptions};
 use sb_contract::{AppError, DocId, Project, ProjectType, Result};
 use sb_edit::{Edit, PendingFile, Replaced, SaveFiles};
-use sb_fx::esd::binder::{apply, WantedEsd};
+use sb_fx::esd::binder::{apply, entry_name, WantedEsd};
 use sb_io::SoulsFile;
 use sb_project::project_model::{compress_for_save, containers_game, read_options, save_compression, ProjectModel};
 use sb_project::vfs::{Text, VfsPath};
 use sb_settings::{Localization, Settings};
 
-use super::containers::{unsaved, Contents, Scripts, Template};
+use super::containers::{is_same_name, unsaved, BinderImage, Contents, DiskImage, Scripts, Template};
 use super::loading::AnyBinder;
 use super::{explained, text_of, Container, EsdBank, EsdFile, Origin};
 use crate::esd_core::EsdModel;
@@ -38,9 +39,9 @@ pub fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
     // First, because they are made from the files of others, which may be about to be deleted
     let mut jobs = new.into_iter().map(|container| write_job(&save, bank, container)).collect::<Result<Vec<_>>>()?;
     for container in others {
-        let (doc, path) = (container.doc, container.path.clone());
+        let doc = container.doc;
         if bank.deleted.contains(&doc) {
-            jobs.push(remove_job(&save, doc, path).on_saved(move |project| {
+            jobs.push(remove_job(&save, container).on_saved(move |project| {
                 if let Err(error) = project.close_doc(doc) {
                     tracing::error!("{error}");
                 }
@@ -49,7 +50,7 @@ pub fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
                 }
             }));
         } else if container.is_reverting {
-            jobs.push(remove_job(&save, doc, path).on_saved(move |project| {
+            jobs.push(remove_job(&save, container).on_saved(move |project| {
                 if let Err(error) = project.replace(&[doc], |project| reset_to_game(project, doc)) {
                     tracing::error!("{error}");
                 }
@@ -64,12 +65,20 @@ pub fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
 }
 
 /// Moves the project's file into its backup folder.
-fn remove_job(save: &Arc<Save>, doc: DocId, path: VfsPath) -> PendingFile {
+fn remove_job(save: &Arc<Save>, container: &Container) -> PendingFile {
+    let (doc, path, disk) = (container.doc, container.path.clone(), container.disk);
+    let save = save.clone();
     let text = save.text.clone();
     PendingFile::new(path.to_string(), vec![doc], vec![path.clone()], move |files| {
+        let review = files.files().review_write(std::slice::from_ref(&path))?;
+        let current = files.files().project().try_read(&path)?;
+        if let Some(bytes) = current {
+            if disk.map(|old| old.whole) != Some(Scripts::file(&bytes)) {
+                return Err(save.changed(&path));
+            }
+        }
         let moved = files
-            .files()
-            .remove(&path)
+            .remove_reviewed(review, &path)
             .map_err(|error| explained(text("ESD_Data_Log_Move_To_Backup_Failed", &[path.as_str()]), error))?;
         if let Some(moved) = moved {
             tracing::info!("{}", text("ESD_Data_Log_Moved_To_Backup", &[path.as_str(), &moved.display().to_string()]));
@@ -119,20 +128,27 @@ struct EsdToSave {
     entry_name: Option<String>,
     /// `None` for one that couldn't be read.
     model: Option<Arc<EsdModel>>,
+    unreadable: Option<Arc<[u8]>>,
+    unchanged: bool,
     is_dlse: bool,
 }
 
 impl EsdToSave {
     fn new(file: &EsdFile) -> Self {
         let (entry_name, model) = (file.entry_name.clone(), file.content.as_ref().ok().cloned());
-        Self { entry_name, model, is_dlse: file.is_dlse }
+        let unchanged = file.saved == Some(file.revision);
+        Self { entry_name, model, unreadable: file.unreadable.clone(), unchanged, is_dlse: file.is_dlse }
     }
 
-    fn into_wanted(self) -> Result<Option<WantedEsd>> {
+    fn into_wanted(self, recovering: bool) -> Result<Option<WantedEsd>> {
         let Some(entry_name) = self.entry_name else { return Ok(None) };
         let bytes = match self.model {
+            // Only recovery can rebuild from a changed binder. Keep external
+            // changes to scripts that weren't edited in this session.
+            Some(_) if recovering && self.unchanged => None,
             Some(model) if self.is_dlse => Some(model.to_dlse()?.to_bytes()?),
             Some(model) => Some(write_file(&model.to_esd(), model.compression)?),
+            None if recovering && !self.unchanged => self.unreadable.map(|bytes| bytes.to_vec()),
             None => None,
         };
         Ok(Some(WantedEsd { entry_name, bytes }))
@@ -146,6 +162,7 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
         return Ok(PendingFile::new(path.as_str(), vec![doc], Vec::new(), |_| Ok(())));
     }
     let files: Vec<_> = bank.files_of(container).map(EsdToSave::new).collect();
+    let snapshots: HashMap<_, _> = bank.files_of(container).map(|file| (file.id, file.revision)).collect();
     let template = match &container.origin {
         Origin::New(template) => template.clone(),
         _ => None,
@@ -162,16 +179,16 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
     let (name, are_comments_written) = (path.to_string(), Arc::new(AtomicBool::new(false)));
     let (written, new_comments) = (are_comments_written.clone(), comments.clone());
     let job = PendingFile::new(name, vec![doc], paths, move |out| {
-        if expected.is_none() && out.files().fs().exists(&path) {
-            return Err(save.changed(&path));
-        }
+        // Start the review before reading the binder. A sidecar added during
+        // encoding must not be lost when the rebuilt binder is published.
+        let review = expected.map(|_| out.files().review_write(std::slice::from_ref(&path))).transpose()?;
         let (data, compression, scripts) = if is_binder {
             let (data, compression, scripts) = save.binder(out, &path, template.as_ref(), files, expected)?;
             (data, compression, Some(scripts))
         } else {
-            if let Some(expected) = expected {
+            if let Some(expected) = expected.filter(|_| !out.files().writes_redirected()) {
                 let current = out.files().fs().try_read(&path)?;
-                if current.as_deref().map(Scripts::loose) != Some(expected) {
+                if current.as_deref().map(Scripts::file) != Some(expected.whole) {
                     return Err(save.changed(&path));
                 }
             }
@@ -181,8 +198,12 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
         let compression = save_compression(save.game, &save.settings, compression);
         let failed = |error| explained((save.text)("ESD_Data_Log_Failed_to_Write_File", &[path.as_str()]), error);
         let data = compress_for_save(data, compression, &save.text).map_err(failed)?;
-        out.write(&path, &data).map_err(failed)?;
-        let _ = on_disk.set(scripts.unwrap_or_else(|| Scripts::loose(&data)));
+        match review {
+            Some(review) => out.write_reviewed(review, &[(&path, &data)]),
+            None => out.write_new(&path, &data),
+        }
+        .map_err(failed)?;
+        let _ = on_disk.set(DiskImage::new(&data, scripts));
         // Only now do they fit the file
         if let Some(comments) = new_comments {
             match comments.write(out) {
@@ -196,8 +217,13 @@ fn write_job(save: &Arc<Save>, bank: &EsdBank, container: &Container) -> Result<
         Ok(())
     });
     Ok(job.on_saved(move |project| {
-        let bank = project.parts.get_mut::<EsdBank>();
-        let Some(container) = bank.ok().and_then(|bank| bank.containers.get_mut(&doc)) else { return };
+        let Ok(bank) = project.parts.get_mut::<EsdBank>() else { return };
+        let Some(container) = bank.containers.get_mut(&doc) else { return };
+        // Undo can bring back an entry removed by this save. Even if another
+        // script took its name, the removed script is no longer on disk.
+        for file in bank.files.values_mut().filter(|file| file.container == doc) {
+            file.saved = snapshots.get(&file.id).copied();
+        }
         container.origin = Origin::Project;
         container.disk = saved.get().copied();
         match comments {
@@ -221,18 +247,34 @@ impl Save {
         path: &VfsPath,
         template: Option<&Template>,
         files: Vec<EsdToSave>,
-        expected: Option<Scripts>,
-    ) -> Result<(Vec<u8>, DcxType, Scripts)> {
+        expected: Option<DiskImage>,
+    ) -> Result<(Vec<u8>, DcxType, BinderImage)> {
         let text = &self.text;
         let source = template.map_or(path, |template| &template.path);
         let missing = || AppError::not_found(text("ESD_Data_Log_Failed_to_Find_File", &[source.as_str()]));
         let failed = |error| explained(text("ESD_Data_Log_Failed_to_Write_File", &[path.as_str()]), error);
         let data = out.files().fs().try_read(source)?.ok_or_else(missing)?;
         let (mut binder, compression) = AnyBinder::read(&data, &self.options).map_err(failed)?;
-        if expected.is_some_and(|old| old != Scripts::binder(binder.files_mut())) {
-            return Err(self.changed(path));
+        if let Some(expected) = expected {
+            let current = Scripts::binder(binder.files_mut());
+            if !expected.members.is_some_and(|old| old.matches(current, out.files().writes_redirected())) {
+                return Err(self.changed(path));
+            }
         }
-        let wanted = files.into_iter().filter_map(|file| file.into_wanted().transpose());
+        let recovering = expected.is_some() && out.files().writes_redirected();
+        if !recovering {
+            // A normal rebuild refuses an unreadable entry restored by undo.
+            // If a replacement took its name, keeping those bytes would
+            // instead count the wrong script as saved.
+            let entries = binder.files_mut();
+            let restored = files.iter().filter(|file| !file.unchanged && file.unreadable.is_some());
+            for name in restored.filter_map(|file| file.entry_name.as_deref()) {
+                if entries.iter().any(|entry| is_same_name(entry_name(entry), name)) {
+                    return Err(self.changed(path));
+                }
+            }
+        }
+        let wanted = files.into_iter().filter_map(|file| file.into_wanted(recovering).transpose());
         let wanted = wanted.collect::<Result<_>>().map_err(failed)?;
         let retarget = template.map(|template| (&*template.stem, &*template.new_stem));
         apply(binder.files_mut(), wanted, retarget).map_err(|error| {

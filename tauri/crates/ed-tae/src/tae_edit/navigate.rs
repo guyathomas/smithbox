@@ -11,7 +11,7 @@
 //! A link can't wait for a source to be read. The views keep it, and [`read`] follows it. An edit is made then also when the
 //! view shows something else by that time.
 
-use sb_contract::{Action, AppError, Project, Result, TaskContext};
+use sb_contract::{Action, AppError, Changes, Description, Project, Result, TaskContext};
 use sb_edit::{Compound, Edit};
 use sb_scripts::tae::{AnimMiniHeader, Event, ParamValue, StandardMiniHeader};
 use sb_settings::localization::Argument;
@@ -78,8 +78,8 @@ pub(super) struct Waiting {
     pub source: u32,
     character: String,
     request: Request,
-    /// The source that the view shows while it waits. When it is another one by then, the user went on to something else.
-    shown: Option<u32>,
+    /// A closed view passes on its edits, but the next view doesn't inherit this request.
+    pub(super) pending: Option<u32>,
 }
 
 /// Follows a link in the active view, or in the one that shows the source.
@@ -92,13 +92,17 @@ pub(crate) fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
         view = TimeActViews::select_source(project, view, source)?;
     }
     let views = project.parts.get::<TimeActViews>()?;
-    let shown = views.get(view)?.source();
     let has_to_wait = views.waiting().iter().any(|link| link.source == source)
         || project.parts.get::<TimeActBanks>()?.source(source)?.open().is_none();
-    let link = Waiting { view, source, character: character.to_owned(), request, shown };
+    if has_to_wait {
+        view = views.view_of(source).unwrap_or(view);
+    }
+    let pending = has_to_wait.then(|| project.new_id());
+    TimeActViews::view_mut(project, view)?.pending_link = pending;
+    let link = Waiting { view, source, character: character.to_owned(), request, pending };
     match has_to_wait {
         true => TimeActViews::wait(project, link),
-        false => follow(project, &link),
+        false => follow(project, &link, Ok(())),
     }
 }
 
@@ -113,7 +117,7 @@ pub fn read(cx: &TaskContext, view: u32) -> Result<()> {
         let followed = cx.uncancellable().edit(|project| {
             // Another task can have been faster
             let Some(link) = TimeActViews::next_waiting(project, source)? else { return Ok(Ok(())) };
-            let followed = opened.and_then(|()| follow(project, &link));
+            let followed = follow(project, &link, opened);
             release_source(project, source)?;
             Ok(followed)
         })?;
@@ -142,8 +146,8 @@ struct Target<'a> {
     character: &'a str,
     source: u32,
     view: u32,
-    /// Whether the view goes to it.
-    shows: bool,
+    /// Selecting from the requesting view also focuses the owner of an already-open source.
+    reveal_from: Option<u32>,
 }
 
 impl Target<'_> {
@@ -158,25 +162,63 @@ impl Target<'_> {
     }
 
     fn show(&self, project: &mut Project, animation: u32) -> Result<()> {
-        if !self.shows {
-            return Ok(());
-        }
-        let view = TimeActViews::select_source(project, self.view, self.source)?;
+        let Some(from) = self.reveal_from else { return Ok(()) };
+        let view = TimeActViews::select_source(project, from, self.source)?;
         if project.parts.get::<TimeActViews>()?.get(view)?.animation() != Some(animation) {
             TimeActViews::select_animation(project, view, Some(animation))?;
         }
         Ok(())
     }
+
+    fn execute(&self, project: &mut Project, action: impl Action + 'static) -> Result<()> {
+        let action: Box<dyn Action> = match self.reveal_from {
+            Some(_) => Box::new(action),
+            None => Box::new(BackgroundEdit(action)),
+        };
+        project.execute(history(self.view), action).map(drop)
+    }
 }
 
-/// Follows a link into its source, which is open.
-fn follow(project: &mut Project, link: &Waiting) -> Result<()> {
+/// An action can select what it adds when its parent is visible. Only a later, explicit undo or redo
+/// should move the selection for a link the user has already left.
+struct BackgroundEdit<A>(A);
+
+impl<A: Action> Action for BackgroundEdit<A> {
+    fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
+        let mut changes = self.0.apply(project, redo)?;
+        if !redo {
+            changes.reveal = None;
+        }
+        Ok(changes)
+    }
+
+    fn undo(&mut self, project: &mut Project) -> Result<Changes> {
+        self.0.undo(project)
+    }
+
+    fn describe(&self) -> Description {
+        self.0.describe()
+    }
+}
+
+/// Consume the request even when loading failed, leaving any newer one alone.
+fn follow(project: &mut Project, link: &Waiting, opened: Result<()>) -> Result<()> {
+    let view = TimeActViews::view_mut(project, link.view)?;
+    let shows = view.pending_link == link.pending;
+    if shows {
+        view.pending_link = None;
+    } else if matches!(link.request, Request::Select { .. }) {
+        // A discarded selection must not cancel a newer live edit.
+        return Ok(());
+    }
+    opened?;
     // A value that is only shown while it is dragged isn't what the actions start from
     project.take_back()?;
     let views = project.parts.get::<TimeActViews>()?;
-    let shows = views.get(link.view)?.source() == link.shown;
     let view = views.view_of(link.source).unwrap_or(link.view);
-    let target = Target { character: &link.character, source: link.source, view, shows };
+    // The source could have been claimed by a different view while the copy was waiting.
+    let reveal_from = (shows && (link.pending.is_none() || view == link.view)).then_some(link.view);
+    let target = Target { character: &link.character, source: link.source, view, reveal_from };
     match &link.request {
         Request::Select { id } => {
             let animation = target.find(project, *id)?;
@@ -262,7 +304,7 @@ fn retime(
     let delete = DeleteEvents::new(project, view, &removed)?.map(|delete| Box::new(delete) as Box<dyn Action>);
     let actions: Vec<_> = edits.into_iter().chain(delete).collect();
     if !actions.is_empty() {
-        project.execute(history(view), Box::new(Compound::new(description, actions)))?;
+        target.execute(project, Compound::new(description, actions))?;
         info(project, "TAE_Command_Retime_Done", &[&name, &moved, &gone]);
     }
     Ok(())
@@ -303,7 +345,7 @@ fn add_event(
     let event = Event::new(start, end, event_type, unk04, layout.write_parameters(&values, big_endian)?);
     let event_name = event_name(def, &event, big_endian);
     if let Some(add) = AddEvents::new(project, view, vec![NewEvent { animation: uid, event }])? {
-        project.execute(history(view), Box::new(add))?;
+        target.execute(project, add)?;
         let (start, end) = (short_time_text(start), short_time_text(end));
         info(project, "TAE_Command_Add_Event_Done", &[&event_name, &name, &start, &end]);
     }
@@ -351,7 +393,7 @@ fn copy_animation(project: &mut Project, target: &Target, template: i64, new: i6
     let (count, entry_name) = (copy.events.len(), entry.file.name.clone());
     let add = AddAnimations::new(project, target.view, entry.uid, copy, AnimationPlace::ById)?;
     let added = add.animations()[0];
-    project.execute(history(target.view), Box::new(add))?;
+    target.execute(project, add)?;
     target.show(project, added)?;
     info(project, "TAE_Command_Copy_Done", &[&new_name, &rules.animation_name(template), &count, &entry_name]);
     Ok(())

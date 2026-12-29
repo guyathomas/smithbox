@@ -7,7 +7,7 @@ use std::sync::Arc;
 use parking_lot::Mutex;
 use sb_containers::DcxType;
 use sb_contract::{AppError, DocId, Part, Project, ProjectType, Result, VanillaStatus};
-use sb_edit::IdBlocks;
+use sb_edit::{Edit, IdBlocks};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::vfs::{ProjectFiles, VfsPath};
 use sb_scripts::emevd::{Emevd, EmevdCatalog, Event, Instruction, Parameter};
@@ -304,6 +304,11 @@ impl EventFile {
 
     pub fn doc(&self) -> Option<DocId> {
         self.content.as_ref().map(|content| content.doc)
+    }
+
+    /// A saved event can still have a comment file waiting for a retry.
+    pub(crate) fn is_unsaved(&self, project: &Project) -> bool {
+        self.content().is_some_and(|content| project.documents().is_unsaved(content.doc) || content.pending_comments())
     }
 
     pub fn in_project(&self) -> bool {

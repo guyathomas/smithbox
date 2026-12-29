@@ -78,7 +78,10 @@
   }
 </script>
 
-<Section title={t('TEXT_TextMerge_Header_Target_Project')} tip={t('TEXT_TextMerge_Header_Target_Project_TT')}>
+<Section
+  title={t('TEXT_TextMerge_Header_Target_Project')}
+  tip={t(prefix ? 'MERGE_Header_Target_Project_TT' : 'TEXT_TextMerge_Header_Target_Project_TT')}
+>
   <Choice
     label={t('TEXT_TextMerge_Header_Target_Project')}
     value={kind}

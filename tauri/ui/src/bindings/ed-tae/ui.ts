@@ -280,7 +280,7 @@ whyNotRegister: string | null,
 /**
  * The name of the animation that was copied.
  */
-copied: string | null, docs: Array<DocId>, version: number, focusRequest?: number, };
+copied: string | null, docs: Array<DocId>, version: number, focusRequest?: number, readRequest?: number, };
 
 /**
  * What a view has selected, for the tabs of the properties. It changes with every `view-changed` of the view, and with its

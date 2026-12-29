@@ -90,7 +90,7 @@ pub fn prepare_files(moved: &MovedFiles, files: &AnimationFiles) -> Result<Dupli
         };
         // Beside the original, so that a split anibnd still has each category's files together
         let binders = files.home_of(*old);
-        result.files.push(Arc::new(PendingAnimationFile { id: *new, bytes, binders }));
+        result.files.push(files.pending_file(*new, bytes, binders)?);
     }
     Ok(result)
 }

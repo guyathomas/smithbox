@@ -1,13 +1,14 @@
 //! The list of the containers, and what is in them.
 
 use std::cmp::Ordering;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
 use std::sync::Arc;
 
 use sb_containers::BinderFile;
 use sb_contract::{AppError, DocId, Part, Result};
 use sb_edit::Edit;
-use sb_fx::esd::binder::is_esd;
+use sb_fx::esd::binder::{entry_name, is_esd};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::vfs::VfsPath;
 
@@ -55,10 +56,37 @@ pub struct Container {
     pub is_reverting: bool,
     pub contents: Contents,
     /// What was read or last saved. Undo only changes the editor's copy.
-    pub(super) disk: Option<Scripts>,
+    pub(super) disk: Option<DiskImage>,
     /// Dark Souls II: the file with the names of the machines and states.
     pub edd: Option<VfsPath>,
     pub(super) comments: Sidecar,
+}
+
+/// A save replaces the scripts. A deletion or a revert moves the whole file.
+#[derive(Clone, Copy, Debug)]
+pub(super) struct DiskImage {
+    pub whole: Scripts,
+    pub members: Option<BinderImage>,
+}
+
+impl DiskImage {
+    pub fn new(bytes: &[u8], members: Option<BinderImage>) -> Self {
+        Self { whole: Scripts::file(bytes), members }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) struct BinderImage {
+    contents: Scripts,
+    /// Only an unambiguous script list can accept different bytes in a
+    /// recovery copy. Live saves always require the full contents to match.
+    names_and_ids: Option<Scripts>,
+}
+
+impl BinderImage {
+    pub fn matches(self, current: Self, recovering: bool) -> bool {
+        self == current || recovering && self.names_and_ids.is_some() && self.names_and_ids == current.names_and_ids
+    }
 }
 
 /// The binder rebuild replaces the entire set of ESDs, including removals.
@@ -67,21 +95,31 @@ pub struct Container {
 pub(super) struct Scripts([u8; 32]);
 
 impl Scripts {
-    pub(super) fn loose(bytes: &[u8]) -> Self {
+    pub(super) fn file(bytes: &[u8]) -> Self {
         Self(Sha256::digest(bytes).into())
     }
 
-    pub(super) fn binder(files: &[BinderFile]) -> Self {
+    pub(super) fn binder(files: &[BinderFile]) -> BinderImage {
         let mut digest = Sha256::new();
+        let mut identity = Sha256::new();
+        let mut names = HashSet::new();
+        let mut unique = true;
         for file in files.iter().filter(|file| is_esd(file)) {
             let name = file.name.as_deref().unwrap_or_default();
+            unique &= names.insert(to_lower_invariant(entry_name(file)));
+            identity.update(file.id.to_le_bytes());
+            identity.update((name.len() as u64).to_le_bytes());
+            identity.update(name.as_bytes());
             digest.update(file.id.to_le_bytes());
             for field in [name.as_bytes(), file.bytes.as_slice()] {
                 digest.update((field.len() as u64).to_le_bytes());
                 digest.update(field);
             }
         }
-        Self(digest.finalize().into())
+        BinderImage {
+            contents: Self(digest.finalize().into()),
+            names_and_ids: unique.then(|| Self(identity.finalize().into())),
+        }
     }
 }
 
@@ -124,10 +162,37 @@ pub struct EsdFile {
     pub entry_name: Option<String>,
     /// The error for the user when it couldn't be read. Such a file keeps its bytes when its binder is saved.
     pub content: Result<Arc<EsdModel>>,
+    /// Only a binder entry that couldn't be decoded. Undo may need to put
+    /// it back after a save removed it or changed what its name refers to.
+    pub(super) unreadable: Option<Arc<[u8]>>,
+    /// The document covers the whole binder. Recovery also needs to distinguish
+    /// changed entries from their untouched siblings, including after undo.
+    pub(super) revision: u64,
+    pub(super) saved: Option<u64>,
     /// It is saved in the format of Demon's Souls.
     pub is_dlse: bool,
     pub(super) names: EddNames,
     pub(super) comments: FileComments,
+}
+
+/// The two versions of a script on either side of an undoable change.
+#[derive(Default)]
+pub(super) struct ScriptChange {
+    from: u64,
+    to: u64,
+}
+
+impl ScriptChange {
+    pub fn swap(&mut self, file: &mut EsdFile) {
+        static NEXT: AtomicU64 = AtomicU64::new(1);
+        // The first use and an undo across intervening edits in a different
+        // view both produce a new version. Only a matching undo can restore one.
+        if self.from == self.to || self.from != file.revision {
+            self.to = NEXT.fetch_add(1, AtomicOrdering::Relaxed);
+        }
+        self.from = self.to;
+        std::mem::swap(&mut self.to, &mut file.revision);
+    }
 }
 
 impl EsdFile {
@@ -139,6 +204,9 @@ impl EsdFile {
             entry_name: is_binder.then(|| format!("{name}.esd")),
             is_dlse: is_des,
             content: Ok(Arc::new(model)),
+            unreadable: None,
+            revision: 0,
+            saved: None,
             names: EddNames::default(),
             comments: FileComments::default(),
         }
@@ -292,14 +360,15 @@ impl EsdBank {
         let mut taken = self.listed.iter().chain(&self.deleted).filter_map(|doc| self.containers.get(doc));
         !taken.any(|container| container.path == *path)
     }
+
+    /// A listed container can still need a save after its scripts were written.
+    pub(crate) fn is_unsaved(&self, project: &impl Edit, container: &Container) -> bool {
+        container.is_reverting || project.documents().is_unsaved(container.doc) || self.pending_comments(container)
+    }
 }
 
 /// Everything that is unsaved: the containers of the list, then the deleted ones.
 pub(super) fn unsaved<'a>(project: &'a impl Edit, bank: &'a EsdBank) -> impl Iterator<Item = &'a Container> {
-    let documents = project.documents();
-    let is_unsaved = |container: &&Container| {
-        documents.is_unsaved(container.doc) || container.is_reverting || container.comments.is_unsaved()
-    };
     let deleted = bank.deleted.iter().filter_map(|doc| bank.containers.get(doc));
-    bank.containers().filter(is_unsaved).chain(deleted)
+    bank.containers().filter(|container| bank.is_unsaved(project, container)).chain(deleted)
 }

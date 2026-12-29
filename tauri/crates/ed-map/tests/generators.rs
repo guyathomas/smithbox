@@ -302,6 +302,24 @@ fn a_map_is_loaded_edited_and_saved_as_in_csharp() {
 }
 
 #[test]
+fn recovery_of_a_dirty_map_skips_all_unchanged_generator_params() {
+    let world = World::new(&case("plain"), &[MAP]);
+    world.host.shared.update::<Settings, _>(|all| all.map_editor.MapEditor_Allow_Unmodified_Save = true);
+    let map = world.doc(MAP);
+    let recovered = world.folder.join("recovery");
+    world.edit(|project| {
+        project.mark_unsaved(map);
+        project.parts.get::<ProjectModel>()?.files.redirect_writes(&recovered)
+    });
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    assert!(recovered.join(format!("map/{MAP}/{MAP}.msb")).is_file());
+    for param in PARAMS {
+        assert!(!recovered.join(format!("Param/{}.param", param.name(MAP))).exists(), "{param:?}");
+    }
+}
+
+#[test]
 fn rows_with_the_same_id_are_shown_but_not_saved() {
     let case = case("duplicates");
     let world = World::new(&case, &[MAP]);

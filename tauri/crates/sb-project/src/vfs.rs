@@ -176,11 +176,18 @@ pub struct ProjectFiles(Arc<Inner>);
 pub struct WriteReview {
     disk: Arc<Disk>,
     targets: Vec<(VfsPath, guard::Watched)>,
+    /// Independent copies needed to recover the contents being replaced.
+    copies: Vec<guard::ProtectedCopy>,
     /// Only independent, unconditional saves can be retried by the file checker.
     replayable: bool,
 }
 
 impl WriteReview {
+    /// Includes plain companions that may have to be written alongside a DCX.
+    pub fn is_vacant(&self) -> bool {
+        self.targets.iter().all(|(_, target)| !target.present())
+    }
+
     fn changed() -> AppError {
         AppError::conflict("The project files changed while preparing the edit")
     }
@@ -448,7 +455,24 @@ impl ProjectFiles {
                 Ok((path, target))
             })
             .collect::<Result<_>>()?;
-        Ok(WriteReview { disk, targets, replayable: false })
+        Ok(WriteReview { disk, targets, copies: Vec::new(), replayable: false })
+    }
+
+    /// Require a recovery copy to keep these bytes until the reviewed write
+    /// is published. A link to the original would follow its replacement.
+    pub fn protect_copy(&self, review: &mut WriteReview, path: &VfsPath, bytes: &[u8]) -> Result<()> {
+        let (disk, redirected) = self.0.project.target();
+        if redirected || !Arc::ptr_eq(&disk, &review.disk) || review.targets.iter().any(|(p, _)| p == path) {
+            return Err(WriteReview::changed());
+        }
+        self.check_unlinked(path)?;
+        let copy = guard::Watched::project(&disk, path, self.0.game_root.as_deref()).in_file(path.as_str())?;
+        if copy.regular_identity().is_none() || self.project().try_read(path)?.as_deref() != Some(bytes) {
+            return Err(WriteReview::changed());
+        }
+        copy.check_project(&disk, path).map_err(|error| WriteReview::changed().with_details(error.to_string()))?;
+        review.copies.push(guard::ProtectedCopy::new(copy, bytes).in_file(path.as_str())?);
+        Ok(())
     }
 
     /// Like [Self::write_all], requiring the same destinations in the same order as
@@ -533,6 +557,7 @@ impl ProjectFiles {
                 None => WriteReview {
                     disk: disk.clone(),
                     replayable: true,
+                    copies: Vec::new(),
                     targets: paths
                         .iter()
                         .map(|path| {
@@ -555,6 +580,14 @@ impl ProjectFiles {
                     }
                 }
             }
+            for copy in &review.copies {
+                copy.check().map_err(|error| WriteReview::changed().with_details(error.to_string()))?;
+            }
+            if is_redirected
+                && review.targets.iter().any(|(_, target)| !target.folder.resolved.starts_with(&disk.opened.resolved))
+            {
+                return Err(WriteReview::changed());
+            }
             let mut files: Vec<(&VfsPath, Cow<[u8]>)> =
                 given.iter().map(|(path, data)| (*path, Cow::Borrowed(*data))).collect();
             for ((path, data), twin) in given.iter().zip(&twins) {
@@ -562,6 +595,17 @@ impl ProjectFiles {
                     if sb_containers::is_dcx(data) {
                         let (plain, _) = sb_containers::decompress(data).in_file(path.as_str())?;
                         files.push((twin, plain.into()));
+                    } else if checked && raw_fx_binder(path, data) {
+                        // FfxBinders.TwinOf mirrors by name even when a repack
+                        // left the .dcx as a native binder. Keep both raw.
+                        if !is_redirected {
+                            if let Some(other) = self.project().try_read(twin)? {
+                                if self.fs().try_read(path)?.as_deref() != Some(other.as_ref()) {
+                                    return Err(changed());
+                                }
+                            }
+                        }
+                        files.push((twin, Cow::Borrowed(*data)));
                     } else {
                         tracing::warn!("{path} isn't compressed, so {twin} wasn't written");
                     }
@@ -584,7 +628,7 @@ impl ProjectFiles {
                 original: options.prev && self.0.is_game_folder && !is_redirected,
                 backup: options.backup && !is_redirected,
             };
-            let result = write::write_all(&disk, &files, &copies, !is_redirected);
+            let result = write::write_all(&disk, &files, &copies, !is_redirected, &review.copies);
             for path in &paths {
                 self.0.statuses.forget(path);
             }
@@ -617,23 +661,49 @@ impl ProjectFiles {
         self.remove_inner(path, Some(review))
     }
 
-    fn remove_inner(&self, path: &VfsPath, mut review: Option<WriteReview>) -> Result<Option<PathBuf>> {
-        let paths: Vec<_> = [path.clone()].into_iter().chain(self.twin(path)).collect();
+    fn remove_inner(&self, path: &VfsPath, review: Option<WriteReview>) -> Result<Option<PathBuf>> {
+        Ok(self.remove_set(std::slice::from_ref(path), review, false)?.into_iter().next())
+    }
+
+    /// Move a group of existing project files to the backup folder together. A missing member,
+    /// redirected writes or a change since [Self::review_write] stops a restore of project defaults.
+    pub fn remove_all_reviewed(&self, review: WriteReview, files: &[VfsPath]) -> Result<Vec<PathBuf>> {
+        self.remove_set(files, Some(review), true)
+    }
+
+    fn remove_set(
+        &self,
+        files: &[VfsPath],
+        mut review: Option<WriteReview>,
+        require_all: bool,
+    ) -> Result<Vec<PathBuf>> {
+        let path = files.first().ok_or_else(WriteReview::changed)?;
+        let paths: Vec<_> = files.iter().cloned().chain(files.iter().filter_map(|p| self.twin(p))).collect();
+        let mut keys = std::collections::HashSet::with_capacity(paths.len());
+        if paths.iter().any(|p| p.file_name().is_empty() || !keys.insert(p.key())) {
+            return Err(WriteReview::changed());
+        }
         let reservation = Reservation::for_write(self.reserved_as(&paths)).ok_or_else(|| {
             AppError::new(ErrorCode::Conflict, (self.0.text)("VFS_File_Is_Being_Saved", &[path.as_str()]))
         })?;
         reservation.run(|| {
             let (disk, is_redirected) = self.0.project.target();
             if is_redirected {
-                return Ok(None);
+                return if require_all { Err(WriteReview::changed()) } else { Ok(Vec::new()) };
             }
             let explained = |error| explain(&self.0.text, "VFS_Remove_Failed", path.as_str(), error);
             if let Some(review) = &mut review {
                 review.check(&disk, &paths, false)?;
+                if require_all && review.targets.iter().take(files.len()).any(|(_, target)| !target.is_file()) {
+                    return Err(WriteReview::changed());
+                }
+                for copy in &review.copies {
+                    copy.check().map_err(|error| WriteReview::changed().with_details(error.to_string()))?;
+                }
             }
             if disk.file(path).map_err(explained)?.is_none() {
                 disk.check_root().map_err(explained)?;
-                return Ok(None);
+                return if require_all { Err(WriteReview::changed()) } else { Ok(Vec::new()) };
             }
             let targets = match review {
                 Some(review) => review.targets,
@@ -650,7 +720,7 @@ impl ProjectFiles {
             for path in &paths {
                 self.0.statuses.forget(path);
             }
-            Ok(moved?.into_iter().next())
+            moved
         })
     }
 
@@ -746,6 +816,19 @@ fn open_archives(
         error: Err::<(), _>(error).in_file(&path).err(),
     });
     Ok((Some(Arc::new(archives)), failures.collect()))
+}
+
+/// Only the reviewed Demon's Souls FX twin path accepts an unwrapped binder.
+/// A suffix or a magic number alone must not turn unrelated bytes into a mirror.
+fn raw_fx_binder(path: &VfsPath, data: &[u8]) -> bool {
+    if !path.key().starts_with("/sfx/") || !path.key().ends_with(".ffxbnd.dcx") {
+        return false;
+    }
+    match data.get(..4) {
+        Some(b"BND3") => sb_containers::read_file::<sb_containers::Bnd3>(data).is_ok(),
+        Some(b"BND4") => sb_containers::read_file::<sb_containers::Bnd4>(data).is_ok(),
+        _ => false,
+    }
 }
 
 fn join<'a>(paths: impl IntoIterator<Item = &'a VfsPath>) -> String {

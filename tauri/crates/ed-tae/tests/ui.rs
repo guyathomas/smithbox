@@ -143,6 +143,26 @@ fn a_time_act_link_focuses_the_existing_owner_without_replacing_the_other_source
 }
 
 #[test]
+fn a_new_link_after_failure_requests_a_read_even_when_the_source_did_not_change() {
+    let world = elden_ring();
+    world.show("c3000", "a000");
+    let pending = |id| {
+        world.edit(|project| TimeActEditor.navigate(project, &["copyanim", "c3001", "3000", id]));
+        let panels = world.panels();
+        assert_eq!(panels["sourceName"], "c3000");
+        assert_eq!(panels["isWaiting"], true);
+        panels["readRequest"].as_u64().unwrap()
+    };
+    let failed = pending("777003000");
+    assert!(world.task("tae/view/read", json!({ "view": 0 })).is_err());
+    assert_eq!(world.panels()["readRequest"], Value::Null);
+    assert_ne!(pending("3900"), failed);
+    world.task("tae/view/read", json!({ "view": 0 })).unwrap();
+    assert_eq!(world.panels()["sourceName"], "c3001");
+    assert_eq!(world.panels()["readRequest"], Value::Null);
+}
+
+#[test]
 fn the_lists_follow_the_view() {
     let world = elden_ring();
     let characters = json!({ "kind": "Character" });

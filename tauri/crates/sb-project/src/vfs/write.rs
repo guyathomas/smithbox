@@ -10,7 +10,7 @@ use chrono::Local;
 use parking_lot::Mutex;
 
 use super::disk::Disk;
-use super::guard::{changed, Directory, Watched};
+use super::guard::{changed, Directory, ProtectedCopy, Watched};
 use super::journal::{self, Journal, Stamp};
 use super::operations::{copy_new, sync_folder, write_new};
 use super::VfsPath;
@@ -84,6 +84,7 @@ pub(super) fn write_all<'a>(
     files: &'a [NewFile<'a>],
     copies: &Copies,
     keep_journal: bool,
+    protected: &[ProtectedCopy],
 ) -> Result<(), Failure<'a>> {
     let id = journal::new_id();
     let mut leftovers = Leftovers::default();
@@ -137,8 +138,9 @@ pub(super) fn write_all<'a>(
 
     let mut installed = Vec::with_capacity(count);
     for (i, plan) in planned.iter().enumerate() {
-        let publish =
-            plan.target.check_project(disk, plan.new.path).and_then(|()| plan.temporary.install(&plan.target));
+        let publish = plan.target.check_project(disk, plan.new.path).and_then(|()| {
+            plan.temporary.install_after(&plan.target, || protected.iter().try_for_each(ProtectedCopy::check))
+        });
         let (error, mut incomplete) = match publish {
             Err(error) => (error, false),
             Ok(()) => match plan.temporary.moved_to(&plan.target) {

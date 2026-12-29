@@ -100,6 +100,9 @@ impl Save {
         }
         if let Some(comments) = self.comments.as_ref().filter(|_| self.has_comments.get().is_some()) {
             comments.note(project);
+        } else if self.comments.is_some() {
+            // A successful event save can leave only the sidecar waiting for a retry.
+            content.comments.pending = true;
         }
     }
 }
@@ -128,7 +131,7 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
         }
         _ => saves.into_iter().map(loose).collect(),
     };
-    pending.extend(comments::pending_files(project)?);
+    pending.extend(comments::pending_files(project, shown)?);
     Ok(pending)
 }
 
@@ -140,9 +143,12 @@ fn loose(save: Save) -> PendingFile {
     let saved_data = written.clone();
     let write = move |files: &SaveFiles| {
         let data = compress_for_save(save.to_bytes()?, save.compression, &save.text)?;
-        let current = files.files().fs().try_read(&save.path)?.ok_or_else(|| save.changed())?;
-        save.check(&current, &data)?;
-        files.write(&save.path, &data)?;
+        let review = files.files().review_write(std::slice::from_ref(&save.path))?;
+        if !files.files().writes_redirected() {
+            let current = files.files().fs().try_read(&save.path)?.ok_or_else(|| save.changed())?;
+            save.check(&current, &data)?;
+        }
+        files.write_reviewed(review, &[(&save.path, &data)])?;
         written.set(Arc::<[u8]>::from(data)).map_err(|_| AppError::internal("The event file was saved twice"))?;
         save.finish(files);
         Ok(())
@@ -171,6 +177,8 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
     let name = path.as_str().to_owned();
     let write = move |files: &SaveFiles| {
         let find_failed = |path: &VfsPath| text("EMEVD_Data_Log_Failed_to_Find_File", &[path.as_str()]);
+        let mut review = files.files().review_write(std::slice::from_ref(&path))?;
+        let recovery = files.files().writes_redirected();
         let data = files.files().fs().try_read(&path)?.ok_or_else(|| AppError::not_found(find_failed(&path)))?;
         let is_encrypted = !sb_containers::is_dcx(&data) && !Bnd4::is(&data);
         let (mut binder, compression) = sb_containers::decrypt_regulation(&data, game, &options)?;
@@ -185,14 +193,24 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
                 continue;
             };
             let member = save.member.as_ref().ok_or_else(|| save.changed())?;
-            if matching.count() + 1 != member.occurrences
+            let mut occurrences = 1;
+            let mut same_id = false;
+            for other in matching {
+                occurrences += 1;
+                same_id |= other.id == member.id;
+            }
+            if occurrences != member.occurrences
                 || entry.name.as_ref() != Some(&member.path)
                 || member.occurrences > 1 && entry.id != member.id
             {
                 return Err(save.changed());
             }
             let data = save.to_bytes()?;
-            save.check(&entry.bytes, &data)?;
+            // Only a separate recovery copy can supersede an external edit, and
+            // only for the exact, unambiguous entry that was opened.
+            if !recovery || entry.id != member.id || same_id {
+                save.check(&entry.bytes, &data)?;
+            }
             entry.bytes = data;
             replaced.push(Some(Arc::<[u8]>::from(entry.bytes.as_slice())));
         }
@@ -203,10 +221,20 @@ fn into_regulation(saves: Vec<Save>, game: ProjectType, options: ReadOptions, te
             ));
         }
 
-        if is_encrypted && files.options().prev && !files.files().project().exists(&copy) {
-            files.files().write(&copy, &data, &WriteOptions::NO_COPIES)?;
+        if !recovery && is_encrypted && files.options().prev {
+            let project = files.files();
+            project.check_unlinked(&copy)?;
+            let backup = project.review_write(std::slice::from_ref(&copy))?;
+            let earlier = project.project().try_read(&copy)?;
+            if earlier.is_none() {
+                project.write_reviewed(backup, &[(&copy, &data)], &WriteOptions::NO_COPIES)?;
+            }
+            // A previous backup can contain a different revision. Keep the first
+            // one, and require it to survive until the regulation is published.
+            project.protect_copy(&mut review, &copy, earlier.as_deref().unwrap_or(&data))?;
         }
-        files.write(&path, &compress_for_save(binder.to_bytes()?, compression, &text)?)?;
+        let rebuilt = compress_for_save(binder.to_bytes()?, compression, &text)?;
+        files.write_reviewed(review, &[(&path, &rebuilt)])?;
         for (save, _) in missing {
             let message = find_failed(&save.path);
             tracing::error!("{message}");

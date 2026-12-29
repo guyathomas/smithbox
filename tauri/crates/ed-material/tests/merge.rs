@@ -14,6 +14,7 @@ use sb_containers::{binder::FileFlags, BinderFile, Bnd4, DcxType};
 use sb_contract::{Descriptor, ErrorCode, ProjectType};
 use sb_core::app_host::Projects;
 use sb_io::SoulsFile;
+use sb_project::vfs::ProjectFiles;
 use serde_json::{json, Value as Json};
 
 const PATH: &str = "material/allmaterial.matbinbnd.dcx";
@@ -148,6 +149,28 @@ fn refuses_changed_binder(w: &World, before: &[u8]) {
 }
 
 #[test]
+fn a_merge_save_conflicts_if_the_binder_changes_during_publication() {
+    let w = world();
+    merge_body(&w);
+    let outside = add_external(&w, "head");
+    w.put(&format!("project/{PATH}"), &disk(&w, "game"));
+    w.read(|project, _| {
+        let incoming = outside.clone();
+        let path = w.folder.join("project").join(PATH);
+        project.parts.get::<ProjectFiles>().unwrap().before_write(move |_| {
+            std::fs::write(&path, &incoming).unwrap();
+            Ok(())
+        });
+    });
+    refuses_changed_binder(&w, &outside);
+    w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().before_write(|_| Ok(())));
+    assert_eq!(w.save().saved.len(), 1);
+    let files = files_on_disk(&w, "project");
+    assert_eq!(files.len(), 5);
+    assert_eq!(files[4].bytes, file("outside").to_bytes().unwrap());
+}
+
+#[test]
 fn a_competing_addition_cannot_be_replaced_by_a_new_merged_material() {
     let w = world();
     let data = binder(&[("new.matbin", file("new").to_bytes().unwrap())]);
@@ -193,6 +216,61 @@ fn saving_a_merge_refuses_ambiguous_changes_to_the_edited_key() {
         };
         refuses_changed_binder(&w, &before);
     }
+}
+
+fn recover(w: &World) {
+    let files = w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    files.redirect_writes(&w.folder.join("recovery")).unwrap();
+}
+
+#[test]
+fn recovery_keeps_the_pending_material_when_the_live_copy_changed() {
+    let w = world();
+    merge_body(&w);
+    w.get("material/view/select-file", json!({ "view": 0, "file": w.file("armor") }));
+    w.settings(|settings| settings.material_editor.MaterialEditor_Allow_Unmodified_Save = true);
+    let outside = file("outside").to_bytes().unwrap();
+    let before = external_change(&w, |files| {
+        files[0].bytes.clone_from(&outside);
+        files[1].bytes.clone_from(&outside);
+    });
+    refuses_changed_binder(&w, &before);
+    recover(&w);
+    assert_eq!(w.save().saved.len(), 1);
+    assert_eq!(disk(&w, "project"), before);
+    let files = files_on_disk(&w, "recovery");
+    assert_eq!(Matbin::from_bytes(&files[0].bytes).unwrap(), body(&w));
+    assert_eq!(files[1].bytes, outside);
+    assert!(w.unsaved().is_empty());
+}
+
+#[test]
+fn recovery_does_not_guess_a_duplicate_or_unreadable_material() {
+    for duplicate in [false, true] {
+        let w = world();
+        merge_body(&w);
+        let before = if duplicate {
+            add_external(&w, "body")
+        } else {
+            external_change(&w, |files| files[0].bytes = b"damaged".to_vec())
+        };
+        recover(&w);
+        refuses_changed_binder(&w, &before);
+        assert!(!w.folder.join("recovery").join(PATH).exists());
+    }
+
+    // The duplicate was present from the start. Reordering it changes the meaning of each occurrence.
+    let w = world();
+    add_external(&w, "body");
+    w.load().unwrap();
+    edit(&w, "body", "Params[0].Value", "17");
+    let before = external_change(&w, |files| {
+        files.push(files[0].clone());
+        files[0].bytes = file("outside").to_bytes().unwrap();
+    });
+    recover(&w);
+    refuses_changed_binder(&w, &before);
+    assert!(!w.folder.join("recovery").join(PATH).exists());
 }
 
 #[test]

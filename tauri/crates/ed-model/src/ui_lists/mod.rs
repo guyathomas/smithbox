@@ -35,6 +35,8 @@ pub struct Page {
     models: Option<std::result::Result<Vec<String>, String>>,
     /// The page has to choose this. Links can't do it themselves, because files are read for it.
     asked: Option<ChooseModel>,
+    /// The task reading that choice, from listing its binder until the model is shown.
+    choosing: Option<u32>,
     /// What a link selects once the model is there.
     target: Option<choose::Target>,
     /// The row that Contents should scroll to once the link has selected its object.
@@ -47,6 +49,13 @@ pub struct Page {
     hidden: HashSet<u32>,
     /// The search above the properties.
     pub(crate) properties: Search,
+}
+
+impl Page {
+    /// An explicit selection takes precedence over an object still waiting for its model.
+    pub(crate) fn cancel_target(&mut self) {
+        self.target = None;
+    }
 }
 
 pub fn register(r: &mut Registry) {

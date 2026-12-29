@@ -251,6 +251,7 @@ impl ModelViews {
 
     /// Selects objects of the model that the view shows. Others are left out.
     pub fn select(project: &mut Project, view: u32, objects: &[u32], mode: SelectMode) -> Result<()> {
+        Self::page_mut(project, view)?.cancel_target();
         Self::select_in(project, view, objects, mode, None)
     }
 
@@ -355,7 +356,8 @@ impl ModelViews {
             let count = steps.len();
             project.restore(history(view), steps)?;
             tracing::info!("{}", text(project, "MODEL_History_Restored", &[&name, &count]));
-            Self::select(project, view, &selection, SelectMode::Replace)
+            // Restoring this history is part of the load. A pending link can still select another object.
+            Self::select_in(project, view, &selection, SelectMode::Replace, None)
         })?;
         if let Some(open) = open {
             // One that something else needed until now. Its file can have changed since

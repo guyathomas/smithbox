@@ -16,6 +16,7 @@ use sb_contract::services::full_mod_merger::{FullModMerger, MergeInput, ModFile}
 use sb_contract::{ErrorCode, ProjectType, SaveScope};
 use sb_edit::Edit;
 use sb_io::SoulsFile;
+use sb_project::vfs::ProjectFiles;
 use sb_scripts::tae::{Animation, Event, EventGroup, Tae, TaeFormat};
 use serde_json::{json, Value};
 
@@ -129,6 +130,9 @@ fn saving_a_merge_checks_only_the_time_acts_it_changes_and_tracks_undo() {
     let mut unrelated = archive(&added);
     unrelated.files[0].name = Some("other.bin".into());
     must_conflict(&w, &unrelated.to_bytes().unwrap());
+    let mut emptied = archive(&added);
+    emptied.files[0].bytes.clear();
+    must_conflict(&w, &emptied.to_bytes().unwrap());
 
     fs::write(&path, added).unwrap();
     let check = |act: &Tae| {
@@ -143,6 +147,33 @@ fn saving_a_merge_checks_only_the_time_acts_it_changes_and_tracks_undo() {
     check(&base);
     redo(&w);
     check(&incoming);
+}
+
+#[test]
+fn a_competing_save_is_preserved_and_the_retry_keeps_its_added_members() {
+    let base = tae(vec![event(1, 1)]);
+    let incoming = tae(vec![event(1, 2)]);
+    let external = tae(vec![event(1, 3)]);
+    let w = world(&base, &base, &incoming);
+    apply(&w, &analyse(&w, false, false));
+    let path = w.folder.join(format!("project/{ROOT}"));
+    let competing = binder(&[(0, &base), (1, &external)], &[]);
+    let files = w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let (target, bytes) = (path.clone(), competing.clone());
+    files.before_write(move |_| {
+        fs::write(&target, &bytes).unwrap();
+        Ok(())
+    });
+    let report = w.save(SaveScope::All);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(w.unsaved(), [NAME]);
+    assert_eq!(fs::read(&path).unwrap(), competing);
+
+    files.before_write(|_| Ok(()));
+    assert!(w.save(SaveScope::All).failed.is_empty());
+    let saved = archive(&fs::read(&path).unwrap());
+    assert_eq!(saved.files[0].bytes, incoming.to_bytes().unwrap());
+    assert_eq!(saved.files[1].bytes, external.to_bytes().unwrap());
 }
 
 #[test]
@@ -234,6 +265,111 @@ fn merged_clips_check_each_split_copy_and_retry_after_a_partial_save() {
     assert!(w.save(SaveScope::All).failed.is_empty());
     assert!(w.unsaved().is_empty());
     assert_eq!(archive(&fs::read(&split).unwrap()).files[0].bytes, b"new");
+}
+
+#[test]
+fn recovery_uses_only_the_original_time_act_slots_and_keeps_other_live_changes() {
+    let base = tae(vec![event(1, 1)]);
+    let incoming = tae(vec![event(1, 2)]);
+    let external = tae(vec![event(1, 3)]);
+    let original = binder(&[(0, &base), (1, &base)], &[]);
+    let files = [
+        (format!("game/{ROOT}"), original.clone()),
+        (format!("project/{ROOT}"), original),
+        (format!("mod/{ROOT}"), binder(&[(0, &incoming)], &[])),
+    ];
+    let w = World::new(ProjectType::DS3, &files.into_iter().collect()).opened();
+    apply(&w, &analyse(&w, false, true));
+    let project = w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let recovery = w.folder.join("recovery");
+    project.redirect_writes(&recovery).unwrap();
+    must_conflict(&w, &binder(&[(1, &external)], &[]));
+    must_conflict(&w, &binder(&[(0, &external), (0, &external)], &[]));
+    let current = binder(&[(0, &external), (1, &external), (2, &external)], &[]);
+    let mut renamed = archive(&current);
+    renamed.files[0].name = Some("moved/a000.tae".into());
+    must_conflict(&w, &renamed.to_bytes().unwrap());
+    renamed = archive(&current);
+    renamed.files[1].name = Some("moved/a001.tae".into());
+    must_conflict(&w, &renamed.to_bytes().unwrap());
+    assert!(!recovery.join(ROOT).exists());
+
+    let path = w.folder.join(format!("project/{ROOT}"));
+    fs::write(&path, &current).unwrap();
+    assert!(w.save(SaveScope::All).failed.is_empty());
+    let saved = archive(&fs::read(recovery.join(ROOT)).unwrap());
+    assert_eq!(saved.files.iter().map(|f| f.id).collect::<Vec<_>>(), [3_000_000, 3_000_002]);
+    assert_eq!(saved.files[0].bytes, incoming.to_bytes().unwrap());
+    assert_eq!(saved.files[1].bytes, external.to_bytes().unwrap());
+    assert_eq!(fs::read(&path).unwrap(), current);
+}
+
+#[test]
+fn recovery_keeps_unrelated_files_and_requires_the_same_animation_clip_in_each_binder() {
+    let base = tae(vec![event(1, 1)]);
+    let main = binder(&[(0, &base)], &[(20, b"original")]);
+    let split = "chr/c0000_a00_hi.anibnd.dcx";
+    let copy = binder(&[], &[(20, b"split original")]);
+    let files = [
+        (format!("game/{ROOT}"), main.clone()),
+        (format!("project/{ROOT}"), main),
+        (format!("game/{split}"), copy.clone()),
+        (format!("project/{split}"), copy),
+        (format!("mod/{ROOT}"), binder(&[(0, &base)], &[(20, b"new"), (30, b"added")])),
+    ];
+    let w = World::new(ProjectType::DS3, &files.into_iter().collect()).opened();
+    apply(&w, &analyse(&w, true, false));
+    let project = w.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let recovery = w.folder.join("recovery");
+    project.redirect_writes(&recovery).unwrap();
+    let paired = w.folder.join(format!("project/{split}"));
+    let other = binder(&[], &[(20, b"external"), (40, b"unrelated")]);
+    fs::write(&paired, &other).unwrap();
+    let current = binder(&[(0, &base)], &[(20, b"changed")]);
+    must_conflict(&w, &binder(&[(0, &base)], &[(20, b"changed"), (30, b"competing")]));
+    must_conflict(&w, &binder(&[(0, &base)], &[]));
+    must_conflict(&w, &binder(&[(0, &base)], &[(20, b"changed"), (20, b"duplicate")]));
+    let mut renamed = archive(&current);
+    renamed.files[1].name = Some("other/a000_000020.hkx".into());
+    must_conflict(&w, &renamed.to_bytes().unwrap());
+    let path = w.folder.join(format!("project/{ROOT}"));
+    fs::write(&path, &current).unwrap();
+    assert!(w.save(SaveScope::All).failed.is_empty());
+    let saved = archive(&fs::read(recovery.join(ROOT)).unwrap());
+    assert_eq!(saved.files[1].bytes, b"new");
+    let second = archive(&fs::read(recovery.join(split)).unwrap());
+    assert_eq!(second.files[0].bytes, b"new");
+    assert_eq!(second.files.last().unwrap().bytes, b"unrelated");
+    assert_eq!(fs::read(path).unwrap(), current);
+    assert_eq!(fs::read(paired).unwrap(), other);
+}
+
+#[test]
+fn a_new_time_act_can_fill_its_own_empty_slot() {
+    let base = tae(vec![event(1, 1)]);
+    let added = tae(vec![event(2, 2)]);
+    let incoming = binder(&[(0, &base), (1, &added)], &[]);
+    let mut slot = archive(&incoming);
+    slot.files[1].bytes.clear();
+    let local = slot.to_bytes().unwrap();
+    let files = [
+        (format!("game/{ROOT}"), local.clone()),
+        (format!("project/{ROOT}"), local.clone()),
+        (format!("mod/{ROOT}"), incoming),
+    ];
+    let w = World::new(ProjectType::DS3, &files.into_iter().collect()).opened();
+    apply(&w, &analyse(&w, false, false));
+    source(&w, |s| assert_eq!(s.entries().len(), 2));
+    slot.files[1].name = Some("other.bin".into());
+    must_conflict(&w, &slot.to_bytes().unwrap());
+    must_conflict(&w, &binder(&[(0, &base), (1, &base)], &[]));
+
+    let path = w.folder.join(format!("project/{ROOT}"));
+    fs::write(&path, &local).unwrap();
+    assert!(w.save(SaveScope::All).failed.is_empty());
+    let saved = archive(&fs::read(&path).unwrap());
+    assert_eq!(saved.files.len(), 2);
+    assert_eq!(saved.files[1].bytes, added.to_bytes().unwrap());
 }
 
 #[test]

@@ -1,11 +1,10 @@
 //! Writing the binders (`LuaContainer.PrepareSave`). A binder is read again; what isn't a script that was edited, the table of
 //! goals or the list of global names stays as it is.
 
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
-use parking_lot::Mutex;
 use sb_containers::binder::FileFlags;
-use sb_containers::{BinderFile, DcxType, ReadOptions};
+use sb_containers::{BinderFile, ReadOptions};
 use sb_contract::{AppError, DocId, Project, ProjectType, Result};
 use sb_edit::{Edit, PendingFile, Replaced, SaveFiles};
 use sb_io::encoding::to_lower_invariant;
@@ -19,6 +18,7 @@ use sb_settings::{Localization, Settings};
 
 use super::containers::{is_same_name, unsaved};
 use super::loading::{entry_name, has_extension, AnyBinder};
+use super::revision::Revision;
 use super::{explained, text_of, Container, Contents, Goals, LuaBank, LuaText, Origin, Script, Template};
 
 /// What all binders of a save are written with.
@@ -43,9 +43,9 @@ pub fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
     // First, because they are made from the files of others, which may be about to be deleted
     let mut jobs: Vec<_> = new.into_iter().map(|container| write_job(&save, bank, container)).collect();
     for container in others {
-        let (doc, path) = (container.doc, container.path.clone());
+        let doc = container.doc;
         if bank.deleted.contains(&doc) {
-            jobs.push(remove_job(&save, doc, path).on_saved(move |project| {
+            jobs.push(remove_job(&save, container).on_saved(move |project| {
                 if let Err(error) = project.close_doc(doc) {
                     tracing::error!("{error}");
                 }
@@ -54,7 +54,7 @@ pub fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
                 }
             }));
         } else if container.is_reverting {
-            jobs.push(remove_job(&save, doc, path).on_saved(move |project| {
+            jobs.push(remove_job(&save, container).on_saved(move |project| {
                 if let Err(error) = project.replace(&[doc], |project| reset_to_game(project, doc)) {
                     tracing::error!("{error}");
                 }
@@ -67,12 +67,18 @@ pub fn pending_files(project: &Project) -> Result<Vec<PendingFile>> {
 }
 
 /// Moves the project's file into its backup folder.
-fn remove_job(save: &Arc<Save>, doc: DocId, path: VfsPath) -> PendingFile {
+fn remove_job(save: &Arc<Save>, container: &Container) -> PendingFile {
+    let (doc, path, disk) = (container.doc, container.path.clone(), container.disk.clone());
     let text = save.text.clone();
     PendingFile::new(path.to_string(), vec![doc], vec![path.clone()], move |files| {
+        let review = files.files().review_write(std::slice::from_ref(&path))?;
+        if let Some(data) = files.files().project().try_read(&path)? {
+            if !disk.is_some_and(|revision| revision.matches(&data)) {
+                return Err(AppError::conflict(text("LUA_Core_Changed_On_Disk", &[path.as_str()])));
+            }
+        }
         let moved = files
-            .files()
-            .remove(&path)
+            .remove_reviewed(review, &path)
             .map_err(|error| explained(text("LUA_Data_Move_To_Backup_Failed", &[path.as_str()]), error))?;
         if let Some(moved) = moved {
             tracing::info!("{}", text("LUA_Data_Moved_To_Backup", &[path.as_str(), &moved.display().to_string()]));
@@ -89,6 +95,7 @@ fn reset_to_game(project: &mut Project, doc: DocId) -> Result<Replaced> {
         container.is_reverting = false;
         container.contents = Contents::NotRead;
         container.vanilla = None;
+        container.disk = None;
         bank.scripts.retain(|_, script| script.container != doc);
     }
     Ok(Replaced::AsSaved)
@@ -120,6 +127,7 @@ struct BinderToSave {
     path: VfsPath,
     name: String,
     template: Option<Template>,
+    disk: Option<Arc<Revision>>,
     scripts: Vec<ToSave>,
     /// Only when they are others than in the file.
     goals: Option<Goals>,
@@ -137,6 +145,7 @@ fn write_job(save: &Arc<Save>, bank: &LuaBank, container: &Container) -> Pending
     let binder = BinderToSave {
         path: path.clone(),
         name: container.name.clone(),
+        disk: container.disk.clone(),
         template: match &container.origin {
             Origin::New(template) => Some(template.clone()),
             _ => None,
@@ -148,26 +157,35 @@ fn write_job(save: &Arc<Save>, bank: &LuaBank, container: &Container) -> Pending
     paths.extend(binder.template.iter().map(|template| template.path.clone()));
 
     let (save, goals) = (save.clone(), container.goals.clone());
-    let written = Arc::new(Mutex::new(Written::new()));
+    let written = Arc::new(OnceLock::new());
     let done = written.clone();
     let job = PendingFile::new(path.to_string(), vec![doc], paths, move |out| {
-        let (data, compression, bytes) = save.binder(out, &binder)?;
-        let compression = save_compression(save.game, &save.settings, compression);
+        let review = match binder.template {
+            None => Some(out.files().review_write(std::slice::from_ref(&path))?),
+            Some(_) => None,
+        };
+        let (data, disk, bytes) = save.binder(out, &binder)?;
         let failed = |error| explained((save.text)("LUA_Data_Failed_To_Write_File", &[path.as_str()]), error);
-        compress_for_save(data, compression, &save.text).and_then(|data| out.write(&path, &data)).map_err(failed)?;
-        *done.lock() = bytes;
+        match review {
+            Some(review) => out.write_reviewed(review, &[(&path, &data)]),
+            None => out.write_new(&path, &data),
+        }
+        .map_err(failed)?;
+        let _ = done.set((bytes, Arc::new(disk)));
         Ok(())
     });
     job.on_saved(move |project| {
         let Ok(bank) = project.parts.get_mut::<LuaBank>() else { return };
-        for (id, text, bytes) in written.lock().drain(..) {
-            if let Some(script) = bank.scripts.get_mut(&id) {
-                script.bytes = bytes;
-                script.saved = Some(text);
+        let Some((written, disk)) = written.get() else { return };
+        for (id, text, bytes) in written {
+            if let Some(script) = bank.scripts.get_mut(id) {
+                script.bytes = bytes.clone();
+                script.saved = Some(text.clone());
             }
         }
         if let Some(container) = bank.containers.get_mut(&doc) {
             container.origin = Origin::Project;
+            container.disk = Some(disk.clone());
             container.saved_goals = goals;
         }
     })
@@ -216,14 +234,21 @@ impl Save {
         Ok(written)
     }
 
-    /// The binder without its compression, and which one that is.
-    fn binder(&self, out: &SaveFiles, binder: &BinderToSave) -> Result<(Vec<u8>, DcxType, Written)> {
+    /// Verify the names and contents after encoding and record the revision that will be published.
+    fn binder(&self, out: &SaveFiles, binder: &BinderToSave) -> Result<(Vec<u8>, Revision, Written)> {
         let source = binder.template.as_ref().map_or(&binder.path, |template| &template.path);
         let missing = || AppError::not_found((self.text)("LUA_Data_Failed_To_Find_File", &[source.as_str()]));
         let failed = |error| explained((self.text)("LUA_Data_Failed_To_Write_File", &[binder.path.as_str()]), error);
         let data = out.files().fs().try_read(source)?.ok_or_else(missing)?;
         let (mut file, compression) = AnyBinder::read(&data, &self.options).map_err(failed)?;
         let entries = file.files_mut();
+        let recovering = out.files().writes_redirected();
+        if binder.template.is_none() {
+            let adding = |name: &str| binder.scripts.iter().any(|script| is_same_name(&script.entry_name, name));
+            if !binder.disk.as_ref().is_some_and(|disk| disk.accepts(entries, recovering, adding)) {
+                return Err(AppError::conflict((self.text)("LUA_Core_Changed_On_Disk", &[source.as_str()])));
+            }
+        }
 
         // One without a list of global names has its scripts as text (Demon's Souls), so they stay text
         let has_names = entries.iter().any(|entry| has_extension(entry, ".luagnl"));
@@ -234,11 +259,8 @@ impl Save {
                 *name = replace_name(name, &template.stem, &binder.name);
             }
         }
-        let bytes_of = |script: &ToSave| {
-            let new = written.iter().find(|(id, ..)| *id == script.id);
-            new.map_or_else(|| script.bytes.clone(), |(_, _, bytes)| bytes.clone())
-        };
-        set_scripts(entries, binder.scripts.iter().map(|script| (&*script.entry_name, bytes_of(script))).collect());
+        let recovery = binder.disk.as_deref().filter(|_| recovering);
+        set_scripts(entries, &binder.scripts, &written, recovery);
 
         let mut globals = Vec::new();
         for entry in entries.iter().filter(|entry| is_script(entry)) {
@@ -251,7 +273,19 @@ impl Save {
         if let Some(goals) = &binder.goals {
             set_goals(entries, goals, names, &binder.name).map_err(failed)?;
         }
-        Ok((file.to_bytes().map_err(failed)?, compression, written))
+        let data = file.to_bytes().map_err(failed)?;
+        let (mut encoded, _) = AnyBinder::read(&data, &self.options).map_err(failed)?;
+        let expected = file.files_mut();
+        let actual = encoded.files_mut();
+        if expected.len() != actual.len()
+            || expected.iter().zip(actual.iter()).any(|(a, b)| a.name != b.name || a.bytes != b.bytes)
+        {
+            return Err(AppError::refused((self.text)("LUA_Core_Encoding_Changed", &[binder.path.as_str()])));
+        }
+        let compression = save_compression(self.game, &self.settings, compression);
+        let data = compress_for_save(data, compression, &self.text).map_err(failed)?;
+        let disk = Revision::new(&data, actual);
+        Ok((data, disk, written))
     }
 
     /// The global names that a script sets.
@@ -291,24 +325,33 @@ fn replace_name(text: &str, from: &str, to: &str) -> String {
 
 /// Makes the Lua entries those of the editor. A new one goes behind the last, into its folder, with the next ID.
 /// (In Demon's Souls the event scripts come first and the AI scripts last, each in a folder of their own; a goal belongs to these.)
-fn set_scripts(entries: &mut Vec<BinderFile>, scripts: Vec<(&str, Arc<[u8]>)>) {
+fn set_scripts(entries: &mut Vec<BinderFile>, scripts: &[ToSave], written: &Written, recovery: Option<&Revision>) {
     let sample = entries.iter().rfind(|entry| is_script(entry));
     let flags = sample.map_or(FileFlags::FLAG1, |entry| entry.flags);
     let folder = sample.or(entries.first()).and_then(|entry| entry.name.as_deref()).unwrap_or_default();
     let folder = folder.rfind('\\').map_or(String::new(), |end| folder[..=end].to_owned());
 
-    let is_wanted = |entry: &BinderFile| scripts.iter().any(|(name, _)| is_same_name(name, entry_name(entry)));
-    entries.retain(|entry| !is_script(entry) || is_wanted(entry));
-    for (name, bytes) in scripts {
+    let is_wanted =
+        |entry: &BinderFile| scripts.iter().any(|script| is_same_name(&script.entry_name, entry_name(entry)));
+    entries.retain(|entry| {
+        !is_script(entry) || is_wanted(entry) || recovery.is_some_and(|disk| !disk.contains(entry_name(entry)))
+    });
+    for script in scripts {
+        let name = &script.entry_name;
+        let new = written.iter().find(|(id, ..)| *id == script.id);
+        let bytes = new.map_or(&script.bytes, |(_, _, bytes)| bytes);
         let is_this = |entry: &&mut BinderFile| is_script(entry) && is_same_name(name, entry_name(entry));
         if let Some(entry) = entries.iter_mut().find(is_this) {
-            if *entry.bytes != *bytes {
+            if new.is_none() && recovery.is_some_and(|saved| saved.matches_script(name, bytes)) {
+                continue;
+            }
+            if *entry.bytes != **bytes {
                 entry.bytes = bytes.to_vec();
             }
             continue;
         }
         let last = entries.iter().filter(|entry| is_script(entry)).map(|entry| entry.id).max();
-        let id = free_id(entries, last.map_or(1000, |last| last + 1));
+        let id = free_id(entries, last.and_then(|id| id.checked_add(1)).unwrap_or(1000));
         let place = entries.iter().rposition(is_script).map_or(0, |last| last + 1);
         let name = Some(format!("{folder}{name}"));
         entries.insert(place, BinderFile { flags, id, name, bytes: bytes.to_vec(), ..BinderFile::default() });
@@ -316,7 +359,7 @@ fn set_scripts(entries: &mut Vec<BinderFile>, scripts: Vec<(&str, Arc<[u8]>)>) {
 }
 
 fn free_id(entries: &[BinderFile], first: i32) -> i32 {
-    (first..).find(|id| entries.iter().all(|entry| entry.id != *id)).unwrap_or(first)
+    (first..=i32::MAX).chain(0..first).find(|id| entries.iter().all(|entry| entry.id != *id)).unwrap_or(first)
 }
 
 fn set_names(entry: &mut BinderFile, globals: Vec<String>, options: &ReadOptions) -> Result<()> {

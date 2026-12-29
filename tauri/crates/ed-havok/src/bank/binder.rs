@@ -81,6 +81,8 @@ pub(super) struct OpenFile {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) struct Revision {
     digest: [u8; 32],
+    /// The ID when opened or saved, independent of a later list refresh.
+    member_id: i32,
     /// An identical new occurrence could have displaced the selected one.
     copies: usize,
     /// When this entire project override disappears, the game is a template for restoring it.
@@ -88,12 +90,24 @@ pub(super) struct Revision {
 }
 
 impl Revision {
-    pub fn of(data: &[u8], copies: usize, from_project: bool) -> Self {
-        Self { digest: Sha256::digest(data).into(), copies, from_project }
+    pub fn of(member: &BinderFile, copies: usize, from_project: bool) -> Self {
+        Self { digest: Sha256::digest(&member.bytes).into(), member_id: member.id, copies, from_project }
     }
 
-    pub fn matches(self, data: &[u8], copies: usize, game_only: bool) -> bool {
-        self.copies == copies && (self.from_project && game_only || self.digest[..] == Sha256::digest(data)[..])
+    pub fn matches(self, member: &BinderFile, copies: usize, game_only: bool, recovering: bool) -> bool {
+        if self.copies != copies {
+            return false;
+        }
+        if self.digest[..] == Sha256::digest(&member.bytes)[..] {
+            return true;
+        }
+        if recovering {
+            // Recovery writes into a separate folder. A changed graph can be
+            // replaced there only under its unique original name and ID.
+            copies == 1 && self.member_id == member.id
+        } else {
+            self.from_project && game_only
+        }
     }
 }
 

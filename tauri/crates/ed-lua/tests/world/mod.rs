@@ -120,6 +120,10 @@ pub struct World {
 
 impl World {
     pub fn new() -> Self {
+        Self::with_files(|_| {})
+    }
+
+    pub fn with_files(prepare: impl FnOnce(&std::path::Path)) -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let name = format!("lua-editor-{}-{}", std::process::id(), NEXT.fetch_add(1, Relaxed));
         let folder = std::env::temp_dir().join(name);
@@ -129,6 +133,7 @@ impl World {
             fs::write(folder.join(format!("game/script/{name}.luabnd.dcx")), data).unwrap();
         }
         fs::write(folder.join("game/Data0.bdt"), params()).unwrap();
+        prepare(&folder);
         let mut registry = Registry::default();
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);

@@ -61,6 +61,9 @@ pub struct TimeActPanels {
     #[serde(skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub focus_request: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub read_request: Option<u32>,
 }
 
 fn panels(project: &Project, args: OfPanels) -> Result<TimeActPanels> {
@@ -87,6 +90,7 @@ fn panels(project: &Project, args: OfPanels) -> Result<TimeActPanels> {
     let open = source.and_then(|source| source.open());
     Ok(TimeActPanels {
         focus_request: views.focus_request(args.view),
+        read_request: views.read_request(args.view),
         scanned: banks.scan.done,
         to_scan: banks.scan.total,
         has_behaviors: uses_bhv_behaviors(game),

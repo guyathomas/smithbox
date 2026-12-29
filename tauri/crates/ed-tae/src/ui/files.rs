@@ -20,7 +20,7 @@ use super::lists::listed;
 use super::{info, words};
 use crate::tae_data::{
     prepare_files, with_ids, Animation, AnimationFiles, AnimationFilesOf, BinderFormat, DuplicatedFiles, MovedFiles,
-    ParsedTimeAct, PendingAnimationFile, Reading, TimeAct, TimeActBanks, TimeActEntry, TimeActFile, TimeActSource,
+    ParsedTimeAct, Reading, TimeAct, TimeActBanks, TimeActEntry, TimeActFile, TimeActSource,
 };
 use crate::tae_edit::actions::{described, AddTimeAct, ImportAnimationFile, ReplaceTimeAct};
 use crate::tae_edit::{history, TimeActViews};
@@ -335,7 +335,7 @@ fn import_animation(cx: &TaskContext, args: &ImportAnimation) -> Result<Option<A
         return Ok(Some(AskedImport::OtherTypes));
     }
     let places: Vec<_> = binders.iter().map(ToString::to_string).collect();
-    let file = Arc::new(PendingAnimationFile { id, bytes, binders });
+    let file = files.pending_file(id, bytes, binders).map_err(failed)?;
     cx.edit(|project| {
         let action = ImportAnimationFile::new(project, args.view, source, file.clone())?;
         run(project, args.view, Box::new(action))?;

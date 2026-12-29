@@ -204,7 +204,7 @@ impl ImportAnimationFile {
 
     fn set(&self, project: &mut Project, file: Option<Arc<PendingAnimationFile>>, again: bool) -> Result<Changes> {
         let banks = project.parts.get_mut::<TimeActBanks>()?;
-        banks.set_pending(self.source, self.file.id, file)?;
+        banks.put_pending(self.source, self.file.id, file, again)?;
         let docs: Vec<DocId> = banks.source(self.source)?.open().map(|open| open.doc).into_iter().collect();
         // Lists show whether an animation has a file of its own, whichever animation it is
         let animation = banks.source(self.source)?.find_animation(self.file.id).map(|(_, animation)| animation.uid);

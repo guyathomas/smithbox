@@ -66,9 +66,9 @@ pub struct OpenSource {
     pub doc: DocId,
     /// By binder ID.
     pub(super) entries: Vec<TimeActEntry>,
-    /// The members this editor loaded or last wrote, including those since taken out for deletion.
+    /// The members this open document loaded or last wrote, including those since taken out for deletion.
     pub(super) stored: StoredActs,
-    /// Each binder's copy of a clip as seen when its merge was reviewed.
+    /// Each binder's copy of a clip when imported or last successfully written.
     pub(super) reviewed: HashMap<i64, StoredClips>,
     /// Animation files that were imported, by their full IDs. The next save writes them.
     pub(super) pending: BTreeMap<i64, Arc<PendingAnimationFile>>,
@@ -92,6 +92,8 @@ pub struct PendingAnimationFile {
     pub bytes: Vec<u8>,
     /// The binders it goes into.
     pub binders: Vec<VfsPath>,
+    /// The original members at the time the target binders were chosen, before queuing the edit.
+    pub(crate) reviewed: Arc<[ReviewedClip]>,
 }
 
 /// A save writes binders independently. A successful write advances that binder's baseline
@@ -99,11 +101,11 @@ pub struct PendingAnimationFile {
 pub(super) type StoredActs = Arc<Mutex<Vec<TimeActFile>>>;
 pub(super) type StoredClips = Arc<Mutex<Vec<ReviewedClip>>>;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct ReviewedClip {
     pub binder: VfsPath,
     pub name: Option<String>,
-    /// None when the merge would add this member.
+    /// None when the import would add this member.
     pub bytes: Option<Arc<[u8]>>,
 }
 
@@ -326,21 +328,6 @@ impl OpenSource {
 }
 
 impl TimeActBanks {
-    pub(crate) fn remember_clip(
-        &mut self,
-        source: u32,
-        id: i64,
-        copies: &[ReviewedClip],
-        was_pending: bool,
-    ) -> Result<()> {
-        let open = self.open_mut(source).ok_or_else(gone)?;
-        // When a pending import was compared, the newer bytes on disk were never reviewed.
-        if !was_pending || !open.reviewed.contains_key(&id) {
-            open.reviewed.insert(id, Arc::new(Mutex::new(copies.to_vec())));
-        }
-        Ok(())
-    }
-
     pub(super) fn new(scan: Scan) -> Self {
         Self { scan, ..Self::default() }
     }

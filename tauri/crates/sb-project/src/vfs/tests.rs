@@ -264,6 +264,62 @@ fn a_damaged_or_foreign_list_of_a_save_changes_nothing() {
 }
 
 #[test]
+fn raw_des_fx_binders_mirror_only_valid_reviewed_fx_files() {
+    use sb_containers::{write_file, Bnd3, Bnd4, DcxType};
+    let bnd3 = write_file(&Bnd3::default(), DcxType::None).unwrap();
+    let bnd4 = write_file(&Bnd4::default(), DcxType::None).unwrap();
+    for (name, data, reviewed, mirrored) in [
+        ("sfx/a.ffxbnd", bnd3.as_slice(), true, true),
+        ("SFX/B.FFXBND", &bnd4, true, true),
+        ("sfx/c.ffxbnd", &bnd3, false, false),
+        ("sfx/d.ffxbnd", b"BND3bad", true, false),
+        ("sfx/e.ffxbnd", b"BND4bad", true, false),
+        ("sfx/f.bin", &bnd4, true, false),
+        ("map/g.ffxbnd", &bnd3, true, false),
+    ] {
+        let folder = project();
+        let packed = format!("{name}.dcx");
+        folder.put(&format!("project/{packed}"), "old");
+        folder.put(&format!("project/{name}"), "old");
+        let (files, _) = open(&folder);
+        let target = path(&packed);
+        if reviewed {
+            let review = files.review_write(std::slice::from_ref(&target)).unwrap();
+            files.write_reviewed(review, &[(&target, data)], &EVERYTHING).unwrap();
+        } else {
+            files.write(&target, data, &EVERYTHING).unwrap();
+        }
+        assert_eq!(fs::read(folder.path(&format!("project/{packed}"))).unwrap(), data);
+        let other = fs::read(folder.path(&format!("project/{name}"))).unwrap();
+        assert_eq!(other, if mirrored { data } else { b"old" }, "{name}");
+    }
+}
+
+#[test]
+fn raw_des_fx_binders_preserve_an_independent_plain_copy_and_recover_both_elsewhere() {
+    let folder = project();
+    let plain = "sfx/a.ffxbnd";
+    let packed = "sfx/a.ffxbnd.dcx";
+    folder.put(&format!("project/{packed}"), "old");
+    folder.put(&format!("project/{plain}"), "external");
+    let (files, _) = open(&folder);
+    let data = sb_containers::write_file(&sb_containers::Bnd3::default(), sb_containers::DcxType::None).unwrap();
+    let target = path(packed);
+    let write = || {
+        let review = files.review_write(std::slice::from_ref(&target)).unwrap();
+        files.write_reviewed(review, &[(&target, &data)], &EVERYTHING)
+    };
+    assert_eq!(write().unwrap_err().code, ErrorCode::Conflict);
+    files.redirect_writes(&folder.path("recovery")).unwrap();
+    write().unwrap();
+    for name in [plain, packed] {
+        assert_eq!(fs::read(folder.path(&format!("recovery/{name}"))).unwrap(), data);
+    }
+    assert_eq!(folder.text(&format!("project/{packed}")).unwrap(), "old");
+    assert_eq!(folder.text(&format!("project/{plain}")).unwrap(), "external");
+}
+
+#[test]
 fn both_files_of_demons_souls_are_written_or_neither() {
     let compressed = sb_containers::compress(b"new", sb_containers::DcxType::DcxDflt10000_24_9).unwrap();
     for step in 0.. {

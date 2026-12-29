@@ -1,5 +1,6 @@
 {
   "Entries": [
+    { "Key": "GPARAM_Save_Changed", "Text": "The GPARAM in {0} changed on disk. Use Copy As to keep your edits, or reload the file before saving." },
     { "Key": "GPARAM_Action_Name_Add_Groups", "Text": "Add Groups" },
     { "Key": "GPARAM_Action_Name_Add_Fields", "Text": "Add Fields" },
     { "Key": "GPARAM_Action_Name_Add_Values", "Text": "Add Values" },

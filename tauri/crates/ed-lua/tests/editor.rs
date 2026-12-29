@@ -5,10 +5,11 @@ mod world;
 use std::fs;
 use std::path::Path;
 
-use sb_containers::BinderFile;
+use sb_containers::{BinderFile, Bnd4};
 use sb_contract::bindings::assert_bindings;
 use sb_io::SoulsFile;
 use sb_lua::lua_lang::decompile::is_bytecode;
+use sb_project::vfs::ProjectFiles;
 use sb_scripts::luagnl::LuaGnl;
 use sb_scripts::luainfo::LuaInfo;
 use sb_settings::Settings;
@@ -181,6 +182,115 @@ fn saving_writes_the_text_and_the_global_names() {
 }
 
 #[test]
+fn a_changed_lua_binder_keeps_external_edits_and_added_scripts_in_recovery() {
+    const MAP: &str = "m30_00_00_00";
+    let world = World::new();
+    let script = world.show(MAP);
+    let text = "LOCAL_CHANGE = 2\n";
+    world.apply(&script, text);
+    let live = world.path(MAP);
+    fs::create_dir_all(live.parent().unwrap()).unwrap();
+    let game = world.folder.join(format!("game/script/{MAP}.luabnd.dcx"));
+    let source = fs::read(&game).unwrap();
+    let mut binder = Bnd4::from_bytes(&source).unwrap();
+    binder.files[1].bytes = b"OTHER_CHANGE = 3\n".to_vec();
+    let mut added = binder.files[1].clone();
+    added.id = 8010;
+    added.name = Some("extra.lua".to_owned());
+    added.bytes = b"ADDED_ELSEWHERE = 4\n".to_vec();
+    binder.files.push(added.clone());
+    let external = binder.to_bytes().unwrap();
+    fs::write(&live, &external).unwrap();
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, sb_contract::ErrorCode::Conflict);
+    assert_eq!(fs::read(&live).unwrap(), external);
+    assert_eq!(world.unsaved().len(), 1);
+
+    let recovered = world.folder.join("recovery");
+    world
+        .host
+        .read_project(world.id, |project| project.parts.get::<ProjectFiles>()?.redirect_writes(&recovered))
+        .unwrap();
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let copy = fs::read(recovered.join(format!("script/{MAP}.luabnd.dcx"))).unwrap();
+    let entries = Bnd4::from_bytes(&copy).unwrap().files;
+    assert_eq!(entries[0].bytes, text.as_bytes());
+    assert_eq!(entries[1], binder.files[1]);
+    assert_eq!(entries.last(), Some(&added));
+    assert_eq!(fs::read(&live).unwrap(), external);
+    assert_eq!(fs::read(&game).unwrap(), source);
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn recovery_restores_the_original_bytecode_after_undo_of_a_same_name_replacement() {
+    const MAP: &str = "m30_00_00_00";
+    let world = World::new();
+    let map = world.row(MAP)["id"].clone();
+    let script = world.show(MAP);
+    let game = world.folder.join(format!("game/script/{MAP}.luabnd.dcx"));
+    let original = Bnd4::from_bytes(&fs::read(game).unwrap()).unwrap().files[0].bytes.clone();
+    assert!(is_bytecode(&original));
+    let new = new_script(&json!(null), "Battle", &map, 500_000, "Rat");
+    world.run("lua/new/prepare", new["of"].clone()).unwrap();
+    world.call("lua/delete/apply", json!({ "script": script, "constants": false }));
+    world.call("lua/new/apply", new);
+    assert!(world.save().failed.is_empty());
+    let live = world.path(MAP);
+    let mut binder = Bnd4::from_bytes(&fs::read(&live).unwrap()).unwrap();
+    assert_ne!(binder.files[0].bytes, original);
+    world.undo();
+    world.undo();
+    assert!(!world.unsaved().is_empty());
+
+    // The restored script has no unsaved text, but the same name most recently
+    // held a different script. Retain the external change to its sibling too.
+    binder.files[1].bytes = b"NEWER_SIBLING = 3\n".to_vec();
+    let external = binder.to_bytes().unwrap();
+    fs::write(&live, &external).unwrap();
+    let recovered = world.folder.join("recovery");
+    world
+        .host
+        .read_project(world.id, |project| project.parts.get::<ProjectFiles>()?.redirect_writes(&recovered))
+        .unwrap();
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let copy = fs::read(recovered.join(format!("script/{MAP}.luabnd.dcx"))).unwrap();
+    let entries = Bnd4::from_bytes(&copy).unwrap().files;
+    assert_eq!(entries[0].bytes, original);
+    assert_eq!(entries[1], binder.files[1]);
+    assert_eq!(fs::read(live).unwrap(), external);
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn lua_publication_requires_the_file_that_was_checked_and_can_be_retried() {
+    let world = World::new();
+    let script = world.show("430000_battle");
+    world.apply(&script, "FIRST = 1\n");
+    assert!(world.save().failed.is_empty());
+    let path = world.path("430000_battle");
+    let first = fs::read(&path).unwrap();
+    world.apply(&script, "SECOND = 2\n");
+    let files = world.host.read_project(world.id, |project| Ok(project.parts.get::<ProjectFiles>()?.clone())).unwrap();
+    let target = path.clone();
+    files.before_write(move |_| {
+        fs::write(&target, b"external").unwrap();
+        Ok(())
+    });
+    assert_eq!(world.save().failed.len(), 1);
+    assert_eq!(fs::read(&path).unwrap(), b"external");
+    assert_eq!(world.unsaved().len(), 1);
+    files.before_write(|_| Ok(()));
+    fs::write(&path, first).unwrap();
+    assert!(world.save().failed.is_empty());
+    assert_eq!(entry(&world.saved("430000_battle"), "430000_battle.lua"), b"SECOND = 2\n");
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
 fn saving_can_compile() {
     let world = World::new();
     world.host.shared.update::<Settings, _>(|all| all.lua_editor.LuaEditor_Compile_On_Save = true);
@@ -246,6 +356,77 @@ fn a_copy_gets_its_own_goal_and_binder() {
     assert!(!world.files().iter().any(|row| row.contains("430500")));
     world.save();
     assert!(!world.path("430500_battle").exists() && world.unsaved().is_empty());
+}
+
+#[test]
+fn a_new_lua_binder_never_overwrites_a_file_that_appears_or_changes_before_removal() {
+    let world = World::new();
+    let script = world.show("430000_battle");
+    let new = new_script(&script, "Battle", &json!(null), 430_500, "");
+    world.run("lua/new/prepare", new["of"].clone()).unwrap();
+    let copy = world.call("lua/new/apply", new);
+    let live = world.path("430500_battle");
+    fs::create_dir_all(live.parent().unwrap()).unwrap();
+    fs::write(&live, b"external").unwrap();
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(fs::read(&live).unwrap(), b"external");
+    assert_eq!(world.unsaved(), ["/script/430500_battle.luabnd.dcx"]);
+    fs::rename(&live, world.folder.join("external")).unwrap();
+    assert!(world.save().failed.is_empty());
+    let original = fs::read(&live).unwrap();
+    assert!(world.unsaved().is_empty());
+    world.call("lua/delete/apply", json!({ "script": copy, "constants": true }));
+    fs::write(&live, b"replaced").unwrap();
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, sb_contract::ErrorCode::Conflict);
+    assert_eq!(fs::read(&live).unwrap(), b"replaced");
+    assert_eq!(world.unsaved(), ["/script/430500_battle.luabnd.dcx"]);
+    fs::write(&live, &original).unwrap();
+    assert!(world.save().failed.is_empty());
+    assert!(!live.exists() && world.unsaved().is_empty());
+}
+
+#[test]
+fn reverting_a_lua_binder_cannot_be_recovered_by_copying_files() {
+    let world = World::new();
+    let script = world.show("430000_logic");
+    world.apply(&script, "x = 1");
+    assert!(world.save().failed.is_empty());
+    let live = world.path("430000_logic");
+    let original = fs::read(&live).unwrap();
+    world.call("lua/delete/apply", json!({ "script": script, "constants": false }));
+    let recovered = world.folder.join("recovery");
+    world
+        .host
+        .read_project(world.id, |project| project.parts.get::<ProjectFiles>()?.redirect_writes(&recovered))
+        .unwrap();
+    let report = world.save();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(world.unsaved(), ["/script/430000_logic.luabnd.dcx"]);
+    assert_eq!(fs::read(live).unwrap(), original);
+    assert!(!recovered.join("script/430000_logic.luabnd.dcx").exists());
+}
+
+#[test]
+fn a_new_script_uses_a_free_id_when_a_map_has_the_largest_possible_id() {
+    let name = "m30_00_00_00";
+    let world = World::with_files(|folder| {
+        let game = folder.join(format!("game/script/{name}.luabnd.dcx"));
+        let mut binder = Bnd4::from_bytes(&fs::read(&game).unwrap()).unwrap();
+        binder.files[1].id = i32::MAX;
+        fs::write(game, binder.to_bytes().unwrap()).unwrap();
+    });
+    let map = world.row(name)["id"].clone();
+    let new = new_script(&json!(null), "Battle", &map, 501_000, "Cat");
+    world.run("lua/new/prepare", new["of"].clone()).unwrap();
+    world.call("lua/new/apply", new);
+    let report = world.save();
+    assert!(report.failed.is_empty(), "{report:?}");
+    let files = world.saved(name);
+    assert_eq!(files[1].id, i32::MAX);
+    assert_eq!(files[2].id, 1001);
 }
 
 #[test]

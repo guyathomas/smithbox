@@ -5,7 +5,6 @@ use std::sync::Arc;
 use sb_contract::list::{ListContent, ListSelection, SelectMode};
 use sb_contract::{AppError, ListRow, ListSource, Project, Registry, Result};
 use sb_core::filter::{Candidate, Filter};
-use sb_edit::Edit;
 use sb_project::vfs::ProjectFiles;
 use serde_json::Value as Json;
 
@@ -58,7 +57,7 @@ impl ListSource for FileList {
         let row = |id: &u32| {
             let Ok(file) = data.file(*id) else { return ListRow::gone(*id) };
             let count = file.content().map(|content| content.events().len());
-            let is_unsaved = file.doc().is_some_and(|doc| project.documents().is_unsaved(doc));
+            let is_unsaved = file.is_unsaved(project);
             let cells = vec![
                 file.name.clone(),
                 file_alias(project, file).unwrap_or_default().to_owned(),

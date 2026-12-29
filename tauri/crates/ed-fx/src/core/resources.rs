@@ -31,8 +31,10 @@ impl StoredResource {
         Self { name, digest: bytes.map(|data| Sha256::digest(data).into()) }
     }
 
-    pub fn matches(&self, name: &str, bytes: &[u8]) -> bool {
-        &*self.name == name && self.digest.is_some_and(|old| <[u8; 32]>::from(Sha256::digest(bytes)) == old)
+    pub fn can_replace(&self, name: &str, bytes: &[u8], recovering: bool) -> bool {
+        // Recovery leaves the live binder alone. The original still has to have been a single readable member.
+        &*self.name == name
+            && self.digest.is_some_and(|old| recovering || <[u8; 32]>::from(Sha256::digest(bytes)) == old)
     }
 }
 

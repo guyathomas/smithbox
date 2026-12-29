@@ -12,7 +12,7 @@ use sb_project::vfs::VfsPath;
 use sb_scripts::Esd;
 
 use super::action::history;
-use super::containers::{is_same_name, no_container, no_file, Template};
+use super::containers::{is_same_name, no_container, no_file, DiskImage, ScriptChange, Template};
 use super::loading::Reading;
 use super::{comments, open, text, Container, Contents, EsdBank, EsdFile, Origin, EDITOR};
 use crate::esd_core::{count_objects, EsdModel, ScriptKind};
@@ -146,7 +146,7 @@ enum Change {
     /// A file of a container, at this place.
     File { file: u32, index: usize },
     /// The other name of a file, with its entry and the name within the ESD, if that changes too.
-    Rename { file: u32, name: String, entry_name: Option<String>, internal: Option<String> },
+    Rename { file: u32, name: String, entry_name: Option<String>, internal: Option<String>, revision: ScriptChange },
     /// A container of the list. One that has a file in the project and is out is deleted by the next save.
     Container { doc: DocId },
     /// The project's file in place of the game's. The next save deletes it when it is out.
@@ -184,7 +184,7 @@ impl ChangeFiles {
                 }
                 (doc, vec![*file])
             }
-            Change::Rename { file: id, name, entry_name, internal } => {
+            Change::Rename { file: id, name, entry_name, internal, revision } => {
                 let file = bank.files.get_mut(id).ok_or_else(no_file)?;
                 swap(&mut file.name, name);
                 swap(&mut file.entry_name, entry_name);
@@ -193,6 +193,7 @@ impl ChangeFiles {
                         swap(inner, internal);
                     }
                 }
+                revision.swap(file);
                 (file.container, vec![*id])
             }
             Change::Container { doc } => {
@@ -313,6 +314,7 @@ pub fn rename_file(project: &mut Project, view: u32, file: u32, name: &str) -> R
         name: name.to_owned(),
         entry_name: Some(format!("{name}.esd")),
         internal: follows.then(|| name.to_owned()),
+        revision: ScriptChange::default(),
     };
     run(project, view, "ESD_File_Rename", change, true).map(Some)
 }
@@ -427,10 +429,29 @@ fn make_container(cx: &TaskContext, view: u32, source: DocId, stem: &str, first:
 /// the backup folder with the next save, and an undo before that brings the container back.
 pub fn delete_container(cx: &TaskContext, view: u32, container: DocId) -> Result<Changes> {
     wait_for_saves(cx)?;
+    // Deleting an unopened or unreadable binder does not require parsing it.
+    // Keep the bytes the user chose to remove distinct from any later replacement.
+    let unread = cx.read(|project| {
+        let bank = project.parts.get::<EsdBank>()?;
+        refuse(project, bank.delete_container_refusal(container), "")?;
+        let target = bank.container(container)?;
+        if target.origin == Origin::Project && target.disk.is_none() {
+            Ok(Some((project.parts.get::<ProjectModel>()?.files.clone(), target.path.clone())))
+        } else {
+            Ok(None)
+        }
+    })?;
+    let disk = unread
+        .map(|(files, path)| files.project().read(&path).map(|bytes| DiskImage::new(&bytes, None)))
+        .transpose()?;
     cx.edit(|project| {
         let bank = project.parts.get::<EsdBank>()?;
         refuse(project, bank.delete_container_refusal(container), "")?;
-        let container = bank.container(container)?;
+        let bank = project.parts.get_mut::<EsdBank>()?;
+        let container = bank.containers.get_mut(&container).ok_or_else(no_container)?;
+        if container.disk.is_none() && container.origin == Origin::Project {
+            container.disk = disk;
+        }
         let history = if container.is_binder { "ESD_File_Delete_Binder" } else { "ESD_File_Delete_Loose" };
         let doc = container.doc;
         let change = match container.origin == Origin::Project && container.in_game {

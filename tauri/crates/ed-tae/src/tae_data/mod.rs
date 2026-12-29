@@ -58,7 +58,6 @@ pub use reading::{read_time_acts, ParsedTimeAct, Reading};
 pub use rules::{SourceKind, SourceRules};
 pub use save_check::{check_before_save, SaveFix, SaveIssue};
 pub use saving::{pending_files, save_issues};
-pub(crate) use sources::ReviewedClip;
 pub use sources::{with_ids, OpenSource, PendingAnimationFile, Place, Scan, TimeActBanks, TimeActSource};
 pub use template::{forced_bytes, preview_forced, why_no_layout, ByteChange};
 pub use vanilla::{AnimationDiff, EntryDiff, VanillaEntry, VanillaSource, VanillaTimeAct};

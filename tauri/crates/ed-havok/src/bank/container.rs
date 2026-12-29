@@ -12,7 +12,7 @@ use sb_havok::{HavokCompendium, HavokDocument, HavokFileInfo, HavokProfile};
 use sb_io::encoding::{decode_shift_jis, encode_shift_jis};
 use sb_io::SoulsFile;
 use sb_project::project_model::compress_for_save;
-use sb_project::vfs::{FileSystem, Text, VfsPath};
+use sb_project::vfs::{FileSystem, Text, VfsPath, WriteReview};
 
 use super::names::file_name;
 
@@ -99,17 +99,19 @@ impl Container {
     }
 
     /// Writes it as it was: with its compression, and both files of a pair.
-    pub fn write(&self, files: &SaveFiles, path: &VfsPath, text: &Text) -> Result<()> {
+    pub fn write(&self, files: &SaveFiles, review: WriteReview, path: &VfsPath, text: &Text) -> Result<()> {
         let (plain, compression) = match self {
             Self::Bnd3(binder, compression) => (binder.to_bytes()?, *compression),
             Self::Bnd4(binder, compression) => (binder.to_bytes()?, *compression),
-            Self::Bxf3(binder) => return write_pair(files, path, binder.write()?),
-            Self::Bxf4(binder) => return write_pair(files, path, binder.write()?),
+            Self::Bxf3(binder) => return write_pair(files, review, path, binder.write()?),
+            Self::Bxf4(binder) => return write_pair(files, review, path, binder.write()?),
             Self::Loose(entries) => {
-                return entries.iter().take(1).try_for_each(|entry| files.write(path, &entry.bytes));
+                let Some(entry) = entries.first() else { return Ok(()) };
+                return files.write_reviewed(review, &[(path, &entry.bytes)]);
             }
         };
-        files.write(path, &compress_for_save(plain, compression, text)?)
+        let bytes = compress_for_save(plain, compression, text)?;
+        files.write_reviewed(review, &[(path, &bytes)])
     }
 
     /// How a name is after it was written and read. Most binders before Dark Souls III have Shift-JIS, and `?` for what that
@@ -147,11 +149,16 @@ impl Container {
     }
 }
 
-fn write_pair(files: &SaveFiles, path: &VfsPath, (header, data): (Vec<u8>, Vec<u8>)) -> Result<()> {
+fn write_pair(
+    files: &SaveFiles,
+    review: WriteReview,
+    path: &VfsPath,
+    (header, data): (Vec<u8>, Vec<u8>),
+) -> Result<()> {
     let data_path = data_path(path).ok_or_else(|| {
         sb_contract::AppError::internal(format!("{path} is split in two, but its name isn't that of a header"))
     })?;
-    files.write_pair((path, &header), (&data_path, &data))
+    files.write_reviewed(review, &[(path, &header), (&data_path, &data)])
 }
 
 pub(super) fn is_compendium(name: &str) -> bool {

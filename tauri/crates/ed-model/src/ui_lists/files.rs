@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value as Json;
 use ts_rs::TS;
 
-use super::choose::{ask, ChooseModel, Wanted};
+use super::choose::{ask, Wanted};
 use super::{args, flag, shown, Search};
 use crate::model_core::{is_same, text, ModelBank, ModelContainer, ModelList, ModelViews, SidecarIndex, SidecarKind};
 use crate::model_edits::OfList;
@@ -115,7 +115,7 @@ impl ListSource for Files {
         let Some(file) = chosen(&selection) else { return Ok(()) };
         let view = args::<OfFiles>(of)?.view;
         let load = if waits_for_double_click(project) { Wanted::None } else { Wanted::First };
-        ask(project, ChooseModel { view, file, load })
+        ask(project, view, file, load)
     }
 }
 
@@ -193,7 +193,7 @@ impl ListSource for Models {
         if shown(project, view)?.is_some_and(|model| model.container == file && is_same(&model.name, &name)) {
             return Ok(());
         }
-        ask(project, ChooseModel { view, file, load: Wanted::Named { name, or_first: false } })
+        ask(project, view, file, Wanted::Named { name, or_first: false })
     }
 }
 

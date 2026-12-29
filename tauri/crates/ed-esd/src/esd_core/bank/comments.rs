@@ -15,12 +15,12 @@ use std::fmt::Write;
 
 use indexmap::IndexMap;
 use sb_contract::event::{Cause, DocChanged};
-use sb_contract::{ChangedIds, DocId, Event, Project, Result, TaskContext};
+use sb_contract::{AppError, ChangedIds, DocId, Event, Project, Result, TaskContext};
 use sb_edit::{Edit, SaveFiles};
 use sb_project::vfs::{VfsPath, WriteOptions};
 use sb_settings::json::{self, Encoder};
 
-use super::containers::{no_block, no_file};
+use super::containers::{no_block, no_file, Scripts};
 use super::loading::Reading;
 use super::saving::comments_file;
 use super::{Container, EsdBank};
@@ -33,6 +33,11 @@ type Anchors = IndexMap<String, Option<String>>;
 type Machines = IndexMap<String, Option<Anchors>>;
 /// By the name of the ESD.
 type CommentsJson = IndexMap<String, Option<Machines>>;
+
+pub(super) struct ReadComments {
+    values: CommentsJson,
+    disk: Option<Scripts>,
+}
 
 #[derive(Debug, Default)]
 pub(super) struct FileComments {
@@ -47,6 +52,8 @@ pub(super) struct FileComments {
 pub(super) struct Sidecar {
     /// What it was last read or written as. Empty without comments.
     json: String,
+    /// The file can contain comments for other scripts and formatting not in the editor.
+    disk: Option<Scripts>,
     /// How often a comment was set, and how often when the file was last written.
     changes: u32,
     saved: u32,
@@ -56,6 +63,7 @@ pub(super) struct Sidecar {
 pub(super) struct CommentsFile {
     pub path: VfsPath,
     json: String,
+    expected: Option<Scripts>,
     changes: u32,
 }
 
@@ -224,21 +232,18 @@ fn path_of(container: &str) -> Result<VfsPath> {
 }
 
 /// Reads the comments of a container. None when there is no such file, or one that can't be read.
-pub(super) fn read(reading: &Reading, container: &str) -> CommentsJson {
+pub(super) fn read(reading: &Reading, container: &str) -> ReadComments {
     let data = path_of(container).and_then(|path| reading.model.files.project().try_read(&path));
+    let disk = data.as_ref().ok().and_then(|data| data.as_deref()).map(Scripts::file);
     let comments = data.and_then(|data| data.map_or(Ok(CommentsJson::new()), |data| parse(&data)));
-    comments.unwrap_or_else(|error| {
+    let values = comments.unwrap_or_else(|error| {
         tracing::error!("{}: {error}", (reading.text)("ESD_Comments_Failed_Load", &[container]));
         CommentsJson::new()
-    })
+    });
+    ReadComments { values, disk }
 }
 
 impl Sidecar {
-    /// A comment was set that isn't in the file yet.
-    pub fn is_unsaved(&self) -> bool {
-        self.changes != self.saved
-    }
-
     pub fn mark_unsaved(&mut self) {
         self.changes += 1;
     }
@@ -247,35 +252,59 @@ impl Sidecar {
 impl CommentsFile {
     pub fn write(&self, files: &SaveFiles) -> Result<()> {
         let files = files.files();
-        if self.json.is_empty() {
-            return files.remove(&self.path).map(drop);
+        let mut review = files.review_write(std::slice::from_ref(&self.path))?;
+        if files.writes_redirected() {
+            // Recovery is restored by copying files. An empty object carries
+            // a pending removal without touching the original comments.
+            let json = if self.json.is_empty() { "{}" } else { &self.json };
+            return files.write_reviewed(review, &[(&self.path, json.as_bytes())], &WriteOptions::NO_COPIES);
         }
-        // C# writes over a file that it couldn't read
-        if let Some(old) = files.project().try_read(&self.path)?.filter(|old| parse(old).is_err()) {
-            let copy = self.path.with_suffix(".bak")?;
-            if !files.project().exists(&copy) {
-                files.write(&copy, &old, &WriteOptions::NO_COPIES)?;
+        let old = files.project().try_read(&self.path)?;
+        let damaged = old.as_deref().filter(|bytes| parse(bytes).is_err());
+        if old.as_deref().map(Scripts::file) != self.expected && (damaged.is_none() || self.json.is_empty()) {
+            return Err(AppError::conflict(format!("{} changed outside Smithbox", self.path)));
+        }
+        if self.json.is_empty() {
+            return files.remove_reviewed(review, &self.path).map(drop);
+        }
+        // Keep the first damaged file and any distinct later revisions. A
+        // failed write can be retried without creating another identical copy.
+        if let Some(old) = damaged {
+            for index in 0.. {
+                let suffix = if index == 0 { ".bak".to_owned() } else { format!(".bak.{index}") };
+                let copy = self.path.with_suffix(&suffix)?;
+                // A link to the damaged file would also point at its replacement.
+                files.check_unlinked(&copy)?;
+                match files.project().try_read(&copy)? {
+                    Some(existing) if &*existing != old => continue,
+                    Some(_) => {}
+                    None => files.write_new(&copy, old)?,
+                }
+                files.protect_copy(&mut review, &copy, old)?;
+                break;
             }
         }
-        files.write(&self.path, self.json.as_bytes(), &WriteOptions::NO_COPIES)
+        files.write_reviewed(review, &[(&self.path, self.json.as_bytes())], &WriteOptions::NO_COPIES)
     }
 
     pub fn note_saved(&self, sidecar: &mut Sidecar) {
         sidecar.json.clone_from(&self.json);
+        sidecar.disk = (!self.json.is_empty()).then(|| Scripts::file(self.json.as_bytes()));
         sidecar.saved = self.changes;
     }
 }
 
 impl EsdBank {
     /// Gives the files of a container the comments that were read with them.
-    pub(super) fn attach_comments(&mut self, doc: DocId, comments: &CommentsJson) -> Result<()> {
+    pub(super) fn attach_comments(&mut self, doc: DocId, comments: &ReadComments) -> Result<()> {
         for file in self.files.values_mut().filter(|file| file.container == doc) {
-            let machines = comments.get(&file.name).cloned().flatten().unwrap_or_default();
+            let machines = comments.values.get(&file.name).cloned().flatten().unwrap_or_default();
             file.comments = FileComments::new(file.model(), machines);
         }
         let json = self.containers.get(&doc).map(|container| self.comments_json(container)).transpose()?;
         if let Some(container) = self.containers.get_mut(&doc) {
             container.comments.json = json.unwrap_or_default();
+            container.comments.disk = comments.disk;
         }
         Ok(())
     }
@@ -296,15 +325,27 @@ impl EsdBank {
         }
     }
 
+    /// Only compare a clean script's comments if an edit or a failed write could have left them pending.
+    /// Setting the old text back cancels the pending write, including after an external change.
+    pub(super) fn pending_comments(&self, container: &Container) -> bool {
+        let sidecar = &container.comments;
+        sidecar.changes != sidecar.saved && !matches!(self.comments_to_save(container), Ok(None))
+    }
+
     /// The comments of a container when its file with them isn't up to date. That is also so when a block was moved or an
     /// ESD renamed; C# only looks whether a comment was set, and the others are then at the wrong places.
     pub(super) fn comments_to_save(&self, container: &Container) -> Result<Option<CommentsFile>> {
         let Sidecar { json: old, changes, .. } = &container.comments;
         let json = self.comments_json(container)?;
-        if json == *old && !container.comments.is_unsaved() {
+        if json == *old {
             return Ok(None);
         }
-        Ok(Some(CommentsFile { path: path_of(&container.name)?, json, changes: *changes }))
+        Ok(Some(CommentsFile {
+            path: path_of(&container.name)?,
+            json,
+            expected: container.comments.disk,
+            changes: *changes,
+        }))
     }
 }
 

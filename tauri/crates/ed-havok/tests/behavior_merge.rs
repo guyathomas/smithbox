@@ -12,7 +12,7 @@ use sb_contract::{assert_bindings, Editor, ErrorCode, HistoryId, Result, SaveRep
 use sb_edit::Edit;
 use sb_havok::{profile, HavokDocument, Value as Hk};
 use sb_io::SoulsFile;
-use sb_project::vfs::VfsPath;
+use sb_project::vfs::{ProjectFiles, VfsPath};
 use serde_json::{json, Value};
 
 const FILE: &str = "chr/c2010.behbnd.dcx";
@@ -122,6 +122,11 @@ fn refuses_changed_graph(page: &Page, bytes: &[u8]) {
     // belongs to the version that was open when the user reviewed the merge.
     let cx = TaskContext::detached(&page.0.host, Some(page.0.id));
     open_binder(&cx, None, Category::Behavior, &VfsPath::new(&format!("/{FILE}")).unwrap()).unwrap();
+    assert_save_conflict(page, bytes);
+}
+
+fn assert_save_conflict(page: &Page, bytes: &[u8]) {
+    let path = page.0.folder.join("project").join(FILE);
     let report = save(page);
     assert_eq!((report.saved.len(), report.failed.len()), (0, 1), "{report:?}");
     assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
@@ -182,12 +187,18 @@ fn extra_state(name: &str, id: i32) -> Vec<u8> {
         let new = d.add(state);
         d.push(&list, new).unwrap();
         d.set_field(&root, "startStateId", id).unwrap();
+        let wildcard = f.wildcards(&root).next().unwrap();
+        d.set_field(&wildcard, "toStateId", id).unwrap();
     })
 }
 
 #[test]
 fn state_id_collisions_are_reserved_and_fields_use_the_new_number() {
     let page = project(&extra_state("Mine", 8), &extra_state("Other", 8));
+    let event = live(&page, |file| {
+        let transition = file.wildcards_to(&named(file, "Root_SM"), 8).next().unwrap();
+        file.int(&transition, "eventId")
+    });
     let plan = analyse(&page).unwrap();
     let plan = choose(&page, &plan, json!({"kind":"Strategy"}), "Theirs");
     let report = take(&page, &plan);
@@ -197,6 +208,9 @@ fn state_id_collisions_are_reserved_and_fields_use_the_new_number() {
         assert_eq!(file.state_name(&machine, 8), Some("Mine"));
         assert_eq!(file.state_name(&machine, 9), Some("Other"));
         assert_eq!(file.int(&machine, "startStateId"), 9);
+        for target in [8, 9] {
+            assert!(file.wildcards_to(&machine, target).any(|transition| file.int(&transition, "eventId") == event));
+        }
     });
     page.undo();
     live(&page, |f| assert_eq!(f.state_name(&named(f, "Root_SM"), 9), None));
@@ -256,6 +270,31 @@ fn changing_variable_storage_replaces_the_word_and_initial_value_together() {
     });
     page.undo();
     live(&page, |f| assert_eq!(f.variable_type(0), Some(VariableType::Bool)));
+}
+
+#[test]
+fn the_same_variable_index_can_name_different_variables_in_the_two_graphs() {
+    let with_variable = |name: &str| {
+        edit(|f, d| {
+            let names = f.symbols.string_data.field(f.document, "variableNames").unwrap();
+            d.set_item(&names, 3, name).unwrap();
+            d.set_field(&named(f, "Root_SM"), "syncVariableIndex", 3).unwrap();
+        })
+    };
+    let page = project(&with_variable("Mine"), &with_variable("Other"));
+    let plan = analyse(&page).unwrap();
+    let plan = choose(&page, &plan, json!({"kind":"Strategy"}), "Theirs");
+    take(&page, &plan);
+    live_and_reopened(&page, |file| {
+        let variable = file.int(&named(file, "Root_SM"), "syncVariableIndex");
+        assert_eq!(file.variable_name(3), Some("Mine"));
+        assert_eq!(file.variable_name(variable), Some("Other"));
+    });
+    page.undo();
+    live(&page, |file| {
+        assert_eq!(file.int(&named(file, "Root_SM"), "syncVariableIndex"), 3);
+        assert_eq!(file.find_variable("Other"), None);
+    });
 }
 
 #[test]
@@ -324,6 +363,111 @@ fn a_new_occurrence_cannot_redirect_a_merge_even_when_the_first_graph_is_identic
     for first in [&graph(2), &original] {
         refuses_changed_graph(&page, &binder(&[(NAME, first), (NAME, &original)]));
     }
+}
+
+fn redirect(page: &Page) -> std::path::PathBuf {
+    let folder = page.0.folder.join("recovered");
+    page.0.host.read_project(page.0.id, |p| p.parts.get::<ProjectFiles>()?.redirect_writes(&folder)).unwrap();
+    folder.join(FILE)
+}
+
+#[test]
+fn recovery_can_keep_an_edit_to_a_changed_graph_only_in_the_separate_copy() {
+    let original = sample("er.hkx");
+    let page = project(&original, &graph(3));
+    take(&page, &analyse(&page).unwrap());
+    let changed = graph(2);
+    let live = page.0.folder.join("project").join(FILE);
+    // Refreshing the list with a replacement ID must not retarget the open document.
+    let replaced = binder(&[("notes", b"new"), (NAME, &changed)]);
+    refuses_changed_graph(&page, &replaced);
+    let copy = redirect(&page);
+    assert_save_conflict(&page, &replaced);
+    assert!(!copy.exists());
+    for bytes in [binder(&[(NAME, &changed), (NAME, &original)]), binder(&[("notes", b"new")])] {
+        std::fs::write(&live, &bytes).unwrap();
+        assert_save_conflict(&page, &bytes);
+        assert!(!copy.exists());
+    }
+
+    let outside = binder(&[(NAME, &changed), ("notes", b"new")]);
+    std::fs::write(&live, &outside).unwrap();
+    let report = save(&page);
+    assert_eq!((report.saved.len(), report.failed.len()), (1, 0), "{report:?}");
+    assert_eq!(std::fs::read(live).unwrap(), outside);
+    let recovered = Bnd4::from_bytes(&std::fs::read(copy).unwrap()).unwrap();
+    assert_eq!(recovered.files.len(), 2);
+    assert_eq!(saved_value(&recovered.files[0].bytes), 3);
+    assert_eq!(recovered.files[1].bytes, b"new");
+}
+
+#[test]
+fn recovery_skips_forced_saves_of_a_clean_selected_behavior() {
+    let page = project(&sample("er.hkx"), &graph(3));
+    page.0.host.shared.update::<sb_settings::Settings, _>(|settings| {
+        settings.behavior_editor.BehaviorEditor_Allow_Unmodified_Save = true;
+    });
+    let live = page.0.folder.join("project").join(FILE);
+    let outside = binder(&[(NAME, &graph(2))]);
+    std::fs::write(&live, &outside).unwrap();
+    let cx = TaskContext::detached(&page.0.host, Some(page.0.id));
+    let current = || HavokEditor::Behavior.save(&cx, SaveScope::Current { view: HISTORY.view }).unwrap();
+    assert_eq!(current().failed[0].error.code, ErrorCode::Conflict);
+    let copy = redirect(&page);
+    let report = current();
+    assert!(report.saved.is_empty() && report.failed.is_empty(), "{report:?}");
+    assert!(!copy.exists());
+    assert_eq!(std::fs::read(live).unwrap(), outside);
+}
+
+#[test]
+fn recovery_cannot_guess_which_duplicate_graph_changed() {
+    let original = sample("er.hkx");
+    let other = graph(2);
+    let files = Files::from([
+        (format!("game/{FILE}"), binder(&[(NAME, &original)])),
+        (format!("project/{FILE}"), binder(&[(NAME, &original), (NAME, &other)])),
+        ("other.hkx".to_owned(), graph(3)),
+    ]);
+    let page = Page::with(&files);
+    take(&page, &analyse(&page).unwrap());
+    let swapped = binder(&[(NAME, &other), (NAME, &original)]);
+    refuses_changed_graph(&page, &swapped);
+    let copy = redirect(&page);
+    assert_save_conflict(&page, &swapped);
+    assert!(!copy.exists());
+}
+
+#[test]
+fn publishing_a_graph_cannot_overwrite_an_unrelated_late_addition() {
+    let original = sample("er.hkx");
+    let page = project(&original, &graph(3));
+    take(&page, &analyse(&page).unwrap());
+    let outside = binder(&[(NAME, &original), ("notes", b"late")]);
+    let target = page.0.folder.join("project").join(FILE);
+    page.0
+        .host
+        .read_project(page.0.id, |p| {
+            let (path, incoming) = (target.clone(), outside.clone());
+            p.parts.get::<ProjectFiles>()?.before_write(move |_| {
+                std::fs::write(&path, &incoming).unwrap();
+                Ok(())
+            });
+            Ok(())
+        })
+        .unwrap();
+    assert_save_conflict(&page, &outside);
+    page.0
+        .host
+        .read_project(page.0.id, |p| {
+            p.parts.get::<ProjectFiles>()?.before_write(|_| Ok(()));
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(save(&page).saved.len(), 1);
+    let written = Bnd4::from_bytes(&std::fs::read(target).unwrap()).unwrap();
+    assert_eq!(saved_value(&written.files[0].bytes), 3);
+    assert_eq!(written.files[1].bytes, b"late");
 }
 
 #[test]

@@ -158,8 +158,25 @@ impl Folder {
     }
 
     pub fn redirect(&self, folder: &Path) -> io::Result<()> {
-        fs::create_dir_all(folder)?;
-        *self.redirect.write() = Some(Arc::new(Disk::new(folder)?));
+        let mut disk = Disk::new(folder)?;
+        // A recovery folder can be inside a project, but never the project itself
+        // or an alias back into the live tree.
+        let inside = disk.root.starts_with(&self.disk.root);
+        if inside != disk.opened.resolved.starts_with(&self.disk.opened.resolved) {
+            return Err(super::guard::changed(folder));
+        }
+        let parent = if inside {
+            self.disk.opened.check()?;
+            &self.disk.root
+        } else {
+            disk.root.parent().ok_or_else(|| super::guard::changed(folder))?
+        };
+        Directory::internal(parent, &disk.root)?;
+        if self.disk.opened.resolved.starts_with(&disk.opened.resolved) {
+            return Err(super::guard::changed(folder));
+        }
+        disk.opened = disk.opened.create()?;
+        *self.redirect.write() = Some(Arc::new(disk));
         Ok(())
     }
 

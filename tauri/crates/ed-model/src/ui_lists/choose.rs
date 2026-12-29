@@ -1,6 +1,8 @@
 //! Choosing a file and one of its models (`SelectModel` and `LoadModel` of `ModelSourceList.cs`, `ProcessPendingLoad` of
 //! `ModelFileList.cs`, `ModelCommandQueue.cs`).
 
+use std::panic::{catch_unwind, resume_unwind, AssertUnwindSafe};
+
 use sb_contract::event::ViewChange;
 use sb_contract::list::SelectMode;
 use sb_contract::{AppError, DocId, Project, ProjectType, Registry, Result, TaskContext};
@@ -10,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use super::contents::reveal;
-use crate::model_core::{models_in, show_model, text, ModelBank, ModelList, ModelViews, ObjectKind};
+use crate::model_core::{models_in, show_checked, text, ModelBank, ModelList, ModelViews, ObjectKind};
 use crate::model_edits::OfView;
 
 pub(super) fn register(r: &mut Registry) {
@@ -24,6 +26,10 @@ pub struct ChooseModel {
     pub view: u32,
     pub file: u32,
     pub load: Wanted,
+    // Present on a choice handed to the UI by the project. History and double-clicks also choose files directly.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub request: Option<u32>,
 }
 
 /// Which model of a file to load.
@@ -95,22 +101,71 @@ fn file(project: &Project, args: OfView) -> Result<ViewedFile> {
 }
 
 fn choose(cx: &TaskContext, args: &ChooseModel) -> Result<Option<DocId>> {
-    let &ChooseModel { view, file, ref load } = args;
-    cx.edit(|project| {
-        let page = ModelViews::page_mut(project, view)?;
-        if page.asked.take().as_ref() != Some(args) {
-            page.target = None;
-        }
-        project.parts.get::<ModelBank>()?.container(file)?;
-        list_file(project, view, file)
-    })?;
-    let read = models_in(cx, file);
-    let names = cx.edit(|project| {
-        let page = ModelViews::page_mut(project, view)?;
-        // The user can have chosen another file meanwhile
-        if page.file != Some(file) {
+    let (view, file) = (args.view, args.file);
+    let Some(request) = cx.edit(|project| {
+        let views = project.parts.get::<ModelViews>()?;
+        if args.request.is_some() && views.get(view).ok().and_then(|view| view.page.asked.as_ref()) != Some(args) {
+            // An older answer to model/view/file, even for the same file or a reopened view.
             return Ok(None);
         }
+        project.parts.get::<ModelBank>()?.container(file)?;
+        let request = args.request.unwrap_or_else(|| project.new_id());
+        let page = ModelViews::page_mut(project, view)?;
+        if args.request.is_none() {
+            page.target = None;
+        }
+        page.asked = None;
+        page.choosing = Some(request);
+        list_file(project, view, file)?;
+        Ok(Some(request))
+    })?
+    else {
+        return Ok(None);
+    };
+    let current = |project: &Project| {
+        project
+            .parts
+            .get::<ModelViews>()
+            .and_then(|views| views.get(view))
+            .is_ok_and(|view| view.page.choosing == Some(request))
+    };
+    // A cancelled or failed read must release the request too. As in read_then, propagate any panic
+    // only after cleanup, outside the project lock.
+    let read = catch_unwind(AssertUnwindSafe(|| read_choice(cx, args, &current)));
+    let (result, panic) = match read {
+        Ok(result) => (result.and_then(|model| cx.check().map(|()| model)), None),
+        Err(panic) => (Ok(None), Some(panic)),
+    };
+    let done = cx.uncancellable().edit(|project| {
+        if !current(project) {
+            return Ok(None);
+        }
+        let page = ModelViews::page_mut(project, view)?;
+        page.choosing = None;
+        let target = page.target.take();
+        let Some(model) = result? else { return Ok(None) };
+        if project.parts.get::<ModelViews>()?.get(view)?.model() != Some(model) {
+            return Ok(None);
+        }
+        if let Some(target) = target {
+            select(project, view, target)?;
+        }
+        Ok(Some(model))
+    });
+    if let Some(panic) = panic {
+        resume_unwind(panic);
+    }
+    done
+}
+
+fn read_choice(cx: &TaskContext, args: &ChooseModel, current: &impl Fn(&Project) -> bool) -> Result<Option<DocId>> {
+    let &ChooseModel { view, file, ref load, .. } = args;
+    let read = models_in(cx, file);
+    let names = cx.edit(|project| {
+        if !current(project) {
+            return Ok(None);
+        }
+        let page = ModelViews::page_mut(project, view)?;
         page.models = Some(read.clone().map_err(|error| error.message));
         ModelViews::emit(project, view, ViewChange::Active);
         read.map(Some)
@@ -139,22 +194,30 @@ fn choose(cx: &TaskContext, args: &ChooseModel) -> Result<Option<DocId>> {
             Wanted::None | Wanted::First => Ok(None),
         };
     };
-    let model = show_model(cx, view, file, name)?;
-    if model.is_some() {
-        cx.edit(|project| match ModelViews::page_mut(project, view)?.target.take() {
-            Some(target) => select(project, view, target),
-            None => Ok(()),
-        })?;
-    }
-    Ok(model)
+    show_checked(
+        cx,
+        view,
+        file,
+        name,
+        false,
+        |project| {
+            if current(project) {
+                Ok(())
+            } else {
+                Err(AppError::cancelled())
+            }
+        },
+    )
 }
 
 /// Makes the page start [`choose`]. The file is the chosen one at once.
-pub(super) fn ask(project: &mut Project, asked: ChooseModel) -> Result<()> {
-    let ChooseModel { view, file, .. } = asked;
+pub(super) fn ask(project: &mut Project, view: u32, file: u32, load: Wanted) -> Result<()> {
+    let request = Some(project.new_id());
     let page = ModelViews::page_mut(project, view)?;
     page.target = None;
-    page.asked = Some(asked);
+    page.jump = None;
+    page.choosing = None;
+    page.asked = Some(ChooseModel { view, file, load, request });
     list_file(project, view, file)
 }
 
@@ -179,11 +242,11 @@ pub(crate) fn go_to(project: &mut Project, view: u32, (file, name): (u32, &str),
     }
     let views = project.parts.get::<ModelViews>()?;
     let shown = views.get(view)?;
-    if showing.is_some() && shown.loading().is_none() && shown.page.asked.is_none() {
+    if showing.is_some() && shown.loading().is_none() && shown.page.asked.is_none() && shown.page.choosing.is_none() {
         list_file(project, view, file)?;
         return target.map_or(Ok(()), |target| select(project, view, target));
     }
-    ask(project, ChooseModel { view, file, load: Wanted::Named { name: name.to_owned(), or_first: false } })?;
+    ask(project, view, file, Wanted::Named { name: name.to_owned(), or_first: false })?;
     ModelViews::page_mut(project, view)?.target = target;
     Ok(())
 }
@@ -216,8 +279,8 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
     let view = project.parts.get::<ModelViews>()?.active();
     match command {
         ["load", rest @ ..] if !rest.is_empty() => {
-            let asked = asked(project, view, rest)?;
-            ask(project, asked)
+            let (file, load) = asked(project, rest)?;
+            ask(project, view, file, load)
         }
         ["select", kind, index, ..] => {
             let kind = match *kind {
@@ -230,7 +293,7 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
             let wrong = |_| AppError::invalid(text(project, "MODEL_Command_Invalid_Select_Index", &[index]));
             let target = Target::Object { kind, index: index.parse().map_err(wrong)?, id: None };
             let shown = project.parts.get::<ModelViews>()?.get(view)?;
-            if shown.loading().is_some() || shown.page.asked.is_some() {
+            if shown.loading().is_some() || shown.page.asked.is_some() || shown.page.choosing.is_some() {
                 ModelViews::page_mut(project, view)?.target = Some(target);
                 return Ok(());
             }
@@ -241,7 +304,7 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
 }
 
 /// Which file and model a link means (`HandleLoadCommand`).
-fn asked(project: &Project, view: u32, link: &[&str]) -> Result<ChooseModel> {
+fn asked(project: &Project, link: &[&str]) -> Result<(u32, Wanted)> {
     let bank = project.parts.get::<ModelBank>()?;
     let list = link.get(1).and_then(|kind| ModelList::from_link(kind));
     let find = |name: &str| {
@@ -258,5 +321,5 @@ fn asked(project: &Project, view: u32, link: &[&str]) -> Result<ChooseModel> {
     let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
     let model = link.get(3).filter(|_| matches!(game, ProjectType::DS2 | ProjectType::DS2S)).unwrap_or(&link[0]);
     let load = Wanted::Named { name: (*model).to_owned(), or_first: link.len() < 4 };
-    Ok(ChooseModel { view, file: file.id, load })
+    Ok((file.id, load))
 }

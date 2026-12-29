@@ -5,7 +5,6 @@ use std::sync::Arc;
 use sb_contract::list::{ListContent, ListSelection, SelectMode, VanillaStatus};
 use sb_contract::{AppError, DocId, ListRow, ListSource, Project, Registry, Result};
 use sb_core::filter::{Candidate, Filter};
-use sb_edit::Edit;
 use sb_project::project_model::ProjectModel;
 use sb_settings::Localization;
 use serde_json::Value as Json;
@@ -134,7 +133,7 @@ impl<'a> Files<'a> {
             Contents::Failed(error) => Some(error.message.clone()),
             _ => container.files().iter().filter(|_| !container.is_binder).find_map(failed),
         };
-        let is_unsaved = self.project.documents().is_unsaved(container.doc) || container.is_reverting;
+        let is_unsaved = self.bank.is_unsaved(self.project, container);
         let note = match () {
             () if container.is_reverting => words.get("ESD_FileList_Reverting_TT"),
             () if container.is_new() => words.get("ESD_FileList_New_TT"),

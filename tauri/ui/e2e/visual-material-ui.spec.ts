@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import { editorProject } from './editor-project'
+import { approveRetry, editorProject } from './editor-project'
 
 // The path of a user through the Material Editor, from the project to the saved binder. The files are made by
 // crates/ed-material/tests/ui.rs
@@ -83,10 +83,12 @@ test('from a project to the saved materials', async ({ page }) => {
   await project.row(page, 'files', 'my_rock').click()
   await page.keyboard.press('Control+s')
   // One file of the binder is broken on purpose, and the check of the game's files holds it back
-  await page.getByRole('button', { name: 'Save Anyway' }).click()
-  await expect.poll(() => readFileSync(project.path(saved)).equals(before)).toBe(false)
-  // The mark goes with the next save, as the materials may have changed since the first
+  await approveRetry(page, saved)
+  expect(readFileSync(project.path(saved)).equals(before)).toBe(true)
+  await expect(project.row(page, 'files', 'my_rock')).toContainText('*')
+  await project.row(page, 'files', 'my_rock').click()
   await page.keyboard.press('Control+s')
+  await expect.poll(() => readFileSync(project.path(saved)).equals(before)).toBe(false)
   await expect(project.row(page, 'files', 'my_rock')).not.toContainText('*')
   expect(problems).toEqual([])
 })

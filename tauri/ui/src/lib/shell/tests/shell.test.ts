@@ -31,7 +31,7 @@ import Notice from './Notice.test.svelte'
 import { demoViews, defineDemo } from '../demo/panels'
 import { inOrder, moved, editors } from '../editors'
 import { defaultKeys, fakeProgram, type FakeProgram } from '../testing'
-import { unsaved } from '../state.svelte'
+import { setSetting, unsaved } from '../state.svelte'
 import { answerPrompt, closeProject, exitProgram, prompt } from '../unsaved.svelte'
 
 let program: FakeProgram
@@ -513,6 +513,47 @@ test.each(['settings', 'another project', 'the current project'])(
   },
 )
 
+test.each(['closed', 'reloading', 'replaced'])(
+  'a late project selection cannot bring a %s project back to the front',
+  async (change) => {
+    await start((program) => {
+      program.addProject('One')
+      program.addProject('Two')
+    })
+    const [one, two] = shell.open
+    let release!: () => void
+    const gate = new Promise<void>((resolve) => (release = resolve))
+    program.mock.use({
+      'project/select': async ({ project }) => {
+        program.selected = project
+        // A reply can arrive after newer project events, even if the original event was missed.
+        if (change === 'replaced') program.changed()
+        await gate
+        return null
+      },
+    })
+    const pending = shell.select(one!.id)
+    try {
+      await vi.waitFor(() => expect(program.selected).toBe(one!.id))
+      if (change === 'replaced') {
+        await vi.waitFor(() => expect(shell.selected).toBe(one!.id))
+        program.addProject('Three')
+      } else {
+        program.open = change === 'closed' ? [two!] : [{ ...one!, state: 'Loading' }, two!]
+        program.selected = two!.id
+      }
+      program.changed()
+      // The automatic project/list refresh waits on the in-flight edit, while events arrive directly.
+      expect(shell.selected).toBe(program.selected)
+    } finally {
+      release()
+    }
+    await pending
+    expect(shell.selected).toBe(program.selected)
+    expect(shell.open.some(({ id, state }) => id === shell.selected && state === 'Loaded')).toBe(true)
+  },
+)
+
 test('two projects are open at once, each with its own panels', async () => {
   await start((program) => {
     program.addProject('One', ['param', 'text'])
@@ -757,6 +798,30 @@ test('the rail follows the order, the state and the unsaved files', async () => 
   at('pointermove', second!.top + 5, command)
   at('pointerup', second!.top + 5, command)
   await vi.waitFor(() => expect(rail()).toEqual(['param', 'text']))
+})
+
+test('file dictionary warnings can be hidden and restored without losing archive errors', async () => {
+  const source = 'sb_project::vfs::file_dictionary'
+  await start((program) => {
+    program.log({ level: 'Error', source, text: 'Cannot open Data2' })
+    program.log({ level: 'Warning', source: 'other', text: 'Duplicate' })
+    program.log({ level: 'Warning', source, text: 'Duplicate' })
+    program.log({ level: 'Warning', source, text: 'An unlisted file' })
+  })
+  await vi.waitFor(() => expect(log.warnings).toHaveLength(4))
+  await expect.element(page.getByText('Duplicate', { exact: true })).toBeVisible()
+  await expect.element(page.getByText('An unlisted file')).not.toBeInTheDocument()
+  await page.getByRole('button', { name: /Error Log/ }).click()
+  const rows = page.getByRole('log')
+  await contains(rows, 'Cannot open Data2')
+  await contains(rows, 'Duplicate')
+  expect(rows.element().textContent).not.toContain('An unlisted file')
+  setSetting({ Logger_Hide_File_Dictionary_Warnings: false })
+  await contains(rows, 'An unlisted file')
+  expect(rows.element().textContent?.match(/Duplicate/g)).toHaveLength(2)
+  setSetting({ Logger_Hide_File_Dictionary_Warnings: true })
+  await vi.waitFor(() => expect(rows.element().textContent).not.toContain('An unlisted file'))
+  expect(log.warnings).toHaveLength(4)
 })
 
 test('the log', async () => {

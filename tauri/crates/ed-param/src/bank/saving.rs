@@ -38,8 +38,9 @@ fn param_files(project: &Project) -> Result<Vec<PendingFile>> {
     let bank = &banks.primary;
     let settings = project.shared.get::<Settings>();
     let documents = project.documents();
-    let always = settings.param_editor.ParamEditor_Allow_Unmodified_Save;
-    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
+    let model = project.parts.get::<ProjectModel>()?;
+    let always = settings.param_editor.ParamEditor_Allow_Unmodified_Save && !model.files.writes_redirected();
+    let game = model.descriptor.project_type;
 
     let docs: Vec<Doc> = bank.docs().map(|doc| Doc::new(doc, documents.is_unsaved(doc.id))).collect();
     let stays = bank.stay_params().iter();

@@ -3,12 +3,16 @@
   import { tick } from 'svelte'
   import { platform } from '$lib/api'
   import { Button, IconButton, Rows, t, Tabs } from '$lib/kit'
-  import { clearLog, lineText, log, type LogName } from './log.svelte'
+  import { clearLog, fileDictionaryWarning, lineText, log, type LogName } from './log.svelte'
   import { report } from './report'
   import { settings, shell } from './state.svelte'
 
   const name = $derived<LogName>(shell.logOpen ?? 'actions')
-  const entries = $derived(log[name])
+  const entries = $derived(
+    name === 'warnings' && settings.Logger_Hide_File_Dictionary_Warnings
+      ? log.warnings.filter((entry) => !fileDictionaryWarning(entry))
+      : log[name],
+  )
   let picked = $state<number>()
   const detail = $derived(entries.find((entry) => entry.key === picked))
 

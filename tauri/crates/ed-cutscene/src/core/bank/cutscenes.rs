@@ -38,6 +38,8 @@ pub struct Cutscene {
     pub contents: Contents,
     /// The content as it was read, to tell whether it was edited.
     pub(super) as_read: Option<Arc<Content>>,
+    /// The binder members and camera file last seen by the editor.
+    pub(super) stored: Option<Arc<super::binder::Stored>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -85,227 +85,175 @@ Shared by several areas:
 The [integration notes](PROGRESS/port-notes.md) cover project loading and saves, editor and viewport changes,
 the MCP bridge and Soapstone. [Editor checks](PROGRESS/editor-checks.md) list steps to try with game files.
 
-## Saving after Game File Check
+The [editor and viewport checks](PROGRESS/integration-checks.md) cover saving, merging, rendering and navigation.
 
-A held save now carries its original file checks and the revision shown in the window. Ordinary saves include
-their companion files. Where writing also changes editor state, Approve Retry lets the original tool perform
-the whole operation. [Game File Check](packages/core-game-read.md) describes both cases. See G147.
+## Saving new and restored Havok files
 
-## Porting maps between games
+For W52 open a file while its binder is being saved. Confirm you can keep editing it. Undo a deletion
+that removed a project override and compare it with the base game. A competing member with a reserved
+ID or name should stop an insertion. Earlier integration notes are in the linked checks above.
 
-[Map Port](packages/maptools-port-core.md) stages the destination map, geometry, collision, materials,
-textures, allocation manifest and report together. Compare imported objects in the Param Editor before saving.
-G114 and G143 cover first and repeated imports, including edits made after a port. The package notes cover the
-[legacy games](packages/maptools-port-ds3.md) and [modern assets](packages/maptools-port-ernr.md).
+## Checking the Behavior destination before saving
 
-## Captures with a queued camera move
+For W52 change the binder externally while a save is waiting for Game File Check.
+Confirm that Smithbox leaves the external edit in place and the graph pending.
 
-The [MCP scene tools](packages/core-mcp-tools-scene.md) use the render thread’s latest camera. A relative
-orbit starts at that camera’s focus. Capturing a paused canvas leaves its next displayed picture, camera and
-connection intact. G134 compares mounted and detached captures.
+## Opening duplicate graph names during a save
 
-## Scale Character and Model Editor selection
+With duplicate Havok names, delete the first member and open the second one while saving.
+Check that the surviving graph stays editable. A focused Rust test covers this sequence.
 
-The Model Editor can [scale a character](packages/visual-character-scale.md) or make a new copy. The review
-includes shared behavior, attack and camera references. The editor checks animation splits before assigning
-the copy an ID. G115 covers the resulting files and Param Editor history. G145 covers selecting and framing the
-model and positioning dummies in two different views.
+## Behavior merge references
 
-## Model snapshots and material comparisons
+For W52 merge two states that use transitions and variables, then close and reopen the project.
+Check the destination of each transition and the variables used in bindings.
 
-[Model snapshots](packages/visual-model-snapshots.md) capture a set of models from the editor or command
-line. A private scene keeps the open view’s selection and camera unchanged. The writer reserves its output and
-archives earlier results. G120 covers a batch captured from game files.
+## Copy As in GPARAM
 
-## Rendering settings and map hints
+For W46 save a loose GPARAM and a legacy binder, then repeat with an external change.
+A new file created by another program after Copy As opens must survive the copy attempt.
 
-The editor views honor the rendering switch. A disabled panel offers a way to turn it back on. The canvas
-paces picture requests at the configured frame rate while continuing to deliver input and resize messages on
-each display frame. Map hints show the current steps and respond to the two display switches. G148 covers
-these changes in the running app.
+## Event scripts and comment backups
 
-## Dark Souls II generator models
+For W48 change an event or its comments while saving. Check that an external event edit blocks
+the save. Each replaced comment revision must remain available in an independent backup.
 
-The map scene resolves [enemy generators](packages/map-ds2-generators.md) to their character models and
-placements. G149 covers table edits and undo in a real project.
+## Empty entries in animation binders
 
-## Portable builds and update checks
+For W50 add a time act to an empty binder entry with its expected full name and ID. Emptying
+an existing time act from outside the editor should still cause a conflict when saving.
 
-[Portable builds](packages/core-updater-release.md) include the desktop application, assets, MCP bridge and
-audio decoder. Help checks for a compatible release, verifies its digest and installs into a new folder beside
-the current one. W56 covers installation, playback and client checks on each host. Publication is a separate step.
+## Merge help and project readiness
 
-## Dependency checks
+The options help describes the current editor. Full Mod Merge waits for the editor list to arrive
+before reporting a disabled Param Editor. Check the loading message while switching projects.
 
-Eight more crates now report unused dependencies. Their manifests drop the temporary allowances, remove
-the unused entries and keep test-only dependencies with the tests.
+## Browser checks for W45 to W53
 
-## Map creation and visibility settings
+All nine workflows passed together in Chromium with the headless host. The tests cover reviewing and
+applying changes, cancelling and confirming Param export replacement, undoing a talk script merge,
+undoing and redoing a Behavior merge before saving, and publishing a full mod in a separate folder.
 
-Create restores the last Part, Region, Event or Light category. Options that belong to a companion file stay
-local to the map. The Visibility panel restores the tag and saves the chosen direction without changing
-visibility on open. All 17 panel tests passed in Chromium. G150 covers reopening the tools on different maps.
+## Recovering a Behavior graph
 
-## Texture container aliases
+When an edited graph and a newer sibling share a binder, the separate recovery copy keeps both.
+Check W52 with two graphs in the same file. Missing, renamed or ambiguous entries should stop recovery.
 
-The Texture Editor offers alias truncation in the container list and displays the full name on hover when a
-shortened alias does not fit. All 23 Texture Editor panel tests passed in Chromium. G151 covers a narrow list.
+## Conflicts in a Havok file list
 
-## Material live preview
+Check W52 with an unopened entry. Inserting a duplicate should stop a pending deletion. Reassigning
+an ID to match a pending insertion should also stop the save. The 35 bank and 16 merge tests passed.
 
-The [Material Editor](packages/visual-material-ui.md) batches edits and refreshes matching models after the last
-edit settles. With Live Preview off, a successful save publishes the changes. Unsaved models are excluded from
-the disk reload. G152 checks the result in open map and model views.
+## Protecting a backup during replacement
 
-## EDGE framing in Model Properties
+Every save retry checks that the independent backup survives. A filesystem with coarse timestamps
+also needs a content check. All 51 VFS tests passed.
 
-The eye beside an EDGE entry selects the corresponding points and frames them in the current view.
-The command checks that the list and selection still match the displayed row. G153 covers using the shortcut
-from another view. The generated character scale types include the field descriptions from Rust.
+## Recovery folders
 
-## List and world map saves
+Recovery writes new files into a separate folder and uses the fallback when the project has moved.
+A pending deletion stays on the list of unrecovered changes. See G183.
 
-List files compare the last loaded or saved bytes with the current file before publication. The world map
-editor keeps its reviewed target through the final write. G154 covers concurrent changes in another program.
+## GPARAM recovery
 
-## Companion files, collision and navigation
+For W46 edit one GPARAM and then move the loose file or change a binder member. A recovery copy
+can keep the edit. A missing binder member or a change of identity should stop it.
 
-Map [companion files](packages/map-companion-banks.md) and [Havok files](packages/map-havok-banks.md)
-check the contents of edited members and keep unrelated changes when updating a binder. Undo checks
-the identity of a newly created file before backing it up. G155 covers loose files and split binders.
+## Material recovery
 
-## Jump from a param row
+For W47 edit a material, then select an unchanged sibling with forced saving enabled. Recovery must
+retain newer values in that sibling. Ambiguous names and damaged files still block it.
 
-Projectiles, spells, faces and a character's referenced face can be opened from the Param Editor's Jump
-menu. Each enabled editor supplies its destinations. The menu checks the row again before navigating.
-All 33 Param list tests passed in Chromium. See G156 for the checks with real files.
+## Time Act recovery
 
-## Map placement and wall painting
+Check W50 with a split clip. Recovery can replace a payload in a separate copy when the name and ID
+still match. Both original binders stay in place. All 16 merge cases passed.
 
-Each map view draws the optional placement orb at the camera's placement distance. The wall painting
-cursor uses the configured hover color. G157 covers camera movement and captures without helpers.
+## Event script recovery
 
-## GPU Crash Diagnostics
+W48 covers loose events and DS2 regulations. A pending comment stays listed even when the event was
+saved. Removing the last comment writes an empty object in the recovery folder.
 
-[GPU Crash Diagnostics](formats/renderer-viewport-host.md) waits after each named submission when enabled
-and identifies the failing step in the log. Turning the setting off releases the diagnostic wait. Closing a view
-also signals its workers to stop polling without stopping the other views on the same device.
+## Event script status and regulation backups
 
-## Viewport measurements
+The event file list and file queries use the same unsaved mark as the close dialog. A backup of an
+encrypted DS2 regulation must remain independent until the new regulation has been written.
 
-W13 requires the desktop webview to stay visible and focused for the whole run. External browsers still
-produce a diagnostic report. The 73 focused Chromium tests passed. Hardware measurements are pending.
+## FX resource recovery
 
-## Recover after saving only part of a map
+For W51 change a resource in a binder externally. Recovery can write a separate copy of a change
+to the same resource. Renamed or repeated members should stop it.
 
-A save records each completed write to a loose collision or navigation file. If another program changes
-a later file, undo can back up the new files owned by the edit and restore a changed binder. The other
-program's files stay untouched. See G158 for the project-copy check.
+## Native Demon’s Souls FX binders
 
-## Map collision layers
+Try W51 with a raw BND3 or BND4 under a compressed filename. A checked save keeps the plain
+companion in sync. An independent project copy must block a conflicting save.
 
-The map viewport lists the collision layers supported by the game. Changing layers also updates the
-preferred collision detail level for the Model Editor. All 16 viewport filter checks passed in Chromium.
-See G159 for a check across games.
+## Undo and recovery in Talk Script
 
-## Follow a link into a map
+For G184, try undoing a script edit after another program changes the same binder. Check the
+saved contents, comment markers and the list of unsaved files. All 41 bank tests passed.
 
-Opening a map object from another editor brings the owning view forward. The contents list clears a
-blocking filter, scrolls to the object and frames it in the focused viewport. A newer selection cancels
-a pending link. Chromium covered a filtered, offscreen destination. See G160 for checks across views.
+## Map and Param recovery
 
-## Camera movement and shortcuts
+Use G185 to check which files the recovery folder contains. The map generator and Param tests
+covered mixed sets of edited and untouched files, including retries after a failed save.
 
-Holding the camera look button reserves keystrokes for movement. This keeps Ctrl+S and Ctrl+D from
-saving a project or duplicating objects during slow movement. The 29 Chromium input and viewport
-checks include the fallback when pointer lock fails. See G161.
+## Havok changes to unopened files
 
-## Time Act markers and labels
+Check G186 and try undoing an insertion after another editor changes it. The 40 bank tests include
+a C# comparison, conflicting renames and retries with unchanged data.
 
-The Time Act viewport offers the node and dummy controls. Changing marker sizes applies at the next
-draw while retaining camera position, playback and crossfades. Labels follow the full scale range in
-both Model and Time Act. See G162.
+## Effect binder mirrors
 
-## Return to the active Time Act source
+For G188, keep matching raw and compressed files. Check both after recovery, including a native
+DS2 binder stored under a DCX name. An independent copy should block an ordinary save.
 
-Following an animation link brings the view that owns its source forward and preserves the file in
-the other view. Map and Time Act use the same dock focus helper. A browser check exercises the
-two-view case. See G163.
+## Lua script saves
 
-## Keep the clicked Param row
+Use G187 to check file creation, external changes and deletions. All 17 Lua editor tests passed.
+The recovery fixture checks both a new external script and an updated sibling.
 
-When multiple rows share a numeric ID, the Jump menu uses the exact row selected in Param. The receiving
-editor rechecks the link under the project lock. A link to the playing projectile returns the dropdown
-to its table without interrupting playback. Older links that only specify a numeric ID still work.
-See G156. The 33 Param and four Projectile browser checks passed.
+## Time Act imports and duplicates
 
-## Long texture aliases
+For W50, change the target slot after importing an animation, then try a duplicate and a bake.
+Check that each operation stops on conflict and keeps the unsaved edit.
 
-With truncation off, a long alias follows the general word wrap setting and the container list adjusts
-the positions of the following rows. The 23 Chromium checks include toggling the preference. See G151.
+## Cutscene removal during recovery
 
-## Map search results
+Try deleting one cutscene and editing a second. Recovery should keep the edit and report the
+pending removal. Four focused cases passed, including a comparison with C#.
 
-A jump to a live map result keeps the selected object even when a second object has the same name.
-Results from closed maps still support lookup by name. See G164.
+## Model save and recovery
 
-## Reveal linked model elements
+A missing edited CLM2 must leave its model unsaved even if the C# editor skipped it. All seven
+bank cases passed, including the byte comparisons for all eleven game fixture sets.
 
-Model links expand folded parents and reveal the requested node, dummy or material in the contents
-list. See G165 for a check with a long model hierarchy.
+## Restoring project files together
 
-## Following an editor link across views
+Try restoring a set of files after one changes or disappears. All 55 file system checks passed,
+including backups of the originals and refusal during redirected recovery.
 
-Map, Time Act and Model use one check for the original project, open tabs and current selection.
-If any of them changes while the editor is locating a row, the old link cannot take focus back.
+## Sound recovery and incomplete banks
 
-## Create a map object from the keyboard
+Check recovery of a modified bank and an external stream. If an edited WEM has no matching file,
+its unsaved marker should remain. Five focused cases passed.
 
-The creation shortcut uses the current view's active or chosen map. A named button can create the first
-subtype. The shortcut needs a deliberate subtype choice or a previous creation. Light stays selected
-on a map with no light file, and multiple light files require an explicit choice. See G166.
+## Animation recovery from the work folder
 
-## Light Shell instructions
+Recover a project with two clips and edit only one of them. The 13 editing tests include reopening
+both clips without the original work folder and reporting an unreadable entry.
 
-The help button now hides and reveals the instructions, including when no map is loaded. Reopening
-the tool restores the choice from the map settings. See G168.
+## Camera and clip saves
 
-## Word wrap in editor lists
+Change a camera file during a cutscene save and check that the binder stays unchanged. Preserve
+outside edits to unrelated Havok clips. All ten focused checks passed with the fixture math library.
 
-Long names follow the corresponding setting for map names, model sources or general aliases.
-In Map Contents, a map name and an object alias can wrap independently. The two Time Act list
-menus share the Model Editor preference. Truncation still takes precedence. See G167.
+## Recovering scripts with a reused name
 
-## Active map
-
-The viewport identifies the destination for new objects with its map ID and localized alias. The existing
-indicator switch hides both. See G169.
-
-## Restoring extra views
-
-Restoring extra slots in a saved layout preserves the active view and any pending navigation when
-entering Map, Model or Time Act. Opening a view by hand still activates it. See G170.
-
-## Bone and dummy label colors
-
-Model and Time Act use each marker's kind to apply the corresponding label color. A numeric bone
-name stays a bone label. See G171.
-
-## Dark Souls II generator fixtures
-
-The viewport tests now load the C# fixture bytes under the game directory with the MSB in the
-project. The helper preserves the original regulation file without adding a second compression wrapper.
-
-## Editor links while tabs load
-
-A link waits for both the requested view and its selection. A later selection,
-project switch or visit to Settings cancels a pending request. See G172 and G173.
-
-## Collision and rig colors during edits
-
-Map collision batches remember which layer supplies their color. The hit filter and
-painted faces retain their own colors. Changes to collision and marker settings apply
-to the current scene and sculpting previews. See G174 and G175.
+Delete a script, save a replacement under the same name, then undo the changes. Recovery
+retains the restored script. The ESD project fixture and the Lua editor checks cover normal saves
+and recovery. G194 and G195 also cover the earlier changes to recovery across editors.
 
 ## Local checks
 

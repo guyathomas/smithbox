@@ -2,7 +2,7 @@ use std::collections::HashSet;
 
 use ed_param::bank::map_param_files;
 use sb_contract::{AppError, DocId, Project, ProjectType, Result, TaskContext};
-use sb_settings::{Localization, Settings};
+use sb_settings::Localization;
 
 use super::{loading, LoadedGenerators};
 use crate::actions::rows::params_of;
@@ -28,7 +28,7 @@ impl MapBank for GeneratorBank {
             return Ok(None);
         }
         check_ids(project, map)?;
-        let always = project.shared.get::<Settings>().map_editor.MapEditor_Allow_Unmodified_Save;
+        let always = crate::session::include_unmodified(project);
         let Some(files) = map_param_files(project, map.name(), always)? else { return Ok(None) };
         let (docs, paths) = (files.docs.clone(), files.paths.clone());
         Ok(Some(WithMsb { docs, paths, write: Box::new(move |to| files.write(to)) }))

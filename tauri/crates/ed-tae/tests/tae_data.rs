@@ -45,15 +45,6 @@ fn status(status: VanillaStatus) -> &'static str {
     }
 }
 impl World {
-    fn animation_files(&self, source: u32, with_shared_sets: bool) -> AnimationFiles {
-        let (of, files, format) = self.read(|project, banks| {
-            let files = project.parts.get::<ProjectModel>().unwrap().files.clone();
-            let format = Reading::of(project).unwrap().format;
-            (AnimationFilesOf::new(banks.source(source).unwrap()), files, format)
-        });
-        of.open(files.fs(), &format, with_shared_sets).unwrap()
-    }
-
     /// As `ScriptTaeData.Dump`.
     fn dump(&self) -> Value {
         let text = self.text();
@@ -171,8 +162,7 @@ impl World {
     }
 
     fn import(&self, source: u32, id: i64, bytes: &[u8]) {
-        let binders = self.animation_files(source, false).import_binders(id);
-        let file = Arc::new(PendingAnimationFile { id, bytes: bytes.to_vec(), binders });
+        let file = self.pending_clip(source, id, bytes);
         self.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, id, Some(file.clone())));
     }
 
@@ -872,6 +862,45 @@ impl World {
 
 const ENEMY: &str = "project/chr/c3000.anibnd.dcx";
 
+fn change_binder(world: &World, path: &str, edit: impl FnOnce(&mut Vec<sb_containers::BinderFile>)) -> Vec<u8> {
+    let path = world.folder.join(path);
+    let (mut binder, compression) = sb_containers::read_file::<sb_containers::Bnd4>(&fs::read(&path).unwrap()).unwrap();
+    edit(&mut binder.files);
+    let data = sb_containers::write_file(&binder, compression).unwrap();
+    fs::write(&path, &data).unwrap();
+    data
+}
+
+#[test]
+fn an_import_preserves_a_changed_clip_and_can_retry_the_original_member() {
+    let world = elden_ring();
+    let source = world.source("c3000");
+    let id = 1_000_003_000;
+    let original = world.binder(ENEMY)[&id].1.clone();
+    world.import(source, 3000, b"mine");
+    world.mark(source);
+    let other = change_binder(&world, ENEMY, |files| {
+        files.iter_mut().find(|file| file.id == id).unwrap().bytes = b"other".to_vec();
+    });
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.failed.first().map(|failure| failure.error.code), Some(ErrorCode::Conflict), "{report:?}");
+    assert_eq!(fs::read(world.folder.join(ENEMY)).unwrap(), other);
+    assert_eq!(world.unsaved(), ["c3000"]);
+    // A second import has seen our pending clip, not the external replacement.
+    world.import(source, 3000, b"newer");
+    assert_eq!(world.save(SaveScope::All).failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(world.folder.join(ENEMY)).unwrap(), other);
+    change_binder(&world, ENEMY, |files| {
+        use sb_containers::{binder::FileFlags, BinderFile};
+        files.iter_mut().find(|file| file.id == id).unwrap().bytes = original;
+        files.push(BinderFile::new(FileFlags::FLAG1, 10_600_000, Some("notes.bin".into()), b"unrelated".to_vec()));
+    });
+    assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
+    let result = world.binder(ENEMY);
+    assert_eq!(result[&id].1, b"newer");
+    assert_eq!(result[&10_600_000].1, b"unrelated");
+}
+
 #[test]
 fn what_was_only_shown_is_not_saved() {
     // The project has no copy of its own, so a save would make one
@@ -987,8 +1016,8 @@ fn a_binder_that_fails_does_not_hold_the_others() {
     world.execute(world.start_at(source, 1.25));
     let path = |name: &str| VfsPath::new(name).unwrap();
     let (gone, split) = (path("/chr/c0000_a99_hi.anibnd.dcx"), path("/chr/c0000_a00_hi.anibnd.dcx"));
-    let file = PendingAnimationFile { id: 3000, bytes: b"mine".to_vec(), binders: vec![gone, split.clone()] };
-    let file = Arc::new(file);
+    let clips = world.animation_files(source, false);
+    let file = clips.pending_file(3000, b"mine".to_vec(), vec![gone, split.clone()]).unwrap();
     world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, 3000, Some(file.clone())));
     let time_act = |world: &World| world.binder("project/chr/c0000.anibnd.dcx")[&5_000_000].1.clone();
     let before = time_act(&world);
@@ -1015,7 +1044,7 @@ fn a_binder_that_fails_does_not_hold_the_others() {
     let damaged = world.project_file("chr/c0000_a00_hi.anibnd.dcx");
     let whole = fs::read(&damaged).unwrap();
     fs::write(&damaged, b"broken").unwrap();
-    let file = Arc::new(PendingAnimationFile { binders: vec![split.clone()], bytes: b"mine".to_vec(), ..*file });
+    let file = clips.pending_file(3000, b"mine".to_vec(), vec![split.clone()]).unwrap();
     world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, 3000, Some(file.clone())));
     let error = world.save(SaveScope::All).failed.remove(0).error;
     assert_eq!(error.details.as_deref(), Some(split.as_str()));
@@ -1101,21 +1130,32 @@ fn a_source_closes_while_another_editor_saves() {
 
 #[test]
 fn changes_during_a_save_stay() {
-    let world = elden_ring();
+    let world = Arc::new(elden_ring());
     let source = world.source("c3000");
     world.touch("c3000");
     world.import(source, 3000, b"first");
-    let files = world.read(|project, _| pending_files(project, SaveScope::All).unwrap());
-    // While it is written
-    world.touch("c3000");
-    world.import(source, 3000, b"second");
-    assert_eq!(sb_edit::save(&world.cx(), move |_| Ok(files)).unwrap().saved, ["c3000"]);
+    let files = world.read(|project, _| project.parts.get::<ProjectModel>().unwrap().files.clone());
+    let next = world.pending_clip(source, 3000, b"second");
+    // After the save captured both its files and their document revisions.
+    let during = Arc::downgrade(&world);
+    files.before_write(move |_| {
+        let world = during.upgrade().unwrap();
+        world.touch("c3000");
+        world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, 3000, Some(next.clone())));
+        Ok(())
+    });
+    assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
+    files.before_write(|_| Ok(()));
+    assert_eq!(world.binder(ENEMY)[&1_000_003_000].1, b"first");
+    assert_eq!(world.unsaved(), ["c3000"]);
     world.read(|_, banks| {
         let source = banks.source(source).unwrap();
         assert!(source.is_unsaved());
         assert_eq!(source.pending()[&3000].bytes, b"second");
         assert_eq!(source.entries().iter().filter(|entry| entry.is_unsaved()).count(), 1);
     });
+    assert_eq!(world.save(SaveScope::All).saved, ["c3000"]);
+    assert_eq!(world.binder(ENEMY)[&1_000_003_000].1, b"second");
 }
 
 /// The games' own binders have them.
@@ -1170,12 +1210,15 @@ fn a_copy_takes_the_files_that_are_its_own() {
     let split = VfsPath::new("/chr/c0000_a00_hi.anibnd.dcx").unwrap();
     let id = 33_003_005;
     assert!(!world.animation_files(source, false).is_stored(id));
-    let file = Arc::new(PendingAnimationFile { id, bytes: b"p".to_vec(), binders: vec![split.clone()] });
+    let file = world.animation_files(source, false).pending_file(id, b"p".to_vec(), vec![split.clone()]).unwrap();
     world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, id, Some(file.clone())));
     let moved = moved_copy(&world, source, 33, 34);
     let done = prepare_files(&moved, &world.animation_files(source, false)).unwrap();
     let copy = done.files.iter().find(|file| file.id == 34_003_005).unwrap();
     assert_eq!(copy.binders, [split]);
+    world.edit(|project| project.parts.get_mut::<TimeActBanks>()?.set_pending(source, copy.id, Some(copy.clone())));
+    world.mark(source);
+    world.check_new_clip_conflict(source, copy.id);
 }
 
 /// As Time Act Merge does with another project's.

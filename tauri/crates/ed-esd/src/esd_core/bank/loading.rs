@@ -21,7 +21,7 @@ use sb_project::vfs::{Text, VfsPath};
 use sb_scripts::{Edd, Esd};
 use sb_settings::{Assets, Localization, Settings};
 
-use super::containers::{kind_of, no_container, unsaved, Contents, Scripts};
+use super::containers::{kind_of, no_container, unsaved, Contents, DiskImage, Scripts};
 use super::links::Opener;
 use super::{comments, explained, text, text_of, Container, EsdBank, EsdFile, Origin, EDITOR};
 use crate::esd_core::catalog::Catalog;
@@ -167,6 +167,7 @@ struct ReadFile {
     name: String,
     entry_name: Option<String>,
     content: Result<Parsed>,
+    unreadable: Option<Arc<[u8]>>,
     names: EddNames,
 }
 
@@ -179,6 +180,9 @@ impl ReadFile {
             entry_name: self.entry_name,
             is_dlse: is_des || matches!(self.content, Ok(Parsed::Dlse(..))),
             content: self.content.map(|parsed| Arc::new(parsed.into_model(project))),
+            unreadable: self.unreadable,
+            revision: 0,
+            saved: Some(0),
             names: self.names,
             comments: Default::default(),
         }
@@ -285,7 +289,7 @@ impl Wanted {
         Self { path: path.clone(), name: name.clone(), is_binder: *is_binder, edd: edd.clone(), version }
     }
 
-    fn read(&self, reading: &Reading) -> Result<(Vec<ReadFile>, Scripts)> {
+    fn read(&self, reading: &Reading) -> Result<(Vec<ReadFile>, DiskImage)> {
         let text = &reading.text;
         let failed = |error| explained(text("ESD_Data_Log_Failed_to_Read_File", &[self.path.as_str()]), error);
         let missing = || AppError::not_found(text("ESD_Data_Log_Failed_to_Find_File", &[self.path.as_str()]));
@@ -298,23 +302,25 @@ impl Wanted {
             let names = self.edd.as_ref().map(|edd| EddNames::read(reading, edd)).unwrap_or_default();
             let content = content(&self.name, &data);
             return Ok((
-                vec![ReadFile { name: self.name.clone(), entry_name: None, content, names }],
-                Scripts::loose(&data),
+                vec![ReadFile { name: self.name.clone(), entry_name: None, content, unreadable: None, names }],
+                DiskImage::new(&data, None),
             ));
         }
         let (mut binder, _) = AnyBinder::read(&data, &reading.options).map_err(failed)?;
-        let disk = Scripts::binder(binder.files_mut());
+        let disk = DiskImage::new(&data, Some(Scripts::binder(binder.files_mut())));
         let files = binder
             .files_mut()
-            .iter()
+            .iter_mut()
             .filter(|entry| is_esd(entry))
             .map(|entry| {
                 let entry_name = entry_name(entry);
                 let name = entry_name.rsplit_once('.').map_or(entry_name, |(name, _)| name);
+                let content = content(entry_name, &entry.bytes);
                 ReadFile {
                     name: name.to_owned(),
                     entry_name: Some(entry_name.to_owned()),
-                    content: content(entry_name, &entry.bytes),
+                    unreadable: content.is_err().then(|| Arc::from(std::mem::take(&mut entry.bytes))),
+                    content,
                     names: EddNames::default(),
                 }
             })

@@ -171,6 +171,35 @@ test('what a link asks for is chosen once', async () => {
   expect(sent('model/view/choose')).toHaveLength(1)
 })
 
+test('a refresh while a model link starts does not cancel its task, but a newer request can replace it', async () => {
+  const asked = { view: 0, file: 5, load: { kind: 'named' as const, name: 'o100', orFirst: true }, request: 14 }
+  let now: ViewedFile = { ...viewed, asked }
+  let release!: () => void
+  const held = new Promise<void>((resolve) => (release = resolve))
+  const { sent, changed, page } = await setup(Files, {
+    'model/view/file': () => now,
+    'model/view/choose': async ({ request }) => {
+      if (request === asked.request) await held
+      return null
+    },
+  })
+  try {
+    await vi.waitFor(() => expect(sent('model/view/choose')).toEqual([asked]))
+    now = { ...now, asked: { ...asked }, file: { id: 5, name: 'o100', path: '/asset/o100', list: 'assets' } }
+    changed()
+    await expect
+      .element(page.getByRole('tab', { name: 'MODEL_SourceList_Tab_Assets' }))
+      .toHaveAttribute('aria-selected', 'true')
+    expect(sent('model/view/choose')).toEqual([asked])
+    const again = { ...asked, request: 15 }
+    now = { ...now, asked: again }
+    changed()
+    await vi.waitFor(() => expect(sent('model/view/choose')).toEqual([asked, again]))
+  } finally {
+    release()
+  }
+})
+
 test('files are looked into for a command', async () => {
   let progress: { done: number; total: number; finished: boolean; version: number } | null = null
   const { page, sent } = await setup(Files, {

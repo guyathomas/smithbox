@@ -221,11 +221,12 @@ pub(super) fn bake(cx: TaskContext, args: ComboBake) -> Result<BakedCombo> {
         return Ok(BakedCombo::Replace { name: target.name, version: target.version });
     }
     let binders = files.home_of(target.full);
+    let reviewed = files.review_clip(target.full, &binders)?;
     let paths = binders.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ");
     drop(files);
     let baked = clip::encode(base, package.skeleton(), &steps)?;
     let format = format!("{:?}", baked.written.format);
-    let file = Arc::new(PendingAnimationFile { id: target.full, binders, bytes: baked.bytes });
+    let file = Arc::new(PendingAnimationFile { id: target.full, binders, bytes: baked.bytes, reviewed });
     let animation = clip::animation(target.number, target.file, &steps);
     let count = steps.len();
     cx.check()?;

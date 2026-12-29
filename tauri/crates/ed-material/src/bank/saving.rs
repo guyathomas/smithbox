@@ -46,7 +46,10 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
         let (_, _, file) = bank.find(views.get(view).ok()?.selection().file?)?;
         (!file.is_modified() && file.material().is_some()).then_some(file.id)
     };
-    let is_forced = settings.material_editor.MaterialEditor_Allow_Unmodified_Save && !is_automatic_save();
+    // An emergency save must keep unrelated live materials as found even if one was selected.
+    let is_forced = settings.material_editor.MaterialEditor_Allow_Unmodified_Save
+        && !is_automatic_save()
+        && !project.parts.get::<ProjectModel>()?.files.writes_redirected();
     let forced = is_forced.then(selected).flatten();
 
     let mut docs: Vec<_> = project.documents().unsaved(EDITOR).map(|(doc, _)| doc).collect();
@@ -86,12 +89,7 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
 
 impl Save {
     fn run(&self, files: &SaveFiles, binder: &Binder) -> Result<()> {
-        // When the project's file is gone, the game's is the one to start from, which has none of the user's changes. C#
-        // loses those that were saved before
-        let is_lost = binder.is_own && !files.files().project().exists(&binder.path);
-        let is_written_anew = |file: &MaterialFile| is_lost || file.is_modified() || self.forced == Some(file.id);
-        let result =
-            self.check(binder, is_written_anew).and_then(|()| self.write(files, binder, is_lost, is_written_anew));
+        let result = self.write(files, binder);
         // The files of a save are written one after the other
         if self.unfinished.fetch_sub(1, Ordering::Relaxed) == 1 {
             let warnings = self.warnings.load(Ordering::Relaxed);
@@ -122,13 +120,13 @@ impl Save {
     }
 
     /// The files are numbered from 0 in their order, as in every binder of the games, and have the flags of the binder.
-    fn write(
-        &self,
-        files: &SaveFiles,
-        binder: &Binder,
-        is_lost: bool,
-        is_written_anew: impl Fn(&MaterialFile) -> bool + Sync,
-    ) -> Result<()> {
+    fn write(&self, files: &SaveFiles, binder: &Binder) -> Result<()> {
+        // The rebuilt bytes depend on the binder we are about to read. A retry must read it again.
+        let review = files.files().review_write(std::slice::from_ref(&binder.path))?;
+        // A vanished project binder leaves the game's as a template, without the user's previously saved edits.
+        let is_lost = binder.is_own && !files.files().project().exists(&binder.path);
+        let is_written_anew = |file: &MaterialFile| is_lost || file.is_modified() || self.forced == Some(file.id);
+        self.check(binder, is_written_anew)?;
         let path = binder.path.as_str();
         let unreadable = || (self.text)("EDITOR_Data_Failed_Read_Container", &[path]);
         let data = files.files().fs().try_read(&binder.path)?.ok_or_else(|| AppError::not_found(unreadable()))?;
@@ -140,10 +138,11 @@ impl Save {
         drop(data);
 
         let on_disk = std::mem::take(container.files_mut());
-        *container.files_mut() = rebuild(binder, on_disk, is_lost, is_written_anew)?;
+        *container.files_mut() = rebuild(binder, on_disk, is_lost, files.files().writes_redirected(), is_written_anew)?;
         let plain = container.write()?;
         drop(container);
-        files.write(&binder.path, &compress_for_save(plain, compression, &self.text)?)
+        let packed = compress_for_save(plain, compression, &self.text)?;
+        files.write_reviewed(review, &[(&binder.path, &packed)])
     }
 }
 
@@ -154,6 +153,7 @@ fn rebuild(
     binder: &Binder,
     on_disk: Vec<BinderFile>,
     is_lost: bool,
+    recovering: bool,
     is_written_anew: impl Fn(&MaterialFile) -> bool + Sync,
 ) -> Result<Vec<BinderFile>> {
     let (flags, compression) =
@@ -162,6 +162,7 @@ fn rebuild(
     // the corresponding editor file is no longer in the binder.
     let original = binder.on_disk();
     let mut unchanged = HashSet::new();
+    let mut recoverable = HashSet::new();
     let mut claimed = HashSet::new();
     let mut additions = HashSet::new();
     for file in binder.files() {
@@ -170,6 +171,16 @@ fn rebuild(
             // Models resolve material names without the folder or case (MaterialBank::lookup).
             if !is_lost && file.place(binder).is_none_or(|place| place.key != file.key) {
                 additions.insert(name_key(short_name(&file.key)));
+            } else if recovering && file.is_modified() {
+                // A recovery copy may carry the pending edit even if the live material was edited too.
+                // Require the same unique name. The claimed-name check below rejects new duplicates.
+                if let Some(place) = file.place(binder).filter(|place| {
+                    place.key == file.key
+                        && place.occurrence == 0
+                        && !original.contains_key(&Place { key: place.key.clone(), occurrence: 1 })
+                }) {
+                    recoverable.insert(place);
+                }
             }
         } else if let Some(place) = file.place(binder) {
             unchanged.insert(place);
@@ -195,7 +206,8 @@ fn rebuild(
                         || (!additions.is_empty() && additions.contains(&name_key(short_name(&place.key))))
                 }
                 Some(Content::Material(saved)) if !unchanged.contains(&place) => {
-                    !Material::read(binder.source, &file.bytes).is_ok_and(|now| saved.is_same(&now))
+                    !Material::read(binder.source, &file.bytes)
+                        .is_ok_and(|now| saved.is_same(&now) || recoverable.contains(&place))
                 }
                 _ => false,
             };

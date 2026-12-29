@@ -4,8 +4,8 @@ use sb_contract::{AppError, ErrorCode, Project, Result, TaskContext};
 use sb_edit::{wait_for_saves, Edit};
 use sb_io::SoulsFile;
 use sb_project::project_model::{FileData, FileEntry, ProjectModel};
-use sb_project::vfs::{VfsPath, WriteOptions};
-use sb_settings::{Localization, Settings};
+use sb_project::vfs::VfsPath;
+use sb_settings::Localization;
 
 use super::files::{close, find_entry, find_open, is_binder, is_named, list, reload, GparamFiles, Reader};
 use super::saving::{check_counts, compress};
@@ -34,15 +34,10 @@ pub fn copy_as(cx: &TaskContext, path: &VfsPath, name: &str) -> Result<VfsPath> 
     if name.contains(FORBIDDEN) || name.contains(char::is_control) {
         return refuse("GPARAM_FileList_CopyAs_Filename_Invalid", name);
     }
-    let (reader, source, open, options) = cx.read(|project| {
+    let (reader, source, open) = cx.read(|project| {
         let open = find_open(project, path).and_then(|doc| project.parts.get::<GparamFiles>().ok()?.doc(doc));
-        let settings = project.shared.get::<Settings>();
-        let options = WriteOptions {
-            prev: settings.project.Project_Enable_Backup_Saves,
-            backup: settings.project.Project_Enable_Comprehensive_Backups,
-        };
         let open = open.map(|doc| (doc.to_gparam(), doc.compression()));
-        Ok((Reader::new(project)?, entry_of(project, path)?, open, options))
+        Ok((Reader::new(project)?, entry_of(project, path)?, open))
     })?;
 
     // Only the name changes, not the folder and the extensions
@@ -93,7 +88,7 @@ pub fn copy_as(cx: &TaskContext, path: &VfsPath, name: &str) -> Result<VfsPath> 
         }
     };
     cx.check()?;
-    files.write(&new, &data, &options).map_err(|error| {
+    files.write_new(&new, &data).map_err(|error| {
         let message = words.format("GPARAM_FileList_CopyAs_Failed", &[&new.as_str()]);
         AppError { message, ..error.clone() }.with_details(error.message)
     })?;

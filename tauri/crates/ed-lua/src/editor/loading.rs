@@ -138,6 +138,7 @@ fn find_containers(reading: &Reading) -> Vec<Container> {
         contents: Contents::NotRead,
         goals: Goals::default(),
         saved_goals: Goals::default(),
+        disk: None,
         vanilla: None,
     };
     let mut containers: Vec<_> = entries.into_values().map(container).collect();
@@ -192,6 +193,7 @@ pub(super) fn has_extension(entry: &BinderFile, extension: &str) -> bool {
 struct ReadBinder {
     scripts: Vec<(String, Arc<[u8]>)>,
     goals: Goals,
+    disk: Arc<super::revision::Revision>,
 }
 
 impl ReadBinder {
@@ -215,9 +217,10 @@ impl ReadBinder {
                 }
             };
         }
+        let disk = Arc::new(super::revision::Revision::new(&data, entries));
         let scripts = entries.iter_mut().filter(|entry| has_extension(entry, ".lua"));
         let scripts = scripts.map(|entry| (entry_name(entry).to_owned(), Arc::from(std::mem::take(&mut entry.bytes))));
-        Ok(Some(Self { scripts: scripts.collect(), goals }))
+        Ok(Some(Self { scripts: scripts.collect(), goals, disk }))
     }
 
     /// By the names in lower case. Of equal ones the first.
@@ -287,6 +290,7 @@ pub fn open(cx: &TaskContext, doc: DocId) -> Result<()> {
                     bank.scripts.extend(scripts);
                     container.contents = Contents::Read(ids);
                     container.saved_goals = read.goals.clone();
+                    container.disk = Some(read.disk);
                     container.goals = read.goals;
                     container.vanilla = vanilla;
                     Ok(())

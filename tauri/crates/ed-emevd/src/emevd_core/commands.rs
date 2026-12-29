@@ -473,7 +473,7 @@ fn file_info(project: &Project, file: &EventFile) -> Result<FileInfo> {
         read: file.content().is_some(),
         problem: file.problem().map(|problem| problem.message.clone()),
         event_count: file.content().map(|content| content.events().len()),
-        unsaved: file.doc().is_some_and(|doc| project.documents().is_unsaved(doc)),
+        unsaved: file.is_unsaved(project),
         vanilla: file.status(files),
     })
 }

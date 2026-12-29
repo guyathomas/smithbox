@@ -458,8 +458,9 @@ fn check_lists(name: &str, case: &Case, world: &World) {
     assert_eq!(containers.collect::<Vec<_>>(), case.containers, "{name}");
 }
 
-/// Everything C# does with the files of a project. Gives what every save reports.
-fn check(name: &str) -> Vec<SaveReport> {
+/// Everything C# does with the files of a project. `also_unsaved` names any edits
+/// that C# drops but Smithbox keeps pending for a retry.
+fn check(name: &str, also_unsaved: &[&str]) -> Vec<SaveReport> {
     let case = fixture(name);
     let world = World::new(&case);
     check_lists(name, &case, &world);
@@ -493,7 +494,7 @@ fn check(name: &str) -> Vec<SaveReport> {
         if let Some(sidecars) = &round.sidecars {
             assert_eq!(world.sidecars(), *sidecars, "{name}");
         }
-        let (before, mut held) = (world.files(), unsaved());
+        let before = world.files();
         let scope = match &round.only {
             None => SaveScope::All,
             Some(model) => {
@@ -503,10 +504,9 @@ fn check(name: &str) -> Vec<SaveReport> {
             }
         };
         let report = ModelEditor.save(&world.cx(), scope).unwrap();
-        // Of a file that failed, all models are still unsaved. In C# it is the one that couldn't be written
-        held.retain(|model| report.failed.iter().any(|file| model.starts_with(&format!("/{}|", file.name))));
-        held.extend(round.unsaved.iter().cloned());
-        assert_eq!(unsaved(), held, "{name}");
+        // Successful models of a partially written binder are clean, as in C#.
+        let expected = round.unsaved.iter().cloned().chain(also_unsaved.iter().map(|model| (*model).to_owned()));
+        assert_eq!(unsaved(), expected.collect::<BTreeSet<_>>(), "{name}");
         reports.push(report);
 
         let after = world.files();
@@ -531,26 +531,110 @@ fn check(name: &str) -> Vec<SaveReport> {
 #[test]
 fn reads_and_saves_as_csharp_for_every_game() {
     for name in ["des", "ds1", "ds1r", "ds2s", "ds3", "bb", "sdt", "er", "ac6", "nr", "unmodified"] {
-        for report in check(name) {
+        for report in check(name, &[]) {
             assert!(report.failed.is_empty() && report.warnings.is_empty(), "{name}: {report:?}");
         }
     }
 }
 
-/// Someone else wrote the file after it was opened: with other files, and one of the model's gone. C# doesn't say so.
+/// The user edited a CLM2 that someone else then removed. C# saves the other edits
+/// and forgets this one. Keep the model dirty so the sidecar edit can be retried.
 #[test]
 fn models_go_into_the_file_as_it_is_now() {
-    let reports = check("meanwhile");
+    let reports = check("meanwhile", &["/chr/c1000.chrbnd.dcx|c1000"]);
     let [report] = &reports[..] else { panic!("{reports:?}") };
-    assert!(report.failed.is_empty() && report.warnings.len() == 1, "{report:?}");
-    assert!(report.warnings[0].contains("c1000.clm2"), "{report:?}");
+    let [failed] = &report.failed[..] else { panic!("{report:?}") };
+    assert!(report.warnings.is_empty());
+    assert_eq!(failed.name, "chr/c1000.chrbnd.dcx");
+    assert_eq!(failed.error.code, ErrorCode::NotFound);
+    assert!(failed.error.message.contains("c1000.clm2"), "{report:?}");
+}
+
+/// Opens the first model edited this way in the fixture and makes only that edit.
+fn before_recovery(case: &str, kind: &str) -> (World, String, Bnd4) {
+    let case = fixture(case);
+    let edit = case.rounds[0].edits.iter().find(|edit| edit.kind == kind).unwrap();
+    let world = World::new(&case);
+    let (container, name) = world.find(&edit.model);
+    show_model(&world.cx(), 0, container, name).unwrap().unwrap();
+    world.change(edit);
+    let path = edit.model.split_once('|').unwrap().0.trim_start_matches('/');
+    let bytes = from_base64(&case.files[&format!("game/{path}")]);
+    (world, path.to_owned(), Bnd4::from_bytes(&plain(&bytes).1).unwrap())
+}
+
+/// The external revision becomes the current project file before the crash.
+fn recover(world: &World, path: &str, binder: &Bnd4) -> (SaveReport, PathBuf) {
+    let revision = binder.to_bytes().unwrap();
+    let live = world.folder.join("project").join(path);
+    fs::create_dir_all(live.parent().unwrap()).unwrap();
+    fs::write(&live, &revision).unwrap();
+    let folder = world.folder.join("recovered");
+    world.read(|project, _| project.parts.get::<ProjectModel>().unwrap().files.redirect_writes(&folder).unwrap());
+    let report = ModelEditor.save(&world.cx(), SaveScope::All).unwrap();
+    assert_eq!(fs::read(&live).unwrap(), revision);
+    (report, folder.join(path))
+}
+
+#[test]
+fn recovery_of_a_sidecar_keeps_the_newer_unedited_model() {
+    for (case, kind) in [("ds3", "Clm2"), ("ds3", "Hkxpwv"), ("ds2s", "Acb")] {
+        let (world, path, mut binder) = before_recovery(case, kind);
+        let model = binder.files.iter_mut().find(|file| Flver2::is(&file.bytes)).unwrap();
+        let mut newer = Flver2::from_bytes(&model.bytes).unwrap();
+        newer.nodes[0].name = "External".to_owned();
+        model.bytes = newer.to_bytes().unwrap();
+        let (report, copy) = recover(&world, &path, &binder);
+        assert!(report.failed.is_empty(), "{kind}: {report:?}");
+        let saved = Bnd4::from_bytes(&plain(&fs::read(copy).unwrap()).1).unwrap();
+        assert_eq!(saved.files.len(), binder.files.len());
+        let changes: Vec<_> = saved
+            .files
+            .iter()
+            .zip(&binder.files)
+            .filter(|(new, old)| new.bytes != old.bytes)
+            .map(|(new, _)| new.name.as_ref().unwrap().to_lowercase())
+            .collect();
+        assert_eq!(changes.len(), 1, "{kind}: {changes:?}");
+        assert!(changes[0].ends_with(&kind.to_lowercase()), "{kind}: {changes:?}");
+    }
+}
+
+#[test]
+fn recovery_needs_the_original_binder_entry_to_be_unambiguous() {
+    for scenario in ["missing", "unrelated", "duplicate", "sidecar"] {
+        let (world, path, mut binder) =
+            if scenario == "sidecar" { before_recovery("ds3", "Clm2") } else { before_recovery("same_name", "Move") };
+        match scenario {
+            "missing" => {
+                binder.files.remove(1);
+            }
+            "unrelated" => {
+                binder.files.remove(1);
+                binder.files[0].name = Some("different.flver".to_owned());
+            }
+            "duplicate" => binder.files[0].name = binder.files[1].name.clone(),
+            _ => {
+                // The DS3 fixture loads the last readable cloth file.
+                let file =
+                    binder.files.iter().find(|file| file.name.as_ref().unwrap().ends_with("c1000_c.clm2")).unwrap();
+                let mut duplicate = file.clone();
+                duplicate.id += 500;
+                binder.files.push(duplicate);
+            }
+        }
+        let (report, copy) = recover(&world, &path, &binder);
+        assert_eq!(report.failed.len(), 1, "{scenario}: {report:?}");
+        assert!(!copy.exists());
+        assert_eq!(world.read(|project, _| ModelEditor.unsaved(project)).len(), 1);
+    }
 }
 
 /// The model is written, but stays unsaved. A new file that was added with it isn't new in the next save.
 #[test]
 fn a_new_file_that_cant_be_added_is_an_error() {
     for name in ["grass_meanwhile", "no_number", "two_new"] {
-        let reports = check(name);
+        let reports = check(name, &[]);
         assert!(reports.iter().all(|report| report.failed.len() == 1), "{name}: {reports:?}");
     }
 }

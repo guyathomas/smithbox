@@ -204,6 +204,7 @@ fn make(project: &mut Project, beside: DocId, name: &str, binder: Arc<Vec<u8>>, 
         is_reverting: false,
         contents: Contents::Read(Arc::new(content)),
         as_read: None,
+        stored: None,
     };
     project.parts.get_mut::<CutsceneBank>()?.cutscenes.insert(doc, cutscene);
     Ok(doc)

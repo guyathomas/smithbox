@@ -1901,6 +1901,145 @@ fn installed_games_survive_a_save() {
 }
 
 #[test]
+fn a_changed_loose_gparam_can_be_copied_and_saved_after_restoring_the_original() {
+    let path = path_of(ProjectType::ER);
+    let initial = sample(GparamVersion::V5);
+    let data = initial.to_bytes().unwrap();
+    let world = World::new(ProjectType::ER, &[(&format!("project/{path}"), &data)]);
+    let doc = world.open(path);
+    let group = ids(&world, doc, 0).0;
+    world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+    let snapshot = world.gparam(doc);
+    let target = world.folder.join("project").join(path);
+    let mut changed = initial.clone();
+    changed.params[0].name = "An external change".into();
+    let changed = changed.to_bytes().unwrap();
+    fs::write(&target, &changed).unwrap();
+    let conflict = || {
+        let report = world.save();
+        assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+        assert!(report.saved.is_empty());
+        assert_eq!(world.unsaved().len(), 1);
+        assert_eq!(fs::read(&target).unwrap(), changed);
+    };
+    conflict();
+
+    let path = VfsPath::new(path).unwrap();
+    let copy = copy_as(&world.cx(), &path, "recovered").unwrap();
+    let saved = world.folder.join("project").join(copy.relative());
+    assert_eq!(sb_containers::read_file::<Gparam>(&fs::read(saved).unwrap()).unwrap().0, snapshot);
+    assert_eq!(fs::read(&target).unwrap(), changed);
+    assert_eq!(world.unsaved().len(), 1);
+
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    fs::write(&target, &data).unwrap();
+    let (other, bytes) = (target.clone(), changed.clone());
+    files.before_write(move |_| {
+        fs::write(&other, &bytes).unwrap();
+        Ok(())
+    });
+    conflict();
+    files.before_write(|_| Ok(()));
+    fs::write(&target, data).unwrap();
+    assert_eq!(world.save().saved.len(), 1);
+    world.undo(HISTORY);
+    assert_eq!(world.save().saved.len(), 1);
+    assert_eq!(Gparam::from_bytes(&fs::read(&target).unwrap()).unwrap(), initial);
+    world.redo(HISTORY);
+    assert_eq!(world.save().saved.len(), 1);
+    assert_eq!(Gparam::from_bytes(&fs::read(&target).unwrap()).unwrap(), snapshot);
+}
+
+#[test]
+fn recovery_can_save_a_loose_gparam_after_its_live_file_moved() {
+    let path = path_of(ProjectType::ER);
+    let initial = sample(GparamVersion::V5).to_bytes().unwrap();
+    let world = World::new(ProjectType::ER, &[(&format!("project/{path}"), &initial)]);
+    let doc = world.open(path);
+    let group = ids(&world, doc, 0).0;
+    world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+    let target = world.folder.join("project").join(path);
+    let moved = target.with_extension("moved");
+    fs::rename(&target, &moved).unwrap();
+    assert_eq!(world.save().failed.len(), 1);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let recovery = world.folder.join("recovery");
+    files.redirect_writes(&recovery).unwrap();
+    assert_eq!(world.save().saved.len(), 1);
+    assert_eq!(Gparam::from_bytes(&fs::read(recovery.join(path)).unwrap()).unwrap(), world.gparam(doc));
+    assert_eq!(fs::read(moved).unwrap(), initial);
+    assert!(!target.exists());
+}
+
+#[test]
+fn recovery_changes_only_the_original_gparam_slot_in_its_copy() {
+    let path = "param/drawparam/m21_00_0000.gparambnd.dcx";
+    let entry = BinderFile {
+        id: 9,
+        name: Some("m21_00_0000.gparam".into()),
+        bytes: sample(GparamVersion::V3).to_bytes().unwrap(),
+        ..BinderFile::default()
+    };
+    let mut binder = Bnd4 { files: vec![entry], ..Bnd4::default() };
+    let world = World::new(ProjectType::BB, &[(&format!("project/{path}"), &binder.to_bytes().unwrap())]);
+    let doc = world.open(path);
+    let group = ids(&world, doc, 0).0;
+    world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+    binder.files[0].bytes = b"external edit".to_vec();
+    let target = world.folder.join("project").join(path);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let recovery = world.folder.join("recovery");
+    files.redirect_writes(&recovery).unwrap();
+    let refuse = |archive: Bnd4| {
+        let data = archive.to_bytes().unwrap();
+        fs::write(&target, &data).unwrap();
+        assert_eq!(world.save().failed.len(), 1);
+        assert_eq!(fs::read(&target).unwrap(), data);
+        assert!(!recovery.join(path).exists());
+    };
+    let mut other = binder.clone();
+    other.files[0].id += 1;
+    refuse(other);
+    let mut other = binder.clone();
+    other.files[0].name = Some("another/m21_00_0000.gparam".into());
+    refuse(other);
+    let mut other = binder.clone();
+    other.files.push(other.files[0].clone());
+    refuse(other);
+    refuse(Bnd4::default());
+    binder.files.push(BinderFile {
+        id: 10,
+        name: Some("m21_00_0000.txt".into()),
+        bytes: binder.files[0].bytes.clone(),
+        ..BinderFile::default()
+    });
+    let live = binder.to_bytes().unwrap();
+    fs::write(&target, &live).unwrap();
+    assert_eq!(world.save().saved.len(), 1);
+    let saved = Bnd4::from_bytes(&fs::read(recovery.join(path)).unwrap()).unwrap();
+    assert_eq!(saved.files[0].bytes, world.gparam(doc).to_bytes().unwrap());
+    assert_eq!(saved.files[1].bytes, b"external edit");
+    assert_eq!(fs::read(&target).unwrap(), live);
+}
+
+#[test]
+fn a_racing_copy_as_target_is_never_replaced() {
+    let (world, _) = World::of(ProjectType::ER, &sample(GparamVersion::V5));
+    let path = VfsPath::new(path_of(ProjectType::ER)).unwrap();
+    let target = world.folder.join("project/param/drawparam/copy.gparam.dcx");
+    fs::create_dir_all(target.parent().unwrap()).unwrap();
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let other = target.clone();
+    files.before_write(move |_| {
+        fs::write(&other, b"their copy").unwrap();
+        Ok(())
+    });
+    let error = copy_as(&world.cx(), &path, "copy").unwrap_err();
+    assert_eq!(error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(target).unwrap(), b"their copy");
+}
+
+#[test]
 fn binder_saves_require_the_member_that_was_loaded_and_allow_legacy_names() {
     let path = "param/drawparam/m21_00_0000.gparambnd.dcx";
     let name = "m21_00_0000.gparam";
@@ -1936,6 +2075,9 @@ fn binder_saves_require_the_member_that_was_loaded_and_allow_legacy_names() {
         refuse(binder(&[("m21_00_0000.txt", b"unrelated text")]));
         refuse(binder(&[(r"other\m21_00_0000.gparam", &content), (loaded, &content)]));
         refuse(binder(&[(loaded, &content), (loaded, b"competing addition")]));
+        let mut modified = sample(GparamVersion::V3);
+        modified.params[0].name = "An external change".into();
+        refuse(binder(&[(loaded, &modified.to_bytes().unwrap())]));
         if loaded != name {
             refuse(binder(&[(loaded, b"now a text file")]));
         }
@@ -1949,6 +2091,47 @@ fn binder_saves_require_the_member_that_was_loaded_and_allow_legacy_names() {
         assert_eq!(saved.files[1].bytes, world.gparam(doc).to_bytes().unwrap());
         assert!(saved.files[1].name.as_deref().unwrap().ends_with(loaded));
     }
+}
+
+#[test]
+fn a_binder_changed_during_save_keeps_the_competing_write_and_the_pending_edit() {
+    let path = "param/drawparam/m21_00_0000.gparambnd.dcx";
+    let entry = BinderFile {
+        id: 0,
+        name: Some("m21_00_0000.gparam".into()),
+        bytes: sample(GparamVersion::V3).to_bytes().unwrap(),
+        ..BinderFile::default()
+    };
+    let mut binder = Bnd4 { files: vec![entry], ..Bnd4::default() };
+    let world = World::new(ProjectType::BB, &[(&format!("project/{path}"), &binder.to_bytes().unwrap())]);
+    let doc = world.open(path);
+    let group = ids(&world, doc, 0).0;
+    world.run(HISTORY, |project| GparamEdit::delete_groups(project, &[group])).unwrap();
+    binder.files.push(BinderFile {
+        id: 1,
+        name: Some("external.txt".into()),
+        bytes: b"external edit".to_vec(),
+        ..BinderFile::default()
+    });
+    let competing = binder.to_bytes().unwrap();
+    let target = world.folder.join("project").join(path);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let (other, saved) = (competing.clone(), target.clone());
+    files.before_write(move |_| {
+        fs::write(&saved, &other).unwrap();
+        Ok(())
+    });
+    let failed = world.save();
+    assert_eq!(failed.failed[0].error.code, ErrorCode::Conflict);
+    assert!(failed.saved.is_empty());
+    assert_eq!(world.unsaved().len(), 1);
+    assert_eq!(fs::read(&target).unwrap(), competing);
+
+    files.before_write(|_| Ok(()));
+    assert_eq!(world.save().saved.len(), 1);
+    let current = Bnd4::from_bytes(&fs::read(&target).unwrap()).unwrap();
+    assert_eq!(current.files[0].bytes, world.gparam(doc).to_bytes().unwrap());
+    assert_eq!(current.files[1].bytes, b"external edit");
 }
 
 #[test]

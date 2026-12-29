@@ -271,7 +271,33 @@ impl TimeActBanks {
         id: i64,
         file: Option<Arc<PendingAnimationFile>>,
     ) -> Result<Option<Arc<PendingAnimationFile>>> {
+        self.put_pending(source, id, file, false)
+    }
+
+    pub(crate) fn put_pending(
+        &mut self,
+        source: u32,
+        id: i64,
+        file: Option<Arc<PendingAnimationFile>>,
+        replay: bool,
+    ) -> Result<Option<Arc<PendingAnimationFile>>> {
         let open = self.open_of(source)?;
+        if let Some(file) = &file {
+            if file.id != id {
+                return Err(gone());
+            }
+            // An import over a pending clip only reviewed the pending data. Undo and redo
+            // also keep the original review, including any successful partial writes.
+            if !replay && !open.pending.contains_key(&id) {
+                open.reviewed.insert(id, Default::default());
+            }
+            let mut reviewed = open.reviewed.entry(id).or_default().lock();
+            for copy in file.reviewed.iter() {
+                if !reviewed.iter().any(|old| old.binder == copy.binder) {
+                    reviewed.push(copy.clone());
+                }
+            }
+        }
         open.was_edited = true;
         Ok(match file {
             Some(file) => open.pending.insert(id, file),

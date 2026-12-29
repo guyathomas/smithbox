@@ -40,7 +40,7 @@ pub struct Entry {
     pub publication: Option<Publication>,
 }
 
-#[derive(Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Publication {
     identity: u64,
     sha256: [u8; 32],
@@ -52,9 +52,8 @@ impl Publication {
         Ok(Self { identity, sha256: Sha256::digest(bytes).into() })
     }
 
-    /// Only recovery reads the bytes back. A rename may update the file's
-    /// change time and another program can restore the original write time.
-    fn matches(&self, item: &Watched, size: u64) -> io::Result<bool> {
+    /// Recheck bytes after a rename or when the file's change time is imprecise.
+    pub(super) fn matches(&self, item: &Watched, size: u64) -> io::Result<bool> {
         if item.regular_identity() != Some(self.identity) {
             return Ok(false);
         }
@@ -339,7 +338,8 @@ fn finish(root: &Path, id: &str, entries: &[Entry]) -> io::Result<Option<Recover
             if *state != State::Waiting {
                 continue;
             }
-            match staged.install_after(target, &installed).and_then(|()| staged.moved_to(target)) {
+            let check = || installed.iter().try_for_each(Watched::check);
+            match staged.install_after(target, check).and_then(|()| staged.moved_to(target)) {
                 Ok(receipt) => installed.push(receipt),
                 Err(error) => {
                     tracing::error!("Couldn't finish the save of {}: {error}", target.path.display());

@@ -108,6 +108,15 @@ impl SaveFiles {
 
     /// Publish only if the project and game still have no file at this path.
     pub fn write_new(&self, path: &VfsPath, data: &[u8]) -> Result<()> {
+        // During recovery only the new folder must be empty. The live project
+        // may now contain an unrelated file that blocked the original save.
+        if self.files.writes_redirected() {
+            let review = self.files.review_write(std::slice::from_ref(path))?;
+            if !review.is_vacant() {
+                return Err(AppError::conflict(format!("{path} already exists in the recovery folder")));
+            }
+            return self.write_reviewed(review, &[(path, data)]);
+        }
         self.files.write_new(path, data)?;
         self.has_changed.set(true);
         Ok(())
@@ -116,6 +125,10 @@ impl SaveFiles {
     /// A successful move to backup changes the document on disk, just like
     /// a write. If a later operation fails, undo alone cannot make it clean.
     pub fn remove_reviewed(&self, review: WriteReview, path: &VfsPath) -> Result<Option<std::path::PathBuf>> {
+        if self.files.writes_redirected() {
+            // Copying the recovery folder back into the project cannot remove a file.
+            return Err(AppError::refused(format!("Cannot recover the removal of {path}")));
+        }
         let backup = self.files.remove_reviewed(review, path)?;
         if backup.is_some() {
             self.has_changed.set(true);
