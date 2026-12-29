@@ -38,14 +38,21 @@ jobs also test the full mod output folder. See
 
 ## Other checks
 
-The [Linux Rust job](https://github.com/guyathomas/smithbox/actions/runs/52426007102/job/162173560794)
-passed 5,416 tests with 22 ignored. The [macOS UI job](https://github.com/guyathomas/smithbox/actions/runs/52426007102/job/162173560304)
+The [Linux Rust job](https://github.com/guyathomas/smithbox/actions/runs/52435128047/job/162204188378)
+passed 5,418 tests with 22 ignored. The [macOS UI job](https://github.com/guyathomas/smithbox/actions/runs/52426007102/job/162173560304)
 passed 2,161 component tests. The [Linux browser rerun](https://github.com/guyathomas/smithbox/actions/runs/52429496290/job/162193624173)
 with software Vulkan passed 145 of 147 workflows. The ESD test now waits for the saved file to appear and
 for its contents to change after undo and a second save. The Model test reopens the root menu if the
-character query was still loading when the menu opened. See [W70](to-verify.md#on-windows-with-the-program).
+character query was still loading when the menu opened.
 
-The [native packaging jobs](https://github.com/guyathomas/smithbox/actions/runs/52420285501) built and
-checked installation and audio decoding on Windows x64, Linux x64 and Apple silicon. Those artifacts predate
-the Windows rename fix. The [remaining work](../plan-remaining.md) includes tests with installed games,
-Oodle and physical GPUs.
+The [next run](https://github.com/guyathomas/smithbox/actions/runs/52435128047/job/162204188503)
+passed 146 workflows. The Behavior test now checks the selected name in Properties before using Show in
+Outline. The project merge test waits for conflict resolution to finish before replacing the suggested
+output folder. See [W70](to-verify.md#on-windows-with-the-program).
+
+The [first packaging run](https://github.com/guyathomas/smithbox/actions/runs/52420285501) checked
+installation and audio decoding on Windows x64, Linux x64 and Apple silicon. The
+[Windows](https://github.com/guyathomas/smithbox/actions/runs/52435128047/job/162204188285) and
+[Linux](https://github.com/guyathomas/smithbox/actions/runs/52435128047/job/162204188379) packages
+passed the same checks after the Windows rename fix at `3b74f09ca`. The
+[remaining work](../plan-remaining.md) includes tests with installed games, Oodle and physical GPUs.
