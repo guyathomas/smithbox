@@ -85,9 +85,9 @@ Shared by several areas:
 On macOS, saves check backup identity after copying the original timestamp ([W66](PROGRESS/to-verify.md)).
 Editor viewport tests wait for the drawing and sending threads to exit ([W68](PROGRESS/to-verify.md)).
 
-[Earlier integration runs](PROGRESS/integration-checks.md#earlier-integration-runs) cover changes to
-lighting, camera framing, file ownership and merge tools. All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples)
-passed with both glibc 2.36 and 2.41.
+The Linux browser job installs software Vulkan for 3D views.
+All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples) passed with glibc 2.36
+and 2.41. See [earlier checks](PROGRESS/integration-checks.md#earlier-integration-runs).
 
 The tree merged at `702693584` passed 5,415 Rust tests, 2,160 Chromium component tests and 147 browser workflows.
 Local tests used glibc 2.36's math library. All 69 FBX, cutscene, map entity, projectile and clip checks also

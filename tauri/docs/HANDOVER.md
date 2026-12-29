@@ -79,7 +79,9 @@ merge each of them at exactly the commit it named. Two that are fine alone can f
 The manual **Tauri** workflow in GitHub Actions builds and tests packages for Windows x86-64,
 Linux x86-64 and Apple silicon macOS. It keeps the extracted Windows folder as `Smithbox-Tauri`.
 The UI job runs Chromium component tests on Linux and macOS. Linux also runs the browser workflows
-against the Rust backend. Check macOS menu shortcuts and focus in the desktop window separately.
+against the Rust backend with software Vulkan. Select the UI-only option to repeat those UI jobs without
+rebuilding the packages or repeating the Rust unit tests. The default still runs all jobs.
+Check macOS menu shortcuts and focus in the desktop window separately.
 The [packaging instructions](../packaging/README.md) list artifact names, decoder sources and local checks.
 For games that need Oodle, point Smithbox at the installed game or supply its own library. Never put a game library in a release.
 
