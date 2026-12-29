@@ -81,7 +81,11 @@ fn takes_the_same_out_of_a_model() {
     for (index, case) in cases.extracts.iter().enumerate() {
         let taken = Taken { dummies: &case.dummies, materials: &case.materials };
         let json = extract(&models[case.model], taken, "c1000", "SDT").write().unwrap();
-        assert_eq!(String::from_utf8(json).unwrap(), case.json, "case {index}");
+        assert_eq!(
+            String::from_utf8(json).unwrap(),
+            case.json.replace('\n', sb_settings::json::NEWLINE),
+            "case {index}"
+        );
     }
 }
 

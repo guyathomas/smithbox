@@ -135,17 +135,19 @@ fn replacing_the_desktop_page_disarms_point_placement_only_for_the_last_panel() 
     point(&w, json!({"kind":"Arm"}));
     point(&w, json!({"kind":"At","point":[1,2,3]}));
     let stale = action(&w, json!({"kind":"Place"}));
-    retire(through);
+    editor::release(&w.host, old, || retire(through));
     assert_eq!(status(&w)["placement"]["armed"], true);
     let cx = sb_contract::TaskContext::detached(&w.host, Some(w.id));
     let detached = ed_map::scene::open_capture(&cx, 0).unwrap();
-    retire(w.host.shared.tasks().last_issued());
-    cx.edit(|p| {
-        assert!(check_open(p, old).is_err());
-        assert!(check_open(p, current).is_err());
-        assert!(ed_maptools::capture::current(p, 0).is_none());
-        check_open(p, detached)?;
-        release(p, detached)
+    editor::release(&w.host, current, || retire(w.host.shared.tasks().last_issued()));
+    editor::release(&w.host, detached, || {
+        cx.edit(|p| {
+            assert!(check_open(p, old).is_err());
+            assert!(check_open(p, current).is_err());
+            assert!(ed_maptools::capture::current(p, 0).is_none());
+            check_open(p, detached)?;
+            release(p, detached)
+        })
     })
     .unwrap();
     let next = open();
@@ -154,7 +156,7 @@ fn replacing_the_desktop_page_disarms_point_placement_only_for_the_last_panel() 
     assert_eq!(page["placement"]["armed"], false);
     assert!(page["placement"]["point"].is_null());
     assert!(w.try_call("map/create/point", stale).is_err());
-    cx.edit(|p| release(p, next)).unwrap();
+    editor::release(&w.host, next, || cx.edit(|p| release(p, next))).unwrap();
 }
 
 #[test]

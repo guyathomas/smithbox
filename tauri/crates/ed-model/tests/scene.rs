@@ -81,7 +81,7 @@ fn map_edge_uses_high_collision_in_the_selected_placement_before_display_rotatio
     w.set(|s| s.ModelEditor_ModelLoad_Collisions = false);
     assert!(ed_model::scene::synchronize(&w.cx(), 0).unwrap().is_none());
     assert!(!w.is_unsaved(doc));
-    w.call::<()>("viewport/release", json!(id)).unwrap();
+    editor::release(&w.host, id, || w.call::<()>("viewport/release", json!(id))).unwrap();
 }
 
 #[test]
@@ -93,7 +93,7 @@ fn missing_or_unreadable_map_collision_keeps_the_flver_and_read_only_edge() {
         assert!(w.doc(doc, |m| m.is_edge_of_map()));
         w.set(|s| s.ModelEditor_ModelLoad_MapPieces = false);
         assert!(ed_model::scene::synchronize(&w.cx(), 0).unwrap().is_none());
-        w.call::<()>("viewport/release", json!(id)).unwrap();
+        editor::release(&w.host, id, || w.call::<()>("viewport/release", json!(id))).unwrap();
     }
 }
 
@@ -169,7 +169,7 @@ fn opens_frames_selects_turns_and_closes_a_live_model() {
     assert!(Vector3::new(x, y, z).distance(target) < 1e-3);
     world.edit(|project| project.undo(ed_model::model_core::history(0))).unwrap();
     assert_eq!(sync()["labels"][0]["position"], turned["labels"][0]["position"]);
-    world.call::<()>("viewport/release", json!(id)).unwrap();
+    editor::release(&world.host, id, || world.call::<()>("viewport/release", json!(id))).unwrap();
     world.call::<()>("viewport/release", json!(id)).unwrap();
     assert!(world.call::<()>("model/viewport/frame", json!({"viewport":id,"selection":false})).is_err());
     assert!(world.call::<Value>("model/viewport/pull", json!(id)).is_err());
@@ -217,7 +217,7 @@ fn display_rotation_survives_model_changes_and_spins_only_when_enabled() {
     assert_eq!(reset["angles"], json!([0.0, 0.0, 0.0]));
     assert!(!world.is_unsaved(model));
     assert!(!world.is_unsaved(other));
-    world.call::<()>("viewport/release", json!(id)).unwrap();
+    editor::release(&world.host, id, || world.call::<()>("viewport/release", json!(id))).unwrap();
 }
 
 #[test]
@@ -417,7 +417,7 @@ fn shared_anibnd_drives_the_live_model_and_stopping_restores_the_markers() {
     sync(true);
     assert!(play().is_err(), "the old target no longer names this instance");
     assert!(!world.is_unsaved(model));
-    world.call::<()>("viewport/release", json!(view)).unwrap();
+    editor::release(&world.host, view, || world.call::<()>("viewport/release", json!(view))).unwrap();
 }
 
 #[test]
@@ -461,7 +461,7 @@ fn composite_character_wears_parts_in_the_live_view_without_editing_its_skeleton
         choices["parts"][0] = Value::Null;
         dress(&choices).unwrap();
         assert_eq!(sync()["characterParts"], 1);
-        world.call::<()>("viewport/release", json!(view)).unwrap();
+        editor::release(&world.host, view, || world.call::<()>("viewport/release", json!(view))).unwrap();
     }
     world.show(0, "c1010").unwrap().unwrap();
     assert!(dress(&choices).is_err());

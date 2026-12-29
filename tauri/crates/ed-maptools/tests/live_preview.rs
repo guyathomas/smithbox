@@ -130,4 +130,5 @@ fn a_map_plays_only_the_visible_effects_in_range() {
     w.host.shared.update::<Settings, _>(|s| s.map_editor.MapEditor_Display_Effects = false);
     refresh();
     assert_eq!(page()["playing"], 0);
+    editor::release(&w.host, id, || cx.edit(|p| sb_render::editor::release(p, id))).unwrap();
 }

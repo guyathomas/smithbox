@@ -129,10 +129,13 @@ impl Scene {
 
 impl Drop for Scene {
     fn drop(&mut self) {
-        let _ = self.cx.edit(|project| sb_render::editor::release(project, self.id));
-        if !std::thread::panicking() {
-            assert!(self.stage.card.gpu.errors().is_empty());
+        let release = || self.cx.edit(|project| sb_render::editor::release(project, self.id));
+        if std::thread::panicking() {
+            let _ = release();
+            return;
         }
+        editor::release(self.cx.host(), self.id, release).unwrap();
+        assert!(self.stage.card.gpu.errors().is_empty());
     }
 }
 

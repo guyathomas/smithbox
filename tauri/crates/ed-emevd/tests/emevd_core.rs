@@ -2,6 +2,8 @@
 //! event files, and what C# finds, reads, compares and saves there, and what each of its edits does and selects.
 //! What events mean is tested in `emevd_logic.rs`.
 
+#[path = "../../sb-settings/tests/common/fixture_json.rs"]
+mod fixture_json;
 #[path = "../../sb-project/tests/common/game_data.rs"]
 mod game_data;
 
@@ -495,7 +497,11 @@ fn check_changed(name: &str, world: &World, before: &BTreeMap<String, Vec<u8>>, 
         false => (data, DcxType::None),
     };
     for (path, theirs) in changed {
-        let (ours, theirs) = (plain(ours[path].clone()), plain(from_base64(theirs)));
+        let mut expected = from_base64(theirs);
+        if path.starts_with("project/.smithbox/Project/EMEVD/Comments/") && path.ends_with(".json") {
+            expected = String::from_utf8(expected).unwrap().replace('\n', files_json::NEWLINE).into_bytes();
+        }
+        let (ours, theirs) = (plain(ours[path].clone()), plain(expected));
         let text = |data: &[u8]| String::from_utf8_lossy(data).into_owned();
         assert_eq!(ours.1, theirs.1, "{name} {path}");
         assert!(ours.0 == theirs.0, "{name} {path}\n{}\n{}", text(&ours.0), text(&theirs.0));
@@ -676,7 +682,9 @@ fn templates_are_as_in_csharp() {
         .host
         .read_project(world.id, |project| Ok((project.parts.get::<ProjectFiles>()?.clone(), english())))
         .unwrap();
-    let write = |template: &EmevdTemplate| files_json::to_string(template, files_json::Encoder::Default).unwrap();
+    let write = |template: &EmevdTemplate| {
+        fixture_json::with_lf(&files_json::to_string(template, files_json::Encoder::Default).unwrap())
+    };
     for game in &theirs.shipped {
         let ours = load_templates(&files, &game.game, &text);
         assert_eq!(

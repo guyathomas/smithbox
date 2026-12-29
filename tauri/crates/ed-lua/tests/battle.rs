@@ -214,7 +214,7 @@ fn a_script_model_in_the_project_folder_is_discovered_without_npc_params() {
     w.apply(&script, &format!("{GOAL}\n-- changed during capture"));
     assert!(!cx.read(|p| Ok(paused.current(p))).unwrap());
     cx.read(|p| paused.restore(p)).unwrap();
-    cx.edit(|p| sb_render::editor::release(p, id)).unwrap();
+    gpu::release(&w.host, id, || cx.edit(|p| sb_render::editor::release(p, id)).unwrap());
 }
 
 #[test]
@@ -264,6 +264,6 @@ fn real_lease_draws_two_animated_actors_runs_an_interrupt_and_restores_a_capture
     assert!(state(&w)["walk"].is_object());
     send(json!({"kind":"Walk","active":false}));
     assert!(state(&w)["walk"].is_null());
-    cx.edit(|p| sb_render::editor::release(p, id)).unwrap();
+    gpu::release(&w.host, id, || cx.edit(|p| sb_render::editor::release(p, id)).unwrap());
     assert!(cx.read(|p| viewport::pause(p, 0)).is_err());
 }

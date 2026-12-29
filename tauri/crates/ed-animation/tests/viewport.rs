@@ -74,6 +74,6 @@ fn a_bind_pose_keys_transition_and_exclusive_capture_share_one_stage() {
     world.edit(|p| bank::select_clip(p, None));
     assert!(!world.read(|p, _| previous.current(p)));
     world.read(|p, _| previous.restore(p)).unwrap();
-    world.get("viewport/release", json!(id));
+    gpu::release(&world.host, id, || world.get("viewport/release", json!(id)));
     assert!(viewport::synchronize(&world.cx()).is_err());
 }

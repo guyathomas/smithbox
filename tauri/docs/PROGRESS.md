@@ -9,8 +9,7 @@ only. The native surface is conditional on W13. These counts describe the source
 and publication. See [local integration](#local-integration), [editor integration notes](PROGRESS/port-notes.md)
 and the [editor and viewport checks](PROGRESS/integration-checks.md).
 
-**Next:** see "What comes next" in [HANDOVER.md](HANDOVER.md). The maintainer's checks on Windows come later and hold up nothing
-(2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
+See [next steps](HANDOVER.md#what-comes-next) and [manual checks](#to-verify-by-the-maintainer).
 
 ## Waves
 
@@ -83,16 +82,18 @@ Shared by several areas:
 
 ## Local integration
 
-On macOS, saves check a backup's identity after copying the original file's modification time.
-The regression checks the dated backup, `.bak` and `.prev` ([W66](PROGRESS/to-verify.md)).
+On macOS, saves check backup identity after copying the original timestamp ([W66](PROGRESS/to-verify.md)).
+Editor viewport tests wait for the drawing and sending threads to exit ([W68](PROGRESS/to-verify.md)).
 
-[Earlier integration runs](PROGRESS/integration-checks.md#earlier-integration-runs) cover changes to
-lighting, camera framing, file ownership and merge tools. All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples)
-passed with both glibc 2.36 and 2.41.
+The Linux browser job installs software Vulkan for 3D views.
+All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples) passed with glibc 2.36
+and 2.41. See [earlier checks](PROGRESS/integration-checks.md#earlier-integration-runs).
 
 The tree merged at `702693584` passed 5,415 Rust tests, 2,160 Chromium component tests and 147 browser workflows.
-Linux tests used glibc 2.36's math library to match the C# samples. The Windows and macOS cross-checks exclude
-the desktop app. The script search tests now cover browsers that support `\A` and `\z` and those that reject them.
+Local tests used glibc 2.36's math library. All 69 FBX, cutscene, map entity, projectile and clip checks also
+passed with Ubuntu 24.04's glibc 2.39 math library. The Linux Rust job uses that runner for exact C# comparisons.
+The script search tests cover browsers that support `\A` and `\z` and those that reject them.
+JSON tests check native line breaks before comparing C# hashes ([W67](PROGRESS/to-verify.md)).
 
 A map port switches between a source and a destination. Smithbox keeps their two most recent game dictionaries
 and the last two bundled versions of each alias list. Reuse requires identical contents. The file dictionary must

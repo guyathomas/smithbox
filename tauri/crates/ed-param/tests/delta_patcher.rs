@@ -20,10 +20,14 @@ use sb_edit::Edit;
 use sb_params::Param;
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::english;
+use sb_settings::json::NEWLINE;
 use sb_settings::{Localization, ParamEditorSettings, Settings};
 use serde::de::DeserializeOwned;
 use serde::Deserialize;
 use serde_json::{json, Value as Json};
+
+#[path = "../../sb-settings/tests/common/fixture_json.rs"]
+mod fixture_json;
 
 const GAME_PARAM: &str = "param/gameparam/gameparam.parambnd.dcx";
 
@@ -247,8 +251,18 @@ fn patch(params: Vec<ParamDelta>) -> DeltaPatch {
     DeltaPatch { project_type: ProjectType::SDT.number(), param_version: 0, tag: None, params }
 }
 
+fn expected_json(name: &str) -> Vec<u8> {
+    String::from_utf8(fixture(name)).unwrap().replace('\n', NEWLINE).into_bytes()
+}
+
+/// The C# hashes of exported patches were recorded with LF.
+fn patch_hash(bytes: Vec<u8>) -> String {
+    let native = String::from_utf8(bytes).unwrap();
+    hash(fixture_json::with_lf(&native))
+}
+
 fn written(params: Vec<ParamDelta>) -> String {
-    hash(patch(params).write().unwrap())
+    patch_hash(patch(params).write().unwrap())
 }
 
 /// The bits as `Options` in the generator has them.
@@ -288,12 +302,12 @@ fn an_export_is_the_file_that_csharp_writes() {
         let tag = Some("Täg & more".to_owned());
         DeltaPatch { param_version: 13_010_000, tag, ..patch(params) }.write().unwrap()
     };
-    assert_eq!(hash(whole(changed.clone())), expected.modified);
-    assert_eq!(whole(changed[..8].to_vec()), fixture("sample.json"));
+    assert_eq!(patch_hash(whole(changed.clone())), expected.modified);
+    assert_eq!(whole(changed[..8].to_vec()), expected_json("sample.json"));
     let is_table = |delta: &ParamDelta| !delta.groups.is_empty();
     let plain = changed.into_iter().filter(|delta| !is_table(delta)).collect();
-    assert_eq!(hash(whole(plain)), expected.modified_without_tables);
-    assert_eq!(hash(whole(world.export(ExportRows::All, true))), expected.all);
+    assert_eq!(patch_hash(whole(plain)), expected.modified_without_tables);
+    assert_eq!(patch_hash(whole(world.export(ExportRows::All, true))), expected.all);
 
     let selected = world.export(ExportRows::Selected, true).into_iter().map(|delta| written(vec![delta]));
     assert_eq!(selected.collect::<Vec<_>>(), expected.selected);
@@ -328,7 +342,7 @@ fn an_import_changes_what_it_does_in_csharp() {
 #[test]
 fn a_patch_with_odd_values_does_what_it_does_in_csharp() {
     let odd = DeltaPatch::read(&fixture("odd.json")).unwrap();
-    assert_eq!(odd.write().unwrap(), fixture("odd.json"));
+    assert_eq!(odd.write().unwrap(), expected_json("odd.json"));
     for (project, expected) in hashes().odd {
         let world = World::new(&project);
         for (delta, expected) in odd.params.iter().zip(expected) {
@@ -682,7 +696,7 @@ fn an_export_with_a_preview() {
     assert_eq!(export("mine", "Selected", "All", false).unwrap_err().code, ErrorCode::Refused);
 
     let expected = hashes().exports;
-    let written = |name: &str| hash(fs::read(world.patches().join(format!("{name}.json"))).unwrap());
+    let written = |name: &str| patch_hash(fs::read(world.patches().join(format!("{name}.json"))).unwrap());
     let preview = export("mine", "All", "Modified", false).unwrap();
     assert_eq!((&preview["game"], &preview["version"]), (&json!("SDT"), &json!("13010000")));
     assert_eq!(world.lines(&preview).len(), preview["params"].as_u64().unwrap() as usize);

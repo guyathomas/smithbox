@@ -259,7 +259,7 @@ fn meshes_clickable_markers_masks_and_overlays_in_one_view() {
     assert_eq!(sync()["labels"][0]["text"], "origin");
     world.read(|project, _| scene::set_overlay(project, 0, "measure", scene::Overlay::default()).unwrap());
     assert_eq!(sync()["labels"], json!([]));
-    world.call("viewport/release", json!(id));
+    editor::release(&world.host, id, || world.call("viewport/release", json!(id)));
     assert!(scene::synchronize(&cx, 0).is_err());
     world.read(|project, _| assert!(scene::stage(project, 0).is_err()));
 }

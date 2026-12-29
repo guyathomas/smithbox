@@ -102,6 +102,6 @@ fn a_presented_frame_tracks_scrubbed_bullets_and_a_new_selection() {
     gpu::draw(&w.host, id);
     assert_eq!(status()["simulation"], second["simulation"]);
     assert_eq!(status()["time"], 0.);
-    w.edit(|p| sb_render::editor::release(p, id));
+    gpu::release(&w.host, id, || w.edit(|p| sb_render::editor::release(p, id)));
     assert!(w.call("projectile/viewport/status", json!(id)).is_err());
 }
