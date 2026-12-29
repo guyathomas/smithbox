@@ -26,25 +26,42 @@ pub type Placement = fn(&Project, ViewportId, Option<&str>) -> Result<(String, M
 
 struct Mounted {
     place: Placement,
-    transport: Weak<Mutex<Transport>>,
-    pending: Pending,
+    pending: Arc<Mutex<Pending>>,
 }
-type Pending = Arc<Mutex<Option<Arc<CameraClip>>>>;
+
+/// The writer and the current panel share this slot. The camera hook itself stays with its viewport.
+#[derive(Default)]
+struct Pending {
+    transport: Weak<Mutex<Transport>>,
+    take: Option<Arc<CameraClip>>,
+    saving: bool,
+}
+
+impl Pending {
+    fn saved(&mut self, take: Arc<CameraClip>, ok: bool) {
+        self.take = (!ok).then_some(take);
+        self.saving = false;
+        if let Some(state) = self.transport.upgrade() {
+            state.lock().saved(ok);
+        }
+    }
+}
 
 #[derive(Default)]
 struct Players(HashMap<ViewportId, Mounted>);
 impl Part for Players {}
 
 impl Players {
-    /// Reuse the take of a closed viewport if it failed to write. Other takes wait for a later
+    /// Reuse an unsaved take from a closed viewport. Other takes wait for a later
     /// view. A take is removed only after a successful save or when the project closes.
-    fn recover(&mut self) -> Pending {
+    fn mount(&mut self, id: ViewportId, place: Placement) -> Arc<Mutex<Transport>> {
         let mut found = None;
         self.0.retain(|_, item| {
-            if item.transport.strong_count() != 0 {
+            let pending = item.pending.lock();
+            if pending.transport.strong_count() != 0 {
                 return true;
             }
-            if item.pending.lock().is_none() {
+            if pending.take.is_none() {
                 return false;
             }
             if found.is_none() {
@@ -53,7 +70,43 @@ impl Players {
             }
             true
         });
-        found.unwrap_or_default()
+        let pending = found.unwrap_or_default();
+        let state = {
+            let mut slot = pending.lock();
+            let initial =
+                slot.take.clone().map_or(Transport::Idle, |clip| Transport::Pending { clip, saving: slot.saving });
+            let state = Arc::new(Mutex::new(initial));
+            slot.transport = Arc::downgrade(&state);
+            state
+        };
+        self.0.insert(id, Mounted { place, pending });
+        state
+    }
+
+    fn interrupted(&mut self, id: ViewportId) {
+        let Some(mounted) = self.0.get(&id) else { return };
+        let mut pending = mounted.pending.lock();
+        let Some(state) = pending.transport.upgrade() else { return };
+        let mut state = state.lock();
+        match std::mem::take(&mut *state) {
+            // Preserve exactly what was sampled. Time spent waiting for a dead page is not part of the take.
+            Transport::Recording { clip, .. } => pending.take = Some(Arc::new(clip)),
+            // Stop may still be writing. Its completion will reach whichever panel adopts this slot.
+            Transport::Pending { clip, saving } => {
+                pending.take = Some(clip);
+                pending.saving = saving;
+            }
+            _ => {}
+        }
+        // The draw thread can still own the hook when the replacement viewport opens.
+        pending.transport = Weak::new();
+    }
+}
+
+/// A lost desktop page could not run its normal recording flush before closing the viewport.
+pub fn preserve_recording(project: &mut Project, id: ViewportId) {
+    if let Ok(players) = project.parts.get_mut::<Players>() {
+        players.interrupted(id);
     }
 }
 
@@ -67,22 +120,17 @@ impl Playback {
 }
 
 /// The editor supplies map placement on demand, using its current selection for a new recording.
-/// The viewport owns the hook. Only failed writes survive a closed viewport.
+/// The viewport owns the hook. Unsaved takes survive a closed viewport.
 pub fn attach(project: &mut Project, id: ViewportId, camera: &ViewportHandle, place: Placement, playback: &Playback) {
-    let all = project.parts.get_or_default::<Players>();
-    let pending = all.recover();
-    let initial = pending.lock().clone().map_or(Transport::Idle, |clip| Transport::Pending { clip, saving: false });
-    let state = Arc::new(Mutex::new(initial));
-    let transport = Arc::downgrade(&state);
-    *playback.0.lock() = transport.clone();
+    let state = project.parts.get_or_default::<Players>().mount(id, place);
+    *playback.0.lock() = Arc::downgrade(&state);
     camera.set_camera_hook("camera-clip", Some(Arc::new(move |now, camera, _| state.lock().advance(now, camera))));
-    all.0.insert(id, Mounted { place, transport, pending });
 }
 
 struct Player {
     camera: ViewportHandle,
     state: Arc<Mutex<Transport>>,
-    pending: Pending,
+    pending: Arc<Mutex<Pending>>,
     place: Placement,
 }
 
@@ -92,7 +140,8 @@ fn player(project: &Project, id: ViewportId) -> Result<Player> {
     let get = || {
         let item = players.0.get(&id)?;
         let camera = project.shared.get::<ViewportHandles>().get(id)?;
-        Some(Player { camera, state: item.transport.upgrade()?, place: item.place, pending: item.pending.clone() })
+        let state = item.pending.lock().transport.upgrade()?;
+        Some(Player { camera, state, place: item.place, pending: item.pending.clone() })
     };
     get().ok_or_else(|| AppError::not_found("The recording viewport is closed"))
 }
@@ -142,8 +191,7 @@ fn stop(cx: TaskContext, id: ViewportId) -> Result<Option<ClipInfo>> {
     camera.changed();
     let Some(take) = result else { return Ok(None) };
     let saved = files.save_new((*take).clone());
-    *pending.lock() = saved.is_err().then_some(take);
-    state.lock().saved(saved.is_ok());
+    pending.lock().saved(take, saved.is_ok());
     saved.map(Some)
 }
 

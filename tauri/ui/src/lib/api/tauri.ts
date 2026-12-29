@@ -9,13 +9,15 @@ export async function viewportCursor(id: number, action: { start: [number, numbe
 
 /** The three commands of `tauri/app/src/commands.rs`. */
 export function tauriTransport(): Transport {
+  // A reconnect from this document keeps its panels. A replacement document cannot dispose of the old ones itself.
+  const owner = Array.from(crypto.getRandomValues(new Uint32Array(2)))
   return {
-    call: (call) => invoke('call', { call }),
+    call: (call) => invoke('call', call.name.endsWith('/viewport/open') ? { call, owner } : { call }),
     bytes: (call) => invoke<ArrayBuffer>('bytes', { call }),
     listen: (event) => {
       const channel = new Channel<Event>()
       channel.onmessage = event
-      return invoke('events', { channel })
+      return invoke('events', { channel, owner })
     },
   }
 }

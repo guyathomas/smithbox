@@ -1,10 +1,63 @@
 //! Input arriving on the presenter thread. Project lock always precedes tool lock.
 //! Nothing keeps a reference to a project or its viewport when they close.
-use super::{capture, collision_world, spawn::Player, Hook, TOOL};
+use super::{capture, collision_world, spawn::Player, CollisionSet, Hook, State, TOOL};
 use ed_map::scene::Tools;
 use sb_contract::{Host, ProjectId};
 use sb_render::viewport_host::{ToolFrame, Walk};
-use sb_settings::{MousebindId, Settings};
+use sb_settings::{MapEditorSettings, MousebindId, Settings};
+use sb_viewport::Ray;
+use std::sync::Arc;
+
+impl State {
+    pub(super) fn refresh_pick(&mut self, enabled: bool, building: bool, world: Option<&Arc<CollisionSet>>) {
+        if !enabled || (!building && world.is_none_or(|s| s.meshes().is_empty())) {
+            self.cancel_pick();
+        } else if building {
+            self.hover = None;
+        } else if self.message == Some("Wait_Build") {
+            self.message = None;
+        }
+    }
+
+    pub(super) fn pick_frame(
+        &mut self,
+        config: &MapEditorSettings,
+        building: bool,
+        world: Option<&Arc<CollisionSet>>,
+        ray: Option<Ray>,
+        clicked: bool,
+    ) -> bool {
+        self.refresh_pick(config.MapEditor_ModelLoad_Collisions, building, world);
+        if !self.picking {
+            return false;
+        }
+        let player = Player::new(config);
+        // A forced rebuild leaves the last set available for walking. Neither
+        // the old hover nor a new hit on that set may place a spawn.
+        let world = world.filter(|_| !building);
+        self.hover = None;
+        if let Some(world) = world {
+            self.recheck(world, player);
+            if let Some(hit) = ray.and_then(|r| world.ray_cast(r.origin, r.direction, 100_000.)) {
+                self.hover = Some(player.evaluate(world, &hit));
+            }
+        }
+        if clicked {
+            self.swallow = true;
+            match (world, self.hover) {
+                (Some(world), Some(hover)) => {
+                    self.spawn = Some(player.settle(world, hover.feet));
+                    self.picking = false;
+                    self.hover = None;
+                    self.message = None;
+                }
+                (Some(_), None) => self.message = Some("Nothing_Hit"),
+                _ => self.message = Some("Wait_Build"),
+            }
+        }
+        true
+    }
+}
 
 impl Tools for Hook {
     fn handles(&self, view: u32, _: sb_viewport::GizmoChoice) -> ed_map::scene::Handles {
@@ -80,36 +133,25 @@ impl Tools for Hook {
                 if !state.picking {
                     return Ok(true);
                 }
-                let world = collision_world::current(p, view);
-                let player = Player::new(&p.shared.get::<Settings>().map_editor);
-                let previous = state.hover.take();
-                if let Some(world) = &world {
-                    state.recheck(world, player);
-                    if tools.can_pick {
-                        if let Some(hit) = world.ray_cast(tools.ray.origin, tools.ray.direction, 100_000.) {
-                            state.hover = Some(player.evaluate(world, &hit));
-                        }
-                    }
-                }
+                let (world, building) = collision_world::current_and_building(p, view);
+                let settings = p.shared.get::<Settings>();
+                let previous = state.hover;
                 let clicked = tools.can_pick && tools.input.is_mouse_pressed(button);
-                if clicked {
-                    state.swallow = true;
-                    match (&world, state.hover) {
-                        (Some(world), Some(hover)) => {
-                            state.spawn = Some(player.settle(world, hover.feet));
-                            state.picking = false;
-                            state.hover = None;
-                            state.message = None;
-                        }
-                        (Some(_), None) => state.message = Some("Nothing_Hit"),
-                        _ => state.message = Some("Wait_Build"),
-                    }
+                let taken = state.pick_frame(
+                    &settings.map_editor,
+                    building,
+                    world.as_ref(),
+                    tools.can_pick.then_some(tools.ray),
+                    clicked,
+                );
+                release = !taken;
+                if clicked || release {
                     super::changed(p, view);
                 }
-                if clicked || state.hover != previous {
+                if clicked || release || state.hover != previous {
                     state.draw(p, view);
                 }
-                Ok(true)
+                Ok(taken)
             })
             .unwrap_or(false);
         if release {

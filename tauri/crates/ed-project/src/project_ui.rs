@@ -1,9 +1,9 @@
 //! Creating, importing, configuring and removing projects. Package `core-project-ui` (tauri/docs/wave-1.md). The list itself and
 //! opening a project are commands of core-app-host.
 
+use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::{fs, mem};
 
 use parking_lot::Mutex;
 use sb_containers::oodle;
@@ -13,9 +13,9 @@ use sb_core::app_host::{self, log_warning, text, Projects};
 use sb_core::filter::{Candidate, Filter};
 use sb_edit::wait_for_saves;
 use sb_project::project_model::{
-    delete_backup_files, delete_backup_folders, detect_games, effective_name, find_backup_files, find_backup_folders,
-    import_legacy, me3, new_descriptor, new_project_folder, supports, validate, BackupFile, BackupFolder, Draft, Field,
-    Problem,
+    delete_backup_files, delete_backup_folders, detect_games, effective_name, import_legacy, me3, new_descriptor,
+    new_project_folder, scan_backup_files, scan_backup_folders, supports, validate, BackupFile, BackupFolder, Draft,
+    Field, Problem,
 };
 use sb_settings::{AppData, Settings};
 use serde::{Deserialize, Serialize};
@@ -312,14 +312,27 @@ fn find_me3(shared: &Shared, guid: &str) -> Result<Me3> {
 
 /// What the user was asked about, so that nothing else is deleted when he agrees.
 #[derive(Clone, Default)]
-struct Found(Arc<Mutex<(u32, Backups)>>);
+struct Found(Arc<Mutex<BackupSearch>>);
 
 #[derive(Default)]
+struct BackupSearch {
+    id: u32,
+    reviewed: Option<(Arc<Descriptor>, Backups)>,
+}
+
 enum Backups {
-    #[default]
-    None,
     Files(Vec<BackupFile>),
     Folders(Vec<BackupFolder>),
+}
+
+// A project keeps its GUID when its folders are edited. The game path also determines which .bak files are originals.
+fn check_backup_paths(shared: &Shared, reviewed: &Descriptor) -> Result<()> {
+    let projects = shared.get::<Projects>();
+    let current = projects.descriptor(&reviewed.project_guid)?;
+    if current.project_path != reviewed.project_path || current.data_path != reviewed.data_path {
+        return Err(AppError::conflict("The project or game folder changed. Search for backups again."));
+    }
+    Ok(())
 }
 
 /// How many names the question shows, as in C#.
@@ -335,9 +348,10 @@ fn find_backups(cx: &TaskContext, args: &FindBackups) -> Result<FoundBackups> {
     }
     let text = text(shared);
     let mut kept_originals = false;
+    let cancelled = || cx.check().is_err();
     let (backups, names, bak_count, size) = match args.kind {
         BackupKind::Files => {
-            let found = find_backup_files(descriptor, &text)?;
+            let found = scan_backup_files(descriptor, &text, &cancelled)?;
             kept_originals = found.kept_originals;
             let names: Vec<_> = found.files.iter().map(|file| file.name.clone()).collect();
             let bak_count = found.files.iter().filter(|file| file.is_bak).count();
@@ -345,7 +359,7 @@ fn find_backups(cx: &TaskContext, args: &FindBackups) -> Result<FoundBackups> {
             (Backups::Files(found.files), names, bak_count, size)
         }
         BackupKind::Folders => {
-            let found = find_backup_folders(descriptor, &text)?;
+            let found = scan_backup_folders(descriptor, &text, &cancelled)?;
             let names = found.iter().map(|folder| folder.name.clone()).collect();
             let size = found.iter().map(|folder| folder.size).sum();
             (Backups::Folders(found), names, 0, size)
@@ -354,9 +368,11 @@ fn find_backups(cx: &TaskContext, args: &FindBackups) -> Result<FoundBackups> {
     cx.check()?;
     let store = shared.get::<Found>();
     let mut store = store.0.lock();
-    *store = (store.0.wrapping_add(1), backups);
+    check_backup_paths(shared, descriptor)?;
+    store.id = store.id.wrapping_add(1);
+    store.reviewed = Some((descriptor.clone(), backups));
     Ok(FoundBackups {
-        id: store.0,
+        id: store.id,
         count: names.len() as u32,
         bak_count: bak_count as u32,
         size: format_size(size),
@@ -369,17 +385,19 @@ fn find_backups(cx: &TaskContext, args: &FindBackups) -> Result<FoundBackups> {
 /// Gives what couldn't be deleted.
 fn delete_backups(cx: &TaskContext, id: u32) -> Result<Vec<String>> {
     let shared = cx.shared();
-    let backups = {
+    let (descriptor, backups) = {
         let store = shared.get::<Found>();
         let mut store = store.0.lock();
-        match store.0 == id {
-            true => mem::take(&mut store.1),
-            false => Backups::None,
+        if store.id == id {
+            store.reviewed.take()
+        } else {
+            None
         }
-    };
+    }
+    .ok_or_else(|| AppError::conflict("Another search came in between"))?;
+    check_backup_paths(shared, &descriptor)?;
     let text = text(shared);
     let warnings = match backups {
-        Backups::None => return Err(AppError::conflict("Another search came in between")),
         Backups::Files(files) => delete_backup_files(&files, &text),
         Backups::Folders(folders) => delete_backup_folders(&folders, &text),
     };

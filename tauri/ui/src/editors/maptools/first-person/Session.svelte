@@ -211,8 +211,8 @@
   {/if}
   <div class="buttons">
     <Button
-      disabled={disabled || !!walking || busy || !info?.viewport}
-      onclick={() => perform({ kind: 'Pick' }, !info?.picking)}
+      disabled={info?.picking ? working : disabled || !!walking || busy || !info?.viewport}
+      onclick={() => (info?.picking ? perform({ kind: 'Exit' }) : perform({ kind: 'Pick' }, true))}
     >
       {l(info?.picking ? 'Pick_Cancel' : 'Pick')}
     </Button>
@@ -232,7 +232,7 @@
       {l('Clear_Spawn')}
     </Button>
   </div>
-  {#if info?.picking}<p>{l('Status_Picking')}</p>{/if}
+  {#if info?.picking}<p>{l(loading || collision?.building ? 'Status_Picking_Wait' : 'Status_Picking')}</p>{/if}
   {#if info?.message}<p role="status">{l('Status_' + info.message)}</p>{/if}
 </Section>
 <Section title={l('Walk_Header')} tip={l('Walk_Header_TT')}>

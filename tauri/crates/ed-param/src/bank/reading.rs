@@ -24,6 +24,7 @@ use crate::assets::ParamTypeInfo;
 
 /// What every bank is read with.
 pub(super) struct Reading<'a> {
+    pub vanilla: bool,
     pub project_type: ProjectType,
     pub defs: &'a IndexMap<String, Arc<ParamDef>>,
     pub type_info: &'a ParamTypeInfo,
@@ -125,13 +126,24 @@ impl Reader<'_> {
         }
     }
 
+    fn record_binder(&mut self, file: &ParamFile, binder: &AnyBinder) {
+        // Only the primary bank saves individual members. For the game regulation keep one
+        // revision instead, since merge exports start from the entire binder.
+        let merge_base = self.reading.vanilla && matches!(self.game, Game::Ds3 | Game::Er | Game::Ac6 | Game::Nr);
+        if let (true, Kind::Regulation, AnyBinder::Bnd4(binder)) = (merge_base, file.kind, binder) {
+            self.bank.regulation_revision = Some(super::regulation_revision(binder));
+        } else {
+            self.bank.members.read(&file.path, binder.files(), self.options.ignore_asserts);
+        }
+    }
+
     fn add_file(&mut self, file: ParamFile, is_there: bool) {
         if is_there {
             let (path, kind) = (file.path.clone(), file.kind);
             let binder = self.fs.read(&path).and_then(|data| AnyBinder::read(&data, kind, self.game, &self.options));
             match binder {
                 Ok((binder, _)) => {
-                    self.bank.members.read(&path, binder.files(), self.options.ignore_asserts);
+                    self.record_binder(&file, &binder);
                     self.take_params(&binder, file.role);
                 }
                 Err(error) => self.failed(file.role, path.as_str(), error),
@@ -322,7 +334,7 @@ impl Reader<'_> {
         match read.and_then(|data| AnyBinder::read(&data, Kind::Regulation, self.game, &self.options)) {
             Ok((binder, _)) => {
                 // Even in loose mode a stay-param edit can write Data0.bdt.
-                self.bank.members.read(&packed, binder.files(), self.options.ignore_asserts);
+                self.record_binder(&file, &binder);
                 self.take_stay_params(&binder);
                 let is_loose = self.reading.settings.param_editor.ParamEditor_Loose_Param_Mode_DS3;
                 if is_loose && self.fs.exists(&loose) {

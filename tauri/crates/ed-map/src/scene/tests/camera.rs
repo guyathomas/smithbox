@@ -206,6 +206,28 @@ fn a_click_in_one_panel_selects_an_object_without_moving_the_other_camera() {
 }
 
 #[test]
+fn detached_captures_leave_a_recovered_take_for_the_next_interactive_panel() {
+    let Some(gpu) = gpu() else { return };
+    let (world, _) = with_card(&gpu);
+    let open_panel =
+        || serde_json::from_value::<ViewportId>(world.call("map/viewport/open", json!({"view":0})).unwrap()).unwrap();
+    let old = open_panel();
+    world.call("preview/clips/start", json!(old)).unwrap();
+    edit(&world, |project| {
+        ed_preview::clips::preserve_recording(project, old);
+        editor::release(project, old)
+    });
+    let capture = open_capture(&TaskContext::detached(&world.host, Some(world.id)), 0).unwrap();
+    let replacement = open_panel();
+    assert_eq!(world.call("preview/clips/status", json!(replacement)).unwrap()["mode"], "Unsaved");
+    let other = open_panel();
+    assert_eq!(world.call("preview/clips/status", json!(other)).unwrap()["mode"], "Idle");
+    for id in [capture, replacement, other] {
+        edit(&world, |p| editor::release(p, id));
+    }
+}
+
+#[test]
 fn overlapping_panels_leave_the_live_stage_available_and_close_with_the_view() {
     let Some(gpu) = gpu() else { return };
     let (world, _) = with_card(&gpu);

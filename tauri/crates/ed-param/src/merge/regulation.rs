@@ -11,13 +11,13 @@ use sb_io::SoulsFile;
 use sb_params::{parse_integer, Param};
 use sb_project::project_model::{containers_game, ProjectModel};
 use sb_project::vfs::{ProjectFiles, Source as FileSource, VfsPath};
-use sb_settings::Localization;
+use sb_settings::{FileIdentity, Localization};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
 use super::output::Target;
 use super::{Base, Plan, Strategy};
-use crate::bank::{param_name, read_other, version_text, Bank, ParamBanks, ParamDoc};
+use crate::bank::{param_name, read_other, regulation_revision, version_text, Bank, ParamBanks, ParamDoc};
 use crate::delta_patcher::{changed_rows, diff_groups, import_merged, DeltaPatch, ImportTarget, ParamDelta};
 use crate::upgrader::{rebuild_from, upgrade, Context, Params, Regulation};
 
@@ -198,7 +198,8 @@ pub fn analyse(
         ))
     })?;
     let words = &base.words;
-    let mut seen = HashSet::new();
+    let mut seen_files = HashSet::new();
+    let mut seen_projects = HashSet::new();
     let mut names = HashMap::new();
     let mut inputs = Vec::new();
     if include_project {
@@ -215,13 +216,18 @@ pub fn analyse(
                 }
                 let path = path(text);
                 let real = remember_input(&mut inputs, &path)?;
-                if !seen.insert(format!("file:{}", real.display()).to_lowercase()) {
+                // Resolve aliases but keep distinct source folders, even if they differ only
+                // in case or their copies of regulation.bin are hard links to the same file.
+                let parent = real.parent().ok_or_else(|| AppError::invalid("Expected a regulation file"))?;
+                let identity = |p: &Path| FileIdentity::at(p, &p.metadata().in_file(p)?).in_file(p);
+                let name = real.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
+                if !seen_files.insert((identity(parent)?, name, identity(&real)?)) {
                     continue;
                 }
                 let file = path.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
                 *names.entry(file).or_insert(0) += 1;
             }
-            Source::Project { guid } if *guid != own && !guid.is_empty() && seen.insert(format!("project:{guid}")) => {}
+            Source::Project { guid } if *guid != own && !guid.is_empty() && seen_projects.insert(guid) => {}
             _ => continue,
         }
         specs.push(source);
@@ -327,12 +333,14 @@ fn apply(name: &str, param: Param, delta: &ParamDelta, is_table: bool, words: &L
 
 /// Build on the game's unmodified regulation. Never serialize the loaded project bank into an export.
 pub fn build(cx: &TaskContext, patch: &DeltaPatch) -> Result<Vec<u8>> {
-    let (context, files, tables, version) = cx.read(|project| {
+    let (context, files, tables, version, revision) = cx.read(|project| {
+        let banks = project.parts.get::<ParamBanks>()?;
         Ok((
             Context::of(project)?,
             project.parts.get::<ProjectModel>()?.files.clone(),
             project.parts.get::<crate::assets::ParamAssets>()?.table_params.clone(),
-            project.parts.get::<ParamBanks>()?.primary.version(),
+            banks.primary.version(),
+            banks.vanilla.regulation_revision,
         ))
     })?;
     if !supports_files(context.game) {
@@ -349,6 +357,11 @@ pub fn build(cx: &TaskContext, patch: &DeltaPatch) -> Result<Vec<u8>> {
         || context.game as i32 != patch.project_type
     {
         return Err(AppError::conflict("The merge and the current game regulation have different versions"));
+    }
+    if revision != Some(regulation_revision(&binder)) {
+        return Err(AppError::conflict(
+            "The game's regulation changed since the Param Editor loaded it. Reload the project and analyse the merge again.",
+        ));
     }
     let mut params: HashMap<_, _> = patch.params.iter().map(|delta| (delta.name.as_str(), delta)).collect();
     for file in &mut binder.files {

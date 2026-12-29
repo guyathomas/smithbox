@@ -4,6 +4,35 @@ use sb_containers::{Bnd3, Bnd4, DcxType, Game, ReadOptions};
 use sb_contract::{ProjectType, Result};
 use sb_params::Param;
 use sb_project::vfs::VfsPath;
+use sha2::{Digest, Sha256};
+
+/// What a regulation export inherits from the game. Include all members in order, including
+/// unreadable params and files the editor doesn't open. The outer encoding can change on a re-save.
+pub(crate) fn regulation_revision(binder: &Bnd4) -> [u8; 32] {
+    let mut hash = Sha256::new();
+    hash.update([
+        binder.format.bits(),
+        binder.unk04.into(),
+        binder.unk05.into(),
+        binder.big_endian.into(),
+        binder.bit_big_endian.into(),
+        binder.unicode.into(),
+        binder.extended,
+    ]);
+    hash.update(binder.version.len().to_le_bytes());
+    hash.update(binder.version.as_bytes());
+    for file in &binder.files {
+        hash.update(file.id.to_le_bytes());
+        hash.update([file.flags.bits(), file.compression_type as u8, file.name.is_some().into()]);
+        if let Some(name) = &file.name {
+            hash.update(name.len().to_le_bytes());
+            hash.update(name.as_bytes());
+        }
+        hash.update(file.bytes.len().to_le_bytes());
+        hash.update(&file.bytes);
+    }
+    hash.finalize().into()
+}
 
 /// A file with params that was read.
 #[derive(Debug, Clone)]

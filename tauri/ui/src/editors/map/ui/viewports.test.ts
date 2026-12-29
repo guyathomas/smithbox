@@ -391,6 +391,37 @@ test('regions are shown by their types', async () => {
   )
 })
 
+test.each(['Idle', 'Unsaved'] as const)('a replacement recorder follows a pending save to %s', async (outcome) => {
+  let mode: 'Saving' | 'Idle' | 'Unsaved' = 'Saving'
+  const { screen } = await setup({
+    'preview/clips/status': () => ({ mode, name: 'Walk', samples: 60, seconds: 2 }),
+    'preview/clips/stop': () => {
+      mode = 'Idle'
+      return null
+    },
+  })
+  await expect.element(pieces()).toBeVisible()
+  const recorder = recorderFor(projectApi(project), 7)!
+  await vi.waitFor(() => expect(recorder.status.mode).toBe('Saving'))
+  expect(recorder.busy).toBe(true)
+  await recorder.stop()
+  expect(sent('preview/clips/stop')).toEqual([])
+  mode = outcome
+  await vi.waitFor(() => expect(recorder.status.mode).toBe(outcome))
+  expect(recorder.busy).toBe(false)
+  expect(recorder.polling).toBe(false)
+  if (outcome === 'Unsaved') {
+    expect(recorder.hasTake).toBe(true)
+    await Promise.all([recorder.stop(), recorder.stop()])
+    expect(recorder.status.mode).toBe('Idle')
+  } else {
+    expect(recorder.revision).toBe(1)
+  }
+  await screen.unmount()
+  await vi.waitFor(() => expect(sent('viewport/release')).toEqual([7]))
+  expect(sent('preview/clips/stop')).toEqual(outcome === 'Unsaved' ? [7] : [])
+})
+
 test('camera recording shortcuts belong to the active canvas without disarming the others', async () => {
   await setup()
   await expect.element(pieces()).toBeVisible()

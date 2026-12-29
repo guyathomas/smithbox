@@ -135,7 +135,7 @@ fn binder_files(source: &MapSource, kind: FileKind, path: &VfsPath) -> Option<Ve
     Some(first.map(|(name, id)| HavokFile::listed(&name, Some(id), is_in_game(&name))).collect())
 }
 
-fn reading(project: &Project) -> Result<Reading> {
+pub(super) fn reading(project: &Project) -> Result<Reading> {
     let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
     let profile = HavokProfile::from_game(&format!("{game:?}"));
     let profile = profile.ok_or_else(|| AppError::unsupported("The game has no Havok files that can be read"))?;

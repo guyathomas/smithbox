@@ -7,7 +7,7 @@ import { texts as shared } from '$lib/shell/demo/assets'
 import { shell, startShell } from '$lib/shell'
 import { answerPrompt, closeProject, prompt } from '$lib/shell/unsaved.svelte'
 import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
-import type { FormCheck, NewProject } from '../../../bindings/ed-project/project_ui'
+import type { FormCheck, FoundBackups, NewProject } from '../../../bindings/ed-project/project_ui'
 import type { ListedProject, ProjectConfiguration } from '../../../bindings/sb-core/app_host'
 import own from '../../../../../assets/Localization/English/core-project-ui.json'
 import { cleanPath, editor } from './store.svelte'
@@ -282,19 +282,21 @@ test('an editor that failed says so on the project', async () => {
   await expect.element(button('Retry')).toBeVisible()
 })
 
+const backups: FoundBackups = {
+  id: 7,
+  count: 2,
+  bakCount: 1,
+  size: '3 KB',
+  names: ['a.bak', 'b.prev'],
+  last: 'b.prev',
+  keptOriginals: false,
+}
+
 test('backups are deleted only when the user agrees', async () => {
   await start([project('One')])
   const deleted: number[] = []
   program.mock.use({
-    'project/find-backups': () => ({
-      id: 7,
-      count: 2,
-      bakCount: 1,
-      size: '3 KB',
-      names: ['a.bak', 'b.prev'],
-      last: 'b.prev',
-      keptOriginals: false,
-    }),
+    'project/find-backups': () => backups,
     'project/delete-backups': (id) => {
       deleted.push(id)
       return []
@@ -304,6 +306,7 @@ test('backups are deleted only when the user agrees', async () => {
   await page.getByRole('button', { name: 'Maintenance' }).click()
   await button('Delete Backup Files').click()
   await expect.element(page.getByText(/a\.bak/)).toBeVisible()
+  await expect.element(page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).last()).toHaveFocus()
   await button('Cancel').last().click()
   await expect.element(page.getByText(/a\.bak/)).not.toBeInTheDocument()
   expect(deleted).toEqual([])
@@ -311,6 +314,129 @@ test('backups are deleted only when the user agrees', async () => {
   await page.getByRole('dialog').getByRole('button', { name: 'Delete Backup Files' }).click()
   await expect.element(page.getByText('2 deleted.')).toBeVisible()
   expect(deleted).toEqual([7])
+})
+
+test('cancelling a backup search ignores a successful result that beats cancellation', async () => {
+  await start([project('One')])
+  let complete!: () => void
+  const pending = new Promise<void>((resolve) => (complete = resolve))
+  program.mock.use({
+    'project/find-backups': async ({ kind }, { progress }) => {
+      if (kind === 'Files') return backups
+      progress(0.25, 'Inspecting the first save')
+      await pending
+      return { ...backups, id: 8, names: ['oldest', 'newest'], last: 'newest' }
+    },
+    // The backend completed before it saw the request to stop.
+    'task/cancel': () => {
+      complete()
+      return null
+    },
+  })
+  await row('One').click()
+  await button('Maintenance').click()
+  await button('Delete Timestamped Backups').click()
+  await expect.element(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25')
+  await expect.element(page.getByText('Inspecting the first save')).toBeVisible()
+  await button('Cancel').last().click()
+  await expect.poll(() => calls('task/cancel')).toHaveLength(1)
+  await expect.element(page.getByRole('progressbar')).not.toBeInTheDocument()
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+  await button('Delete Backup Files').click()
+  await expect.element(page.getByText(/a\.bak/)).toBeVisible()
+  await expect.element(page.getByText(/oldest/)).not.toBeInTheDocument()
+  await button('Cancel').last().click()
+  expect(calls('project/delete-backups')).toEqual([])
+})
+
+test('switching project stops an unfinished search and closes an existing backup question', async () => {
+  await start([project('One'), project('Two')])
+  let complete!: () => void
+  const pending = new Promise<void>((resolve) => (complete = resolve))
+  program.mock.use({
+    'project/find-backups': async ({ guid }) => {
+      if (guid === 'guid-One') await pending
+      return backups
+    },
+    'task/cancel': () => {
+      complete()
+      return null
+    },
+  })
+  await row('One').click()
+  await button('Maintenance').click()
+  await button('Delete Backup Files').click()
+  await expect.element(page.getByRole('progressbar')).toBeVisible()
+  await row('Two').click()
+  await expect.poll(() => calls('task/cancel')).toHaveLength(1)
+  await expect.element(nameField()).toHaveValue('Two')
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+  await button('Maintenance').click()
+  await button('Delete Backup Files').click()
+  await expect.element(page.getByText(/a\.bak/)).toBeVisible()
+  // Simulate a selection change from the shell while the page is modal.
+  editor.select('guid-One')
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+  await expect.element(nameField()).toHaveValue('One')
+  expect(calls('project/delete-backups')).toEqual([])
+})
+
+test('saving new folders for the same project cancels a search and dismisses a stale review', async () => {
+  await start([project('One')])
+  let complete!: () => void
+  const pending = new Promise<void>((resolve) => (complete = resolve))
+  program.mock.use({
+    'project/find-backups': async ({ kind }) => {
+      if (kind === 'Folders') await pending
+      return backups
+    },
+    'task/cancel': () => {
+      complete()
+      return null
+    },
+  })
+  await row('One').click()
+  await button('Maintenance').click()
+  await button('Delete Timestamped Backups').click()
+  await expect.element(page.getByRole('progressbar')).toBeVisible()
+  editor.edit('guid-One', { projectPath: '/mods/new' })
+  await button('Update Project').click()
+  await expect.poll(() => calls('task/cancel')).toHaveLength(1)
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+  await button('Maintenance').click()
+  await button('Delete Backup Files').click()
+  await expect.element(page.getByText(/a\.bak/)).toBeVisible()
+  editor.edit('guid-One', { dataPath: '/mods/new' })
+  await editor.update('guid-One')
+  await expect.element(page.getByRole('dialog')).not.toBeInTheDocument()
+  expect(calls('project/delete-backups')).toEqual([])
+})
+
+test('changing projects after approval never cancels a deletion in progress', async () => {
+  await start([project('One'), project('Two')])
+  let finish!: () => void
+  const pending = new Promise<void>((resolve) => (finish = resolve))
+  program.mock.use({
+    'project/find-backups': () => backups,
+    'project/delete-backups': async () => {
+      await pending
+      return []
+    },
+    'task/cancel': () => null,
+  })
+  await row('One').click()
+  await button('Maintenance').click()
+  await button('Delete Backup Files').click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete Backup Files' }).click()
+  try {
+    await expect.poll(() => calls('project/delete-backups').map((call) => call.args)).toEqual([7])
+    await expect.element(page.getByRole('progressbar')).not.toBeInTheDocument()
+    await row('Two').click()
+    await expect.element(nameField()).toHaveValue('Two')
+    expect(calls('task/cancel')).toEqual([])
+  } finally {
+    finish()
+  }
 })
 
 test('a button that moves while it is pressed is still clicked', async () => {

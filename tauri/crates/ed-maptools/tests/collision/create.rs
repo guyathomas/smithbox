@@ -89,6 +89,83 @@ fn count(w: &World) -> (usize, usize) {
         .unwrap()
 }
 
+fn pair(w: &World, layer: char) -> (Vec<u8>, Vec<u8>) {
+    let read = |ext: &str| fs::read(w.folder.join(format!("project/map/m10/{MAP}/{layer}10_00_00_00.{ext}"))).unwrap();
+    (read("hkxbhd"), read("hkxbdt"))
+}
+
+fn replace_low(w: &World, index: usize, bytes: Vec<u8>) {
+    let (header, data) = pair(w, 'l');
+    let mut binder = Bxf4::read(&header, &data).unwrap();
+    binder.files[index].bytes = bytes;
+    let (header, data) = binder.write().unwrap();
+    let folder = w.folder.join(format!("project/map/m10/{MAP}"));
+    fs::write(folder.join("l10_00_00_00.hkxbhd"), header).unwrap();
+    fs::write(folder.join("l10_00_00_00.hkxbdt"), data).unwrap();
+}
+
+#[test]
+fn changed_overwrite_target_blocks_all_layers_until_a_new_preview() {
+    let w = world();
+    display(&w, "Create", "Off");
+    let request = primitive(&w, "000100");
+    let plan = w.call(PREVIEW, request.clone());
+    assert_eq!(plan["overwrite"], true);
+    let mut outside = HavokDocument::read(&single_body(), &profile::ER, None).unwrap();
+    let body = bodies(&outside.objects).unwrap()[0].at;
+    body.record_mut(&mut outside.objects).unwrap().set("name", "outside".to_owned()).unwrap();
+    replace_low(&w, 0, outside.write().unwrap());
+    let before = (pair(&w, 'h'), pair(&w, 'l'));
+    let error = w.try_call(COMMIT, finish(&w, &plan)).unwrap_err();
+    assert_eq!(error.code, sb_contract::ErrorCode::Conflict);
+    assert_eq!((pair(&w, 'h'), pair(&w, 'l')), before);
+    w.host
+        .read_project(w.id, |p| {
+            let map = &p.parts.get::<MapSession>()?.maps()[0];
+            assert!(p.parts.get::<HavokFiles>()?.of(map.id(), FileKind::Collision).all(|f| !f.is_unsaved()));
+            Ok(())
+        })
+        .unwrap();
+
+    // Reviewing again accepts the new target. An unrelated edit after this
+    // second preview survives the overwrite and undo restores the reviewed body.
+    let next = w.call(PREVIEW, request);
+    replace_low(&w, 1, FILE.to_vec());
+    let report = w.call(COMMIT, finish(&w, &next));
+    assert_eq!(report["files"].as_array().unwrap().len(), 2);
+    let (header, data) = pair(&w, 'l');
+    assert_eq!(Bxf4::read(&header, &data).unwrap().files[1].bytes, FILE);
+    w.call("edit/undo", json!({"editor":"map","view":0}));
+    w.host
+        .read_project(w.id, |p| {
+            let map = &p.parts.get::<MapSession>()?.maps()[0];
+            let original = p
+                .parts
+                .get::<HavokFiles>()?
+                .document(map.id(), FileKind::Collision, "l10_00_00_00_000100.hkx.dcx")
+                .unwrap();
+            let body = bodies(&original.objects).unwrap()[0].at;
+            assert_eq!(sb_collision::shapes::body_name(&original.objects, body), Some("outside"));
+            Ok(())
+        })
+        .unwrap();
+}
+
+#[test]
+fn unsupported_existing_collision_is_rejected_before_overwrite_confirmation() {
+    let w = world();
+    display(&w, "Create", "Off");
+    // The multi-body fixture can be edited with a brush but not replaced by a primitive.
+    replace_low(&w, 0, FILE.to_vec());
+    let before = pair(&w, 'l');
+    let request = primitive(&w, "000100");
+    let error = w.try_call(PREVIEW, request.clone()).unwrap_err();
+    assert!(error.message.contains("l10_00_00_00_000100.hkx.dcx"), "{error}");
+    assert_eq!(pair(&w, 'l'), before);
+    replace_low(&w, 0, single_body());
+    assert_eq!(w.call(PREVIEW, request)["overwrite"], true);
+}
+
 #[test]
 fn create_layers_and_part_are_one_step_and_overwrite_reuses_shared_parts() {
     let w = world();

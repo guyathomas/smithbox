@@ -10,6 +10,7 @@ mod commands;
 mod files;
 mod nav_data;
 mod removal;
+mod review;
 mod steps;
 mod store;
 
@@ -18,6 +19,7 @@ pub use commands::{HavokFileItem, HavokFileState};
 pub use files::{HavokFile, Layer};
 pub use nav_data::nav_mesh_files;
 pub use removal::{prepare_removal, remove_collisions, PreparedRemoval, Removal};
+pub use review::CollisionReview;
 pub use steps::{describe_collision, describe_fall_protection, replace_files, HavokStep, NewContent};
 pub use store::{visible_layers, HavokFiles};
 

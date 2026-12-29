@@ -242,6 +242,40 @@ fn profiles_for_me3() {
 }
 
 #[test]
+fn a_review_cannot_follow_a_project_to_new_folders() {
+    let program = start();
+    let guid = program.create(json!({}));
+    for folder in ["mod", "mods"] {
+        program.write(&format!("{folder}/map.msb.bak"), b"original");
+        program.write(&format!("{folder}/.backup/2026/map.msb"), b"copy");
+    }
+    let find = |kind: &str| program.task("project/find-backups", json!({ "guid": guid, "kind": kind })).unwrap();
+    let change = |field: &str, folder: &str| {
+        let mut settings = program.list()[0]["configuration"].clone();
+        settings[field] = json!(program.path(folder));
+        program.task("project/save-descriptor", settings).unwrap();
+    };
+    let reject = |question: &Value| {
+        assert_eq!(question["count"], 1);
+        let error = program.task("project/delete-backups", question["id"].clone()).unwrap_err();
+        assert_eq!(error.code, ErrorCode::Conflict);
+    };
+    let question = find("Folders");
+    change("projectPath", "mods");
+    reject(&question);
+    let question = find("Files");
+    change("dataPath", "mods");
+    reject(&question);
+    let protected = find("Files");
+    assert_eq!(protected["count"], 0);
+    assert_eq!(protected["keptOriginals"], true);
+    for folder in ["mod", "mods"] {
+        assert_eq!(fs::read(program.root.join(folder).join("map.msb.bak")).unwrap(), b"original");
+        assert_eq!(fs::read(program.root.join(folder).join(".backup/2026/map.msb")).unwrap(), b"copy");
+    }
+}
+
+#[test]
 fn only_the_backups_that_were_shown_are_deleted() {
     let program = start();
     for file in ["regulation.bin", "regulation.bin.prev", "map/a.msb.bak", ".backup/2026/regulation.bin"] {

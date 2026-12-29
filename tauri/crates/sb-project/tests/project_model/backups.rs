@@ -2,10 +2,54 @@
 
 use std::fs;
 
-use sb_contract::ProjectType;
-use sb_project::project_model::{delete_backup_files, delete_backup_folders, find_backup_files, find_backup_folders};
+use sb_contract::{ErrorCode, ProjectType};
+use sb_project::project_model::{
+    delete_backup_files, delete_backup_folders, find_backup_files, find_backup_folders, scan_backup_files,
+    scan_backup_folders,
+};
 
 use super::{keys, project};
+
+#[test]
+fn a_cancelled_search_never_returns_a_partial_cleanup_list() {
+    let (folder, descriptor) = project(ProjectType::DS3);
+    let existing = find_backup_files(&descriptor, &keys()).unwrap().files.len();
+    for index in 0..8 {
+        folder.put(&format!("project/{index}.prev"), "old");
+        folder.put(&format!("project/.backup/one/{index}"), "saved");
+    }
+    let stop = || {
+        let calls = std::cell::Cell::new(0);
+        move || {
+            calls.set(calls.get() + 1);
+            calls.get() >= 6
+        }
+    };
+    let before = folder.tree("project");
+    assert_eq!(scan_backup_files(&descriptor, &keys(), &stop()).unwrap_err().code, ErrorCode::Cancelled);
+    assert_eq!(scan_backup_folders(&descriptor, &keys(), &stop()).unwrap_err().code, ErrorCode::Cancelled);
+    assert_eq!(folder.tree("project"), before);
+    assert_eq!(find_backup_files(&descriptor, &keys()).unwrap().files.len(), existing + 8);
+    assert_eq!(find_backup_folders(&descriptor, &keys()).unwrap()[0].size, 8 * 5);
+}
+
+#[test]
+#[cfg(unix)]
+fn saves_containing_moved_links_are_kept_without_blocking_the_others() {
+    let (folder, descriptor) = project(ProjectType::DS3);
+    folder.put("project/.backup/old_deleted/map/a", "keep this save");
+    let link = folder.path("project/.backup/old_deleted/map/link");
+    std::os::unix::fs::symlink("missing", &link).unwrap();
+    folder.put("project/.backup/other/b", "delete this save");
+    let found = find_backup_folders(&descriptor, &keys()).unwrap();
+    assert_eq!(found.len(), 2);
+    let warnings = delete_backup_folders(&found, &keys());
+    assert_eq!(warnings.len(), 1);
+    assert!(warnings[0].message.contains("old_deleted"));
+    assert!(link.is_symlink());
+    assert!(folder.path("project/.backup/old_deleted/map/a").is_file());
+    assert!(!folder.path("project/.backup/other").exists());
+}
 
 #[test]
 fn another_save_can_replace_a_file_of_the_same_size_while_the_question_is_open() {

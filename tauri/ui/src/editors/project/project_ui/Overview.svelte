@@ -283,7 +283,9 @@
   </Section>
 
   <Me3 {guid} round={round.value} />
-  <Maintenance {guid} />
+  {#key JSON.stringify([saved.projectPath, saved.dataPath])}
+    <Maintenance {guid} />
+  {/key}
 </div>
 
 <style>

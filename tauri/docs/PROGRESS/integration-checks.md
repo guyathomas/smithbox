@@ -504,3 +504,71 @@ Demon's Souls saves check for independent changes to the plain binder. The Text 
 
 Param saves preserve changed siblings in packed and loose files. Tests cover normalization,
 repairs to row sizes and loose extraction in Dark Souls II. The five Dark Souls II save checks passed.
+
+## Merge and editor checks
+
+Full Mod Merge compares binder headers before combining entries. The 13 focused tests passed,
+including mismatched BND4 name flags and a version change in a nested BND3.
+
+Text Merge checks that a reviewed change still points at the first matching FMG entry. The 12
+focused checks include a renamed ID and removing or reordering entries with a duplicate ID.
+
+Dark Souls III object variants track the texture member inside each binder. All 14 variant
+checks passed, including repeated file IDs, external edits, reopening a shifted set and undo.
+
+The Model Browser can open an asset by its literal name, including names that look like
+filter expressions. All 20 list checks passed. The browser test filters the list, opens the
+asset, checks the mesh tree and waits for a rendered picture in Chromium and WebKit.
+
+Model Contents honors the configured Apply to All key while clicking an eye. The tree also
+handles Space. Tests check that releasing the key or switching windows ends the gesture.
+
+Frame Speed checks scene uploads and the dimensions, format and order of displayed frames.
+The upload test and 22 measurement checks passed locally. W13 still needs timing on a physical GPU.
+
+Closing a viewport releases its canvas and GPU resources. Visible siblings redraw from their
+existing textures. All 23 focused canvas checks passed in Chromium and WebKit on Linux.
+
+The button and editor tests cover delayed clicks after dragging in WebKit and disposing
+an editor’s worker after editing a field. All 23 focused tests passed in both browsers.
+
+The combined run found five fixture issues. Focused reruns passed 5 Lua battle tests,
+11 map link tests, 7 collision world tests, the first-person walk and 15 asset transfers.
+The walk uses the recorded binder version. The piece picker includes the game dictionary.
+
+Backup cleanup checks the reviewed folders and file versions again. A changed save stays
+intact when confirmed. The 31 project model tests include four new cleanup regressions.
+The focused unit test checks for a replacement after reading the reviewed file.
+
+Resource progress updates stop when a viewport closes. A status check under a project lock
+borrows the viewport. The two regressions passed. The viewport host ran 17 tests and 30
+filtered processes with joins at shutdown. The current resource and viewport suites passed 46 tests.
+
+Light Shell rechecks the selected texture against both archive files. Seven tests passed,
+including a changed cached pair, a misleading extension and unsaved texture edits.
+
+Full Mod Merge identifies source folders by their filesystem identities. Tests cover inputs
+whose names differ only by case, links to an existing source and shared regulation files.
+All 15 Full Mod checks and 7 Param merge checks passed in focused runs.
+
+Param and Full Mod Merge check the original regulation again before export. A change to an
+unopened member or a field under the same version requires a fresh review.
+
+Collision creation checks the target member and compendium before overwriting. The 16 Havok
+bank tests and 15 collision tests passed, including a new preview after an external edit.
+
+First-person picking releases the mouse if the map stops loading collisions. Cancel stays
+available while a build runs. The six focused Rust tests and the browser control test passed.
+
+The Time Act command test now restores a closed tab. It checks the reused slot and the
+active animation. All 33 Time Act editing tests passed.
+
+Backup searches can be cancelled. Changing either saved folder invalidates the search
+and its confirmation. The UI tests include a path change with the same project ID.
+
+A new desktop page retires the previous page’s viewports. Recording saves follow the
+interactive panel across reloads. A detached capture leaves a recovered take alone.
+The last retired map panel releases its pending placement.
+
+First Person shows the C# waiting instruction during a collision build. The browser test
+checks the instruction and the Cancel button while picking.

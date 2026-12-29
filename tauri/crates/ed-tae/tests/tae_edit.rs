@@ -1748,6 +1748,17 @@ fn the_page_can_do_all_of_it() {
     assert_eq!(page.call("tae/views", Value::Null)[0]["shown"], "c0000");
     page.call("tae/view/close", json!({ "view": 1 }));
 
+    // Restoring a tab reuses its slot without taking focus from the loaded source.
+    assert_eq!(page.call("tae/view/restore", Value::Null), 1);
+    assert_eq!(
+        page.call("tae/views", Value::Null),
+        json!([
+            { "view": 0, "active": true, "shown": "c0000" },
+            { "view": 1, "active": false, "shown": null }
+        ])
+    );
+    page.call("tae/view/close", json!({ "view": 1 }));
+
     let entries = world.entries("c0000");
     let animation = world.animation("c0000", 3001);
     let (time_act, other) = (json!({ "timeAct": entries[0].uid }), json!({ "timeAct": entries[1].uid }));

@@ -31,6 +31,7 @@ use sb_settings::Localization;
 
 pub use diff::Against;
 pub use doc::{DocEdit, ParamDoc, StayParam};
+pub(crate) use files::regulation_revision;
 pub use files::{expand_rows, MapParam};
 pub(crate) use loading::read_other;
 pub use loading::{load, load_other, unload, ParamEditor};
@@ -83,6 +84,8 @@ pub struct Bank {
     files: Vec<ParamFile>,
     /// Records the last read or written revision of each param independently of any edits in memory.
     members: saving::BinderRevisions,
+    /// The complete decoded game regulation that the vanilla params came from.
+    pub(crate) regulation_revision: Option<[u8; 32]>,
     /// A row without a name has none, and isn't one that was saved without it.
     has_restored_names: bool,
     /// Dark Souls II: the enemies as the map generators mean them, also when `docs` has others.

@@ -71,6 +71,47 @@ fn merge_exports_on_the_game_keeps_unknown_data_and_imports_in_one_step() {
 }
 
 #[test]
+fn a_direct_regulation_export_cannot_inherit_an_unreviewed_binder_entry() {
+    use ed_param::delta_patcher::{DeltaPatch, DeltaPatches, PatchFolder};
+
+    let original = new();
+    let world = World::of(&original, &original);
+    world
+        .host
+        .edit_project(world.id, |project| {
+            project.parts.insert(DeltaPatches::in_folder(PatchFolder::at(world.folder.join("patches"))));
+            Ok(())
+        })
+        .unwrap();
+    let rows = [(100, 13., 12), (200, 2., 20), (200, 2.5, 26), (250, 7., 7), (300, 3., 33)];
+    let source = world.write("source.bin", &regulation(NEW, &[("EquipParamAccessory", accessories(NEW, &rows))]));
+    let args = json!({"kind":"Direct", "sources":[source], "includeProject":true,
+        "autoUpgrade":false,"strategy":"PreferLast"});
+    let id = world.run("param/merge/analyse", args).unwrap();
+    world.write("out.bin", b"previous export");
+    let target = world.folder.join("out.bin");
+    let ticket = world.run("param/merge/review-export", json!({"id":id,"name":target,"regulation":true})).unwrap();
+
+    let (mut binder, _) = decrypt_regulation(&original, Game::Er, &ReadOptions::default()).unwrap();
+    binder.files.push(BinderFile {
+        id: 999,
+        name: Some("extra.bin".into()),
+        bytes: b"not reviewed".to_vec(),
+        ..BinderFile::default()
+    });
+    world.write("game/regulation.bin", &encrypted(&binder));
+    let export = json!({"id":id,"name":target,"regulation":true,"overwrite":true,"review":ticket["id"]});
+    assert_eq!(world.run("param/merge/export", export).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(world.file("out.bin"), b"previous export");
+
+    // A delta contains only the reviewed edits and does not copy members of the game binder.
+    let delta = json!({"id":id,"name":"reviewed","regulation":false,"overwrite":false});
+    world.run("param/merge/export", delta).unwrap();
+    let patch = DeltaPatch::read(&world.file("patches/reviewed.json")).unwrap();
+    assert_eq!(patch.params[0].name, "EquipParamAccessory");
+}
+
+#[test]
 fn a_reviewed_export_protects_source_names_and_only_replaces_the_reviewed_regulation() {
     let world = World::of(&new(), &new());
     let incoming = [(100, 13., 12), (200, 2., 20), (200, 2.5, 26), (250, 7., 7), (300, 3., 33)];

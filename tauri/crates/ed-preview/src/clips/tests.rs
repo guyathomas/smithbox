@@ -179,24 +179,79 @@ fn store_keeps_unique_files_and_refuses_stale_edits() {
     std::fs::remove_dir_all(root).unwrap();
 }
 
+fn mount(players: &mut Players, id: ViewportId) -> Arc<Mutex<Transport>> {
+    players.mount(id, |_, _, _| Ok((String::new(), Matrix4x4::IDENTITY)))
+}
+
+#[test]
+fn page_replacement_keeps_sampled_recordings_once_without_duplicating_a_running_save() {
+    let id = ViewportId(8);
+    let mut players = Players::default();
+    let recorded = clip();
+    let state = mount(&mut players, id);
+    *state.lock() =
+        Transport::Recording { clip: recorded.clone(), start: Instant::now(), next: 5.0, inverse: Matrix4x4::IDENTITY };
+    players.interrupted(id);
+    // The old viewport can still own the camera hook while its threads end.
+    assert_eq!(state.lock().status(Instant::now()).mode, CameraMode::Idle);
+    let panel = mount(&mut players, ViewportId(9));
+    let settings = Settings::default();
+    let camera = ViewportCamera::new(ViewportRect::new(0, 0, 640, 480), &settings.viewport);
+    let take = panel.lock().finish(Instant::now(), &camera, &settings).unwrap().unwrap();
+    assert_eq!(take.bytes().unwrap(), recorded.bytes().unwrap());
+    let other = mount(&mut players, ViewportId(10));
+    assert_eq!(other.lock().status(Instant::now()).mode, CameraMode::Idle);
+}
+
+#[test]
+fn a_running_save_follows_repeated_reloads_until_it_succeeds_or_allows_one_retry() {
+    let settings = Settings::default();
+    let camera = ViewportCamera::new(ViewportRect::new(0, 0, 640, 480), &settings.viewport);
+    let now = Instant::now();
+    for ok in [false, true] {
+        let mut players = Players::default();
+        let old = mount(&mut players, ViewportId(1));
+        let writer = players.0[&ViewportId(1)].pending.clone();
+        old.lock().start(now, &camera, &settings, String::new(), Matrix4x4::IDENTITY).unwrap();
+        let take = old.lock().finish(now + Duration::from_secs(2), &camera, &settings).unwrap().unwrap();
+        players.interrupted(ViewportId(1));
+        let next = mount(&mut players, ViewportId(2));
+        assert_eq!(next.lock().status(now).mode, CameraMode::Saving);
+        players.interrupted(ViewportId(2));
+        let current = mount(&mut players, ViewportId(3));
+        assert_eq!(current.lock().status(now).mode, CameraMode::Saving);
+        assert!(current.lock().finish(now, &camera, &settings).is_err());
+        assert!(current.lock().play(clip(), Matrix4x4::IDENTITY).is_err());
+        assert_eq!(old.lock().status(now).mode, CameraMode::Idle);
+        assert_eq!(next.lock().status(now).mode, CameraMode::Idle);
+        writer.lock().saved(take.clone(), ok);
+        if !ok {
+            assert_eq!(current.lock().status(now).mode, CameraMode::Unsaved);
+            let retry = current.lock().finish(now, &camera, &settings).unwrap().unwrap();
+            assert!(Arc::ptr_eq(&retry, &take));
+            assert!(current.lock().finish(now, &camera, &settings).is_err());
+            players.0[&ViewportId(3)].pending.lock().saved(retry, true);
+        }
+        assert_eq!(current.lock().status(now).mode, CameraMode::Idle);
+        assert!(current.lock().finish(now, &camera, &settings).unwrap().is_none());
+        players.interrupted(ViewportId(3));
+        let last = mount(&mut players, ViewportId(4));
+        assert_eq!(last.lock().status(now).mode, CameraMode::Idle);
+    }
+}
+
 #[test]
 fn failed_writes_reopen_once_only_after_the_recording_view_is_closed() {
     let mut players = Players::default();
     let retained = Arc::new(clip());
-    let pending = Arc::new(Mutex::new(Some(retained.clone())));
-    let state = Arc::new(Mutex::new(Transport::Pending { clip: retained.clone(), saving: false }));
-    players.0.insert(
-        ViewportId(5),
-        Mounted {
-            place: |_, _, _| Ok((String::new(), Matrix4x4::IDENTITY)),
-            pending,
-            transport: Arc::downgrade(&state),
-        },
-    );
-    assert!(players.recover().lock().is_none());
+    let state = mount(&mut players, ViewportId(5));
+    *state.lock() = Transport::Pending { clip: retained.clone(), saving: true };
+    players.0[&ViewportId(5)].pending.lock().saved(retained.clone(), false);
+    assert_eq!(mount(&mut players, ViewportId(6)).lock().status(Instant::now()).mode, CameraMode::Idle);
     drop(state);
-    assert!(Arc::ptr_eq(players.recover().lock().as_ref().unwrap(), &retained));
-    assert!(players.recover().lock().is_none());
+    let reopened = mount(&mut players, ViewportId(7));
+    assert!(matches!(&*reopened.lock(), Transport::Pending { clip, saving: false } if Arc::ptr_eq(clip, &retained)));
+    assert_eq!(mount(&mut players, ViewportId(8)).lock().status(Instant::now()).mode, CameraMode::Idle);
 }
 
 #[test]

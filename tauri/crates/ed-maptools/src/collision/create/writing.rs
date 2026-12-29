@@ -9,8 +9,7 @@ use super::{
 };
 use ed_map::{
     entities::Role,
-    havok_banks::{read_files, read_template, Layer},
-    session::FileKind,
+    havok_banks::{read_template, Layer},
 };
 use sb_collision::{fall_shapes, naming::Naming, shapes};
 use sb_contract::{AppError, Result, TaskContext};
@@ -41,18 +40,8 @@ fn change(cx: &TaskContext, draft: &Draft, file: &CreateFile, fall: Option<&Prot
     let layer = file.layer;
     let is_fall = layer == Layer::FallProtection;
     let problem = || AppError::refused(format!("Cannot build collision for {}", file.name));
-    let original = if file.exists {
-        let mut found = read_files(cx, map, FileKind::Collision, Some(std::slice::from_ref(&file.name)))?;
-        if found.len() != 1 || found[0].0 != file.name {
-            return Err(problem());
-        }
-        Some(found.remove(0).1)
-    } else {
-        None
-    };
-
-    let mut document = if let Some(current) = &original {
-        current.as_ref().clone()
+    let mut document = if file.exists {
+        draft.originals.get(&file.name).ok_or_else(stale)?.document().clone()
     } else {
         read_template(cx, map, layer, |doc| {
             if is_fall {
@@ -68,7 +57,7 @@ fn change(cx: &TaskContext, draft: &Draft, file: &CreateFile, fall: Option<&Prot
     let spec = &draft.spec;
     if is_fall {
         fall.ok_or_else(stale)?.write(&mut document, spec.stamp.game)?;
-    } else if original.is_some() {
+    } else if file.exists {
         // Existing collision may have a custom body name, filter and material table.
         // Replace only its supported shape. A whole-mesh overwrite retains no
         // Sekiro triangle keys, so Replacement's empty mapping clears the marks.
@@ -90,7 +79,7 @@ fn change(cx: &TaskContext, draft: &Draft, file: &CreateFile, fall: Option<&Prot
         name: file.name.clone(),
         model: spec.model.clone(),
         document,
-        original,
+        original: None,
         keys: Default::default(),
     })
 }
@@ -123,6 +112,12 @@ fn apply(cx: &TaskContext, request: &Finish, guard: Claim, session: &Session) ->
     if changes.is_empty() {
         return Err(AppError::refused("No fall protection walls matched these options"));
     }
+    for change in &changes {
+        if let Some(review) = draft.originals.get(&change.name) {
+            cx.check()?;
+            review.check(cx)?;
+        }
+    }
     let files = changes.iter().map(|f| f.name.clone()).collect();
     let mut object = spec.placed.first().copied();
     let saved = write::save(cx, |p| {
@@ -139,6 +134,11 @@ fn apply(cx: &TaskContext, request: &Finish, guard: Claim, session: &Session) ->
         } else {
             None
         };
+        for change in &mut changes {
+            if let Some(review) = draft.originals.get(&change.name) {
+                change.original = Some(review.original(p)?);
+            }
+        }
         let changed = write::apply(p, &spec.stamp, changes, None, |p| {
             if let Some(added) = added {
                 object = Some(*added.objects.first().ok_or_else(stale)?);

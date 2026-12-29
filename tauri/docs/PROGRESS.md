@@ -257,47 +257,12 @@ a deletion, separate copies for damaged data and a backup path that is a symboli
 See [File recovery and Param tools](PROGRESS/integration-checks.md#file-recovery-and-param-tools)
 for the earlier editor checks, including external changes during a save.
 
-### Merge and editor checks
+See [Merge and editor checks](PROGRESS/integration-checks.md#merge-and-editor-checks)
+for source reviews, viewport recovery and platform-specific tests.
 
-Full Mod Merge compares binder headers before combining entries. The 13 focused tests passed,
-including mismatched BND4 name flags and a version change in a nested BND3.
-
-Text Merge checks that a reviewed change still points at the first matching FMG entry. The 12
-focused checks include a renamed ID and removing or reordering entries with a duplicate ID.
-
-Dark Souls III object variants track the texture member inside each binder. All 14 variant
-checks passed, including repeated file IDs, external edits, reopening a shifted set and undo.
-
-The Model Browser can open an asset by its literal name, including names that look like
-filter expressions. All 20 list checks passed. The browser test filters the list, opens the
-asset, checks the mesh tree and waits for a rendered picture in Chromium and WebKit.
-
-Model Contents honors the configured Apply to All key while clicking an eye. The tree also
-handles Space. Tests check that releasing the key or switching windows ends the gesture.
-
-Frame Speed checks scene uploads and the dimensions, format and order of displayed frames.
-The upload test and 22 measurement checks passed locally. W13 still needs timing on a physical GPU.
-
-Closing a viewport releases its canvas and GPU resources. Visible siblings redraw from their
-existing textures. All 23 focused canvas checks passed in Chromium and WebKit on Linux.
-
-The button and editor tests cover delayed clicks after dragging in WebKit and disposing
-an editor’s worker after editing a field. All 23 focused tests passed in both browsers.
-
-The combined run found five fixture issues. Focused reruns passed 5 Lua battle tests,
-11 map link tests, 7 collision world tests, the first-person walk and 15 asset transfers.
-The walk uses the recorded binder version. The piece picker includes the game dictionary.
-
-Backup cleanup checks the reviewed folders and file versions again. A changed save stays
-intact when confirmed. The 31 project model tests include four new cleanup regressions.
-The focused unit test checks for a replacement after reading the reviewed file.
-
-Resource progress updates stop when a viewport closes. A status check under a project lock
-borrows the viewport. The two regressions passed. The viewport host ran 17 tests and 30
-filtered processes with joins at shutdown. The current resource and viewport suites passed 46 tests.
-
-Light Shell rechecks the selected texture against both archive files. Seven tests passed,
-including a changed cached pair, a misleading extension and unsaved texture edits.
+The undo test keeps two keys in the same time window. The hover test checks both a live
+tooltip request and teardown just before the next request. The 37 WebKit and 49 Chromium
+tests passed. The editor uses the original delays.
 
 ## Integration and release
 
