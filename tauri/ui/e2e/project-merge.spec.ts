@@ -31,6 +31,7 @@ test('review competing files, publish a new mod and keep both sources', async ({
     const field = tools.getByRole('textbox', { name, exact: true })
     await field.fill(value)
     await field.press('Tab')
+    await expect(field).toHaveValue(value)
   }
 
   await expect(page.locator('[data-rail=param]')).toBeVisible({ timeout: 120_000 })
@@ -46,6 +47,8 @@ test('review competing files, publish a new mod and keep both sources', async ({
   expect(existsSync(result)).toBe(false)
   await project.picture(page, 'conflict')
   await later.click()
+  // Resolving a conflict refreshes the plan and its suggested output folder.
+  await expect(build).toBeEnabled({ timeout: 30_000 })
   await set('Output Folder', result)
   await expect(build).toBeEnabled()
   await build.click()

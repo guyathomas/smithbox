@@ -27,8 +27,21 @@ test('scaling a character refuses an existing ID and opens the new copy', async 
   await project.row(page, 'models', 'c1000_1').click()
   const current = contents.getByRole('treeitem', { name: 'c1000_1' })
   await expect(current).toBeVisible()
-  await current.click({ button: 'right' })
-  await page.getByRole('menuitem', { name: 'Scale Character...' }).click()
+  const scale = page.getByRole('menuitem', { name: 'Scale Character...' })
+  // The tree can appear before the character query finishes. Each context menu
+  // takes a snapshot of the available actions when it opens.
+  await expect
+    .poll(async () => {
+      await current.click({ button: 'right' })
+      const reload = page.getByRole('menuitem', { name: 'Reload from Disk' })
+      await expect(reload).toBeVisible()
+      if (await scale.isVisible()) return true
+      await page.keyboard.press('Escape')
+      await expect(reload).toBeHidden()
+      return false
+    })
+    .toBe(true)
+  await scale.click()
 
   const dialog = page.getByRole('dialog', { name: 'Scale Character' })
   const id = dialog.getByRole('textbox', { name: 'New character ID' })

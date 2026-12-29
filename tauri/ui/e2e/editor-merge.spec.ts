@@ -187,19 +187,22 @@ test.describe('esd', () => {
     await page.keyboard.press('Escape')
     await expect(value('72')).toBeVisible()
     const path = 'script/talk/m30_00_00_00.talkesdbnd.dcx'
+    const output = project.path(path)
     const save = async () => {
+      await expect(file('m30_00_00_00')).toContainText('*')
       await page.keyboard.press('Control+s')
       await expect(file('m30_00_00_00')).not.toContainText('*', { timeout: 30_000 })
     }
     await save()
+    await expect.poll(() => existsSync(output), { timeout: 30_000 }).toBe(true)
     const incoming = join(project.folder(), 'incoming', path)
     mkdirSync(join(project.folder(), 'incoming/script/talk'), { recursive: true })
-    const bytes = readFileSync(project.path(path))
+    const bytes = readFileSync(output)
     writeFileSync(incoming, bytes)
     await page.keyboard.press('Control+z')
     await expect(value('70')).toBeVisible()
     await save()
-    expect(readFileSync(project.path(path)).equals(bytes)).toBe(false)
+    await expect.poll(() => readFileSync(output).equals(bytes), { timeout: 30_000 }).toBe(false)
 
     const tools = await openMerge(page, 'esd')
     await tools.getByRole('radio', { name: 'File', exact: true }).click()

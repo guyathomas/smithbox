@@ -63,6 +63,9 @@ test.describe('Actions on a behavior', () => {
 
     // A clip for another category
     await row(/^Shared/).click()
+    // The outline button uses the selection shown in the path above the fields.
+    await expect(properties.getByRole('navigation').getByRole('button', { name: 'Turn_Layer' })).toBeVisible()
+    await expect(properties.getByRole('textbox', { name: 'm_name', exact: true })).toHaveValue('Shared')
     await properties.getByRole('button', { name: 'Show in Outline' }).click()
     await expect(node(/^Shared \[anim 9000\]/)).toHaveAttribute('aria-selected', 'true')
     await node(/^Shared \[anim 9000\]/).click({ button: 'right' })
