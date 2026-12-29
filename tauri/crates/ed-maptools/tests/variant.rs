@@ -43,6 +43,38 @@ fn family(w: &World) -> Value {
 }
 
 #[test]
+fn variant_queries_can_overlap_but_still_refuse_a_pending_save() {
+    use sb_project::vfs::{ProjectFiles, VfsPath};
+    use std::{sync::Barrier, thread};
+
+    let w = World::with_project(ProjectType::ER, |root| {
+        let list = br#"{"Variants":[
+            {"Variant":"aeg999_045","Source":"aeg001_379","Created":"2026-12-26T00:00:00Z"}
+        ]}"#;
+        put(root, FILE, list);
+    });
+    let start = Barrier::new(4);
+    thread::scope(|scope| {
+        for _ in 0..4 {
+            scope.spawn(|| {
+                start.wait();
+                for _ in 0..16 {
+                    assert_eq!(family(&w)["record"]["Source"], "aeg001_379");
+                }
+            });
+        }
+    });
+
+    let cx = TaskContext::detached(&w.host, Some(w.id));
+    let files = cx.read(|p| Ok(p.parts.get::<ProjectFiles>()?.clone())).unwrap();
+    let held = files.try_reserve(&[VfsPath::new(FILE).unwrap()]).unwrap();
+    let error = w.try_call("map/variant/family", json!("AEG999_045")).unwrap_err();
+    assert_eq!(error.code, sb_contract::ErrorCode::Conflict);
+    drop(held);
+    assert_eq!(family(&w)["record"]["Source"], "aeg001_379");
+}
+
+#[test]
 fn fork_checks_paths_and_late_collisions_and_keeps_unrelated_lineage() {
     let w = World::with_project(ProjectType::ER, |root| {
         put(root, MODEL, AEG);
