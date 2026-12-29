@@ -1,4 +1,6 @@
+use std::collections::BTreeMap;
 use std::sync::{Arc, OnceLock, Weak};
+use std::time::Instant;
 
 use parking_lot::Mutex;
 use sb_contract::event::{ViewportChange, ViewportChanged};
@@ -6,11 +8,14 @@ use sb_contract::{Event, Host};
 use sb_settings::{Settings, ViewportSettings};
 use sb_viewport::{SettingsChange, Transform, ViewportCamera};
 
-use super::{capture, Capture, CaptureError, CaptureRequest, ViewportOptions};
-use crate::post_tonemap::ExposureWatch;
-use crate::presenter::{ViewportId, Viewports};
+use super::ViewportOptions;
+use crate::presenter::{Change, ViewportId, Viewports};
 use crate::resources::Resources;
 use crate::scene_pipeline::{FrameLook, FrameTimes};
+
+/// A final camera update after the owning editor handles input. Recording observes the final pose,
+/// while playback can supply its own. Request another frame with `Change::Moving`.
+pub type CameraHook = dyn Fn(Instant, &mut ViewportCamera, &ViewportSettings) -> Change + Send + Sync;
 
 type Order = Box<dyn FnOnce(&mut CameraOrder) + Send>;
 
@@ -25,9 +30,10 @@ struct Shared {
     viewport: OnceLock<ViewportId>,
     options: ViewportOptions,
     orders: Mutex<Vec<Order>>,
-    captures: Mutex<Vec<capture::Order>>,
+    hooks: Mutex<BTreeMap<String, Arc<CameraHook>>>,
     camera: Mutex<ViewportCamera>,
     drawn: Mutex<DrawnFrame>,
+    probe: OnceLock<crate::scene_pipeline::Probe>,
     resources: Mutex<Weak<Resources>>,
 }
 
@@ -36,12 +42,11 @@ pub type SettingsEdit = Box<dyn FnOnce(&mut Settings)>;
 /// For the numbers over the picture
 #[derive(Debug, Clone, Default)]
 pub struct DrawnFrame {
+    pub depth: crate::scene_pipeline::DepthStatus,
     pub times: FrameTimes,
     pub look: FrameLook,
     /// The names of the effects over the whole picture
     pub effects: Vec<&'static str>,
-    /// Of the auto exposure. What it measures comes a little after the picture.
-    pub exposure: ExposureWatch,
     /// Bytes of vertices and of indices on the graphics card, for all viewports
     pub geometry: (u64, u64),
 }
@@ -75,9 +80,10 @@ impl ViewportHandle {
                 viewport: OnceLock::new(),
                 options,
                 orders: Mutex::default(),
-                captures: Mutex::default(),
+                hooks: Mutex::default(),
                 camera: Mutex::new(camera),
                 drawn: Mutex::default(),
+                probe: OnceLock::new(),
                 resources: Mutex::default(),
             }),
         }
@@ -87,7 +93,6 @@ impl ViewportHandle {
         let _ = self.shared.viewport.set(id);
         // For what was asked before
         self.changed();
-        self.work();
     }
 
     /// `None` while it is being opened
@@ -97,6 +102,15 @@ impl ViewportHandle {
 
     pub fn options(&self) -> ViewportOptions {
         self.shared.options
+    }
+
+    pub(super) fn observe_exposure(&self, probe: crate::scene_pipeline::Probe) {
+        let _ = self.shared.probe.set(probe);
+    }
+
+    /// The last exposure measured by the live viewport. A snapshot never replaces it.
+    pub fn exposure(&self) -> Option<crate::scene_pipeline::ExposureReading> {
+        self.shared.probe.get()?.reading()
     }
 
     /// Whether it still draws. It doesn't after it was closed, or when its graphics card was lost.
@@ -112,34 +126,40 @@ impl ViewportHandle {
         }
     }
 
+    /// Register or remove a named camera callback. Do not hold a strong reference to this handle
+    /// in the callback. A change wakes the renderer even if it was stationary.
+    pub fn set_camera_hook(&self, name: &str, hook: Option<Arc<CameraHook>>) {
+        if let Some(hook) = hook {
+            self.shared.hooks.lock().insert(name.to_owned(), hook);
+        } else {
+            self.shared.hooks.lock().remove(name);
+        }
+        self.changed();
+    }
+
+    pub(super) fn update_camera(
+        &self,
+        now: Instant,
+        camera: &mut ViewportCamera,
+        settings: &ViewportSettings,
+    ) -> Change {
+        let hooks: Vec<_> = self.shared.hooks.lock().values().cloned().collect();
+        let mut change = Change::None;
+        for hook in hooks {
+            match hook(now, camera, settings) {
+                Change::None => {}
+                Change::Still if change == Change::Moving => {}
+                next => change = next,
+            }
+        }
+        change
+    }
+
     /// Has the camera changed before the next picture, such as to frame the selection. C#: `FrameBox` and the others of
     /// `IViewport`.
     pub fn move_camera(&self, order: impl FnOnce(&mut CameraOrder) + Send + 'static) {
         self.shared.orders.lock().push(Box::new(order));
         self.changed();
-    }
-
-    /// Takes a picture of what the viewport shows once all that is being loaded is there, whether a page shows it or not. `then` is
-    /// called once, on the thread of the viewport, which waits for it.
-    ///
-    /// It counts as loaded when [`resources`](Self::resources) have nothing to do. What isn't asked for yet isn't waited for.
-    pub fn capture(&self, request: CaptureRequest, then: impl FnOnce(Result<Capture, CaptureError>) + Send + 'static) {
-        let order = capture::Order::new(request, Box::new(then));
-        if self.id().is_some() && !self.is_open() {
-            return drop(order);
-        }
-        self.shared.captures.lock().push(order);
-        self.work();
-    }
-
-    fn work(&self) {
-        if let Some((viewports, id)) = self.shared.viewports.upgrade().zip(self.id()) {
-            viewports.work(id);
-        }
-    }
-
-    pub(super) fn take_captures(&self) -> Vec<capture::Order> {
-        std::mem::take(&mut self.shared.captures.lock())
     }
 
     /// As it was for the last picture
@@ -169,8 +189,8 @@ impl ViewportHandle {
         WeakHandle(Arc::downgrade(&self.shared))
     }
 
-    /// Tells the page of a change that it shows
-    pub fn tell(&self, host: &Host, change: ViewportChange) {
+    /// Tells the page
+    pub(super) fn tell(&self, host: &Host, change: ViewportChange) {
         if let Some(ViewportId(viewport)) = self.id() {
             host.emit(Event::ViewportChanged(ViewportChanged { viewport, change }));
         }

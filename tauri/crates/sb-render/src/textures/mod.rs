@@ -15,7 +15,6 @@ mod slot;
 mod table;
 mod tables;
 mod upload;
-mod watched;
 
 use crate::gpu_core::ShaderFile;
 
@@ -24,7 +23,6 @@ pub use resource::{LoadError, TextureResource};
 pub use slot::{FillError, TextureSlot};
 pub use tables::{TableSizes, TableStats, TablesError, TextureTables};
 pub use upload::{upload, UploadError};
-pub(crate) use watched::{number_of, WatchedTextures};
 
 /// The shader files of this package, for [`Shaders::new`](crate::gpu_core::Shaders::new)
 pub const SHADERS: &[ShaderFile] = &[("TexturePools.wgsl", include_str!("shaders/TexturePools.wgsl"))];

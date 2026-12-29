@@ -1,10 +1,8 @@
 //! The keys of a camera, and clips recorded in the Map Editor as keys (`CutscenePropertiesView.cs`, `CameraClipStore`).
 
-use std::path::{Path, PathBuf};
-
-use ed_preview::camera_clips::{CameraClip, ClipStore};
 use std::sync::Arc;
 
+use ed_preview::clips::{ClipFile, Store};
 use sb_anim::ClipFormat;
 use sb_contract::{Action, AppError, Changes, DocId, Project, PropertyEdit, PropertyProvider, PropertyRow};
 use sb_contract::{Registry, Result, Target, TaskContext, Widget};
@@ -205,12 +203,12 @@ fn camera(project: &Project, args: OfView) -> Result<Option<CutsceneCamera>> {
 }
 
 /// The last frame of a camera's clip.
-fn last_frame(camera: &Camera) -> Option<i32> {
+pub(super) fn last_frame(camera: &Camera) -> Option<i32> {
     camera.track?.clip.as_ref().map(|clip| i32::try_from(clip.frame_count).unwrap_or(i32::MAX).max(1) - 1)
 }
 
 /// Changes the keys of a camera and selects the key at the frame that `change` gives, or none.
-fn edit_keys(
+pub(super) fn edit_keys(
     project: &mut Project,
     view: u32,
     camera: u32,
@@ -473,25 +471,32 @@ pub struct ApplyClip {
     pub key_step: i32,
 }
 
-fn store(cx: &TaskContext) -> Result<ClipStore> {
+fn store(cx: &TaskContext) -> Result<Store> {
     let game = cx.read(|project| Ok(project.parts.get::<ProjectModel>()?.descriptor.project_type))?;
-    Ok(ClipStore::new(game))
+    Ok(Store::for_game(game))
 }
 
 /// The newest first.
 fn clips(cx: &TaskContext) -> Result<Vec<RecordedClip>> {
-    let clip = |(path, clip): (PathBuf, CameraClip)| RecordedClip {
-        file: path.to_string_lossy().into_owned(),
-        duration: clip.duration(),
-        name: clip.name,
-        map: Some(clip.map).filter(|map| !map.is_empty()),
-    };
-    Ok(store(cx)?.list().into_iter().map(clip).collect())
+    // Keep the file token opaque to the page. An edit between choosing and applying must invalidate it.
+    store(cx)?
+        .list_with(|| cx.check())?
+        .into_iter()
+        .map(|clip| {
+            Ok(RecordedClip {
+                file: serde_json::to_string(&clip.file).map_err(|error| AppError::internal(error.to_string()))?,
+                duration: clip.duration,
+                name: clip.name,
+                map: Some(clip.map_id).filter(|map| !map.is_empty()),
+            })
+        })
+        .collect()
 }
 
 /// Makes a recorded clip the motion of a camera. The answer says what was done.
 fn apply_clip(cx: &TaskContext, args: ApplyClip) -> Result<String> {
-    let clip = store(cx)?.read(Path::new(&args.file))?;
+    let file: ClipFile = serde_json::from_str(&args.file).map_err(|_| AppError::invalid("Invalid camera clip"))?;
+    let clip = store(cx)?.load(&file)?;
     cx.edit(|project| {
         let settings = project.shared.get::<Settings>();
         let axes = Axes::from_settings(&settings);

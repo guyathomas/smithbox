@@ -5,7 +5,7 @@ using System.Globalization;
 using System.Numerics;
 using System.Text;
 
-namespace Smithbox.Parity;
+namespace Smithbox.Parity.MapDataFixtures;
 
 /// <summary>
 /// The categories of the Map Data window with the types that belong to each, the columns that a type has from the start, and
@@ -51,7 +51,8 @@ public sealed class MapData : IFixtureGenerator
         {
             if (type.GetConstructor(Type.EmptyTypes) == null)
                 continue;
-            columns.Append($"{name}\t{string.Join(' ', MsbEntryColumns.GetColumns(type, Activator.CreateInstance(type)))}\n");
+            var fields = string.Join(' ', MsbEntryColumns.GetColumns(type, Activator.CreateInstance(type)));
+            columns.Append(fields.Length == 0 ? $"{name}\n" : $"{name}\t{fields}\n");
         }
         fixtures.Bytes("map-data/columns.tsv", Encoding.UTF8.GetBytes(columns.ToString()));
 

@@ -146,7 +146,19 @@ pub fn create(
             used.unique(if name.is_empty() { class } else { &name })
         }
     };
-    data.set_name(name)?;
+    // Companion rows are identified by index. In particular a BTPB
+    // group's optional name must stay absent when the file has no names.
+    if matches!(
+        object.kind,
+        EntityKind::Part
+            | EntityKind::Region
+            | EntityKind::Event
+            | EntityKind::Light
+            | EntityKind::FogVolume
+            | EntityKind::PartPose
+    ) {
+        data.set_name(name)?;
+    }
     let object = NewEntity { data: data.into_data()?, ..object };
     // The part's number is free and in its name, so the settings for prefabs don't count here
     let added = add(project, map, vec![object], parent, &IdOptions::default())?;

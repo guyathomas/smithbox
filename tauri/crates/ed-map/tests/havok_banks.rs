@@ -26,6 +26,9 @@ use sb_settings::Settings;
 use serde::Deserialize;
 use serde_json::json;
 
+#[path = "../../sb-render/tests/common/editor.rs"]
+mod editor;
+
 const GAMES: [&str; 11] = ["des", "ds1", "ds1r", "ds2", "bb", "ds3", "sdt", "er", "nr", "ac6", "db_nt"];
 const MAP: &str = "m10_00_00_00";
 
@@ -537,6 +540,52 @@ fn files_have_to_fit_the_map() {
 }
 
 #[test]
+fn a_new_collision_in_a_binder_must_be_visible_after_a_reload() {
+    check_new_collision(
+        "sdt",
+        "l10_00_00_00_000100.hkx.dcx",
+        "l10_00_00_00_000501.hkx.dcx",
+        &[
+            "l10_00_00_00_000501",
+            "l10_00_00_00_000501.hkx",
+            "l10_00_00_00_000501.hkx.dcx.bak",
+            "l10_00_00_00\\extra.hkx.dcx",
+            "l10_00_00_00/extra.hkx.dcx",
+        ],
+    );
+}
+
+#[test]
+fn a_new_loose_collision_must_be_visible_after_a_reload() {
+    check_new_collision(
+        "des",
+        "h0000B0A10.hkx",
+        "h0005B0A10.hkx",
+        &["h0005B0A10", "h0005B0A10.hkx.dcx", "f0005B0A10.hkx", "h/f.hkx", "h\\f.hkx"],
+    );
+}
+
+fn check_new_collision(game: &str, like: &str, valid: &str, invalid: &[&str]) {
+    let mut world = World::of(&case(game));
+    let document = world.document(FileKind::Collision, like);
+    let names = world.names(FileKind::Collision);
+    for name in invalid {
+        let attempted = world.read(|project| {
+            let files = vec![NewContent { name: (*name).to_owned(), document: Some(document.clone()) }];
+            replace_files(project, world.map, FileKind::Collision, files, describe_collision(project))
+        });
+        assert!(attempted.is_err(), "Accepted {name}");
+    }
+    assert_eq!(world.names(FileKind::Collision), names);
+    world.put(FileKind::Collision, valid, Some(document.clone()));
+    world.save();
+    unload_maps(&world.cx(), &[MAP.to_owned()], Some(UnsavedAnswer::Discard)).unwrap();
+    world.open();
+    let saved = world.document(FileKind::Collision, valid);
+    assert_eq!(saved.write().unwrap(), document.write().unwrap());
+}
+
+#[test]
 fn a_template_is_what_the_disk_has() {
     let mut world = World::of(&case("er"));
     let first = world.document(FileKind::Collision, &collision('h', 200));
@@ -568,6 +617,86 @@ fn collision_is_only_listed_when_it_is_shown() {
 
 fn nva_file(name: &str) -> Vec<u8> {
     fs::read(Path::new(env!("CARGO_MANIFEST_DIR")).join(format!("../sb-nav/tests/fixtures/nva/{name}.bin"))).unwrap()
+}
+
+fn flight_volume() -> Vec<u8> {
+    use sb_havok::{profile, HavokSource, ObjectGraph};
+    use sb_io::Vector4;
+
+    let profile = &profile::AC6;
+    let mut objects = ObjectGraph::new(profile.registry());
+    let mut cell = objects.new_record("hkaiNavVolume::Cell").unwrap();
+    *cell.list_mut::<u16>("min").unwrap() = vec![0, 0, 0];
+    *cell.list_mut::<u16>("max").unwrap() = vec![1, 1, 1];
+    let volume = objects.create("hkaiNavVolume").unwrap();
+    objects[volume].set("cells", vec![cell]).unwrap();
+    *objects[volume].list_mut::<i32>("res").unwrap() = vec![1, 1, 1];
+    objects[volume].set("quantizationScale", Vector4::new(2., 3., 4., 0.)).unwrap();
+    objects[volume].set("quantizationOffset", Vector4::new(2., 30., 0., 0.)).unwrap();
+    let mut variant = objects.new_record("hkRootLevelContainer::NamedVariant").unwrap();
+    variant.set("className", "hkaiNavVolume").unwrap();
+    variant.set("variant", volume).unwrap();
+    let root = objects.create("hkRootLevelContainer").unwrap();
+    objects[root].set("namedVariants", vec![variant]).unwrap();
+    let document = HavokDocument {
+        profile,
+        info: Default::default(),
+        objects,
+        root,
+        compendium: None,
+        source: HavokSource::Tagfile(None),
+    };
+    let file = BinderFile {
+        id: 0,
+        name: Some("n10_00_00_00_navivolume.hkx".into()),
+        bytes: document.write().unwrap(),
+        ..Default::default()
+    };
+    Bnd4 { files: vec![file], ..Default::default() }.to_bytes().unwrap()
+}
+
+#[test]
+fn flight_volumes_load_through_their_own_archive_and_slice_without_editing_the_map() {
+    let prefix = format!("project/map/m10/{MAP}/{MAP}");
+    let files = [
+        (format!("{prefix}.nvva.dcx"), nva_file("ArmoredCore6NavVolume_2")),
+        (format!("{prefix}.nvvhktbnd.dcx"), flight_volume()),
+    ];
+    let world = World::new(ProjectType::AC6, &files, |settings| {
+        settings.map_editor.MapEditor_ModelLoad_Navmeshes = true;
+        settings.map_editor.MapEditor_BasicFilter_NavVolume = true;
+        settings.map_editor.MapEditor_BasicFilter_Navmesh = false;
+    });
+    if !editor::with_card(&world.host) {
+        return;
+    }
+    let id: sb_render::presenter::ViewportId =
+        serde_json::from_value(world.call("map/viewport/open", json!({"view":0}))).unwrap();
+    let picture = world.call("map/viewport/sync", json!({"viewport":id,"reload":false}));
+    let status = || world.call("map/viewport/volume", json!(0));
+    let slice = |action| world.call("map/viewport/slice", json!({"view":0,"action":action}));
+    let initial = status();
+    assert!(picture["meshes"].as_u64().is_some_and(|n| n > 0), "{picture}");
+    assert_eq!(initial["plane"]["enabled"], false);
+    let [low, high]: [f32; 2] = serde_json::from_value(initial["range"].clone()).unwrap();
+    assert!(low < high);
+    slice(json!({"Height":high+10.}));
+    slice(json!({"Enabled":true}));
+    let height = || serde_json::from_value::<f32>(status()["plane"]["height"].clone()).unwrap();
+    assert_eq!(status()["plane"]["enabled"], true);
+    assert_eq!(status()["plane"]["cross"], true);
+    assert_eq!(height(), low.midpoint(high));
+    slice(json!({"Cross":false}));
+    assert_eq!(status()["plane"]["cross"], false);
+    let _ = editor::draw(&world.host, id);
+    slice(json!("Camera"));
+    let y = world.read(|p| ed_map::scene::stage(p, 0).unwrap().viewport.camera().transform.position.y);
+    assert_eq!(height(), y);
+    slice(json!({"Enabled":false}));
+    assert_eq!(status()["plane"]["enabled"], false);
+    for (name, bytes) in files {
+        assert_eq!(fs::read(world.folder.join(name)).unwrap(), bytes);
+    }
 }
 
 #[test]

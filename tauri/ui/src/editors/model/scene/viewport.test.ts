@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { page } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
-import type { ModelLabel } from '../../../bindings/ed-model/scene'
+import type { ModelLabel, ModelPicture, ViewportState } from '../../../bindings/ed-model/scene'
 import type { Settings } from '../../../bindings/sb-settings/settings'
 import { ApiError } from '$lib/api'
 import type { MockHandlers } from '$lib/api/mock'
@@ -12,23 +12,20 @@ import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
 import { FakeSocket } from '$lib/viewport/canvas/tests/samples'
 import Panel from '../Panel.test.svelte'
 import { sharedOf } from '../ui/shared.svelte'
-import { placeOf } from './labels'
-import Viewport from './Viewport.svelte'
+import Viewport from '../ui/Viewport.svelte'
 
 const text = (key: string) => texts[key]!
 const nothing = () => null
 const label = (more: Partial<ModelLabel>): ModelLabel => ({
-  object: 1,
-  isDummy: true,
-  isSelected: false,
+  selected: false,
   text: '100',
-  at: [0, 0, 0],
+  position: [0, 0, 0],
   ...more,
 })
 
 let program: FakeProgram
 let settings: Settings
-let shown: { meshes: boolean; collision: boolean }
+let shown: ViewportState
 let stops: (() => void)[] = []
 let project = 3400
 
@@ -45,7 +42,26 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function setup(more: MockHandlers = {}) {
+function picture(): ModelPicture {
+  const labels = []
+  if (settings.ModelEditor_DisplayDummies && settings.ModelEditor_DisplayDummyLabels)
+    labels.push(label({}), label({ text: '200', selected: true }), label({ text: '300', position: [-10, -10, -10] }))
+  if (settings.ModelEditor_DisplayNodes && settings.ModelEditor_DisplayNodeLabels)
+    labels.push(label({ text: 'Master' }))
+  return {
+    doc: 11,
+    meshes: 2,
+    triangles: 5,
+    characterParts: 0,
+    previewParams: [],
+    labels: labels.filter((label) => !settings.ModelEditor_Labels_Selected_Only || label.selected),
+    labelScale: 1,
+    angles: [0, 0, 0],
+    spinning: false,
+  }
+}
+
+async function setup(more: MockHandlers = {}, game?: number) {
   program = fakeProgram({
     'settings/get': ({ keys }) =>
       Object.fromEntries((keys ?? Object.keys(settings)).map((key) => [key, settings[key as keyof Settings]])),
@@ -65,24 +81,21 @@ async function setup(more: MockHandlers = {}) {
     }),
     'viewport/loads': () => ({ session: null, otherSessions: 0, categories: [], currentFile: null }),
     'model/viewport/open': () => 7,
-    'model/viewport/close': nothing,
+    'viewport/release': nothing,
+    'model/viewport/sync': picture,
+    'preview/animation/status': () => ({ supported: true, target: null, model: null, active: [] }),
     'model/viewport/state': () => ({ ...shown }),
     'model/viewport/show': (args) => {
       shown = args.shown
       return null
     },
-    'model/viewport/labels': () => [
-      label({}),
-      label({ object: 2, text: '200', isSelected: true }),
-      label({ object: 3, text: '300', at: [-10, -10, -10] }),
-      label({ object: 4, text: 'Master', isDummy: false }),
-    ],
+    'model/viewport/labels': () => picture().labels,
     ...more,
   })
+  const id = game === undefined ? ++project : program.addProject('Sekiro', ['model'], game).id
   const kit = await startKit()
   setTexts(texts)
   stops = [await startShell(), kit.stop]
-  const id = ++project
   const screen = await render(Panel, { of: Viewport, project: id })
   return { screen, viewports: sharedOf(id).viewports }
 }
@@ -93,9 +106,10 @@ test('a view has a viewport as long as its panel is open', async () => {
   const { screen, viewports } = await setup()
   await expect.element(quick('MODEL_Framework_Filter_Mesh')).toBeVisible()
   expect(sent('model/viewport/open')).toEqual([{ view: 0 }])
-  expect(viewports).toEqual({ 0: 7 })
+  expect(viewports).toEqual({ 0: { id: 7, refresh: expect.any(Function) } })
+  expect(sent('model/viewport/sync')).toEqual([{ viewport: 7, reload: false }])
   await screen.unmount()
-  await vi.waitFor(() => expect(sent('model/viewport/close')).toEqual([{ viewport: 7 }]))
+  await vi.waitFor(() => expect(sent('viewport/release')).toEqual([7]))
   expect(viewports).toEqual({})
 })
 
@@ -107,7 +121,8 @@ test('a viewport that comes too late is closed', async () => {
   await vi.waitFor(() => expect(sent('model/viewport/open')).toHaveLength(1))
   await screen.unmount()
   answer(8)
-  await vi.waitFor(() => expect(sent('model/viewport/close')).toEqual([{ viewport: 8 }]))
+  await vi.waitFor(() => expect(sent('viewport/release')).toEqual([8]))
+  expect(sent('model/viewport/sync')).toEqual([])
   expect(viewports).toEqual({})
 })
 
@@ -125,14 +140,16 @@ test('without a graphics card it can be tried again', async () => {
   await expect.element(quick('MODEL_Framework_Filter_Mesh')).toBeVisible()
 })
 
-test('what is shown', async () => {
+test('mesh and collision are local to the viewport, marker settings and the menu stay in sync', async () => {
   await setup()
   const mesh = quick('MODEL_Framework_Filter_Mesh')
   await expect.element(mesh).toHaveAttribute('aria-pressed', 'true')
+  await expect.element(quick('MODEL_Framework_Filter_EdgePoints')).not.toBeInTheDocument()
   await mesh.click()
   await expect.element(mesh).toHaveAttribute('aria-pressed', 'false')
   await quick('MODEL_Framework_Filter_Collision').click()
   await vi.waitFor(() => expect(shown).toEqual({ meshes: false, collision: false }))
+  expect(sent('settings/set')).toEqual([])
   // The markers are a setting, for all viewports
   const before = settings.ModelEditor_DisplayNodes
   await quick('MODEL_Framework_Filter_Bone').click()
@@ -144,6 +161,17 @@ test('what is shown', async () => {
   await expect.element(entry).toHaveAttribute('aria-checked', 'false')
   await entry.click()
   await vi.waitFor(() => expect(shown.meshes).toBe(true))
+  await expect.element(mesh).toHaveAttribute('aria-pressed', 'true')
+})
+
+test('Sekiro exposes the EDGE marker setting alongside the other quick filters', async () => {
+  await setup({}, 7)
+  const edge = quick('MODEL_Framework_Filter_EdgePoints')
+  const before = settings.ModelEditor_DisplayEdgePoints
+  await edge.click()
+  await expect.element(edge).toHaveAttribute('aria-pressed', String(!before))
+  expect(settings.ModelEditor_DisplayEdgePoints).toBe(!before)
+  expect(sent('model/viewport/show')).toEqual([])
 })
 
 test('labels lie over the picture', async () => {
@@ -169,13 +197,80 @@ test('labels lie over the picture', async () => {
   await expect.element(page.getByText('200', { exact: true })).toBeVisible()
 })
 
-test('where a label is', () => {
-  // One that looks along +z, with a right angle
-  const view = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 2, 1])
-  const projection = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, -1, 0])
-  const at = (...place: ModelLabel['at']) => placeOf(place, { view, projection })
-  expect(at(0, 0, 0)).toEqual({ left: 0.5, top: 0.5 })
-  expect(at(1, 1, 0)).toEqual({ left: 0.75, top: 0.25 })
-  expect(at(0, 0, -3)).toBeUndefined()
-  expect(at(3, 0, 0)).toBeUndefined()
+test('spinning refreshes the labels without reloading geometry', async () => {
+  await setup({
+    'model/viewport/sync': () => ({ ...picture(), labels: [label({})], spinning: true }),
+    'model/viewport/labels': () => [label({ text: 'turning' })],
+  })
+  await vi.waitFor(() => expect(FakeSocket.last.requests.length).toBeGreaterThan(0))
+  FakeSocket.last.give({ width: 90, height: 60 })
+  await expect.element(page.getByText('turning', { exact: true })).toBeVisible()
+  expect(sent('model/viewport/labels')[0]).toBe(7)
+  expect(sent('model/viewport/sync')).toHaveLength(1)
+})
+
+test('the first filter change preserves the other saved viewport flags', async () => {
+  let answer = (_: ViewportState) => {}
+  await setup({
+    'model/viewport/state': () => new Promise<ViewportState>((resolve) => (answer = resolve)),
+  })
+  const mesh = quick('MODEL_Framework_Filter_Mesh')
+  await expect.element(mesh).toBeDisabled()
+  answer({ meshes: true, collision: false })
+  await expect.element(quick('MODEL_Framework_Filter_Collision')).toHaveAttribute('aria-pressed', 'false')
+  await mesh.click()
+  expect(sent('model/viewport/show')).toEqual([{ viewport: 7, shown: { meshes: false, collision: false } }])
+})
+
+test('while mesh uploads are paused, undo and structure changes still synchronize the active document', async () => {
+  settings.ModelEditor_Viewport_Live_Preview = false
+  await setup()
+  await expect.element(quick('MODEL_Framework_Filter_Mesh')).toBeVisible()
+  const changed = (doc: number, kind: 'Edit' | 'Undo', version: number) =>
+    program.mock.emit({
+      kind: 'doc-changed',
+      project,
+      cause: { kind, history: { editor: 'model', view: 0 } },
+      docs: [doc],
+      ids: 'All',
+      version,
+    })
+  changed(99, 'Edit', 1)
+  changed(11, 'Edit', 2)
+  await vi.waitFor(() => expect(sent('model/viewport/sync')).toHaveLength(2))
+  changed(11, 'Undo', 3)
+  await vi.waitFor(() => expect(sent('model/viewport/sync')).toHaveLength(3))
+  await quick('MODEL_Editor_Viewport_Refresh').click()
+  await vi.waitFor(() => expect(sent('model/viewport/sync').at(-1)).toEqual({ viewport: 7, reload: true }))
+})
+
+test('a temporary gizmo drag moves labels without requesting new geometry and cancellation restores them', async () => {
+  await setup({
+    'model/viewport/sync': () => ({ ...picture(), labels: [label({ text: 'at rest' })] }),
+    'model/viewport/labels': () => [label({ text: 'dragging' })],
+  })
+  await vi.waitFor(() => expect(FakeSocket.last.requests.length).toBeGreaterThan(0))
+  FakeSocket.last.give({ width: 90, height: 60 })
+  await expect.element(page.getByText('at rest', { exact: true })).toBeVisible()
+  const canvas = document.querySelector('canvas')!
+  canvas.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, buttons: 1 }))
+  await expect.element(page.getByText('dragging', { exact: true })).toBeVisible()
+  canvas.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true }))
+  await expect.element(page.getByText('at rest', { exact: true })).toBeVisible()
+  expect(sent('model/viewport/sync')).toHaveLength(1)
+})
+
+test('a saved hidden mesh preference can be overridden in one viewport', async () => {
+  settings.ModelEditor_ViewMeshes = false
+  shown.meshes = false
+  await setup({
+    'model/viewport/sync': () => ({ ...picture(), meshes: shown.meshes ? 2 : 0 }),
+  })
+  const mesh = quick('MODEL_Framework_Filter_Mesh')
+  await expect.element(mesh).toHaveAttribute('aria-pressed', 'false')
+  await mesh.click()
+  await vi.waitFor(() => expect(shown.meshes).toBe(true))
+  await vi.waitFor(() => expect(sent('model/viewport/sync').at(-1)).toEqual({ viewport: 7, reload: true }))
+  expect(sent('settings/set')).toEqual([])
+  expect(settings.ModelEditor_ViewMeshes).toBe(false)
 })

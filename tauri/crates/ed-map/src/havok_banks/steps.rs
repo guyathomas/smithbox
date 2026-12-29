@@ -46,7 +46,7 @@ pub fn replace_files(
         let doc = known.map(|(doc, _)| doc);
         let new = || archives.iter().find(|(_, archive)| archive.takes(&name)).map(|(doc, _)| *doc);
         let no_place = || match Layer::of(&name).filter(|_| kind == FileKind::Collision) {
-            Some(layer) => AppError::refused(format!("The map has no binder for {layer:?} collision")),
+            Some(layer) => AppError::refused(format!("The map cannot store {name} as a {layer:?} collision")),
             None => AppError::refused(format!("The map has no binder for {name}")),
         };
         let doc = doc.or_else(new).ok_or_else(no_place)?;

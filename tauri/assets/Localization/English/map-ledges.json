@@ -1,0 +1,124 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Ledges_SurfaceCount",
+      "Text": "{0} of {1} collision surfaces loaded"
+    },
+    {
+      "Key": "MAP_Ledges_WallHint",
+      "Text": "Paint cells on the low collision. Drag across faces to update them in one undo step. Save the map to write the companion files."
+    },
+    {
+      "Key": "MAP_Ledges_Wall",
+      "Text": "Mark as wall"
+    },
+    {
+      "Key": "MAP_Ledges_NotWall",
+      "Text": "Mark as non-wall"
+    },
+    {
+      "Key": "MAP_Ledges_Remove",
+      "Text": "Remove cell"
+    },
+    {
+      "Key": "MAP_Ledges_NoJump",
+      "Text": "Block jumping"
+    },
+    {
+      "Key": "MAP_Ledges_AllowJump",
+      "Text": "Allow jumping"
+    },
+    {
+      "Key": "MAP_Ledges_Off",
+      "Text": "Stop painting"
+    },
+    {
+      "Key": "MAP_Ledges_Missing",
+      "Text": "Show the wall layer and load a map with low collision to paint faces."
+    },
+    {
+      "Key": "MAP_Ledges_Face",
+      "Text": "{0} · key {1}"
+    },
+    {
+      "Key": "MAP_Ledges_NoCell",
+      "Text": "No cell"
+    },
+    {
+      "Key": "MAP_Ledges_Blocked",
+      "Text": "Jump blocked"
+    },
+    {
+      "Key": "MAP_Ledges_Fill",
+      "Text": "Wall cell"
+    },
+    {
+      "Key": "MAP_Ledges_None",
+      "Text": "Non-wall cell"
+    },
+    {
+      "Key": "MAP_Ledges_Other_Collision",
+      "Text": "Other collision"
+    },
+    {
+      "Key": "MAP_Ledges_Hover",
+      "Text": "Under the cursor"
+    },
+    {
+      "Key": "MAP_Ledges_NoJumpColor",
+      "Text": "No-jump wall"
+    },
+    {
+      "Key": "MAP_Ledges_Opacity",
+      "Text": "Wall opacity"
+    },
+    {
+      "Key": "MAP_Ledges_Place",
+      "Text": "Place point"
+    },
+    {
+      "Key": "MAP_Ledges_Local",
+      "Text": "Local coordinates"
+    },
+    {
+      "Key": "MAP_Ledges_Point",
+      "Text": "Move shared point"
+    },
+    {
+      "Key": "MAP_Ledges_SelectPoint",
+      "Text": "Pick {0}"
+    },
+    {
+      "Key": "MAP_Ledges_Tip",
+      "Text": "Type the point in collision-local coordinates or click the surface in the viewport."
+    },
+    {
+      "Key": "MAP_Ledges_Invalid",
+      "Text": "Enter a finite number in the field’s range."
+    },
+    {
+      "Key": "MAP_Ledges_Search",
+      "Text": "Find entries"
+    },
+    {
+      "Key": "MAP_Ledges_Frame",
+      "Text": "Frame entry"
+    },
+    {
+      "Key": "MAP_Ledges_RawFlag",
+      "Text": "Pull flag (2C)"
+    },
+    {
+      "Key": "MAP_Ledges_Handles",
+      "Text": "Linked points ({0})"
+    },
+    {
+      "Key": "MAP_Ledges_DeleteChain",
+      "Text": "Delete chain {0}?"
+    },
+    {
+      "Key": "MAP_Ledges_Counts",
+      "Text": "{0} entries · {1} issues"
+    }
+  ]
+}

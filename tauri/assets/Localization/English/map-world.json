@@ -1,0 +1,92 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_World_Paint",
+      "Text": "Paint map information"
+    },
+    {
+      "Key": "MAP_World_Filter",
+      "Text": "Include map sizes"
+    },
+    {
+      "Key": "MAP_World_Small",
+      "Text": "Small tiles"
+    },
+    {
+      "Key": "MAP_World_Medium",
+      "Text": "Medium tiles"
+    },
+    {
+      "Key": "MAP_World_Large",
+      "Text": "Large tiles"
+    },
+    {
+      "Key": "MAP_World_Streaming",
+      "Text": "Loading {0} images…"
+    },
+    {
+      "Key": "MAP_World_Retry",
+      "Text": "Retry"
+    },
+    {
+      "Key": "MAP_World_Saved",
+      "Text": "Saved {0} map information files."
+    },
+    {
+      "Key": "MAP_World_Revert",
+      "Text": "Reload {0} from disk and discard its unsaved edits? This clears the paint undo and redo history for every tile."
+    },
+    {
+      "Key": "MAP_World_Lock",
+      "Text": "Lock pan and zoom"
+    },
+    {
+      "Key": "MAP_World_Reset",
+      "Text": "Fit map"
+    },
+    {
+      "Key": "MAP_World_Unavailable",
+      "Text": "The map images are unavailable. You can still select maps and inspect map information."
+    },
+    {
+      "Key": "MAP_World_BrowseHelp",
+      "Text": "Drag to move and scroll to zoom. Right-click to select all maps at a point."
+    },
+    {
+      "Key": "MAP_World_PaintHelp",
+      "Text": "Paint with the left button. Use the right button to sample a value and the middle button to pan."
+    },
+    {
+      "Key": "MAP_World_PickMap",
+      "Text": "Right-click the map or find a tile by name."
+    },
+    {
+      "Key": "MAP_World_Find",
+      "Text": "Find a map"
+    },
+    {
+      "Key": "MAP_World_SaveAll",
+      "Text": "Save all ({0})"
+    },
+    {
+      "Key": "MAP_World_LoadSelected",
+      "Text": "Load selected maps"
+    },
+    {
+      "Key": "MAP_World_Tile",
+      "Text": "Information tile"
+    },
+    {
+      "Key": "MAP_World_Opacity",
+      "Text": "Opacity {0}%"
+    },
+    {
+      "Key": "MAP_World_FilterRows",
+      "Text": "Filter values"
+    },
+    {
+      "Key": "MAP_World_Locate",
+      "Text": "Zoom to tile"
+    }
+  ]
+}

@@ -4,9 +4,10 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 use ed_param::bank::ParamBanks;
-use sb_contract::{AppError, Part, Project, ProjectType, Result, TaskContext};
+use sb_containers::ReadOptions;
+use sb_contract::{AppError, InFile, Part, Project, ProjectType, Result, TaskContext};
 use sb_fields::Object;
-use sb_maps::read::{entries, find_map, MapReader};
+use sb_maps::read::{entries, find_map, read_options, MapFile};
 use sb_project::project_model::ProjectModel;
 use sb_settings::Settings;
 use serde::Serialize;
@@ -25,9 +26,19 @@ pub struct Treasure {
 /// The parts with the treasures of a map, by item lot. Of several treasures with the same lot the first counts.
 type PartsByLot = HashMap<i32, String>;
 
-/// Of the maps that aren't open: the last one that was asked for, as its file was then.
+/// Keep one closed map. The file can change through another editor or a direct map
+/// write, so a map name alone is never sufficient to reuse its parsed treasures.
 #[derive(Debug, Default)]
-pub(super) struct ReadTreasures(Option<(String, Arc<PartsByLot>)>);
+struct ReadTreasures(Option<Arc<Parsed>>);
+
+#[derive(Debug)]
+struct Parsed {
+    game: ProjectType,
+    map: String,
+    options: ReadOptions,
+    bytes: Arc<[u8]>,
+    treasures: PartsByLot,
+}
 
 impl Part for ReadTreasures {}
 
@@ -48,65 +59,88 @@ fn add(treasures: &mut PartsByLot, field: &str, event: &dyn Object) {
     }
 }
 
-/// What the open map or the last file that was read says. `None` when the file has to be read.
-fn known(project: &Project, map: &str, field: &str) -> Result<Option<Arc<PartsByLot>>> {
-    let open = project.parts.get::<MapSession>().ok().and_then(|session| session.find(map));
-    let Some(open) = open else {
-        let read = project.parts.get::<ReadTreasures>().ok().and_then(|read| read.0.as_ref());
-        return Ok(read.filter(|(name, _)| name == map).map(|(_, treasures)| treasures.clone()));
-    };
+/// An open map takes precedence even when its last treasure was just removed.
+fn open(project: &Project, map: &str, field: &str) -> Option<PartsByLot> {
+    let open = project.parts.get::<MapSession>().ok()?.find(map)?;
     let mut treasures = PartsByLot::new();
     for (_, event) in open.of_kind(EntityKind::Event) {
         if let Some(event) = event.entry().filter(|event| event.kind().name == "Treasure") {
             add(&mut treasures, field, event);
         }
     }
-    Ok(Some(Arc::new(treasures)))
+    Some(treasures)
+}
+
+fn source(project: &Project, row: u32) -> Result<(ProjectType, Option<ItemLot>)> {
+    let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
+    let gone = || AppError::not_found("The row isn't there any more");
+    let (doc, index) = project.parts.get::<ParamBanks>()?.find(row).ok_or_else(gone)?;
+    Ok((game, item_lot(game, &doc.name, doc.param().rows()[index].id)))
+}
+
+fn target(item: &ItemLot, treasures: &PartsByLot) -> Option<Treasure> {
+    let part = treasures.get(&item.lot).filter(|part| !part.is_empty())?;
+    Some(Treasure { map: item.map.clone(), part: part.clone() })
 }
 
 /// The treasure that gives the item lot of a row. `None` when its map has none, or the row names no map.
 pub(super) fn find(cx: &TaskContext, row: u32) -> Result<Option<Treasure>> {
-    let (game, lot, known) = cx.read(|project| {
-        let model = project.parts.get::<ProjectModel>()?;
-        let gone = || AppError::not_found("The row isn't there any more");
-        let (doc, index) = project.parts.get::<ParamBanks>()?.find(row).ok_or_else(gone)?;
-        let game = model.descriptor.project_type;
-        let lot = item_lot(game, &doc.name, doc.param().rows()[index].id);
-        let known = lot.as_ref().map(|lot| known(project, &lot.map, lot_field(game))).transpose()?.flatten();
-        Ok((game, lot, known))
+    let (game, item, live) = cx.read(|project| {
+        let (game, item) = source(project, row)?;
+        let live = item.as_ref().and_then(|item| open(project, &item.map, lot_field(game)));
+        Ok((game, item, live))
     })?;
-    let Some(ItemLot { map, lot }) = lot else { return Ok(None) };
-    let treasures = match known {
-        Some(treasures) => treasures,
-        None => match read(cx, &map, lot_field(game))? {
-            Some(treasures) => treasures,
-            None => return Ok(None),
-        },
-    };
-    let part = treasures.get(&lot).filter(|part| !part.is_empty()).cloned();
-    Ok(part.map(|part| Treasure { map, part }))
+    let Some(item) = item else { return Ok(None) };
+    if let Some(live) = live {
+        return Ok(target(&item, &live));
+    }
+    let saved = read(cx, &item.map, game);
+    cx.check()?;
+    cx.edit(|project| {
+        // The row can be renumbered, or the map opened and edited, during the file read.
+        let (current_game, current) = source(project, row)?;
+        if current_game != game || current.as_ref() != Some(&item) {
+            return Ok(None);
+        }
+        if let Some(live) = open(project, &item.map, lot_field(game)) {
+            return Ok(target(&item, &live));
+        }
+        let Some(saved) = saved? else { return Ok(None) };
+        let answer = target(&item, &saved.treasures);
+        project.parts.get_or_default::<ReadTreasures>().0 = Some(saved);
+        Ok(answer)
+    })
 }
 
-fn read(cx: &TaskContext, map: &str, field: &str) -> Result<Option<Arc<PartsByLot>>> {
-    let (model, settings) =
-        cx.read(|project| Ok((project.parts.get::<ProjectModel>()?.clone(), project.shared.get::<Settings>())))?;
+fn read(cx: &TaskContext, map: &str, game: ProjectType) -> Result<Option<Arc<Parsed>>> {
+    let (model, settings, cached) = cx.read(|project| {
+        let cached = project.parts.get::<ReadTreasures>().ok().and_then(|read| read.0.clone());
+        Ok((project.parts.get::<ProjectModel>()?.clone(), project.shared.get::<Settings>(), cached))
+    })?;
     let Some(info) = find_map(&model, map) else { return Ok(None) };
     let text = sb_core::app_host::text(cx.shared());
+    let explain = |key, error: AppError| {
+        let reason = error.message.clone();
+        AppError { message: text(key, &[info.path.as_str()]), ..error.with_details(reason) }
+    };
     // The list of maps also has some without a file
-    if !model.files.fs().exists(&info.path) {
-        return Ok(None);
+    let bytes = model.files.fs().try_read(&info.path).map_err(|e| explain("MAP_Data_Failed_Read_VPS", e))?;
+    let Some(bytes) = bytes else { return Ok(None) };
+    let options = read_options(game, &settings);
+    if let Some(cached) = cached {
+        if cached.map == map && cached.game == game && cached.options == options && cached.bytes == bytes {
+            return Ok(Some(cached));
+        }
     }
-    let file = MapReader::new(&model, &settings, &text).read(&info)?;
+    cx.check()?;
+    let file = MapFile::read(game, &bytes, &options)
+        .in_file(info.path.as_str())
+        .map_err(|e| explain("MAP_Data_Failed_Read_MSB", e))?;
     let mut treasures = PartsByLot::new();
     for event in entries(file.events()).filter(|event| event.kind().name == "Treasure") {
-        add(&mut treasures, field, event);
+        add(&mut treasures, lot_field(game), event);
     }
-    let treasures = Arc::new(treasures);
-    cx.edit(|project| {
-        project.parts.get_or_default::<ReadTreasures>().0 = Some((map.to_owned(), treasures.clone()));
-        Ok(())
-    })?;
-    Ok(Some(treasures))
+    Ok(Some(Arc::new(Parsed { map: map.to_owned(), game, options, bytes, treasures })))
 }
 
 /// After the maps were saved: what was read of their files doesn't count any more.

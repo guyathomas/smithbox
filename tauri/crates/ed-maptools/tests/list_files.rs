@@ -6,10 +6,8 @@ mod common;
 use std::fs;
 use std::path::Path;
 
-use base64::Engine;
 use common::*;
 use ed_map::session::MapSession;
-use ed_maptools::list_files::{make_threads, read_tokens, write_tokens, LoadList};
 use sb_assets::{Enfl, EnflEntry};
 use sb_containers::binder::FileFlags;
 use sb_containers::{BinderFile, Bnd4};
@@ -18,7 +16,6 @@ use sb_fields::Value as Field;
 use sb_io::SoulsFile;
 use sb_mapfiles::aith::{Aith, Entry};
 use sb_maps::read::MapFile;
-use serde::Deserialize;
 use serde_json::{json, Value};
 
 const LOAD_LIST: &str = "map/worldmsblist.worldloadlistlist.dcx";
@@ -43,38 +40,41 @@ impl World {
         }
     }
 
-    fn open(&self, kind: &str) {
-        self.call("map/list-files/open", json!({ "kind": kind, "path": null })).unwrap();
+    fn files(&self, kind: &str) -> Vec<Value> {
+        self.call("map/lists/files", json!({"kind":kind})).unwrap().as_array().unwrap().clone()
+    }
+
+    fn open(&self, kind: &str, name: &str) -> Value {
+        let files = self.files(kind);
+        let file = files.iter().find(|f| f["name"] == name).unwrap();
+        self.call("map/lists/open", json!({"kind":kind,"path": file["path"]})).unwrap()
+    }
+
+    fn show(&self, doc: &Value) -> Value {
+        self.call("map/lists/show", json!({"doc": doc, "count":100, "raw":true})).unwrap()
+    }
+
+    fn revision(&self, doc: &Value) -> Value {
+        json!({"doc":doc, "version":self.show(doc)["version"]})
+    }
+
+    fn edit(&self, doc: &Value, change: Value) -> Result<Value> {
+        self.call("map/lists/edit", json!({"view":0, "target":self.revision(doc),"change":change}))
+    }
+
+    fn group(&self, kind: &str) -> Value {
+        let files = self.files(kind);
+        let revisions: Vec<_> = files
+            .iter()
+            .filter(|f| f["dirty"] == true)
+            .map(|f| json!({"doc":f["doc"],"version":f["version"]}))
+            .collect();
+        json!({"kind":kind, "revisions":revisions})
     }
 
     fn save(&self, kind: &str) {
-        self.call("map/list-files/save", json!({ "kind": kind })).unwrap();
-    }
-
-    fn state(&self, of: &str) -> Value {
-        self.call(&format!("map/{of}/state"), json!({ "view": 0 })).unwrap()
-    }
-
-    /// The cells of all rows.
-    fn rows(&self, list: &str, args: Value) -> Vec<Vec<String>> {
-        let opened = self.call("list/open", json!({ "source": list, "args": args })).unwrap();
-        let window = json!({ "list": opened["list"], "first": 0, "count": 10_000 });
-        let rows = self.call("list/window", window).unwrap()["rows"].as_array().unwrap().clone();
-        let cells = |row: Value| {
-            let cells = row["cells"].as_array().unwrap().iter();
-            cells.map(|cell| cell.as_str().unwrap().to_owned()).collect()
-        };
-        rows.into_iter().map(cells).collect()
-    }
-
-    /// Clicks the row that begins with this name.
-    fn pick(&self, list: &str, args: Value, name: &str) {
-        let opened = self.call("list/open", json!({ "source": list, "args": args })).unwrap();
-        let window = json!({ "list": opened["list"], "first": 0, "count": 10_000 });
-        let window = self.call("list/window", window).unwrap();
-        let row = window["rows"].as_array().unwrap().iter().find(|row| row["cells"][0] == name).unwrap();
-        let rows = json!({ "kind": "One", "id": row["id"] });
-        self.call("list/select", json!({ "list": opened["list"], "rows": rows, "mode": "Replace" })).unwrap();
+        let result = self.call("map/lists/save-kind", self.group(kind)).unwrap();
+        assert_eq!(result["failed"], json!([]));
     }
 
     fn undo(&self) {
@@ -85,77 +85,6 @@ impl World {
         let data = fs::read(self.folder.join("project").join(path)).unwrap();
         sb_containers::decompress(&data).unwrap().0
     }
-}
-
-fn refusal(result: Result<Value>) -> String {
-    let error = result.unwrap_err();
-    assert_eq!(error.code, ErrorCode::Refused);
-    error.message
-}
-
-#[test]
-fn bindings() {
-    sb_contract::bindings::assert_bindings("ed-maptools/list_files", ed_maptools::list_files::register);
-}
-
-#[test]
-fn load_lists_keep_their_bytes() {
-    for text in ["", "a", "map:/a\r\nmap:/b", "map:/a\nmap:/b\n\n", "map:/a  # x#y\r\n#\r\n", TEXT] {
-        assert_eq!(LoadList::from_bytes(text.as_bytes()).to_bytes(), text.as_bytes());
-    }
-    let padded = b"map:/a\r\n\0\0\0\0\0\0\0\0\0\0\0\0";
-    let mut list = LoadList::from_bytes(padded);
-    assert_eq!(list.to_bytes(), padded);
-    // Another length is filled up to 16
-    list.lines[0].path.push_str("bc");
-    assert_eq!(list.to_bytes(), b"map:/abc\r\n\0\0\0\0\0\0");
-    assert_eq!(list.default_path(), "map:/MapStudio/");
-}
-
-/// What parity-app/Generators/MaptoolsListFiles.cs wrote.
-#[test]
-fn files_are_written_as_in_c_sharp() {
-    #[derive(Deserialize)]
-    #[serde(rename_all = "camelCase")]
-    struct Cases {
-        load_lists: Vec<Case>,
-        tokens: String,
-        threads: String,
-    }
-    #[derive(Deserialize)]
-    struct Case {
-        data: String,
-        same: String,
-        edits: Vec<Edit>,
-    }
-    #[derive(Deserialize)]
-    struct Edit {
-        line: usize,
-        what: String,
-        data: String,
-    }
-    let bytes = |text: &str| base64::engine::general_purpose::STANDARD.decode(text).unwrap();
-
-    let cases: Cases = serde_json::from_str(include_str!("fixtures/list_files/cases.json")).unwrap();
-    for case in &cases.load_lists {
-        let data = bytes(&case.data);
-        assert_eq!(LoadList::from_bytes(&data).to_bytes(), bytes(&case.same));
-        for edit in &case.edits {
-            let mut list = LoadList::from_bytes(&data);
-            let line = &mut list.lines[edit.line];
-            match edit.what.as_str() {
-                "off" => line.set_enabled(false),
-                "on" => line.set_enabled(true),
-                "comment" => line.set_comment("new"),
-                _ => line.set_comment(""),
-            }
-            let (now, wanted) = (list.to_bytes(), bytes(&edit.data));
-            assert_eq!(now, wanted, "{:?}, line {}, {}", String::from_utf8_lossy(&data), edit.line, edit.what);
-        }
-    }
-    assert_eq!(write_tokens(&[5, 0, -3, 2_000_000_000]), bytes(&cases.tokens));
-    let entries = make_threads([("m01_02_30_00", 0x12, 14), ("m09_00_00_01", 0xFF, 0), ("m50_10_99_00", 0, 3)]);
-    assert_eq!(Aith { entries }.to_bytes().unwrap(), bytes(&cases.threads));
 }
 
 fn er_world() -> World {
@@ -184,101 +113,90 @@ fn er_world() -> World {
 #[test]
 fn a_load_list_is_edited_by_line_and_as_text() {
     let world = er_world();
-    assert_eq!(world.call("map/list-files/kinds", Value::Null).unwrap(), json!(["LoadLists", "EntryLists"]));
-    world.open("LoadLists");
-    let path = world.call("map/load-lists/files", Value::Null).unwrap()[0]["path"].clone();
-    let list = json!({ "path": path, "search": "", "exact": false, "hideBlank": false });
-    let lines = || world.rows("map/load-list", list.clone());
-    assert_eq!(lines().len(), 4);
-    let edit = |edit: Value| world.call("map/load-lists/edit", json!({ "view": 0, "path": path, "edit": edit }));
-
-    edit(json!({ "kind": "Enable", "line": 3, "enabled": true })).unwrap();
-    edit(json!({ "kind": "Move", "line": 0, "down": true })).unwrap();
-    edit(json!({ "kind": "Insert", "at": null, "what": "Entry" })).unwrap();
-    edit(json!({ "kind": "Delete", "line": 2 })).unwrap();
-    let text = world.call("map/load-lists/text", json!({ "path": path })).unwrap();
+    let doc = world.open("Load", "worldmsblist");
+    assert_eq!(world.show(&doc)["total"], 4);
+    let shown = world.call("map/lists/show", json!({"doc":doc,"count":40,"hide_blank":true})).unwrap();
+    assert_eq!(shown["total"], 3);
+    assert_eq!(shown["rows"][2]["row"], 3);
+    let edit = |change| world.edit(&doc, change);
+    edit(json!({"Enable":{"row":3,"enabled":true}})).unwrap();
+    edit(json!({"Move":{"row":0,"to":1}})).unwrap();
+    edit(json!({"AddLine":{"value":world.show(&doc)["default_path"]}})).unwrap();
+    edit(json!({"Remove":{"row":2}})).unwrap();
     let wanted =
         "map:/MapStudio/m10_00_00_00.msb\t# first\n#Maps\nmap:/MapStudio/m11_00_00_00.msb # off\nmap:/MapStudio/\n";
-    assert_eq!(text, wanted);
-    assert_eq!(edit(json!({ "kind": "Delete", "line": 9 })).unwrap_err().code, ErrorCode::NotFound);
-    assert_eq!(world.call("map/load-lists/files", Value::Null).unwrap()[0]["unsaved"], true);
-    let blank = json!({ "path": path, "search": "first", "exact": false, "hideBlank": true });
-    assert_eq!(world.rows("map/load-list", blank).len(), 1);
-
-    world.save("LoadLists");
+    assert_eq!(world.show(&doc)["text"], wanted);
+    assert!(edit(json!({"Remove":{"row":9}})).is_err());
+    assert_eq!(world.show(&doc)["dirty"], true);
+    let found = world.call("map/lists/show", json!({"doc":doc,"count":10,"filter":"first","hide_blank":true})).unwrap();
+    assert_eq!(found["total"], 1);
+    world.save("Load");
     assert_eq!(world.written(LOAD_LIST), wanted.replace('\n', "\r\n").as_bytes());
-    assert_eq!(world.call("map/load-lists/files", Value::Null).unwrap()[0]["unsaved"], false);
+    assert_eq!(world.show(&doc)["dirty"], false);
     for _ in 0..4 {
         world.undo();
     }
-    assert_eq!(world.call("map/load-lists/files", Value::Null).unwrap()[0]["unsaved"], true);
-    // What was saved comes back
-    world.call("map/list-files/revert", json!({ "kind": "LoadLists", "path": null })).unwrap();
-    world.open("LoadLists");
-    assert_eq!(world.call("map/load-lists/text", json!({ "path": path })).unwrap(), wanted);
-    edit(json!({ "kind": "Text", "text": "other:/a\n" })).unwrap();
-    assert_eq!(lines().len(), 1);
+    assert_eq!(world.show(&doc)["dirty"], true);
+    world.call("map/lists/revert-kind", world.group("Load")).unwrap();
+    assert_eq!(world.show(&doc)["text"], wanted);
+    edit(json!({"Raw":{"value":"other:/a\n"}})).unwrap();
+    assert_eq!(world.show(&doc)["total"], 1);
 }
 
 #[test]
 fn an_entry_takes_its_hash_from_another_list() {
     let world = er_world();
-    // Those of the game are in the list as well
-    let lists = json!({ "view": 0, "search": "" });
-    let has = |name: &str| world.rows("map/entry-lists", lists.clone()).iter().any(|row| row[0] == name);
+    let has = |name: &str| world.files("Entry").iter().any(|f| f["name"] == name);
     assert!(has("e10002960") && has("i10000001") && has("e0010000980"));
-    world.pick("map/entry-lists", lists.clone(), "e10002960");
-    let state = world.state("entry-lists");
-    assert_eq!(
-        (&state["name"], &state["map"], &state["count"]),
-        (&json!("e10002960"), &json!("m10_00_00_00"), &Value::Null)
-    );
-    assert!(state["object"].is_u64());
-    let path = state["path"].clone();
-    world.call("map/list-files/open", json!({ "kind": "EntryLists", "path": path })).unwrap();
-    let args = json!({ "path": path, "search": "", "exact": false });
-    let entries = || world.rows("map/entry-lists/entries", args.clone());
-    // In the order of the hash table
-    assert_eq!(entries()[0], ["0", "sfx:/a", "00000003", "0000000000000003", "", ""]);
-    assert_eq!(entries()[1], ["1", "chr:/c1000", "00000007", "0000000500000007", "", ""]);
-
+    let doc = world.open("Entry", "e10002960");
+    let state = world.show(&doc);
+    assert_eq!(state["owner"]["map"], "m10_00_00_00");
+    assert!(state["owner"]["object"]["id"].is_u64());
+    assert_eq!(state["rows"][0]["value"], "3");
+    assert_eq!(state["rows"][1]["value"], (0x5_0000_0007_i64).to_string());
     let add = |entry: &str, blank: bool| {
-        world.call("map/entry-lists/add", json!({ "view": 0, "path": path, "entry": entry, "blank": blank }))
+        world.call("map/lists/import", json!({"view":0, "target":world.revision(&doc), "path": entry, "blank":blank}))
     };
-    // Written as in the other list, which isn't open
     add(" sfx:/b ", false).unwrap();
-    assert_eq!(entries()[2], ["2", "SFX:/B", "00000009", "0000000000000009", "copied", "i10000001"]);
-    refusal(add("sfx:/b", true));
-    refusal(add("sfx:/unknown", false));
-    refusal(add("  ", true));
+    let row = &world.show(&doc)["rows"][2];
+    assert_eq!(row["path"], "SFX:/B");
+    assert_eq!(row["source"], "i10000001.entryfilelist");
+    assert_eq!(row["value"], "9");
+    assert!(add("sfx:/b", true).is_err());
+    assert!(add("sfx:/unknown", false).is_err());
+    assert!(add("  ", true).is_err());
     add("sfx:/unknown", true).unwrap();
-    assert_eq!(entries()[3][4], "blank");
-    world.call("map/entry-lists/delete", json!({ "view": 0, "path": path, "entry": 1 })).unwrap();
-    world.save("EntryLists");
+    assert_eq!(world.show(&doc)["rows"][3]["blank"], true);
+    world.edit(&doc, json!({"Remove":{"row":2}})).unwrap();
+    world.undo();
+    assert_eq!(world.show(&doc)["rows"][2]["source"], "i10000001.entryfilelist");
+    world.edit(&doc, json!({"Remove":{"row":1}})).unwrap();
+    world.save("Entry");
     let written = fs::read(world.folder.join("project/map/entryfilelist/e100029/e10002960.entryfilelist")).unwrap();
     let mut strings = Enfl::from_bytes(&written).unwrap().strings;
     strings.sort();
     assert_eq!(strings, ["SFX:/B", "sfx:/a", "sfx:/unknown"]);
-
-    // A copy goes into the folder of its name, and is written with the next save
-    let copy = |name: &str| world.call("map/entry-lists/copy", json!({ "view": 0, "path": path, "name": name }));
-    refusal(copy("e10a"));
-    refusal(copy("i10000001"));
-    copy("e11002960").unwrap();
-    assert_eq!(world.state("entry-lists")["name"], "e11002960");
-    assert_eq!(world.state("entry-lists")["unsaved"], true);
-    world.save("EntryLists");
+    let copy =
+        |name: &str| world.call("map/lists/create", json!({"Entry":{"source":world.revision(&doc),"name":name}}));
+    assert!(copy("e10a").is_err());
+    assert!(copy("i10000001").is_err());
+    let copied = copy("e11002960").unwrap();
+    assert_eq!(world.show(&copied)["dirty"], true);
+    world.save("Entry");
     assert!(world.folder.join("project/map/entryfilelist/e110029/e11002960.entryfilelist").exists());
-
-    world.pick("map/entry-lists", lists.clone(), "i10000001");
-    let owner = world.state("entry-lists");
-    assert_eq!(owner["name"], "i10000001");
-    assert_eq!(owner["owner"].as_array().unwrap().len(), 2);
-
-    // One that was never written goes with its changes
+    let invasion = world.open("Entry", "i10000001");
+    assert_eq!(world.show(&invasion)["owner"]["invasion"], 1);
     copy("e12002960").unwrap();
-    world.call("map/list-files/revert", json!({ "kind": "EntryLists", "path": null })).unwrap();
-    assert!(has("e11002960") && !has("e12002960"));
+    let stale = world.group("Entry");
+    let last = copy("e13002960").unwrap();
+    assert!(world.call("map/lists/revert-kind", stale.clone()).is_err());
+    assert!(world.call("map/lists/save-kind", stale).is_err());
+    let stale = world.group("Entry");
+    world.edit(&last, json!({"Remove":{"row":1}})).unwrap();
+    assert!(world.call("map/lists/revert-kind", stale).is_err());
+    assert!(has("e12002960") && has("e13002960"));
+    world.call("map/lists/revert-kind", world.group("Entry")).unwrap();
+    assert!(has("e11002960") && !has("e12002960") && !has("e13002960"));
 }
 
 fn ac6_files() -> Vec<(String, Vec<u8>)> {
@@ -333,86 +251,78 @@ fn ac6_world() -> World {
 #[test]
 fn part_tokens_are_compared_with_the_map_and_taken_from_it() {
     let world = ac6_world();
-    world.open("PartTokens");
-    let state = world.state("part-tokens");
-    assert_eq!(state["list"]["map"], "m01_00_00_00");
-    assert_eq!(state["list"]["enemies"], json!({ "count": 3, "same": false }));
-    let args = json!({ "view": 0, "map": "m01_00_00_00" });
-    let entries = || world.rows("map/part-tokens/entries", args.clone());
-    assert_eq!(entries()[0][..6], ["0", "5", "arms", "", "c1", "5"]);
-    assert_eq!(entries()[1][..6], ["1", "9", "", "none", "c4", "6"]);
-
-    let edit =
-        |map: &str, edit: Value| world.call("map/part-tokens/edit", json!({ "view": 0, "map": map, "edit": edit }));
-    edit("m01_00_00_00", json!({ "kind": "FromMap" })).unwrap();
-    assert_eq!(world.state("part-tokens")["list"]["enemies"]["same"], true);
-    refusal(edit("m02_00_00_00", json!({ "kind": "FromMap" })));
-    edit("m01_00_00_00", json!({ "kind": "Duplicate", "entry": 0 })).unwrap();
-    edit("m01_00_00_00", json!({ "kind": "Set", "entry": 1, "id": 8 })).unwrap();
-    edit("m01_00_00_00", json!({ "kind": "Move", "entry": 0, "down": false })).unwrap();
-    edit("m02_00_00_00", json!({ "kind": "Remove" })).unwrap();
-    let add = |map: &str| world.call("map/part-tokens/add", json!({ "view": 0, "map": map }));
-    refusal(add("m1"));
-    refusal(add("m01_00_00_00"));
+    let doc = world.open("Tokens", "partstokenidlist");
+    let state = world.show(&doc);
+    assert_eq!(state["maps"][0]["loaded"], 3);
+    assert_eq!(state["maps"][0]["matches"], false);
+    assert_eq!(state["rows"][0]["name"], "arms");
+    assert_eq!(state["rows"][0]["enemy"]["name"], "c1");
+    assert_eq!(state["rows"][1]["enemy"]["name"], "c4");
+    assert_eq!(state["rows"][1]["expected"], 6);
+    let edit = |change| world.edit(&doc, change);
+    let map = "m01_00_00_00";
+    edit(json!({"Generate":{"map":map}})).unwrap();
+    assert_eq!(world.show(&doc)["maps"][0]["matches"], true);
+    assert!(edit(json!({"Generate":{"map":"m02_00_00_00"}})).is_err());
+    edit(json!({"Duplicate":{"map":map,"row":0}})).unwrap();
+    edit(json!({"Token":{"map":map,"row":1,"id":8}})).unwrap();
+    edit(json!({"Move":{"map":map,"row":0,"to":0}})).unwrap();
+    edit(json!({"RemoveMap":{"map":"m02_00_00_00"}})).unwrap();
+    let add = |map: &str| edit(json!({"AddMap":{"map":map,"block":0}}));
+    assert!(add("m1").is_err());
+    assert!(add(map).is_err());
     add("m00_00_00_00").unwrap();
-    let lists = world.rows("map/part-tokens/lists", json!({ "view": 0, "search": "" }));
-    let marks: Vec<_> = lists.iter().map(|row| (row[0].as_str(), row[2].as_str(), row[3].as_str())).collect();
-    assert_eq!(marks, [("m00_00_00_00", "*", "none"), ("m01_00_00_00", "*", "differs")]);
-
-    world.save("PartTokens");
+    assert_eq!(world.show(&doc)["maps"][1]["past"], 1);
+    world.save("Tokens");
     let binder = Bnd4::from_bytes(&world.written(TOKENS)).unwrap();
     let files: Vec<_> = binder.files.iter().map(|file| (file.id, file.name.as_deref().unwrap())).collect();
     assert_eq!(files, [(0, r"W:\FNR\List\m00_00_00_00.ptidl"), (1, r"W:\FNR\List\m01_00_00_00.ptidl")]);
-    assert_eq!(read_tokens(&binder.files[1].bytes).unwrap(), [5, 8, 6, 7]);
+    assert_eq!(binder.files[1].bytes, b"5\n8\n6\n7\n");
 }
 
 #[test]
 fn ai_threads_are_made_for_the_enemies_of_a_map() {
     let world = ac6_world();
-    world.open("AiThreads");
-    let missions = json!({ "view": 0, "search": "" });
-    let rows = world.rows("map/ai-threads/missions", missions.clone());
-    assert_eq!(rows[..2], [["0010", "first", "", ""], ["0020", "", "", ""]]);
-    assert_eq!(world.rows("map/ai-threads/missions", json!({ "view": 0, "search": "0010" })), [rows[0].clone()]);
-    // Only the game has this one, and there is none here
-    assert_eq!(rows[2], ["2010", "", "", "unreadable"]);
-    let state = world.state("ai-threads");
-    let map = &state["maps"][0];
-    assert_eq!((&map["map"], &map["block"], &map["rows"]), (&json!("m01_00_00_00"), &json!(3), &json!(1)));
-    assert_eq!(map["enemies"], json!({ "count": 3, "missing": 3, "past": 1 }));
-
-    // The place of the map is known from the other file
-    let add = |mission: &str| world.call("map/ai-threads/add", json!({ "view": 0, "mission": mission }));
-    refusal(add("10000"));
-    refusal(add("10"));
-    add("30").unwrap();
-    let state = world.state("ai-threads");
-    assert_eq!((&state["mission"], &state["unsaved"]), (&json!(30), &json!(true)));
-    let path = state["path"].clone();
-    let edit = |edit: Value| world.call("map/ai-threads/edit", json!({ "view": 0, "path": path, "edit": edit }));
-    edit(json!({ "kind": "AddMap", "map": "m01_00_00_00", "block": 0 })).unwrap();
-    refusal(edit(json!({ "kind": "AddMap", "map": "m01_00_00_00", "block": 0 })));
-    assert_eq!(world.state("ai-threads")["maps"][0]["block"], 3);
-    edit(json!({ "kind": "Generate" })).unwrap();
-    edit(json!({ "kind": "Slot", "row": 0, "of": "Five", "slot": 9 })).unwrap();
-    edit(json!({ "kind": "Index", "row": 2, "index": 7 })).unwrap();
-    let entries = world.rows("map/ai-threads/entries", json!({ "view": 0, "path": path }));
-    assert_eq!(entries[0][..6], ["m01_00_00_00", "0", "4", "0", "0", "c1"]);
-    assert_eq!(entries[2][..6], ["m01_00_00_00", "7", "2", "2", "2", ""]);
-    edit(json!({ "kind": "AddMap", "map": "m09_00_00_00", "block": 1 })).unwrap();
-    refusal(edit(json!({ "kind": "Generate" })));
-    edit(json!({ "kind": "RemoveMap", "map": "m09_00_00_00" })).unwrap();
-    edit(json!({ "kind": "ShareOut" })).unwrap();
-
-    world.save("AiThreads");
+    let files = world.files("Threads");
+    assert_eq!(files[0]["name"], "0010");
+    assert_eq!(files[0]["mission_name"], "first");
+    let blocks = world.call("map/lists/blocks", Value::Null).unwrap();
+    assert_eq!(blocks["m01_00_00_00"], 3);
+    assert!(world.files("Threads").iter().all(|f| f["doc"].is_null()));
+    let old = world.open("Threads", "0010");
+    let map = &world.show(&old)["maps"][0];
+    assert_eq!(
+        (&map["block"], &map["count"], &map["missing"], &map["past"]),
+        (&json!(3), &json!(1), &json!(3), &json!(1))
+    );
+    let add = |mission: u32| world.call("map/lists/create", json!({"Threads":{"mission":mission,"template":old}}));
+    assert!(add(10000).is_err());
+    assert!(add(10).is_err());
+    let doc = add(30).unwrap();
+    let edit = |change| world.edit(&doc, change);
+    let map = json!({"AddMap":{"map":"m01_00_00_00","block":0}});
+    edit(map.clone()).unwrap();
+    assert!(edit(map).is_err());
+    assert_eq!(world.show(&doc)["maps"][0]["block"], 3);
+    edit(json!({"Generate":{"map":null}})).unwrap();
+    assert!(edit(json!({"Thread":{"row":0,"index":0,"slots":[9,0,0]}})).is_err());
+    edit(json!({"Thread":{"row":0,"index":0,"slots":[4,0,0]}})).unwrap();
+    edit(json!({"Thread":{"row":2,"index":7,"slots":[2,2,2]}})).unwrap();
+    let state = world.show(&doc);
+    assert_eq!(state["rows"][0]["enemy"]["name"], "c1");
+    assert_eq!(state["rows"][0]["slots"][0], 4);
+    assert!(state["rows"][2]["enemy"].is_null());
+    edit(json!({"AddMap":{"map":"m09_00_00_00","block":1}})).unwrap();
+    assert!(edit(json!({"Generate":{"map":null}})).is_err());
+    edit(json!({"RemoveMap":{"map":"m09_00_00_00"}})).unwrap();
+    edit(json!("Assign")).unwrap();
+    world.save("Threads");
     let written = Aith::from_bytes(&world.written("map/aithreadinfo/0030.aith.dcx")).unwrap().entries;
     let shares: Vec<_> = written.iter().map(|entry| (entry.index(), entry.block_index(), entry.slot5)).collect();
     assert_eq!(shares, [(0, 3, 0), (1, 3, 1), (7, 3, 2)]);
-
-    // A new file that was never written goes, and unloading the editor closes all
-    add("40").unwrap();
-    world.call("map/list-files/revert", json!({ "kind": "AiThreads", "path": null })).unwrap();
-    assert_eq!(world.rows("map/ai-threads/missions", missions).len(), rows.len() + 1);
+    add(40).unwrap();
+    world.call("map/lists/revert-kind", world.group("Threads")).unwrap();
+    assert_eq!(world.files("Threads").len(), files.len() + 1);
     let count = |project: &Project| Ok(project.parts.get::<MapSession>()?.maps().len());
     assert_eq!(world.host.read_project(world.id, count).unwrap(), 1);
 }

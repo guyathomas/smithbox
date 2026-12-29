@@ -1,0 +1,45 @@
+{
+  "ModelCount": 1,
+  "UsedCount": 4,
+  "PresentCount": 1,
+  "OwnTpfCount": 0,
+  "TargetBinders": [
+    "/map/m10/m10_0000.tpfbhd"
+  ],
+  "Missing": [
+    {
+      "Name": "brick",
+      "Sources": [
+        "/map/m11/m11_0000.tpfbhd"
+      ],
+      "TexturePaths": [
+        "brick.tga"
+      ],
+      "UsedBy": [
+        "m000007 (2)"
+      ]
+    },
+    {
+      "Name": "floor_a",
+      "Sources": [
+        "/map/m12/m12_0001.tpfbhd",
+        "/map/m11/m11_0000.tpfbhd"
+      ],
+      "TexturePaths": [
+        "N:\\Map\\m12\\FLOOR_A.tga"
+      ],
+      "UsedBy": [
+        "m000007 (2)"
+      ]
+    }
+  ],
+  "NotFound": [
+    {
+      "Name": "absent",
+      "TexturePath": "absent.tga",
+      "UsedBy": [
+        "m000007 (2)"
+      ]
+    }
+  ]
+}

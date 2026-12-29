@@ -118,7 +118,25 @@ fn shaders_read_what_is_written() {
     );
     let files = [gpu_core::SHADERS, SHADERS, &[PROBE]];
     check_shader(&files, &ShaderKey::new("Probe")).unwrap();
-    check_shader(&files, &ShaderKey::new("ToneMap")).unwrap();
+    for name in [
+        "ToneMap",
+        "SurfaceView",
+        "Bloom",
+        "AutoExposure",
+        "Fxaa",
+        "SnapDepth",
+        "IconOcclusion",
+        "Ssao",
+        "Ssr",
+        "Taa",
+        "LightShaft",
+        "Downsample",
+        "FogBuild",
+        "DistanceFog",
+        "VolumetricFog",
+    ] {
+        check_shader(&files, &ShaderKey::new(name)).unwrap();
+    }
 
     let layouts = layouts_of(&files, &ShaderKey::new("Probe")).unwrap();
     let records: [(&str, Fields, u64); 4] = [
@@ -423,7 +441,6 @@ fn shaders_are_told_the_same_of_a_frame() {
             lighting: map_lighting.as_ref(),
             part_lighting: &parts,
             lights: &lights,
-            luts: None,
             tables: LightTables {
                 volumes: (!volumes.is_null()).then(|| LightVolumes {
                     entries: range(&volumes["Start"], &volumes["Count"]),

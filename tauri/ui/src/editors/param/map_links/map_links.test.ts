@@ -171,13 +171,75 @@ test('a button appears when an item lot has a treasure', async () => {
   const data = { label: 'View in Map', tip: 'tip', command: null, row: 9 }
   const screen = await render(Page, { shown: MapLink, given: { data } })
   await screen.getByRole('button', { name: 'View in Map' }).click()
-  await expect.poll(() => sent('project/navigate')).toEqual(['map/select/m10_00_00_00/AEG099_610_9000'])
+  await expect.poll(() => sent('project/navigate')).toEqual(['map/select/m10_00_00_00/AEG099_610_9000/Part'])
   await screen.rerender({ given: { data: { ...data, row: 10 } } })
-  await expect.poll(() => sent('map/treasure/find')).toHaveLength(2)
+  await expect.poll(() => sent('map/treasure/find')).toHaveLength(3)
   await expect.element(screen.getByRole('button', { name: 'View in Map' })).not.toBeInTheDocument()
   await screen.rerender({ given: { data: { ...data, command: 'model/load/aeg099_060/Asset', row: null } } })
   await screen.getByRole('button', { name: 'View in Map' }).click()
   await expect.poll(() => sent('project/navigate')).toHaveLength(2)
+})
+
+test('an item lot follows its edited treasure and forgets missing targets on the same row', async () => {
+  let part: string | null = 'old'
+  const { mock, sent } = setup({
+    'map/treasure/find': () => (part ? { map: 'm10_00_00_00', part } : null),
+  })
+  const data = { label: 'View in Map', tip: 'tip', command: null, row: 9 }
+  const screen = await render(Page, { shown: MapLink, given: { data } })
+  const button = screen.getByRole('button', { name: 'View in Map' })
+  await expect.element(button).toBeVisible()
+  part = 'new/place'
+  await button.click()
+  await expect.poll(() => sent('project/navigate')).toEqual(['map/select/m10_00_00_00/new/place/Part'])
+  part = null
+  await button.click()
+  await expect.element(button).not.toBeInTheDocument()
+  expect(sent('project/navigate')).toHaveLength(1)
+  part = 'edited'
+  mock.emit({ kind: 'doc-changed', project: 1, cause: { kind: 'Replace' }, version: 9, docs: [7], ids: 'All' })
+  await expect.element(button).toBeVisible()
+  part = null
+  mock.emit({ kind: 'view-changed', project: 1, editor: 'map', view: 0, change: 'Closed' })
+  await expect.element(button).not.toBeInTheDocument()
+})
+
+test('a click refreshes a treasure changed during lookup and cannot follow a previous row', async () => {
+  let release = () => {}
+  let wait = false
+  let part = 'first'
+  const { mock, sent } = setup({
+    'map/treasure/find': async () => {
+      const answer = { map: 'm10_00_00_00', part }
+      if (wait)
+        await new Promise<void>((resolve) => {
+          release = resolve
+        })
+      return answer
+    },
+  })
+  const data = { label: 'View in Map', tip: 'tip', command: null, row: 9 }
+  const screen = await render(Page, { shown: MapLink, given: { data } })
+  const button = screen.getByRole('button', { name: 'View in Map' })
+  await expect.element(button).toBeVisible()
+  wait = true
+  await button.click()
+  await expect.poll(() => sent('map/treasure/find')).toHaveLength(2)
+  part = 'second'
+  mock.emit({ kind: 'doc-changed', project: 1, cause: { kind: 'Replace' }, version: 9, docs: [7], ids: 'All' })
+  wait = false
+  release()
+  const expected = ['map/select/m10_00_00_00/second/Part']
+  await expect.poll(() => sent('project/navigate')).toEqual(expected)
+  wait = true
+  await button.click()
+  await expect.poll(() => sent('map/treasure/find')).toHaveLength(4)
+  wait = false
+  await screen.rerender({ given: { data: { ...data, row: 10 } } })
+  release()
+  await expect.poll(() => sent('map/treasure/find')).toHaveLength(5)
+  await expect.element(button).toBeVisible()
+  expect(sent('project/navigate')).toEqual(expected)
 })
 
 test('a pattern shows its rows and is copied', async () => {

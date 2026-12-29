@@ -150,7 +150,7 @@ impl FxBank {
     /// Another number once a save began that writes binders. Who reads a binder without holding the project notes this
     /// first, and doesn't keep what it read if the number is another afterwards. A file that is read after the save began
     /// is as the save left it, because it is reserved until then.
-    fn saves(&self) -> u32 {
+    pub(crate) fn saves(&self) -> u32 {
         self.saves.load(Ordering::Relaxed)
     }
 

@@ -22,19 +22,18 @@ use sb_project::vfs::{english, VfsPath};
 use sb_render::flver_geometry::VertexFormat;
 use sb_render::flver_materials::{LoadedMaterial, MaterialTexture as Place, TextureIndex, ENTRY_SIZE};
 use sb_render::flver_model::{reload_models_using, ModelData, ModelLoader, ModelResource, NODE_SIZE};
-use sb_render::fog::{FogBox, FogBoxLook, FogBoxSettings};
 use sb_render::gpu_core::{read_buffer, ShaderFiles};
 use sb_render::mesh_proxies::{MeshLook, MeshProxy, MeshScene, MeshSource};
 use sb_render::resources::*;
 use sb_render::scene_core::{scene_changes, RenderScene, RenderSet, SceneResources, SceneSizes};
 use sb_render::scene_pipeline::ViewLayout;
 use sb_render::textures::{TableSizes, TextureResource};
-use sb_render::{basic_shaders, flver_shaders, fog, lighting, scene_pipeline};
+use sb_render::{basic_shaders, flver_shaders, lighting, scene_pipeline};
 use sb_settings::{Settings, ViewportSettings};
 use serde_json::Value;
 
 const SHADERS: &[ShaderFiles] =
-    &[scene_pipeline::SHADERS, lighting::SHADERS, basic_shaders::SHADERS, fog::SHADERS, flver_shaders::SHADERS];
+    &[scene_pipeline::SHADERS, lighting::SHADERS, basic_shaders::SHADERS, flver_shaders::SHADERS];
 const LONG: Duration = Duration::from_secs(20);
 const CASES: &str = include_str!("fixtures/flver_geometry/cases.jsonl");
 const DATA: &[u8] = include_bytes!("fixtures/flver_geometry/data.bin");
@@ -502,49 +501,4 @@ fn an_object_shows_its_model_while_it_is_loaded() {
         queue.run(&mut scene, &project.scene);
         assert!(Instant::now() < end, "it never goes");
     }
-}
-
-#[test]
-fn a_box_of_fog_follows_its_textures() {
-    let Some(project) = open(ProjectType::DS3) else { return };
-    let view = ViewLayout::new(&project.scene).unwrap();
-    let (sender, mut queue) = scene_changes();
-    let meshes = MeshScene::new(&project.scene, &view, RenderSet::Scene, sender);
-    let shape = FogBox::shape(&project.scene).unwrap();
-    project.scene.geometry.flush();
-    let map = project.texture("tex_a");
-    let settings = FogBoxSettings { noise_octaves: 5, max_sample_count: 0xF06, ..Default::default() };
-    let look = FogBoxLook { settings, height_map: Some(map.clone()), ..Default::default() };
-    let fog = FogBox::new(&meshes, &shape, look);
-    assert_eq!(map.use_count(), 1);
-
-    let mut scene = RenderScene::new();
-    // Once the card has a record with these numbers for the two maps and the counts above
-    let mut wait = |what: &str, maps: [u16; 2]| {
-        let row = [maps[0].into(), maps[1].into(), 5, 0xF06].map(u32::to_le_bytes).concat();
-        let end = Instant::now() + LONG;
-        loop {
-            queue.run(&mut scene, &project.scene);
-            project.scene.update();
-            let materials = project.scene.materials.buffer();
-            let bytes = read_buffer(&project.gpu, &materials, 0..materials.size()).unwrap();
-            if bytes.as_chunks::<16>().0.iter().any(|other| other[..] == row) {
-                return scene.iter(RenderSet::Scene).count();
-            }
-            assert!(Instant::now() < end, "never: {what}");
-            std::thread::sleep(Duration::from_millis(1));
-        }
-    };
-    wait("it is there without a map", [0, 0]);
-    let textures = project.put("chr/c1234.texbnd", binder([("c1234.tpf", tpf(&["tex_a", "tex_n"]))]));
-    project.load(&textures, &all());
-    let [height, color] = ["tex_a", "tex_n"].map(|name| project.number(name));
-    wait("the height map arrives", [height, 0]);
-    fog.change(|look| look.color_map = look.height_map.replace(project.texture("tex_n")));
-    assert_eq!(wait("they change places", [color, height]), 1);
-    fog.change(|look| look.height_map = None);
-    wait("one goes", [0, height]);
-    assert_eq!([map.use_count(), project.texture("tex_n").use_count()], [1, 0]);
-    drop(fog);
-    assert_eq!(map.use_count(), 0);
 }

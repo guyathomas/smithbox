@@ -7,6 +7,7 @@
     confirm,
     EmptyState,
     ErrorPanel,
+    IconButton,
     Progress,
     t,
     tooltip,
@@ -14,6 +15,7 @@
     VirtualList,
     type MenuItem,
   } from '$lib/kit'
+  import { openPanel, openTool } from '$lib/shell'
   import type { MapListFilter } from '../../../bindings/ed-map/page'
   import { askAboutMissing, saveMaps, unloadAll, unloadMaps } from './files'
   import FilterDialog from './FilterDialog.svelte'
@@ -25,6 +27,7 @@
   const { api, view, shared } = useMaps()
   const settings = useSettings()
   const title = $derived(t('MAP_Window_Map_List'))
+  const world = resource(() => api.call('map/world/game'))
   let list = $state<ReturnType<typeof VirtualList>>()
   let search = $state.raw({ text: '', exact: false })
   let narrowed = $state.raw<Narrowed>({ filter: null, hiddenVariations: [], onlyVariations: false })
@@ -98,7 +101,7 @@
       save: (maps) => run(saveMaps(api, maps)),
       unload: (maps) => run(unloadMaps(api, maps)),
       unloadAll: () => run(unloadAll(api, view.view)),
-      paste: (map) => run(shared.placement(api, view.view).then((at) => api.call('map/object/paste', { map, at }))),
+      paste: (map) => run(api.call('map/object/paste', { map, at: null })),
       loadRelated: (maps) => run(loadRelated(maps, row)),
       loadMaps: (maps) => run(loadMaps(maps)),
       pin: (maps, pinned) => run(api.call('map/list/pin', { maps, pinned })),
@@ -154,7 +157,28 @@
       exactTip={t('MAP_List_Filter_Exact_Match_TT')}
       onsearch={(text, exact) => (search = { text, exact })}
       onleave={() => list?.focus()}
-    />
+    >
+      {#if world.value}
+        <IconButton
+          icon="Th"
+          label={t(
+            settings.values.MapEditor_Display_Tile_Outlines ? 'MAP_Tile_Outline_Hide_TT' : 'MAP_Tile_Outline_Show_TT',
+          )}
+          pressed={settings.values.MapEditor_Display_Tile_Outlines}
+          onclick={() =>
+            settings.set({ MapEditor_Display_Tile_Outlines: !settings.values.MapEditor_Display_Tile_Outlines })}
+          oncontextmenu={(e) => {
+            e.preventDefault()
+            openTool('map/overlays')
+          }}
+        />
+        <IconButton
+          icon="MapO"
+          label={t('MAP_MapInfo_Window_Title')}
+          onclick={() => openPanel('map/world', { view: view.view })}
+        />
+      {/if}
+    </Header>
     {#if loading}
       <div class="line" {@attach tooltip({ text: loading.tip, wide: true })}>
         <Progress value={loading.value} label={loading.label} />

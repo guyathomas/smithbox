@@ -219,7 +219,6 @@ impl Stage {
             lighting: None,
             part_lighting: &[],
             lights: &[],
-            luts: None,
             tables: LightTables {
                 volumes: Some(self.volumes.volumes()),
                 lights: Some(self.lights.range()),
@@ -303,6 +302,9 @@ impl Stage {
 #[test]
 fn clusters_list_what_those_of_the_csharp_do() {
     let Some(mut stage) = Stage::new() else { return };
+    // RendererLighting.cs dispatches the cluster shader with the recorded projection.
+    // TAA would move the tile boundaries by a different fraction of a pixel in each view.
+    stage.settings.Viewport_Post_Taa = false;
     let records: Vec<MapLightRecord> = lines!("lights").map(|light| light_record(&light["Bytes"])).collect();
     let expected = include_bytes!("fixtures/lighting/clusters.bin");
     let expected: Vec<u32> = expected.chunks(4).map(|bytes| u32::from_le_bytes(bytes.try_into().unwrap())).collect();
@@ -379,6 +381,9 @@ fn shaders_find_the_same_in_the_lists_as_in_the_whole_tables() {
     stage.lights.write(&lights);
     stage.volumes.write(&volumes, 1.0);
     stage.draw(eye, view, projection);
+    let look = stage.pipeline.look();
+    assert_eq!(look.lights, 900);
+    assert_eq!(look.volumes, (200, 1.0));
     for [gone_through, all] in stage.check_found() {
         // The pixels at the edge go through all
         assert!(gone_through * 3 < all, "{gone_through} of {all}");
@@ -389,6 +394,8 @@ fn shaders_find_the_same_in_the_lists_as_in_the_whole_tables() {
     stage.lights.write(&crowd);
     stage.volumes.write(&vec![volume(-Vector3::ONE * 50.0, Vector3::ONE * 50.0); 40], 1.0);
     stage.draw(eye, view, projection);
+    assert_eq!(stage.pipeline.look().lights, MapLightTable::CAPACITY as u32);
+    assert_eq!(stage.pipeline.look().volumes.0, 40);
     stage.check_found();
     let counts: Vec<[u32; 4]> = stage.clusters().chunks(STRIDE).map(|cluster| cluster[0]).collect();
     for kind in [0, 1] {

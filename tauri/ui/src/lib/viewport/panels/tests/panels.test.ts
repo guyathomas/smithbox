@@ -5,6 +5,7 @@ import type { MockHandlers } from '$lib/api/mock'
 import { setTexts, startKit } from '$lib/kit'
 import { newSettings, texts } from '$lib/settings/testing'
 import { startShell } from '$lib/shell'
+import { toolId, toolsOf } from '$lib/shell/define'
 import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
 import type { Settings } from '../../../../bindings/sb-settings/settings'
 import type {
@@ -19,7 +20,9 @@ import type {
 import { FakeSocket } from '../../canvas/tests/samples'
 import { CameraPanel, GridPanel, ResourceMonitor } from '..'
 import { scaleOf } from '../scale'
+import { controlMenu, viewportTools } from '../tools'
 import Editor from './Editor.svelte'
+import Rendering from './Rendering.svelte'
 
 const nothing: Progress = { session: null, otherSessions: 0, categories: [], currentFile: null }
 
@@ -130,6 +133,7 @@ async function show(props: { onmark?: () => void } = {}) {
   Object.assign((container as HTMLElement).style, { width: '900px', height: '600px' })
   await expect.element(button('VIEWPORT_Menubar_Header_Settings')).toBeVisible()
   await vi.waitFor(() => expect(FakeSocket.last.requests.at(-1)?.size[0]).toBe(900))
+  return container as HTMLElement
 }
 
 /** Opens the menu, and in it one after the other. */
@@ -162,7 +166,7 @@ test('fields in a menu are reached by the keyboard', async () => {
   await expect.element(toggle('VIEWPORT_Menubar_Setting_Wireframe')).toHaveFocus()
   await userEvent.keyboard('{Tab}{Tab}')
   await expect.element(field('VIEWPORT_Menubar_Setting_Wireframe_Opacity')).toHaveFocus()
-  await userEvent.keyboard('{Control>}a{/Control}7{Tab}')
+  await userEvent.keyboard('{ControlOrMeta>}a{/ControlOrMeta}7{Tab}')
   expect(changes()).toEqual([{ Viewport_Wireframe_Line_Opacity: 1 }])
   await expect.element(field('VIEWPORT_Menubar_Setting_Wireframe_Width')).toHaveFocus()
   await userEvent.keyboard('{Tab}')
@@ -207,6 +211,75 @@ test('each editor has its own entries', async () => {
   await expect.element(toggle('VIEWPORT_Menubar_Setting_Enable_Model_Masks')).not.toBeInTheDocument()
 })
 
+test('rendering sections share visibility and keep active debug selectors available', async () => {
+  settings.Viewport_Render_Mode = 1
+  settings.Viewport_Map_Lighting = true
+  settings.Viewport_Lighting_Debug_View = 1
+  settings.Viewport_Post_Surface_View = 0
+  program.mock.use({
+    'map/viewport/meter': () => null,
+    'map/viewport/rendering': () => ({
+      game: 'ER',
+      editor: 'map',
+      supported: true,
+      hasTimes: false,
+      hasProbes: false,
+      hasDol: false,
+      inRange: 0,
+      shaded: 0,
+      perPart: 0,
+      partCount: 0,
+      cascades: [],
+      rain: null,
+      effects: [],
+      drawSelected: null,
+      file: 'm10_00_0000',
+      collisionFile: null,
+      chain: [],
+      channels: [['SunDiffuse', '0.02 0.03 0.18', '']],
+      sources: [],
+      volumeCount: 0,
+      autoExposure: null,
+      details: {
+        map: 'm10_00_00_00',
+        maps: ['m10_00_00_00'],
+        candidates: [],
+        files: [],
+        filesByMap: [],
+        weathers: [],
+        drawRows: [],
+        mostUsed: [0, 0, 0, 0, 0],
+        volumes: [],
+        median: null,
+        volume: null,
+        bakes: null,
+      },
+    }),
+  })
+  const project = program.addProject('Lighting', ['map']).id
+  await render(Rendering, { project })
+  const status = button('VIEWPORT_Rendering_Section_Status')
+  const resolved = button('VIEWPORT_Rendering_Section_Resolved_Values')
+  const debug = button('VIEWPORT_Rendering_Section_Debug')
+  const view = (key: string) => page.getByRole('combobox', { name: new RegExp(`^${text(key)}:`) })
+  await expect.element(debug.first()).toHaveAttribute('aria-pressed', 'false')
+  await expect.element(view('VIEWPORT_Menubar_Map_Lighting_Debug_View')).toBeVisible()
+  await page.getByText(text('VIEWPORT_Rendering_Tab_Post_Effects'), { exact: true }).first().click()
+  await expect.element(view('VIEWPORT_Rendering_Post_Surface_View')).not.toBeInTheDocument()
+  await debug.first().click()
+  await expect.element(view('VIEWPORT_Rendering_Post_Surface_View')).toBeVisible()
+  await status.last().click()
+  await expect.element(status.first()).toHaveAttribute('aria-pressed', 'false')
+  await resolved.last().click()
+  await expect.element(resolved.first()).toHaveAttribute('aria-pressed', 'true')
+  await expect.element(page.getByText('0.02 0.03 0.18')).toBeVisible()
+  expect(changes()).toEqual([
+    { Viewport_Rendering_Show_Debug: true },
+    { Viewport_Rendering_Show_Status: false },
+    { Viewport_Rendering_Show_Resolved_Values: true },
+  ])
+})
+
 test('the text over the picture follows the camera and the settings', async () => {
   Object.assign(settings, { Viewport_DisplayControls: false, Viewport_Display_Profiling: true })
   await show()
@@ -221,6 +294,31 @@ test('the text over the picture follows the camera and the settings', async () =
   // The camera of the samples has 5.25 there, so a metre is 157.5 pixels
   await expect.element(page.getByText('50 cm', { exact: true })).toBeVisible()
   await expect.element(page.getByText('Picture 1')).toBeVisible()
+})
+
+test('narrow docks keep the centre clear and the camera controls available on demand', async () => {
+  Object.assign(settings, { Viewport_DisplayControls: true, Viewport_Display_Profiling: true })
+  const dock = await show()
+  const controls = page.getByText(/Hold a mouse button/)
+  await expect.element(controls).toBeVisible()
+  Object.assign(dock.style, { width: '250px', height: '400px' })
+  await expect.element(controls).not.toBeVisible()
+  const readings = page.getByText('Cull time: 0.12 ms')
+  await expect.element(readings).toBeVisible()
+  const canvas = dock.querySelector('canvas')!.getBoundingClientRect()
+  expect(readings.element().getBoundingClientRect().top).toBeGreaterThan(canvas.top + canvas.height / 2)
+  const hint = button('VIEWPORT_Menubar_Toggle_Controls')
+  await hint.click()
+  const note = page.getByRole('note', { name: text('VIEWPORT_Menubar_Toggle_Controls') })
+  await expect.element(note).toBeVisible()
+  expect(note.element().textContent).toContain('Hold a mouse button')
+  const control = hint.element() as HTMLElement
+  control.focus()
+  await userEvent.keyboard('{Escape}')
+  await expect.element(hint).toHaveAttribute('aria-expanded', 'false')
+  Object.assign(dock.style, { width: '900px', height: '600px' })
+  await expect.element(controls).toBeVisible()
+  expect(changes()).toEqual([])
 })
 
 test('the bar is the longest round number that fits', () => {
@@ -323,6 +421,22 @@ test('the grids', async () => {
     { viewport: 1, grid: 'Secondary', change: { kind: 'squares', count: 1 } },
   ])
   expect(changes()).toEqual([{ Viewport_Grid_Opacity: 0.05 }])
+})
+
+test('map and model reserve the resource monitor for developers, with one rendering tool each', () => {
+  const labels = (editor: string, developer: boolean) =>
+    controlMenu(editor, developer).flatMap((item) => (item !== '-' && 'label' in item ? [item.label] : []))
+  for (const editor of ['map', 'model']) {
+    viewportTools(editor)
+    for (const tool of ['rendering', 'resources', 'grids']) {
+      expect(toolId(`${editor}/${tool}`)).toBe(`${editor}/viewport-${tool}`)
+    }
+    expect(toolsOf(editor).filter(([, tool]) => tool.title === 'VIEWPORT_Rendering_Tool_Header')).toHaveLength(1)
+    expect(labels(editor, false)).not.toContain(texts.REND_Tool_Resource_Monitor)
+    expect(labels(editor, true)).toContain(texts.REND_Tool_Resource_Monitor)
+    expect(labels(editor, true).filter((name) => name === texts.VIEWPORT_Rendering_Tool_Header)).toHaveLength(1)
+  }
+  expect(labels('gparam', false)).toContain(texts.VIEWPORT_Editor_Resources)
 })
 
 test('the resource monitor lists and unloads', async () => {

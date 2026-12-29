@@ -1,7 +1,7 @@
 //! Writes models back into their files (`PrepareSave` in `ModelBank.cs`). A binder is read again and only the files of the
 //! models are replaced, so that everything else in it stays.
 
-use std::sync::Arc;
+use std::{collections::HashSet, sync::Arc};
 
 use indexmap::IndexMap;
 use sb_assets::flver::flver2::Flver2;
@@ -19,7 +19,7 @@ use sb_project::project_model::names::pure_file_name;
 use sb_settings::Settings;
 
 use super::binder::{self, is_model, name_of, FileForm, ModelBinder, Reading};
-use super::doc::{meshes_were_written, MeshSources, Sidecar};
+use super::doc::{meshes_were_written, MeshSources, Sidecar, StoredFlver};
 use super::flver0::{self, only_flver_file, Flver0Origin};
 use super::reading::{has_grass, is_same, Source};
 use super::sidecar_index::{SidecarIndex, SidecarKind};
@@ -66,7 +66,8 @@ fn files_of(project: &Project, docs: Vec<&ModelDoc>) -> Result<Vec<PendingFile>>
     let mut by_file: IndexMap<u32, Vec<Model>> = IndexMap::new();
     for doc in docs {
         let container = bank.container(doc.container)?;
-        by_file.entry(doc.container).or_default().push(Model::new(doc, container, source.game()));
+        let edited = project.documents().is_unsaved(doc.id);
+        by_file.entry(doc.container).or_default().push(Model::new(doc, container, source.game(), edited));
     }
     by_file.keys().for_each(|container| bank.note_save(*container));
     by_file.into_iter().map(|(container, models)| pending_file(&source, bank.container(container)?, models)).collect()
@@ -76,18 +77,30 @@ fn pending_file(source: &Arc<Source>, container: &ModelContainer, models: Vec<Mo
     let docs: Vec<_> = models.iter().map(|model| model.id).collect();
     let written: Vec<_> = models.iter().map(Model::written).collect();
     let (source, path, form) = (source.clone(), container.path.clone(), container.form);
-    let paths = binder::written_paths(&path)?;
-    let write = move |files: &SaveFiles| match (form, &models[..]) {
+    let mut paths = binder::written_paths(&path)?;
+    let mut collisions = crate::collision::save::Writes::collect(
+        models.iter().filter_map(|m| m.collisions.as_deref().map(|layers| (m.id, layers))),
+    )?;
+    paths.extend(collisions.paths());
+    let write = move |files: &SaveFiles, completed: &mut HashSet<DocId>| match (form, &models[..]) {
         (FileForm::Loose, [model]) => {
             files.write(&path, &model.flver_bytes(&source, path.as_str())?)?;
             model.note_meshes();
             Ok(())
         }
         (FileForm::Loose, _) => Err(AppError::internal("A file that is a model has one")),
-        _ => write_binder(&source, files, &path, &models),
+        _ => write_binder(&source, files, &path, &models, &mut collisions, completed),
     };
-    Ok(PendingFile::new(container.path.relative().to_owned(), docs, paths, write)
-        .on_saved(move |project| written.into_iter().for_each(|written| written.note(project))))
+    Ok(PendingFile::group(container.path.relative().to_owned(), docs, paths, write).on_saved_documents(
+        move |project, docs| {
+            let saved = docs.iter().copied().collect::<HashSet<_>>();
+            for model in written {
+                if saved.contains(&model.id) {
+                    model.note(project);
+                }
+            }
+        },
+    ))
 }
 
 /// A model as it was when the save began.
@@ -96,6 +109,8 @@ struct Model {
     container: u32,
     name: String,
     flver: Arc<Flver2>,
+    stored_flver: StoredFlver,
+    write_flver: bool,
     origin: Option<Arc<Flver0Origin>>,
     compression: DcxType,
     file: Option<String>,
@@ -106,18 +121,29 @@ struct Model {
     edge: Option<Sidecar<Edge>>,
     grass: Option<Sidecar<Grass>>,
     acb: Option<Sidecar<Acb>>,
+    collisions: Option<Arc<crate::collision::files::Files>>,
 }
 
 impl Model {
-    fn new(doc: &ModelDoc, container: &ModelContainer, game: ProjectType) -> Self {
+    fn new(doc: &ModelDoc, container: &ModelContainer, game: ProjectType, edited: bool) -> Self {
         // One that was made here is only for some files, as the game doesn't look for it in others
         let edge = doc.edge().filter(|edge| !edge.is_new() || can_have_edge(container, game));
         let grass = doc.grass().filter(|grass| !grass.is_new() || can_have_grass(container, game));
+        // Sidecar and collision edits share the model's dirty flag.
+        // Re-encoding an unchanged FLVER would overwrite newer file bytes
+        // and, for an external layer, copy the entire GEOMBND. An explicit
+        // "save unmodified" still publishes the requested model.
+        let attached = doc.collision_files.is_some()
+            || edge.is_some_and(Sidecar::is_changed)
+            || grass.is_some_and(Sidecar::is_changed);
+        let write_flver = !edited || !attached || !doc.stored_flver.lock().ptr_eq(&Arc::downgrade(doc.flver()));
         Self {
             id: doc.id,
             container: container.id,
             name: doc.name.clone(),
             flver: doc.flver().clone(),
+            stored_flver: doc.stored_flver.clone(),
+            write_flver,
             origin: doc.origin.clone(),
             compression: doc.compression,
             file: doc.file.clone(),
@@ -128,6 +154,7 @@ impl Model {
             edge: edge.cloned(),
             grass: grass.cloned(),
             acb: doc.acb().cloned(),
+            collisions: doc.collision_files.clone(),
         }
     }
 
@@ -142,6 +169,7 @@ impl Model {
 
     /// The model is in its file now.
     fn note_meshes(&self) {
+        *self.stored_flver.lock() = Arc::downgrade(&self.flver);
         meshes_were_written(&self.mesh_sources, &self.meshes);
     }
 
@@ -190,9 +218,16 @@ pub fn can_have_grass(container: &ModelContainer, game: ProjectType) -> bool {
     }
 }
 
-/// A file that can't be written doesn't hold the others. The answer is the first error then, so that the models stay
-/// unsaved.
-fn write_binder(source: &Source, files: &SaveFiles, path: &sb_project::vfs::VfsPath, models: &[Model]) -> Result<()> {
+/// Keep the first error and publish the entries we could write. Only models
+/// with unfinished entries or collision layers remain unsaved.
+fn write_binder(
+    source: &Source,
+    files: &SaveFiles,
+    path: &sb_project::vfs::VfsPath,
+    models: &[Model],
+    collisions: &mut crate::collision::save::Writes,
+    completed: &mut HashSet<DocId>,
+) -> Result<()> {
     let reading = Reading::new(source.game(), &source.settings)?;
     let read = ModelBinder::read(files.files().fs(), path, &reading)
         .map_err(|error| source.failed("MODEL_Data_Failed_To_Read_Binder_File", path.as_str(), error))?;
@@ -204,24 +239,44 @@ fn write_binder(source: &Source, files: &SaveFiles, path: &sb_project::vfs::VfsP
     models.sort_by_cached_key(|model| {
         binder.files().iter().position(|file| model.file.as_deref() == Some(&name_of(file).to_lowercase()))
     });
+    let embedded = collisions.embedded(&reading, binder.files_mut())?;
+    let layers = collisions.layers(&reading, files)?;
     let mut entries = Entries {
         files: binder.files_mut(),
         source,
         path: path.as_str(),
         errors: Vec::new(),
         done: Vec::new(),
-        count: 0,
+        count: embedded.len(),
     };
+    let mut successful = Vec::new();
     for model in models {
+        let before = entries.errors.len();
         entries.put(model, files);
+        if entries.errors.len() == before {
+            successful.push(model.id);
+        }
     }
     let Entries { errors, done, count, .. } = entries;
     if count > 0 {
         binder.write(files, path)?;
+        embedded.into_iter().for_each(crate::collision::save::Note::written);
         done.into_iter().for_each(|note| note());
+    }
+    let mut layers = layers.into_iter();
+    while let Some((owners, layer)) = layers.next() {
+        if let Err(error) = layer.write(files) {
+            // The main binder is on disk. Only models that need this
+            // layer, or one we haven't written yet, must stay unsaved
+            // in addition to those with a serialization error above.
+            let pending = owners.into_iter().chain(layers.flat_map(|(more, _)| more)).collect::<HashSet<_>>();
+            completed.extend(successful.into_iter().filter(|doc| !pending.contains(doc)));
+            return Err(error);
+        }
     }
     let mut errors = errors.into_iter();
     let Some(first) = errors.next() else { return Ok(()) };
+    completed.extend(successful);
     errors.for_each(|error| tracing::error!("{error}"));
     Err(first)
 }
@@ -241,7 +296,9 @@ struct Entries<'a, 'm> {
 impl<'m> Entries<'_, 'm> {
     fn put(&mut self, model: &'m Model, files: &SaveFiles) {
         let game = self.source.game();
-        self.put_flver(model);
+        if model.write_flver {
+            self.put_flver(model);
+        }
         self.put_file(&model.clm2, "CLM2", files);
         self.put_file(&model.hkxpwv, "HKXPWV", files);
         self.put_file(&model.acb, "ACB", files);
@@ -309,8 +366,11 @@ impl<'m> Entries<'_, 'm> {
         if is_there && bytes.is_some() {
             tracing::info!("{}", (self.source.text)(&format!("MODEL_Data_Write_{kind}_Log"), &[&name]));
             self.done.push(Box::new(|| sidecar.note_stored()));
+        } else if !is_there && bytes.is_some() {
+            let gone = AppError::not_found(format!("The {kind} file {name} is no longer in the binder"));
+            self.errors.push(self.source.failed(&key, &name, gone));
         } else if !is_there {
-            // Someone else took it out. C# says nothing
+            // An unchanged file removed by another tool need not block a save.
             files.warn((self.source.text)(&key, &[&name]));
         }
     }
@@ -350,7 +410,8 @@ impl<'m> Entries<'_, 'm> {
             let beside = self.model_file(&model.name).filter(|_| !model.name.is_empty());
             let beside = beside.ok_or_else(|| AppError::not_found("The model isn't in the file"))?;
             let stem = &name_of(beside)[..name_of(beside).len() - ".flver".len()];
-            let file = new_file(beside.id + 1000, format!("{stem}.grass"), bytes);
+            let id = beside.id.checked_add(1000).ok_or_else(|| AppError::invalid("Grass binder ID overflow"))?;
+            let file = new_file(id, format!("{stem}.grass"), bytes);
             let name = name_of(&file).to_owned();
             let at = self.files.iter().position(|other| other.id > file.id).unwrap_or(self.files.len());
             self.files.insert(at, file);

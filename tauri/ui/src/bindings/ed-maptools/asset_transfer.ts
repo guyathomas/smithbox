@@ -6,7 +6,7 @@ export type AddMapTextures = {
 /**
  * The name of the map whose binders get them.
  */
-map: string, textures: Array<CopyMapTexture>, };
+map: string, textures: Array<CopyMapTexture>, review?: MapTextureReview, };
 
 /**
  * What came of copying textures, for the page.
@@ -17,6 +17,8 @@ export type AddedMapTextures = { text: string, errors: Array<string>, };
  * A texture to copy, and the binder it is copied from.
  */
 export type CopyMapTexture = { name: string, source: string, };
+
+export type DirtyBinder = { path: string, doc: DocId, version: number, };
 
 export type FindMapParts = { source: DocId, search: string, exact: boolean, 
 /**
@@ -47,7 +49,7 @@ source: DocId | null, parts: Array<number>, };
 /**
  * What a transfer will do, to confirm it.
  */
-export type MapPartTransferPlan = { source: string, target: string, 
+export type MapPartTransferPlan = { source: string, target: string, sourceDoc: DocId, targetDoc: DocId, sourceVersion: number, targetVersion: number, parts: Array<number>, 
 /**
  * How many parts are copied.
  */
@@ -111,7 +113,11 @@ map: string,
 /**
  * Of the copy. Without one it is the first that is free.
  */
-number: string | null, };
+number: string | null, 
+/**
+ * The Model Browser's selection when it opened the dialog.
+ */
+selection?: Stamp, };
 
 export type MapPiecePortPlan = { number: string, 
 /**
@@ -128,9 +134,11 @@ modelName: string,
 problem: string | null, textures: MapPartTextures, };
 
 /**
- * What came of it. The caller gives the selected parts the new model.
+ * What came of the copy and any requested assignment.
  */
 export type MapPiecePortReport = { modelName: string, text: string, problems: Array<string>, };
+
+export type MapTextureReview = { map: string, binders: Array<string>, dirty: Array<DirtyBinder>, };
 
 export type MapTextureScan = { 
 /**
@@ -205,7 +213,7 @@ sources: Array<string>, texturePaths: Array<string>,
  */
 usedBy: Array<string>, };
 
-export type RunMapPartTransfer = { textures: MapTexturesToCopy, 
+export type RunMapPartTransfer = { plan: MapPartTransferPlan, textures: MapTexturesToCopy, review?: MapTextureReview, 
 /**
  * The view whose map gets the parts.
  */
@@ -215,7 +223,7 @@ view: number,
  */
 source: DocId | null, parts: Array<number>, };
 
-export type RunMapPiecePort = { textures: MapTexturesToCopy, 
+export type RunMapPiecePort = { textures: MapTexturesToCopy, review?: MapTextureReview, 
 /**
  * The map whose folder has the map piece.
  */
@@ -231,7 +239,13 @@ map: string,
 /**
  * Of the copy. Without one it is the first that is free.
  */
-number: string | null, };
+number: string | null, 
+/**
+ * The Model Browser's selection when it opened the dialog.
+ */
+selection?: Stamp, };
+
+export type Stamp = { view: number, instance: number, target: DocId, versions: Array<[DocId, number]>, selection: Array<number>, };
 
 /**
  * A texture that no map has, such as a light map or one of the system.
@@ -248,6 +262,7 @@ export const kinds = {
   'map/piece-port/plan': 'query',
   'map/piece-port/scan': 'task',
   'map/piece-port/run': 'task',
+  'map/texture-transfer/review': 'query',
   'map/texture-transfer/state': 'query',
   'map/texture-transfer/find': 'query',
   'map/texture-transfer/scan': 'task',
@@ -260,6 +275,7 @@ declare module '$lib/api' {
     'map/part-transfer/find': { args: FindMapParts; result: Array<number> }
     'map/part-transfer/plan': { args: MapPartTransferArgs; result: MapPartTransferPlan }
     'map/piece-port/plan': { args: MapPiecePortArgs; result: MapPiecePortPlan }
+    'map/texture-transfer/review': { args: string; result: MapTextureReview }
     'map/texture-transfer/state': { args: MapTextureTransferView; result: MapTextureTransferState }
     'map/texture-transfer/find': { args: FindMapTextures; result: Array<string> }
   }

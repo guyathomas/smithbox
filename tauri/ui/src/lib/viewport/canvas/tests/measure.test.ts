@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import type { FrameRequest } from '../../../../bindings/sb-render/presenter'
 import { mockBackend } from '$lib/api/mock'
-import { measure, setups } from '../measure/measure'
-import { isFastEnough, write, type Report } from '../measure/report'
+import { measure, middle, setups } from '../measure/measure'
+import { write, type Report } from '../measure/report'
+import { addedDelay, assess, production } from '../measure/gate'
 import { FakeSocket } from './samples'
 
 /** Draws as Rust does: when the page can take a picture and something has moved. Each takes 5 ms. */
 class Quick extends FakeSocket {
-  dragStart = NaN
   #given = 0
   #allowed = 0
   #input = 0
@@ -18,8 +18,6 @@ class Quick extends FakeSocket {
     super.send(text)
     const { pictures, input, events } = JSON.parse(text) as FrameRequest
     if (pictures === undefined) return
-    // The down event is sent in the frame that starts the warm-up.
-    if (events.some((event) => event.kind === 'down')) this.dragStart = Number(document.timeline.currentTime)
     this.#allowed = pictures
     this.#input = input
     this.#changed ||= events.length > 0
@@ -46,41 +44,80 @@ beforeEach(() => {
   mockBackend({ 'viewport/socket': () => ({ port: 1, token: 't' }), 'frame-speed/quality': () => null })
 })
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllGlobals()
+})
+
+function useDisplayClock() {
+  // A fake 5 ms draw can take hundreds of milliseconds under contention.
+  // Keep both the draw and refresh on one clock to test the actual protocol.
+  vi.useFakeTimers({
+    toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'],
+  })
+}
 
 test('pictures that come quickly are as many as the frames of the screen', async () => {
+  useDisplayClock()
   const canvas = document.createElement('canvas')
   document.body.append(canvas)
   const setup = { ...setups[0]!, size: [64, 36] as [number, number] }
-  // Counted at the same time: beside other tests the browser shows fewer
   const frames: number[] = []
   let counting = requestAnimationFrame(function count(now) {
     frames.push(now)
     counting = requestAnimationFrame(count)
   })
-  const timing = { warmUp: 200, duration: 1500 }
-  const result = await measure(1, canvas, setup, timing).finally(() => {
-    cancelAnimationFrame(counting)
-    canvas.remove()
-  })
-  // Count the frames the browser actually delivered over the same interval.
-  // A median interval of 16.7 ms can hide many missed frames on a busy runner.
-  const begin = (FakeSocket.last as Quick).dragStart + timing.warmUp
-  const first = frames.findIndex((time) => time >= begin)
-  expect(first).toBeGreaterThanOrEqual(0)
-  const last = frames.findIndex((time) => time - frames[first]! >= timing.duration)
-  expect(last).toBeGreaterThan(first)
-  const refresh = ((last - first) * 1000) / (frames[last]! - frames[first]!)
+  const pending = measure(1, canvas, setup, { warmUp: 60, duration: 300 })
+  await vi.advanceTimersByTimeAsync(700)
+  const result = await pending
+  cancelAnimationFrame(counting)
+  canvas.remove()
+  const refresh = 1000 / middle(frames.slice(1).map((time, i) => time - frames[i]!))
   // Half as many if a move of the mouse went with the picture before
   expect(result.fps).toBeGreaterThan(refresh * 0.7)
   expect(result.fps).toBeLessThan(refresh * 1.1)
   expect(result.latency).toBeGreaterThan(5)
   expect(result.latencySlow).toBeGreaterThanOrEqual(result.latency)
+  expect(result.elapsed).toBeGreaterThanOrEqual(300)
+  expect(result.inputs).toBeGreaterThan(0)
+  expect(result.fps).toBeCloseTo((1000 * result.pictures) / result.elapsed)
   expect([result.draw, result.wait]).toEqual([1.5, 2.5])
 })
 
+test('an interrupted stream does not count as a slow orbit', async () => {
+  useDisplayClock()
+  const canvas = document.createElement('canvas')
+  const setup = { ...setups[0]!, size: [64, 36] as [number, number] }
+  const pending = measure(1, canvas, setup, { warmUp: 20, duration: 300 })
+  const broken = expect(pending).rejects.toThrow('The connection broke during the orbit')
+  await vi.advanceTimersByTimeAsync(150)
+  FakeSocket.last.end()
+  await vi.advanceTimersByTimeAsync(50)
+  await broken
+})
+
 const report: Report = { refresh: 60, results: [], tables: [], strict: null, wasHidden: false }
-const speed = { latency: 20, latencySlow: 30, gap: 33, draw: 1, wait: 2, paint: 0.5 }
+const speed = {
+  latency: 20,
+  latencySlow: 30,
+  gap: 33,
+  draw: 1,
+  wait: 2,
+  paint: 0.5,
+  pictures: 179,
+  inputs: 716,
+  elapsed: 3003.36,
+}
+const opened = {
+  viewport: 1,
+  card: 'A card',
+  features: ['X', 'Y'],
+  objects: 4000,
+  triangles: 4096000,
+  version: 'abc',
+  adapterType: 'DiscreteGpu',
+  debugBuild: false,
+}
 
 test('there is something to send back whatever happens', () => {
   const early = write({ ...report, failure: 'No graphics card can draw the 3D view' })
@@ -88,7 +125,10 @@ test('there is something to send back whatever happens', () => {
   expect(early).toContain('Many textures in one draw: not tried')
   const text = write({
     ...report,
-    opened: { viewport: 1, card: 'A card', features: ['X', 'Y'], objects: 4, triangles: 4096, version: 'abc' },
+    opened,
+    complete: true,
+    wrongPixels: 0,
+    baseline: 8,
     results: [
       { setup: setups[4]!, fps: 59.6, ...speed },
       { setup: setups[5]!, error: 'No picture came' },
@@ -101,20 +141,67 @@ test('there is something to send back whatever happens', () => {
   })
   const lines = text.split('\r\n').map((line) => line.replace(/ +/g, ' ').trim())
   expect(lines).toContain('Card A card')
-  expect(lines).toContain('1080p, planes, 2 ahead 60 20 30 33 1.0 2.0 0.5')
+  expect(lines).toContain('1080p, planes, 2 ahead 59.60 20.00 30.00 33.00 1.00 2.00 0.50 179 716 3003.36')
   expect(lines).toContain('1080p, planes, 1 ahead No picture came')
   expect(lines).toContain('1024 textures 0.12 1.00 12.35')
   expect(lines).toContain('4096 textures failed failed failed')
-  expect(lines).toContain('Fast enough (45 fps at 1080p): yes')
+  expect(lines).toContain('1080p delivery pass')
+  expect(lines).toContain('C# median delay 8.00 ms')
+  expect(lines).toContain('Added delay 12.00 ms')
   expect(text).toContain('the browser asked for the permission')
   const mixed = [0, 5, null].map((wrongPixels) => write({ ...report, wrongPixels }).match(/one draw: (.*)\r/)?.[1])
   expect(mixed).toEqual(['right', 'WRONG in 5 pixels', 'could NOT be drawn'])
 })
 
-test('45 pictures a second at 1080p are enough', () => {
-  const at = (index: number, fps: number, refresh = 60) =>
-    isFastEnough({ ...report, refresh, results: [{ setup: setups[index]!, fps, ...speed }] })
-  expect([at(4, 44), at(4, 45), at(7, 45)]).toEqual([false, true, true])
-  // Another size says nothing about it, and a slow screen can't show more
-  expect([at(0, 60), at(4, 28, 30)]).toEqual([false, true])
+test('the median and p95 include the appropriate ranks for even samples', () => {
+  expect(middle([3, 1, 2, 4])).toBe(2.5)
+  expect(
+    middle(
+      Array.from({ length: 20 }, (_, i) => 20 - i),
+      0.95,
+    ),
+  ).toBe(19)
+})
+
+const orbit = { ...speed, setup: setups[4]!, fps: 45, latency: 45, latencySlow: 51 }
+const full: Report = { ...report, opened, complete: true, baseline: 10, wrongPixels: 0, results: [orbit] }
+
+test('W13 requires the frame rate and added delay of the same full-size production path', () => {
+  expect(assess(full).status).toBe('pass')
+  expect(addedDelay(full, production(full))).toBe(35)
+  const fast = { ...orbit, setup: setups[7]!, fps: 60, latency: 10 }
+  for (const sample of [
+    { ...orbit, fps: 44.999 },
+    { ...orbit, latency: 45.001 },
+  ]) {
+    expect(assess({ ...full, results: [fast, sample] }).status).toBe('fail')
+  }
+  expect(assess({ ...full, results: [fast] }).status).toBe('unverified')
+  expect(assess({ ...full, opened: { ...opened, adapterType: 'IntegratedGpu' } }).status).toBe('pass')
+})
+
+test('diagnostic, interrupted and unpaired samples cannot approve or reject the transport', () => {
+  for (const change of [
+    { complete: false },
+    { quick: true },
+    { wasHidden: true },
+    { failure: 'lost adapter' },
+    { refresh: 30 },
+    { baseline: undefined },
+    { baseline: NaN },
+    { baseline: -1 },
+    { wrongPixels: 1 },
+    { wrongPixels: null },
+    { opened: { ...opened, debugBuild: true } },
+    { opened: { ...opened, objects: 100 } },
+    { opened: { ...opened, adapterType: 'Cpu' } },
+    { opened: { ...opened, adapterType: 'VirtualGpu' } },
+    { results: [{ ...orbit, inputs: 0 }] },
+    { results: [{ ...orbit, elapsed: 600 }] },
+    { results: [{ ...orbit, setup: { ...orbit.setup, scale: 0.5 } }] },
+    { results: [{ ...orbit, setup: { ...orbit.setup, commands: true } }] },
+    { results: [{ ...orbit, setup: { ...orbit.setup, desynchronized: true } }] },
+  ])
+    expect(assess({ ...full, ...change }).status).toBe('unverified')
+  expect(write({ ...full, baseline: undefined })).toContain('C# median delay   not supplied')
 })

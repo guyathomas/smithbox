@@ -215,6 +215,12 @@ pub struct FlverMaterial {
 }
 
 impl FlverMaterial {
+    /// The base layer takes its colour from the material, using white in
+    /// place of an albedo map. FaceGen scales this against the slot colour.
+    pub fn albedo_from_color(&self) -> bool {
+        self.is_white[0]
+    }
+
     /// The textures it needs, by their names in a [`Pool`](crate::resources::Pool)
     pub fn textures(&self) -> impl Iterator<Item = (MaterialTexture, &str)> {
         self.places.iter().filter_map(|(place, bound)| {

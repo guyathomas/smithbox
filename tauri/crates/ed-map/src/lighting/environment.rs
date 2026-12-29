@@ -10,7 +10,7 @@ use sb_render::scene_pipeline::LightingProfile;
 use sb_settings::ViewportSettings;
 
 use super::volumes::{has_volumes, BakedVolumes, Bakes, VolumeBox, QUALITY};
-use crate::dressing::gparams::{has_file, AreaFiles};
+use crate::lighting::files::{has_file, AreaFiles};
 
 /// Whether the light of a map can be borrowed in this game. More games have light in their maps, but no volumes.
 pub fn can_borrow(game: ProjectType) -> bool {

@@ -103,7 +103,9 @@
         cancel: t('MAP_MassEditTool_Cancel'),
       }))
     if (yes)
-      await form.job.run((options) => api.startTask('map/mass-edit/apply', { view: view.view, plan: id }, options))
+      await form.job.run((options) =>
+        api.startTask('map/mass-edit/apply', { view: view.view, plan: id, unloaded }, options),
+      )
   }
 
   async function remove() {
@@ -117,7 +119,9 @@
       danger: true,
     })
     if (yes)
-      await form.job.run((options) => api.startTask('map/mass-edit/delete', { view: view.view, found: id }, options))
+      await form.job.run((options) =>
+        api.startTask('map/mass-edit/delete', { view: view.view, found: id, unloaded }, options),
+      )
   }
 
   /** The reason whose objects are listed. */

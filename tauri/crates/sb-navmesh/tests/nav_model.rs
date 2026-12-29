@@ -333,7 +333,14 @@ impl Script {
             "RemoveGate" => gate_edit(&gates::remove(map, at("Owner"), at("Gate"))),
             "MoveGate" => gates_result(gates::move_to(map, at("Owner"), at("Gate"), point(&args["To"]), &to_map)),
             "DragGate" => {
+                // Compare bytes because the spoiled-gate script deliberately includes NaN.
+                let before = state(map);
+                let preview =
+                    gates::preview_position(map, at("Owner"), at("Gate"), point(&args["To"]), &to_map).unwrap();
+                assert_eq!(before, state(map));
+                assert!(gates::preview_position(map, usize::MAX, 0, point(&args["To"]), &to_map).unwrap().is_none());
                 let to = gates::drag_to(map, at("Owner"), at("Gate"), point(&args["To"]), &to_map).unwrap();
+                assert_eq!(preview.map(bits), to.map(bits));
                 to.map_or(Value::Null, bits)
             }
             "SetCost" => {

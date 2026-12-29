@@ -48,12 +48,15 @@ pub use clipboard::{Clipboard, Paste, PasteBack, PastedMaps};
 pub use commands::*;
 pub use delete::{broken_by_deleting, clear_references, delete, describe_references};
 pub use duplicate::{duplicate, Copies, DuplicateOptions};
-pub use entries::{make_entries_unique, prefix_entries, rename_entry, strip_references};
-pub use fields::{add_item, copy_array, edit_property, remove_item, set_field, set_fields, set_groups, NewGroups};
-pub(crate) use fields::{can_set, fields_of, Fields};
+pub use entries::{combine_entries, make_entries_unique, prefix_entries, rename_entry, strip_references};
+pub use fields::{
+    add_item, can_set, copy_array, edit_property, remove_item, set_field, set_fields, set_groups, NewGroups,
+};
+pub(crate) use fields::{fields_of as object_fields, Fields};
 pub use ids::{IdOptions, UsedIds};
 pub use light_atlas::{atlas_entries, atlas_files};
-pub use lists::{change_groups, ChangedLists, UnsavedLists};
+pub use lists::{change_groups, replace_selection_groups, ChangedLists, UnsavedLists};
+pub(crate) use names::model_of;
 pub use names::{name_clashes, PartNumber, PartNumbers, UsedNames};
 pub use new_atlas_entry::{add_atlas_entry, atlas_regions, bake_of, can_add_atlas_entry, NewAtlasEntry};
 pub use order::{reorder, Direction};

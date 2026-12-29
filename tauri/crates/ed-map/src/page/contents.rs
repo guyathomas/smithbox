@@ -1,7 +1,7 @@
 //! What is in the map that a view shows, as a tree (`MapContentView.cs`, `MapEntityTypeCache.cs`).
 
 use std::collections::{HashMap, HashSet};
-use std::sync::{Arc, LazyLock};
+use std::sync::Arc;
 
 use sb_contract::event::ViewChange;
 use sb_contract::list::{ListContent, ListSelection};
@@ -83,7 +83,7 @@ impl Groups {
 }
 
 /// The kinds of objects that maps of a game can have, in the order of their names.
-pub(super) fn categories(model: &ProjectModel) -> Vec<EntityKind> {
+pub(crate) fn categories(model: &ProjectModel) -> Vec<EntityKind> {
     use EntityKind::*;
     use ProjectType as Game;
     let game = model.descriptor.project_type;
@@ -128,7 +128,7 @@ struct Rows<'a> {
     found: Option<Arc<HashSet<u32>>>,
 }
 
-pub(super) fn shown(project: &Project, view: u32) -> Result<Option<&OpenMap>> {
+fn shown(project: &Project, view: u32) -> Result<Option<&OpenMap>> {
     let name = project.parts.get::<MapViews>()?.get(view)?.map();
     Ok(name.and_then(|name| project.parts.get::<MapSession>().ok()?.find(name)))
 }
@@ -557,27 +557,27 @@ fn set_visible(project: &mut Project, args: SetVisible) -> Result<()> {
             }
         }
     };
-    show_objects(project, args.view, &objects, args.visible)
+    set_objects_visible(project, args.view, &objects, Some(args.visible))
 }
 
-/// Shows or hides objects in the viewports.
-pub fn show_objects(project: &mut Project, view: u32, objects: &[u32], visible: bool) -> Result<()> {
+/// Changes the eyes in the Contents and the viewport together. None flips each object.
+pub fn set_objects_visible(project: &mut Project, view: u32, objects: &[u32], visible: Option<bool>) -> Result<()> {
+    let session = project.parts.get::<MapSession>()?;
+    for &id in objects {
+        if session.map_of(id)?.view() != view {
+            return Err(AppError::invalid("This object belongs to another view"));
+        }
+    }
     let hidden = &mut project.parts.get_mut::<Lists>()?.hidden;
-    for object in objects {
-        if visible {
-            hidden.remove(object);
+    for &object in objects {
+        if visible.unwrap_or_else(|| hidden.contains(&object)) {
+            hidden.remove(&object);
         } else {
-            hidden.insert(*object);
+            hidden.insert(object);
         }
     }
     emit(project, view, ViewChange::Filter);
     Ok(())
-}
-
-/// All objects that the user hid in the viewports.
-pub fn hidden_objects(project: &Project) -> &HashSet<u32> {
-    static NONE: LazyLock<HashSet<u32>> = LazyLock::new(HashSet::new);
-    project.parts.get::<Lists>().map_or(&NONE, |lists| &lists.hidden)
 }
 
 /// Whether the user hid an object of a map in the viewports (`Entity.EditorVisible`).

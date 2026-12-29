@@ -24,3 +24,4 @@ pub use meshes::{MoveMeshes, ReplaceGeometry};
 pub use objects::{AddObject, DeleteObjects, DuplicateObjects, Move, ReorderObject};
 pub use picker::*;
 pub use transform::{attach, gizmo_pose, movable, pull_to, reparent, transform};
+pub(crate) use transform::{gizmo_pose_in, pull_to_in, transform_in};

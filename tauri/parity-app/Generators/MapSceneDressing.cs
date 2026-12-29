@@ -35,6 +35,42 @@ public sealed class MapSceneDressing : IFixtureGenerator
         fixtures.Json("dressing/walls.json", Walls());
         fixtures.Json("dressing/edges.json", Edges());
         fixtures.Json("dressing/fog.json", Fog(fixtures));
+        TiltedPatch(fixtures);
+    }
+
+    private static void TiltedPatch(Fixtures fixtures)
+    {
+        var patch = new GRASS();
+        foreach (var (point, density) in new[]
+        {
+            (Vector3.Zero, 0.1f), (new Vector3(6, 1, 0), 0.75f),
+            (new Vector3(0, 3, 5), 1.5f), (new Vector3(6, 4, 5), 0.8f)
+        })
+        {
+            var vertex = new GRASS.Vertex { Position = point };
+            vertex.GrassDensities[2] = density;
+            patch.Vertices.Add(vertex);
+        }
+        foreach (var (a, b, c) in new[] { (0, 1, 2), (2, 3, 1) })
+            patch.Faces.Add(new GRASS.Face { VertexIndexA = a, VertexIndexB = b, VertexIndexC = c, Normal = Vector3.UnitY });
+
+        var type = new GrassType("AEG001_001", 1.8f, 80, 18, 6, 76, 112, 81, 119, -1, -1, 0.78f);
+        const string name = "庭_花00";
+        const int slot = 2;
+        var seed = 17;
+        foreach (var c in name) seed = unchecked(seed * 31 + c);
+        object Sample(GrassType grass, float density) =>
+            new { grass, density, transforms = GrassPlacement.Scatter(patch, slot, grass, density, seed + slot) };
+        fixtures.Bytes("scene/scatter.grass", patch.Write());
+        fixtures.Json("scene/scatter.json", new
+        {
+            name, slot,
+            samples = new[]
+            {
+                Sample(type, 0.7f),
+                Sample(type with { OrientationAngle = 60, OrientationRange = 30, Spacing = 0 }, 0.33f)
+            }
+        });
     }
 
     private float Number(float min, float max) => MathF.Round(min + (max - min) * Random.NextSingle(), 3);

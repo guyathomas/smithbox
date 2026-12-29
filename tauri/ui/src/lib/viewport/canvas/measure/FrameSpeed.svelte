@@ -5,7 +5,8 @@
   import type { PictureInfo } from '../picture'
   import ViewportCanvas from '../ViewportCanvas.svelte'
   import { measure, refreshRate, setups } from './measure'
-  import { heads, isFastEnough, nameOf, numbers, write, type Report } from './report'
+  import { addedDelay, assess, production } from './gate'
+  import { heads, nameOf, numbers, write, type Report } from './report'
 
   /** For trying it out while working on this page. */
   const isQuick = location.hash === '#quick'
@@ -15,6 +16,7 @@
   let failure = $state('')
   let opened = $state<Opened>()
   let report = $state.raw<Report>()
+  let baseline = $state<number>()
   let place = $state('')
   let holder = $state<HTMLElement>()
   let planes = $state(true)
@@ -22,7 +24,15 @@
 
   async function run() {
     stage = 'running'
-    const found: Report = { refresh: 0, results: [], tables: [], strict: null, wasHidden: false }
+    const found: Report = {
+      baseline,
+      quick: isQuick,
+      refresh: 0,
+      results: [],
+      tables: [],
+      strict: null,
+      wasHidden: document.hidden,
+    }
     const hide = () => (found.wasHidden ||= document.hidden)
     const save = async () => (place = await callApp('frame-speed/save', write(found)))
     document.addEventListener('visibilitychange', hide)
@@ -51,6 +61,7 @@
       found.strict = await callApp('frame-speed/strict')
       found.wrongPixels = await callApp('frame-speed/mixed')
       found.tables = await callApp('frame-speed/tables')
+      found.complete = true
       await save()
       report = found
       await choose()
@@ -90,15 +101,46 @@
       than the window.
     </p>
     <p>Close games and videos first, and leave the window in front until it says that it's done.</p>
-    <button onclick={run}>Start</button>
+    <form
+      onsubmit={(event) => {
+        event.preventDefault()
+        void run()
+      }}
+    >
+      <label>
+        C# median input delay in ms (optional)
+        <input type="number" min="0" step="any" bind:value={baseline} aria-describedby="comparison" />
+      </label>
+      <p id="comparison">
+        Enter the time from mouse movement to frame submission for a comparable 1080p orbit on this PC. Leave it blank
+        if you haven't measured it. The report will still include frame rate and input timings.
+      </p>
+      <button type="submit">Start</button>
+    </form>
   {:else if stage === 'running'}
     <p class="doing">{doing}</p>
     <div class="holder" bind:this={holder}></div>
   {:else if report && opened}
+    {const gate = $derived(assess(report))}
+    {const sample = $derived(production(report))}
+    {const delta = $derived(addedDelay(report, sample))}
     <div class="done">
       <div class="results">
-        <h1>{isFastEnough(report) ? 'Fast enough' : 'Too slow'}</h1>
-        <p>The numbers are saved in this file, which is what to send back:</p>
+        <h1>
+          {gate.status === 'pass'
+            ? '1080p delivery passed'
+            : gate.status === 'fail'
+              ? '1080p delivery fell short'
+              : '1080p delivery needs verification'}
+        </h1>
+        <p>{gate.reason}</p>
+        {#if sample}
+          <p>
+            {sample.fps.toFixed(2)} fps, {sample.inputs} motion samples.
+            {#if delta !== undefined}Median delay compared with C# was {delta > 0 ? '+' : ''}{delta.toFixed(2)} ms.{/if}
+          </p>
+        {/if}
+        <p>The results are saved here. Send back this file after each run.</p>
         <pre>{place}</pre>
         <p>
           Then drag in the picture and turn the wheel. Does it follow the mouse as well as Smithbox does now? With the
@@ -171,6 +213,17 @@
     align-self: start;
     margin-top: 12px;
     padding: 8px 28px;
+    font: inherit;
+  }
+
+  form {
+    margin-top: 1rem;
+    overflow: auto;
+  }
+
+  input[type='number'] {
+    width: 6em;
+    margin-left: 0.5em;
     font: inherit;
   }
 

@@ -1,10 +1,10 @@
 use std::collections::HashSet;
+use std::sync::atomic::{AtomicU32, Ordering};
 
 use sb_contract::event::{ViewChange, ViewChanged};
 use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Event, HistoryId, Part, Project, Result};
 
-use super::view_data::ViewData;
 use super::EDITOR;
 use crate::page::Page;
 
@@ -29,9 +29,20 @@ impl Default for MapViews {
     }
 }
 
+#[derive(Debug, Clone)]
+struct Instance(u32);
+
+impl Default for Instance {
+    fn default() -> Self {
+        static NEXT: AtomicU32 = AtomicU32::new(1);
+        Self(NEXT.fetch_add(1, Ordering::Relaxed))
+    }
+}
+
 /// What one view shows and has selected (`MapSelection`, `ViewportSelection`).
 #[derive(Debug, Clone, Default)]
 pub struct MapView {
+    instance: Instance,
     map: Option<String>,
     /// In the order they were selected, also of several maps.
     objects: Vec<u32>,
@@ -48,6 +59,12 @@ struct Changed {
 }
 
 impl MapView {
+    /// The slot can be reused after closing a view. Retained tool state and pending
+    /// operations must also match this identity before affecting its successor.
+    pub fn instance(&self) -> u32 {
+        self.instance.0
+    }
+
     /// The map that is picked in the list (`SelectedMapID`). It needn't be open.
     pub fn map(&self) -> Option<&str> {
         self.map.as_deref()
@@ -159,13 +176,14 @@ impl MapViews {
 
     /// The last one can't be closed. Its maps have to be closed before.
     pub fn close(project: &mut Project, view: u32) -> Result<()> {
+        project.parts.get::<Self>()?.check_close(view)?;
+        crate::scene::close_view(project, view);
         let views = project.parts.get_mut::<Self>()?;
-        views.check_close(view)?;
         views.views[view as usize] = None;
         if views.active == view {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
-        ViewData::forget(project, view);
+        super::ViewData::forget(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }

@@ -1,49 +1,42 @@
-# Animations, pictures of models and recorded cameras (core-preview-tools)
+# Animations, model previews and recorded cameras
 
-What several editors show beside their own things. The C# is `Editors/Common/Tools/{AnimationPreviewPanel,ModelPreviewBrowser,AssetBrowserTool}.cs`
-and `Editors/Common/Camera Clips/CameraClip.cs`.
+The Model and Map editors share [preview controls](../packages/core-preview-tools.md). Their C# references are
+`Editors/Common/Tools/{AnimationPreviewPanel,ModelPreviewBrowser,AssetBrowserTool}.cs` and
+`Editors/Common/Camera Clips/CameraClip.cs`.
 
-## Where it is
+## Playing an animation
 
-- `crates/ed-preview/src/animations`: `AnimationPreviews` plays animations on the objects of one viewport.
-- `crates/ed-preview/src/model_previews.rs`: the pictures of models for the page, and the `Thumbnails` of model files.
-- `crates/ed-preview/src/camera_clips.rs`: `CameraClip` and `ClipStore`, the folder that they are saved in. The Cutscene Editor uses it.
-- `ui/src/lib/preview`: `AnimationPanel`, `ModelPreviewGrid` and `AssetBrowser`.
+Create an `ed_preview::animation::Controller` for the viewport's stage and use `select` to tell
+`ui/src/lib/preview/AnimationPanel.svelte` which `Target` to show. Changing the selection leaves other actors playing.
+Call `advance` with the frame clock. `with_animator` reads the current pose, and `adjust` changes it.
+The [renderer](renderer-animation.md) keeps the pose and skin separate for each actor.
 
-## For those who use it
+A queued animation uses a `Ticket`. Check that the request is current before publishing a result from a loading task.
+A direct choice supersedes a pending request for that actor. Stopping all animations also cancels queued requests.
 
-- **An editor with a viewport**: make one `AnimationPreviews::new(&stage)` and keep it in the `ViewportOwner`.
-  - Call `update` with the seconds since the last picture in `advance`. It says which objects moved, so that what hangs on them can follow,
-    and whether anything still plays.
-  - `show` says which object the panel is about. An `AnimatedObject` names the model, its file, its mesh, and what it wears.
-  - `queue` plays without the panel, such as the idle of every enemy: it is given the animations and picks one. The last call for an
-    object counts.
-  - Something that hangs on a bone (`AnimatedPart::attachment`) moves with it. `attach` hangs it on another bone, as when a weapon changes
-    hands, and `reset_attachment` puts it back.
-  - `with_animator` reaches the `Animator` for layers and root motion. Call `refresh` after a change that has to be seen at once.
-  - Drop nothing by hand: an object whose mesh is gone is forgotten.
-- **The page of that editor**: `<AnimationPanel {viewport} />`.
-- **Lists of models**: `<ModelPreviewGrid {entries} label=… onactivate=… />`, or `<AssetBrowser hint=… onactivate=… />` for all assets of the game.
-- **After models were saved**: `preview/models/clear`.
-- **Recorded cameras**: `ClipStore::new`. `save` changes the name to one that a file can have.
+## Browsing models
 
-## Different from the C#
+`preview/browser/models` in `crates/ed-preview/src/browser.rs` resolves the model name, file stem and shared map
+folder from the open project. `Browser.svelte` supports keyboard navigation in list and thumbnail modes.
+`thumbnails.ts` manages the visible rows, nearby requests and the lifetime of the image URLs.
+See [preview capture](renderer-preview-capture.md) for the renderer's cache and invalidation commands.
 
-- The panel's list isn't sent again while an animation plays; only the time is read, ten times a second.
-- Pictures are asked for in the order of the list: what is on the screen, then the 50 on each side. What another browser shows isn't forgotten.
-- The arrow keys, Home, End and the page keys move in the grid and the lists, and Enter does what a double click does.
-- Where nothing can be drawn, the grid says why. The C# has one text for a missing Vulkan renderer.
-- Clips are written to the folder of this program and also read from that of the C# one. Renaming an old one moves it here. A clip that can't be
-  read is left out with a line in the log.
-- Weapons that hang on a bone are put back exactly where they were when the animation stops.
+## Recorded cameras
 
-## Checked
+The Map recorder and Cutscene importer share `ed_preview::clips::{CameraClip, Store}`.
+`Store::for_game` reads `Camera Clips/<game>` under the application's data root and the C# application's
+`.smithbox` folder beside the executable. New recordings use the current application's directory.
+Two files of the same name can coexist. Keep the complete `ClipFile` returned by the list, including its revision.
+A changed recording needs a fresh selection before it can be imported, renamed or removed.
+Renaming a legacy recording moves it to the current directory. The previous version is archived.
 
-- `parity-app/Generators/CorePreviewTools.cs`: eight clips, their cameras at 14 times each, and each one smoothed. All equal to the bit on Linux.
-- `tests/previews`: a body with armor and a weapon plays a real animation of Elden Ring's `c2000` set, and the weapon follows its bone. The
-  panel's commands, the pictures of a small project, and the saved clips.
-- `ui/src/lib/preview/tests`: the three components with made-up answers.
+`CameraClip::sample` returns no sample for an empty recording. The Cutscene conversion uses
+`sample_or_origin` when it requires a default camera. Files may contain null values for optional metadata.
 
-## Not checked
+## Checks
 
-- Nobody has seen it with a game yet. No editor uses the panel or the grid before wave 5.
+- `cargo test --locked -p ed-preview --lib` checks request precedence, filtering, storage and playback.
+  The camera fixture from `parity-app/Generators/CorePreviewTools.cs` covers eight clips at fourteen times each
+  and the results of smoothing.
+- `cargo test --locked -p ed-cutscene --test cutscene_core` checks conversion into cutscene keys.
+- `ui/src/lib/preview/tests/thumbnails.test.ts` checks prefetch order, cancellation and image lifetime.

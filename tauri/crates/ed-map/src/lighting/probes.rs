@@ -12,20 +12,36 @@ use super::volumes::world_bounds;
 /// 1024 is 1
 const SCALE: f32 = 1.0 / 1024.0;
 
+/// Validate untrusted BTPB dimensions before allocating any of the four volumes.
+/// Each texture dimension must also fit the renderer's volume format.
+pub(crate) fn grid_cells(group: &Group) -> Option<usize> {
+    const MAX_CELLS: usize = 16 * 1024 * 1024;
+    let origin = group.unk28;
+    let spacing = [group.unk1c, group.unk20, group.unk24];
+    if group.probes.is_empty()
+        || ![origin.x, origin.y, origin.z].into_iter().all(f32::is_finite)
+        || !spacing.into_iter().all(|n| n.is_finite() && n > 0.0)
+    {
+        return None;
+    }
+    [group.unk10, group.unk14, group.unk18].into_iter().try_fold(1usize, |cells, n| {
+        let n = usize::try_from(n).ok().filter(|n| (1..=65_536).contains(n))?;
+        cells.checked_mul(n).filter(|cells| *cells <= MAX_CELLS)
+    })
+}
+
 /// A grid of probes of a map
 #[derive(Debug, Clone, PartialEq)]
 pub struct ProbeGrid {
     pub world: Matrix4x4,
-    pub group: Arc<Group>,
+    pub(super) group: Arc<Group>,
+    cells: usize,
 }
 
 impl ProbeGrid {
     /// `None` for a group that isn't a grid
     pub fn new(world: Matrix4x4, group: Arc<Group>) -> Option<Self> {
-        let counts = [group.unk10, group.unk14, group.unk18];
-        let spacing = [group.unk1c, group.unk20, group.unk24];
-        let is_grid = counts.iter().all(|count| *count > 0) && spacing.iter().all(|spacing| *spacing > 0.0);
-        (is_grid && !group.probes.is_empty()).then_some(Self { world, group })
+        Some(Self { cells: grid_cells(&group)?, world, group })
     }
 
     fn counts(&self) -> [u32; 3] {
@@ -49,7 +65,7 @@ impl ProbeGrid {
     /// The light in the directions x, y and z, and that from everywhere with how much of the sun there is
     pub fn textures(&self) -> [TextureData; 4] {
         let [width, height, depth] = self.counts();
-        let empty = vec![[0.0; 4]; width as usize * height as usize * depth as usize];
+        let empty = vec![[0.0; 4]; self.cells];
         let mut parts = [empty.clone(), empty.clone(), empty.clone(), empty];
         for probe in &self.group.probes {
             // By where they are, whatever order they are in

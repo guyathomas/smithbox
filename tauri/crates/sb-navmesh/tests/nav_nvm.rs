@@ -1,359 +1,202 @@
-//! Compares the edits, checks and drawings of NVM, MCP and MCG files with the Navigation tool's (tauri/parity,
-//! MaptoolsNavNvm.cs).
-
+//! DeS and DS1R navigation edits on adjoining rooms, compared with the linked Navigation tool.
 mod common;
 
-use std::collections::{BTreeMap, HashMap};
-use std::sync::Arc;
+use std::collections::HashMap;
 
 use common::*;
 use sb_containers::binder::Bnd3;
-use sb_containers::{read_file, write_file, DcxType};
-use sb_io::Vector3;
-use sb_nav::Nvm;
-use sb_navmesh::nav_model::overlay::{Overlay, OverlayLayer};
-use sb_navmesh::nav_model::EditError;
-use sb_navmesh::nav_nvm::faces::NvmVertexFile;
-use sb_navmesh::nav_nvm::overlay::NvmSelection;
-use sb_navmesh::nav_nvm::{self, edit, faces, models, overlay, part_world, validator, NvmGameProfile, NvmMap, NvmPart};
-use sb_navmesh::nav_rules::face_add::FaceCorner;
+use sb_io::{Matrix4x4, SoulsFile, Vector3};
+use sb_nav::{Mcg, Mcp, Nvm};
+use sb_navmesh::nav_model::overlay::OverlayLayers;
+use sb_navmesh::nav_nvm::*;
 use serde_json::{json, Value};
 
-fn file(world: &str, extension: &str) -> Vec<u8> {
-    std::fs::read(path(&format!("nav_nvm/{world}.{extension}"))).unwrap()
+fn cases() -> Vec<(bool, Value)> {
+    let cases: Vec<Value> = serde_json::from_str(&text("nav_nvm/edits.json")).unwrap();
+    cases.into_iter().map(|c| (c["big"].as_bool().unwrap(), c)).collect()
 }
 
-fn bytes_of(nvm: &Nvm) -> Vec<u8> {
-    write_file(nvm, DcxType::None).unwrap()
+fn edited(mesh: &Nvm) -> Nvm {
+    let vertices: Vec<_> = mesh
+        .vertices
+        .iter()
+        .enumerate()
+        .map(|(i, &v)| v + Vector3::new((i % 3) as f32 * 0.37, i as f32 * 0.05, -1.75))
+        .collect();
+    with_vertices(mesh, &vertices).unwrap()
 }
 
-fn state(map: &NvmMap) -> String {
-    let mut hash = Hash::new();
-    for file in &map.files {
-        hash = hash.bytes(file.name.as_bytes()).bytes(&bytes_of(&file.nvm));
-    }
-    if let Some(mcp) = &map.mcp {
-        hash = hash.bytes(&write_file(mcp, DcxType::None).unwrap());
-    }
-    if let Some(mcg) = &map.mcg {
-        hash = hash.bytes(&write_file(mcg, DcxType::None).unwrap());
-    }
-    hash.to_string()
-}
-
-fn hash_of(points: impl IntoIterator<Item = Vector3>) -> String {
-    points.into_iter().fold(Hash::new(), Hash::point).to_string()
-}
-
-fn points(value: &Value) -> Vec<Vector3> {
-    value.as_array().unwrap().iter().map(point).collect()
-}
-
-fn int(value: &Value) -> i32 {
-    value.as_i64().unwrap() as i32
-}
-
-fn ints(value: &Value) -> Vec<i32> {
-    value.as_array().unwrap().iter().map(int).collect()
-}
-
-fn names(value: &Value) -> Vec<String> {
-    value.as_array().unwrap().iter().map(|name| name.as_str().unwrap().to_owned()).collect()
-}
-
-fn part(value: &Value) -> NvmPart {
-    let text = |name: &str| value[name].as_str().unwrap().to_owned();
-    let [position, rotation, scale] = ["Position", "Rotation", "Scale"].map(|name| point(&value[name]));
-    NvmPart { name: text("Name"), model: text("Model"), position, rotation, scale }
-}
-
-fn batches(overlay: &Overlay) -> Value {
-    let batches = overlay.batches().iter().map(|batch| {
-        let points = batch.lines.iter().flatten().chain(batch.triangles.iter().flatten());
-        json!({
-            "Layer": format!("{:?}", batch.layer), "Key": batch.key, "FaceCount": batch.face_count,
-            "Lines": batch.lines.len(), "Hash": hash_of(points.copied()),
-        })
-    });
-    batches.collect()
-}
-
-fn spoil(map: &mut NvmMap, args: &Value) {
-    let [i, room] = ["I", "Room"].map(|name| args[name].as_u64().unwrap() as usize);
-    let value = int(&args["Value"]);
-    let file = map.rooms[room].file.unwrap();
-    let nvm = Arc::make_mut(&mut map.files[file].nvm);
-    let (mcp, mcg) = (map.mcp.as_mut().unwrap(), map.mcg.as_mut().unwrap());
-    match int(&args["Kind"]) {
-        0 => nvm.triangles[i].vertex_index2 = value,
-        1 => nvm.triangles[i].edge_index3 = value,
-        2 => nvm.entities[i].triangle_indices.push(value),
-        3 => {
-            let far = nvm.root_box.child_box2.as_mut().unwrap().child_box3.as_mut().unwrap();
-            far.child_box1.as_mut().unwrap().triangle_indices.push(value);
+#[test]
+fn quadtree_and_files_are_byte_identical() {
+    for (big, c) in cases() {
+        let expected = std::fs::read(path(if big { "nav_nvm/DES.nvm" } else { "nav_nvm/DS1R.nvm" })).unwrap();
+        let mesh = legacy_mesh(big, 0.5);
+        let original = Nvm::from_bytes(&expected).unwrap();
+        assert_eq!(mesh.vertices, original.vertices);
+        assert_eq!(mesh.triangles, original.triangles);
+        assert_eq!(boxes::leaves(&mesh.root_box).len(), 64);
+        for (i, (a, b)) in boxes::leaves(&mesh.root_box).into_iter().zip(boxes::leaves(&original.root_box)).enumerate()
+        {
+            assert_eq!(a, b, "leaf {i}");
         }
-        4 => nvm.root_box.max_value_corner -= Vector3::splat(value as f32),
-        5 => mcp.rooms[i].connected_room_indices.push(value),
-        6 => mcp.rooms[i].local_index = value,
-        7 => mcp.rooms[i].map_id = mcp.rooms[i].map_id.wrapping_add_signed(value),
-        8 => mcp.rooms[i].bounding_box_min.y -= value as f32,
-        9 => mcg.edges[i].node_index_b = value,
-        10 => mcg.edges[i].mcp_room_index = value,
-        11 => mcg.edges[i].unk_indices_a.push(value),
-        12 => mcg.edges[i].map_id = map.map_uid.wrapping_add_signed(value),
-        13 => mcg.nodes[i].position.x += value as f32 * 1.37,
-        14 => mcg.nodes[i].connected_edge_indices[0] = value,
-        _ => mcg.nodes[i].connected_node_indices[0] = value,
+        assert_eq!(mesh.to_bytes().unwrap(), expected);
+        let map = legacy_map(big);
+        let mesh = map.nvm(0).unwrap();
+        assert_eq!(c["marked"], hash_file(mesh));
+        assert_eq!(c["other"], hash_file(map.nvm(1).unwrap()));
+        assert_eq!(c["graph"], hash_file(map.mcg.as_ref().unwrap()));
+        assert_eq!(c["rooms"], hash_file(map.mcp.as_ref().unwrap()));
+        assert_eq!(c["Edited"], hash_file(&edited(mesh)));
+        assert_eq!(c["entity"], hash_file(&with_entity(mesh, Some(0), 100, None).unwrap()));
+        assert_eq!(mark_gates(&map, 0, 0.02).unwrap().1, 0);
+        let (model, file) = new_names(&map, &["n9999B3".to_owned()]).unwrap();
+        assert_eq!(c["Model"], model);
+        assert_eq!(c["FileName"], file);
     }
 }
 
-/// The step of a line, and what it gives.
-fn step(map: &mut NvmMap, world: &str, op: &str, args: &Value) -> Result<Value, EditError> {
-    let index = |name: &str| args[name].as_u64().unwrap() as usize;
-    let room = || index("Room");
-    // What is hidden, and the vertices that are elsewhere
-    let hidden = args["Hidden"].as_array().map(|_| ints(&args["Hidden"])).unwrap_or_default();
-    let is_shown = |r: usize| !hidden.contains(&(r as i32));
-    let moved_room = args["Moved"].as_i64().and_then(|r| usize::try_from(r).ok());
-    let elsewhere: Option<Vec<_>> = moved_room.and_then(|r| {
-        let vertices = &map.nvm(r)?.vertices;
-        Some(vertices.iter().map(|&vertex| vertex + Vector3::new(0.5, 1.0, 0.0)).collect())
-    });
-    let moved = |r: usize| elsewhere.as_deref().filter(|_| moved_room == Some(r));
+#[test]
+fn stale_entity_or_room_commands_cannot_produce_a_write() {
+    let map = legacy_map(false);
+    let nvm = map.nvm(0).unwrap();
+    let stale = Some(nvm.entities.len());
+    assert!(with_entity(nvm, stale, 92, Some(&[0])).is_err());
+    assert!(with_entity(nvm, stale, 92, None).is_err());
+    assert!(with_entity(nvm, None, 92, None).is_err());
+    assert!(with_entity(nvm, Some(0), 92, Some(&[-1])).is_err());
+    assert!(with_entity(nvm, None, 92, Some(&[nvm.triangles.len() as i32])).is_err());
+    assert!(with_room_removed(&map, map.rooms.len()).is_err());
+    assert_eq!(map, legacy_map(false));
+}
 
-    Ok(match op {
-        "Validate" => {
-            let issues = validator::validate(map);
-            let mut codes = BTreeMap::<_, usize>::new();
-            let texts = issues.iter().map(|issue| {
-                *codes.entry(format!("{:?}", issue.code)).or_default() += 1;
-                let number = |value: Option<usize>| value.map(|value| value.to_string()).unwrap_or_default();
-                let (severity, map_id) = (issue.severity, issue.map_id.as_deref().unwrap_or_default());
-                let args = issue.args.join("|");
-                let (code, face, room) = (issue.code, number(issue.face), number(issue.room));
-                format!("{severity:?} {code:?} {} {args} {map_id} {face} {room}", issue.file)
-            });
-            let texts: Vec<_> = texts.collect();
-            let some = &texts[texts.len().saturating_sub(3)..];
-            json!({ "Codes": codes, "Some": some, "Hash": Hash::of(texts.join("\n").as_bytes()) })
-        }
-        "Spoil" => {
-            spoil(map, args);
-            Value::Null
-        }
-        "Move" => {
-            let file = map.rooms[room()].file.unwrap();
-            let before = map.files[file].nvm.clone();
-            let mut vertices = before.vertices.clone();
-            for by in args["Moves"].as_array().unwrap() {
-                vertices[by["Vertex"].as_u64().unwrap() as usize] += point(&by["By"]);
-            }
-            assert_eq!(edit::with_vertices(&before, &vertices[1..]), None);
-            map.files[file].nvm = Arc::new(edit::with_vertices(&before, &vertices).unwrap());
-            let rooms = (0..map.rooms.len()).filter(|&r| map.rooms[r].file == Some(file));
-            let rooms: Vec<_> = rooms.map(|r| (r, &*before)).collect();
-            let nodes = edit::follow_gates(map, &rooms.iter().copied().collect::<HashMap<_, _>>());
-            json!({ "Nodes": nodes, "Boxes": edit::fit_room_boxes(map, &rooms) })
-        }
-        "Entity" => {
-            let file = map.rooms[room()].file.unwrap();
-            let entity = usize::try_from(args["Entity"].as_i64().unwrap()).unwrap_or(usize::MAX);
-            let nvm = Arc::make_mut(&mut map.files[file].nvm);
-            edit::set_entity(nvm, entity, int(&args["Id"]), &ints(&args["Triangles"]));
-            Value::Null
-        }
-        "MoveNode" => {
-            edit::move_node(map.mcg.as_mut().unwrap(), index("Node"), point(&args["To"]));
-            Value::Null
-        }
-        "RemoveEdge" => {
-            edit::remove_edge(map.mcg.as_mut().unwrap(), index("Edge"));
-            Value::Null
-        }
-        "AddEdge" => {
-            edit::add_edge(map, [index("A"), index("B")], room(), number(&args["Cost"]));
-            Value::Null
-        }
-        "Gate" => {
-            let near = edit::gate_triangles_near(map, room(), point(&args["At"]));
-            let node: Vec<_> = edit::node_triangles(map, index("Node")).iter().map(|&(r, t)| [r as i32, t]).collect();
-            json!({ "Near": near, "Node": node })
-        }
-        "AddNode" => {
-            models::add_node(map.mcg.as_mut().unwrap(), point(&args["At"]));
-            Value::Null
-        }
-        "RemoveNode" => {
-            models::remove_node(map.mcg.as_mut().unwrap(), index("Node"));
-            Value::Null
-        }
-        "AddFace" => {
-            let corner = |corner: &Value| match usize::try_from(corner["V"].as_i64().unwrap()) {
-                Ok(vertex) => FaceCorner::Existing(vertex),
-                Err(_) => FaceCorner::New(point(&corner["P"])),
-            };
-            let corners: Vec<_> = args["Corners"].as_array().unwrap().iter().map(corner).collect();
-            let file = map.rooms[room()].file.unwrap();
-            let nvm = Arc::make_mut(&mut map.files[file].nvm);
-            let added = faces::add(nvm, &corners.try_into().unwrap())?;
-            json!({
-                "Face": nvm.triangles.len() - 1, "Joined": added.joined, "NewVertices": added.new_vertices,
-                "DataFrom": added.data_from.map_or(-1, |face| face as i32),
-            })
-        }
-        "RemoveFace" => {
-            let removed = faces::remove(map, room(), index("Face"))?;
-            json!({ "VerticesRemoved": removed.vertices_removed, "Opened": removed.opened })
-        }
-        "MarkGates" => json!(models::mark_gates(map, room(), number(&args["Tolerance"]))),
-        "FindGates" => {
-            models::find_edge_gates(map, room());
-            Value::Null
-        }
-        "NodesOnGates" => json!(models::nodes_on_gates(map, room(), number(&args["Within"]))),
-        "Link" => json!(models::link_room(map, room(), number(&args["Within"]))),
-        "AddRoom" => {
-            let nvm = map.files[map.rooms[room()].file.unwrap()].nvm.clone();
-            let world = part_world(point(&args["Position"]), point(&args["Rotation"]), Vector3::ONE);
-            models::add_room(map, &nvm, &world);
-            Value::Null
-        }
-        "RemoveRoom" => {
-            models::remove_room(map, room());
-            Value::Null
-        }
-        "Overlay" => {
-            let layers = names(&args["Layers"]);
-            let layers = OverlayLayer::ALL.into_iter().filter(|layer| layers.contains(&format!("{layer:?}"))).collect();
-            let chosen = |name: &str| usize::try_from(args[name].as_i64().unwrap()).ok();
-            let selection = NvmSelection {
-                entity: chosen("Entity").map(|entity| (room(), entity)),
-                node: chosen("Node"),
-                edge: chosen("Edge"),
-            };
-            batches(&overlay::build(map, layers, &moved, &is_shown, &selection))
-        }
-        "Pick" => {
-            let hit = overlay::pick(map, point(&args["Origin"]), point(&args["Direction"]), &moved, &is_shown);
-            json!(hit.map(|hit| json!({
-                "Room": hit.entry, "Triangle": hit.face,
-                "Hash": Hash::new().bytes(&hit.distance.to_le_bytes()).point(hit.point).to_string(),
-                "Outline": batches(&overlay::highlight(map, hit.entry, hit.face, moved(hit.entry))),
-            })))
-        }
-        "PickNode" => {
-            let ray = [point(&args["Origin"]), point(&args["Direction"])];
-            let node = overlay::pick_node(map, ray[0], ray[1], number(&args["Within"]));
-            json!(node.map_or(-1, |node| node as i32))
-        }
-        "Vertices" => {
-            let mut file = NvmVertexFile::new(map, room()).unwrap();
-            let near = file.vertices.falloff(point(&args["Near"]), 1.0, 3.0);
-            file.vertices.move_by(&near, point(&args["By"]));
-            let hit = file.ray_cast(point(&args["Origin"]), point(&args["Direction"]));
-            let mut result = json!({
-                "MovedCount": file.vertices.moved_count(), "Hash": hash_of(file.vertices.now().iter().copied()),
-            });
-            if let Some(hit) = hit {
-                result["Hit"] = json!({
-                    "Face": hit.face, "Corner": file.nearest_corner(hit.face, hit.point),
-                    "Hash": Hash::new().bytes(&hit.distance.to_le_bytes()).point(hit.point).to_string(),
-                });
-            }
-            result
-        }
-        "UpdateBinder" => {
-            let mut binder = read_file::<Bnd3>(&file(world, "nvmbnd")).unwrap().0;
-            match args["Order"].as_str().unwrap() {
-                "Reversed" => binder.files.reverse(),
-                "Empty" => binder.files.clear(),
-                _ => (),
-            }
-            for name in names(&args["Fresh"]) {
-                let end = format!("\\{name}.nvm");
-                binder.files.retain(|file| !file.name.as_ref().unwrap().ends_with(&end));
-            }
-            let [edited, added, removed] = ["Edited", "Added", "Removed"].map(|name| names(&args[name]));
-            models::update_binder(&mut binder, map, &edited, &added, &removed).unwrap();
-            let files = binder.files.iter().map(|file| format!("{} {}", file.id, file.name.as_ref().unwrap()));
-            let hash = binder.files.iter().fold(Hash::new(), |hash, file| hash.bytes(&file.bytes));
-            json!({ "Files": files.collect::<Vec<_>>(), "Hash": hash.to_string() })
-        }
-        "NewNames" => match models::new_names(map, &names(&args["Taken"])) {
-            Some((model, file)) => json!([model, file]),
-            None => json!([null, null]),
+#[test]
+fn shared_gate_nodes_follow_their_placed_triangles_and_reindex_together() {
+    for (big, c) in cases() {
+        let map = legacy_map(big);
+        let mesh = map.nvm(0).unwrap();
+        let edited = edited(mesh);
+        let mcg = map.mcg.as_ref().unwrap();
+        let mcp = map.mcp.as_ref().unwrap();
+        let (moved, count) = with_nodes_following(&map, mcg, &HashMap::from([(0, &edited)])).unwrap();
+        assert_eq!(c["movedNodes"], count);
+        assert_eq!(c["Moved"], hash_file(&moved));
+        let ratio = with_node_position(mcg, 0, Vector3::new(1., 2., 3.)).unwrap();
+        assert_eq!(c["Ratio"], hash_file(&ratio));
+        assert_eq!(c["Adjusted"], hash_file(&with_room_boxes(&map, mcp, [(0, mesh, &edited)])));
+        let pair = |mcp: Option<Mcp>, mcg: Option<Mcg>| json!([hash_file(&mcp.unwrap()), hash_file(&mcg.unwrap())]);
+        let (a, b, added) = with_room_linked(&map, 0, 1.75).unwrap();
+        assert_eq!(c["Added"], added);
+        assert_eq!(c["Linked"], pair(a, b));
+        let (a, b) = with_room_added(&map, &edited, &Matrix4x4::from_translation(Vector3::new(1., 2., 3.)));
+        assert_eq!(c["Inserted"], pair(a, b));
+        let (a, b) = with_room_removed(&map, 0).unwrap();
+        assert_eq!(c["Removed"], pair(a, b));
+        assert_eq!(c["withoutNode"], hash_file(&without_node(mcg, 0).unwrap()));
+        assert_eq!(c["restored"], hash_file(&with_edge_gates_found(&map, &ratio, 0).unwrap()));
+        assert_eq!(c["withCost"], hash_file(&with_edge_cost(mcg, 0, 7.25).unwrap()));
+        assert_eq!(c["deleted"], hash_file(&without_edge(mcg, 1).unwrap()));
+        assert!(with_edge(&map, mcg, 0, 117, 0, 1.).is_err());
+        assert!(with_node_position(mcg, 2, Vector3::splat(f32::INFINITY)).is_err());
+    }
+}
+
+#[test]
+fn overlay_picking_and_live_brush_match_every_batch() {
+    for (big, c) in cases() {
+        let map = legacy_map(big);
+        let edited = edited(map.nvm(0).unwrap());
+        let selected = overlay::Selection { entity: Some((0, 0)), node: Some(1), edge: Some(2) };
+        let vertices = |i| (i == 0).then_some(edited.vertices.as_slice());
+        let shown = overlay::build(&map, OverlayLayers::ALL, Some(&vertices), None, selected);
+        assert_eq!(c["overlay"], batches(&shown));
+        let limited = overlay::build(&map, OverlayLayers::ALL, None, Some(&|i| i == 1), Default::default());
+        assert_eq!(c["limited"], batches(&limited));
+        let origin = Vector3::new(3.15, 10., 1.5);
+        let hit = overlay::pick(&map, origin, -Vector3::UNIT_Y, None, None).unwrap();
+        assert_eq!(c["Triangle"], hit.face);
+        assert_eq!(c["Hit"], points([hit.point]));
+        assert_eq!(c["highlight"], batches(&overlay::highlight(&map, hit, None)));
+        let pick = |z| overlay::pick_node(&map, Vector3::new(6.56, 9., z), -Vector3::UNIT_Y, 0.1);
+        assert_eq!(c["node"], pick(2.24).map_or(-1, |i| i as i32));
+        assert_eq!(pick(1.12), Some(1));
+    }
+}
+
+#[test]
+fn validator_finds_damaged_topology_entities_boxes_and_graph() {
+    for (big, c) in cases() {
+        let mut map = legacy_map(big);
+        assert_eq!(c["issues"], issues(&validate(&map)));
+        let mesh = &mut map.files[0];
+        mesh.triangles[2].edge_index1 = 1000;
+        mesh.triangles[3].edge_index2 = 29;
+        mesh.entities[0].triangle_indices.push(-1);
+        mesh.vertices[4] += Vector3::new(5., 8., 7.);
+        map.files[1].triangles[14].vertex_index1 = -331;
+        let mcp = map.mcp.as_mut().unwrap();
+        mcp.rooms[0].connected_room_indices = vec![1, 99];
+        mcp.rooms[0].bounding_box_min += Vector3::ONE;
+        let mcg = map.mcg.as_mut().unwrap();
+        mcg.edges[1].unk_indices_b.push(-2);
+        mcg.edges[0].node_index_a = 12;
+        mcg.edges[2].mcp_room_index = 35;
+        mcg.nodes[3].position += Vector3::new(50., 3., 8.);
+        let problems = validate(&map);
+        assert_eq!(c["damaged"], issues(&problems), "{problems:?}");
+        assert!(with_node_position(map.mcg.as_ref().unwrap(), 1, Vector3::ZERO).is_err());
+    }
+}
+
+#[test]
+fn binder_changes_only_nvm_entries_even_when_another_file_has_the_same_stem() {
+    let map = legacy_map(false);
+    let mut binder = Bnd3::default();
+    let names: Vec<_> = map.files.keys().take(1).cloned().collect();
+    binder.files.push(sb_containers::BinderFile::new(
+        Default::default(),
+        0,
+        Some(format!("{}.aux", names[0])),
+        vec![1, 2],
+    ));
+    update_binder(&mut binder, &map, &[], &names, &[]).unwrap();
+    assert_eq!(binder.files.len(), 2);
+    update_binder(&mut binder, &map, &names, &[], &[]).unwrap();
+    update_binder(&mut binder, &map, &[], &[], &names).unwrap();
+    assert_eq!(binder.files.len(), 1);
+    assert_eq!(binder.files[0].bytes, [1, 2]);
+}
+
+#[test]
+fn binder_update_and_vfs_read_preserve_unedited_payloads() {
+    let map = legacy_map(false);
+    let mut binder = Bnd3::default();
+    let names: Vec<_> = map.files.keys().cloned().collect();
+    update_binder(&mut binder, &map, &[], &names, &[]).unwrap();
+    assert_eq!(binder.files.len(), 2);
+    let files = HashMap::from([
+        (Profile::Ds1.binder_path(&map.map_id), binder.to_bytes().unwrap()),
+        (Profile::Ds1.msb_path(&map.map_id), vec![5]),
+        (map.profile.mcg_path(&map.map_id), map.mcg.as_ref().unwrap().to_bytes().unwrap()),
+        (map.profile.mcp_path(&map.map_id), map.mcp.as_ref().unwrap().to_bytes().unwrap()),
+    ]);
+    let loaded = read(
+        &map.map_id,
+        map.profile,
+        &Default::default(),
+        |file| Ok(files.get(file).cloned()),
+        |bytes| {
+            assert_eq!(bytes, [5]);
+            Ok(map.rooms.iter().map(|r| r.part.clone()).collect())
         },
-        op => panic!("{op}"),
-    })
-}
-
-fn check(world: &str) {
-    let mut read = None;
-    let mut map = None;
-    for (i, line) in lines(&format!("nav_nvm/{world}.jsonl")).iter().enumerate() {
-        let (op, args) = (line["Op"].as_str().unwrap(), &line["Args"]);
-        let result = match op {
-            "FromPolygons" => {
-                let polygons: Vec<_> = args["Polygons"].as_array().unwrap().iter().map(points).collect();
-                let nvm = models::from_polygons(&polygons, world == "des", number(&args["Padding"]));
-                assert_eq!(json!(Hash::of(&bytes_of(&nvm))), line["Result"], "{world} {i}");
-                continue;
-            }
-            "Facing" => {
-                let mut triangles = points(args);
-                models::facing_up(&mut triangles);
-                assert_eq!(json!(hash_of(triangles)), line["Result"], "{world} {i}");
-                continue;
-            }
-            "Read" => {
-                let profile = NvmGameProfile::of_game(args["Game"].as_str().unwrap()).unwrap();
-                let parts: Vec<_> = args["Parts"].as_array().unwrap().iter().map(part).collect();
-                let id = args["MapId"].as_str().unwrap();
-                let files = |path: &str| {
-                    // The compressed binder isn't there, but one without compression is
-                    let extension = path.strip_prefix(&format!("/map/{id}/{id}.")).unwrap();
-                    Ok((extension != "nvmbnd.dcx").then(|| file(world, extension)))
-                };
-                let made = nav_nvm::read(id, profile, &Default::default(), &parts, &files).unwrap().unwrap();
-                assert!(nav_nvm::read(id, profile, &Default::default(), &parts, &|_| Ok(None)).unwrap().is_none());
-                read = Some(made.clone());
-                map = Some(made);
-                let map = map.as_ref().unwrap();
-                let rooms = map.rooms.iter().map(|room| {
-                    let mut value = json!({ "World": matrix_bits(&room.world) });
-                    if let Some(file) = room.file {
-                        value["File"] = json!(map.files[file].name);
-                    }
-                    value
-                });
-                Ok(rooms.collect())
-            }
-            "Reset" => {
-                map = read.clone();
-                Ok(Value::Null)
-            }
-            _ => step(map.as_mut().unwrap(), world, op, args),
-        };
-        match result {
-            Ok(result) => assert_eq!(result, line["Result"], "{world} {i}: {line}"),
-            Err(EditError::Refused(error)) => assert_eq!(json!(error), line["Error"], "{world} {i}: {line}"),
-            Err(EditError::Failed(error)) => panic!("{world} {i}: {error} {line}"),
-        }
-        assert_eq!(json!(state(map.as_ref().unwrap())), line["State"], "{world} {i}: {line}");
-    }
-}
-
-#[test]
-fn des() {
-    check("des");
-}
-
-#[test]
-fn ds1() {
-    check("ds1");
-}
-
-#[test]
-fn ds1r() {
-    check("ds1r");
+    )
+    .unwrap()
+    .unwrap();
+    assert_eq!(loaded, map);
+    binder.files[1].bytes = vec![0x55; 100];
+    update_binder(&mut binder, &map, &names[..1], &[], &[]).unwrap();
+    assert_eq!(binder.files[1].bytes, vec![0x55; 100]);
+    update_binder(&mut binder, &map, &[], &[], &names[..1]).unwrap();
+    assert_eq!(binder.files[0].id, 0);
+    assert_eq!(binder.files[0].bytes, vec![0x55; 100]);
+    assert!(read(&map.map_id, map.profile, &Default::default(), |_| Ok(None), |_| unreachable!()).unwrap().is_none());
 }

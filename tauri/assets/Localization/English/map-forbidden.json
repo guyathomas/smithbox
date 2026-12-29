@@ -1,0 +1,8 @@
+{
+  "Entries": [
+    { "Key": "MAP_Mfr_Filter", "Text": "Filter boxes" },
+    { "Key": "MAP_Mfr_Exact", "Text": "Exact" },
+    { "Key": "MAP_Mfr_Type", "Text": "Box type" },
+    { "Key": "MAP_Mfr_Invalid_Point", "Text": "Enter a finite coordinate." }
+  ]
+}

@@ -50,6 +50,20 @@ impl MapBank for LightBank {
     }
 }
 
+/// GPARAM previews read the same BTL files without adding any map documents.
+pub(crate) fn preview_lights(cx: &TaskContext, source: &MapSource) -> Result<Vec<Light>> {
+    let options = read_options(source.model.descriptor.project_type, &source.settings);
+    let mut lights = Vec::new();
+    for entry in light_files(source) {
+        cx.check()?;
+        match LightFile::read(&source.model.files, &entry.path, &options, &source.text) {
+            Ok(file) => lights.extend(file.btl.lights),
+            Err(error) => tracing::warn!(path = %entry.path, "Skipping BTL in map preview: {error}"),
+        }
+    }
+    Ok(lights)
+}
+
 /// The files whose name has that of the map in it. Those of Dark Souls II have it without the `m`.
 fn light_files(source: &MapSource) -> Vec<&FileEntry> {
     let is_ds2 = matches!(source.model.descriptor.project_type, ProjectType::DS2 | ProjectType::DS2S);

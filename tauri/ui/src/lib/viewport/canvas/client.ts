@@ -38,6 +38,7 @@ export class ViewportClient {
   #retries = 0
   /** It has shown something, so what comes after is another try. */
   #again = false
+  #interrupted = false
   #closed = false
 
   constructor(options: ClientOptions) {
@@ -48,6 +49,11 @@ export class ViewportClient {
 
   get kind(): PictureSource['kind'] | undefined {
     return this.#source?.kind
+  }
+
+  /** True after a stream which had delivered frames loses its connection, even if it later recovers. */
+  get interrupted() {
+    return this.#interrupted
   }
 
   /** In pixels of the screen. */
@@ -100,6 +106,7 @@ export class ViewportClient {
   #lost() {
     this.#source = undefined
     if (this.#closed) return
+    this.#interrupted ||= this.#again
     const delay = RETRIES[this.#retries++]
     if (delay === undefined) {
       this.close()

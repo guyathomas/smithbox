@@ -11,7 +11,7 @@ use ts_rs::TS;
 use super::add::Added;
 use super::commands::{run, OfObjects};
 use super::paste::{copy_objects, paste, paste_back, CopiedObjects, PasteOptions};
-use crate::session::MapSession;
+use crate::session::{MapSession, MapViews};
 
 pub(super) fn register(r: &mut Registry) {
     r.edit("map/object/copy", |project, args: OfObjects| {
@@ -25,14 +25,15 @@ pub(super) fn register(r: &mut Registry) {
     r.query("map/object/copied", |project, (): ()| Ok(describe(project)));
     r.edit("map/object/paste", |project, args: Paste| {
         run(project, |project| {
-            let options = options(project, args.at);
+            let view = project.parts.get::<MapSession>()?.map(args.map)?.view();
+            let options = options(project, args.at, view)?;
             let step = paste(project, copied(project), args.map, &options, &mut Random::new())?;
             Ok(step.map(|Added { step, .. }| step))
         })
     });
     r.edit("map/object/paste-back", |project, args: PasteBack| {
         project.take_back()?;
-        let options = options(project, args.at);
+        let options = options(project, args.at, project.parts.get::<MapViews>()?.active())?;
         let pasted = paste_back(project, copied(project), &options, &mut Random::new())?;
         let words = project.shared.get::<Localization>();
         let skipped = || words.format("MAP_Clipboard_Source_Not_Loaded", &[&pasted.skipped]);
@@ -47,8 +48,16 @@ fn copied(project: &Project) -> &CopiedObjects {
     project.parts.get().unwrap_or(&NOTHING)
 }
 
-fn options(project: &Project, at: Option<[f32; 3]>) -> PasteOptions {
-    PasteOptions::from_settings(&project.shared.get::<Settings>(), at.map(|[x, y, z]| Vector3::new(x, y, z)))
+fn options(project: &Project, at: Option<[f32; 3]>, view: u32) -> Result<PasteOptions> {
+    let cfg = project.shared.get::<Settings>();
+    let point = match at {
+        Some([x, y, z]) => Some(Vector3::new(x, y, z)),
+        None if cfg.map_editor.MapEditor_Paste_At_Placement_Orb && crate::scene::stage(project, view).is_ok() => {
+            Some(crate::scene::placement(project, view)?)
+        }
+        None => None,
+    };
+    Ok(PasteOptions::from_settings(&cfg, point))
 }
 
 /// What is copied, for all views of the Map Editor.

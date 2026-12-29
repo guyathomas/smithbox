@@ -1,45 +1,30 @@
-# Previews and captures (renderer-preview-capture)
+# Previews and captures
 
-Pictures that are drawn for something other than the screen. The C# is `Renderer/Model Preview/*.cs`,
-`Renderer/Scene/{ViewportSnapshot,MaterialOracleCapture}.cs` and `Editors/Viewport/Framework/ViewportCapture.cs`.
+The C# references are `Renderer/Model Preview/*.cs`, `Renderer/Scene/{ViewportSnapshot,MaterialOracleCapture}.cs`
+and `Editors/Viewport/Framework/ViewportCapture.cs`.
 
-## Where it is
+## Model previews
 
-- `crates/sb-render/src/previews`: `ModelPreviews` keeps the pictures of the models that browsers show. `Studio` draws one thing alone, loaded
-  or made. `Picture` is what comes out, with `to_png`.
-- `crates/sb-render/src/viewport_host/capture.rs`: `ViewportHandle::capture` takes a picture of what a viewport shows, in any size.
-- `presenter::Scene::work`: what a viewport does without a page. `Viewports::work` asks for it.
-- `ViewportCamera::{look_at, orbit}` in `sb-viewport`.
+Use `sb_render::preview::model` from a project task or `viewport/model-thumbnail` from the page.
+The thumbnail task returns a PNG, or an empty result for an unavailable model. After model files change,
+invalidate the project cache with `viewport/clear-thumbnails`. `preview::mesh` draws generated indexed geometry
+without a model file. See [shared browsers](core-preview-tools.md) for request ordering and cancellation.
 
-## For those who use it
+## Viewport snapshots
 
-- **Browsers** (core-preview-tools): make one `ModelPreviews` per project, call `show` with what is on the screen whenever that changes, and ask
-  `get` when the callback names a model. It keeps 1000 pictures, and what is on the screen is never let go. Call `clear` after models
-  were changed, or a missing one was added.
-- **Tools that need a picture** (core-mcp-tools-scene): `ModelPreviews::take` goes before all browsers.
-- **Generated meshes**, such as collision: `Studio::draw` with `triangle_part` and `MESH_ANGLE`, on a thread of one's own.
-- **A viewport**: `CaptureRequest` says the size, where to put the camera, and whether to hide the grids, regions, collision and the like.
-  `is_settled` is false if something was still loading, or the exposure still moving, when the time was up. It waits for what is being
-  loaded, not for what nobody has asked for yet.
-- `CaptureRequest::images` also gives the numbers of the scene before the effects, for comparisons of materials
-  (visual-model-snapshots, C#: the material oracle).
-- Every callback is called exactly once, also when the viewport or the project is closed.
+`sb_render::capture::capture` takes a viewport ID and a `CaptureRequest`. Wait for the result outside the
+project lock. The drawing thread can service a capture while the page is disconnected.
+Use `ViewportCamera::look_at` or `orbit` to set up a camera override. The explicit camera takes precedence
+over the shot prepared by the viewport owner.
 
-## Different from the C#
+The snapshot uses independent targets and exposure. The live camera, rectangle and frame credits are preserved.
+`hide_helpers` temporarily filters out grids, collision, navigation meshes, regions and editor markers.
+After drawing, the renderer restores the live filter. Check `Captured::settled` before using the result as a
+reference image. `viewport/capture` returns PNG bytes. Rust callers can also request the four material planes
+with `CaptureRequest::material`.
 
-- **A capture doesn't touch the viewport.** The C# changes the size, camera, settings and filters of the viewport for some frames and puts them
-  back, so the user sees it jump, and a crash in between leaves it changed. Here a second pipeline draws the same scene. It costs its
-  textures while the capture lasts.
-- The effects of a capture therefore start from nothing: smoothing over time and exposure are waited for.
-- Previews are drawn on a thread of their own, and not between the frames of the program.
-- An unavailable model has a reason, which only captures had.
-- A model that isn't on the screen any more stops being loaded and drawn at once.
+## Checks
 
-## Tests
-
-`tests/previews.rs` draws made-up characters of a made-up project, and squares. `tests/viewport_host/capture.rs` takes pictures of a viewport
-that no page shows. The camera is checked in `sb-viewport`. The pictures aren't compared with the C#: the scene pipeline is, in its own tests.
-
-## Not checked
-
-Models of a real game, and how long a list of them takes.
+`cargo test --locked -p sb-render --lib --test viewport_host capture` checks camera overrides, cancellation
+and readback. `cargo test --locked -p ed-model --test scene` exercises generated geometry and model thumbnails.
+See [offscreen pictures](../packages/renderer-preview-capture.md) for cache limits, readiness and pixel formats.

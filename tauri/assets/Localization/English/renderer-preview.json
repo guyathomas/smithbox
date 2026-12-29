@@ -1,0 +1,29 @@
+{
+  "Entries": [
+    { "Key": "PREVIEW_Browser_Map", "Text": "Map" },
+    { "Key": "PREVIEW_Browser_Loading", "Text": "Reading model names…" },
+    { "Key": "PREVIEW_Browser_Empty", "Text": "No matching models." },
+    { "Key": "PREVIEW_Animation_Unsupported", "Text": "Animation playback is unavailable for this game." },
+    { "Key": "PREVIEW_Animation_Select", "Text": "Select a character or asset to preview animations." },
+    { "Key": "PREVIEW_Animation_Loading", "Text": "Reading the animation binders…" },
+    { "Key": "PREVIEW_Animation_Empty", "Text": "No animations were found for {0}." },
+    { "Key": "PREVIEW_Animation_Catalog", "Text": "{0} · {1} animations" },
+    { "Key": "PREVIEW_Animation_Shared", "Text": "Animations from {0}" },
+    { "Key": "PREVIEW_Animation_Unreadable", "Text": "Unreadable" },
+    { "Key": "PREVIEW_Animation_Hold", "Text": "Hold the first frame" },
+    { "Key": "PREVIEW_Animation_Time", "Text": "{0} / {1} s · Frame {2}" },
+    { "Key": "PREVIEW_Animation_Position", "Text": "Time in seconds" },
+    { "Key": "PREVIEW_Animation_Speed", "Text": "Speed" },
+    { "Key": "PREVIEW_Animation_Play", "Text": "Play" },
+    { "Key": "PREVIEW_Animation_Pause", "Text": "Pause" },
+    { "Key": "PREVIEW_Animation_Loop", "Text": "Loop" },
+    { "Key": "PREVIEW_Animation_Root", "Text": "Root motion" },
+    { "Key": "PREVIEW_Animation_Stop", "Text": "Stop" },
+    { "Key": "PREVIEW_Animation_StopAll", "Text": "Stop all" },
+    { "Key": "PREVIEW_Animation_Active", "Text": "Active animations ({0})" },
+    { "Key": "PREVIEW_Animation_PlayIdles", "Text": "Play Character Idles" },
+    { "Key": "PREVIEW_Animation_PlayPoses", "Text": "Play Asset Poses" },
+    { "Key": "PREVIEW_Animation_OnLoad", "Text": "Hold Idle Poses on Map Load" },
+    { "Key": "PREVIEW_Animation_OnLoad_TT", "Text": "When a map opens, display the first frame of each posed asset." }
+  ]
+}

@@ -6,7 +6,6 @@
   import { changesSettings, liveSettings } from '$lib/settings'
   import type { ViewportId } from '../../../bindings/sb-render/presenter'
   import CameraPanel from './CameraPanel.svelte'
-  import { info } from './commands.svelte'
   import type { About } from './rendering/about'
   import Illumination from './rendering/Illumination.svelte'
   import MapLight from './rendering/MapLight.svelte'
@@ -36,6 +35,7 @@
     outdated: () => false,
   })
   $effect(() => {
+    if (viewport === undefined) return
     const timer = setInterval(() => {
       if (!look.loading && !document.hidden) look.refresh()
     }, PAUSE)
@@ -44,13 +44,19 @@
   const withValues = $derived(settings.value?.Viewport_Rendering_Show_Resolved_Values ?? false)
   // Its status names the file
   const withFile = $derived(settings.value?.Viewport_Rendering_Show_Status ?? false)
-  const light = resource(() => api.call('map/rendering/light', { view, withValues: withValues || withFile }), {
-    outdated: (event) =>
-      changesSettings(event) ||
-      event.kind === 'locale-changed' ||
-      ((event.kind === 'doc-changed' || event.kind === 'files-changed' || event.kind === 'view-changed') &&
-        event.project === api.id),
-  })
+  const light = resource(
+    async () =>
+      viewport === undefined
+        ? undefined
+        : api.call('map/rendering/light', { view, withValues: withValues || withFile }),
+    {
+      outdated: (event) =>
+        changesSettings(event) ||
+        event.kind === 'locale-changed' ||
+        ((event.kind === 'doc-changed' || event.kind === 'files-changed' || event.kind === 'view-changed') &&
+          event.project === api.id),
+    },
+  )
 
   const about = $derived<About | undefined>(
     facts.value && {
@@ -62,6 +68,7 @@
     },
   )
   const hasMapLight = $derived(!!light.value?.gparams || !!light.value?.drawParams)
+  const error = $derived(facts.error ?? light.error ?? look.error)
 
   let open = $state<Record<string, boolean>>({})
 </script>
@@ -77,7 +84,7 @@
 {#if viewport === undefined}
   <p>{t('VIEWPORT_Rendering_Tool_No_Viewport')}</p>
 {:else}
-  {#if light.error}<ErrorPanel error={light.error} />{/if}
+  {#if error}<ErrorPanel {error} />{/if}
   {#if about}
     <div class="panel">
       {#if hasMapLight}{@render section('Menubar_Header_Map_Lighting', MapLight)}{/if}

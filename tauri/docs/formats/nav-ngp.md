@@ -1,48 +1,20 @@
-# Port: nav-ngp
+# DS2 navigation meshes
 
-## Crate
+Package `maptools-nav-ngp` in `sb-navmesh::nav_ngp` joins the NGP and the MSB navmesh parts by index. The MSB map offset places every mesh. Loading and drawing never move the stored coordinates.
 
-sb-navmesh (tauri/crates/sb-navmesh), module `nav_ngp`. Generator parity/Generators/MaptoolsNavNgp.cs, tests in
-tests/nav_ngp.rs. Package maptools-nav-ngp. Written again from the C# on 2026-12-27, like [nav-rules](nav-rules.md).
+- A flag edit changes only the selected words. A vertex edit keeps the existing half-edge numbering. Replacing a mesh keeps its runtime slot. Rebuilding computes new face trees and edge rings only for the requested meshes.
+- Gate discovery compares both orientations and matches the closest boundary edges first. Connected runs on side A determine gate order. Gates on untouched mesh pairs keep their positions. The rebuild rewrites the packed IDs and both incidence tables after sorting.
+- Ladder landings and one-way drops use a local triangulation. A cut splits and flips edges, floods the enclosed faces, checks the projected area and restores the previous geometry if any side fails. A ladder can bridge an open boundary or have a detached end. The result records which floors joined and which meshes changed. A failed drop returns an error before changing the file.
+- The validator reports incorrect flags, winding and half-edge ownership, missing or unused gate edges, graph order, invalid IDs and missing faces in the split tree. The overlay accepts in-progress vertices for the brush. Its gate picking and face picking use placed coordinates.
 
-## Ported
+## Verification
 
-- `NgpMap`, `NgpGameProfile`, `read`: the one NGP of a map of Dark Souls II (NavigationNgp.cs)
-- `flags`: what the bits of a face mean, and what faces are colored by (NavigationNgp.cs)
-- `geometry`: slopes, the faces in boxes, and moving vertices (NavigationNgp.cs, NavigationNgpVertexEdit.cs)
-- `rebuild`: edges, the split tree, the gates between meshes and the links between gates (NavigationNgpRebuild.cs)
-- `models`: meshes from polygons, names, and adding, replacing and removing meshes (NavigationNgpModels.cs)
-- `strips`: ladders with their landings, and drops, cut into the floors (NavigationNgpStrips.cs)
-- `overlay`: what is drawn, and what is under the cursor (NavigationNgpOverlay.cs)
-- `validator`: the 23 checks (NavigationNgpValidator.cs)
+Run `cargo test --locked -p sb-navmesh --test nav_ngp --test nav_strips --test nav_ngp_scripts`. The original fixtures come from `dotnet run --project parity -c Release-linux -p:Only=MaptoolsNavNgp -- MaptoolsNavNgp` and the equivalent command for `MaptoolsNavStrips`.
 
-## Not ported
+The linked generators build the two NGP versions, a five-mesh map with interrupted seams, and upper and lower platforms in shared and separate meshes. Comparisons cover the complete NGP bytes and later save hashes, including modified vertices, model changes, damaged references, overlays and strip placement.
 
-- Reading the MSB: the caller gives `read` the navmesh parts and the map offset, so this crate doesn't need the map formats
-- `WithFlags`: a caller sets the field
-- `NgpModelEdit.DefaultParameters`: belongs to generating
-- `NgpRegenerate`: belongs to maptools-nav-ui-ngp
+The `MaptoolsNavNgpScripts` generator adds scripted edits to two five-mesh maps. The `.script.ngp` suffix keeps their files separate from the original DS2 and DS2S fixtures on case-insensitive filesystems. After each operation the tests compare the full file hash, the diagnostic order and the operation result. The displayed slope allows two units in the last place for differences in the platform's inverse cosine.
 
-## Deliberate differences
+The game permits more than two faces on a shared edge. Extra faces use side 1 and the original two owners retain their neighbour rings. Duplicate triangles are rejected. A malformed face on a different mesh cannot prevent a floor search, and an invalid mesh cannot be repacked. The editor also refuses to rebuild more than 128 meshes in one NGP. The C# scripts demonstrate that writing such a file overflows the seven-bit mesh IDs.
 
-- An edit changes the `Ngp` it gets, and leaves it as it was if it fails. C# returns copies. For undo a caller keeps a clone
-- A strip that can't be made is refused with the key of the text to show
-- A drop says which mesh its upper end is in. C# leaves that out
-- What leads out of a file is left out of drawings, and wrong in the checks. C# throws in some places
-- An NGP with fewer flags than faces isn't written. C# writes a file that can't be read again
-
-## Tests
-
-- Two made maps, one for each version, with five meshes on several storeys: two meet at gates, one is the other way up, and
-  one has two floors
-- `*.jsonl`: 30 runs of 12 random steps, 40 of 4 ladders or drops, and 90 that make up to two values wrong before the checks
-  and two more steps. After each step the bytes of the file are compared, and what the step returned
-
-29 deliberate mistakes were tried. Those that no test finds: a cut that is less than 90 % filled, turning an edge onto one that
-is there already, a shorter way around with more edges, gates that are between 5 and 6 cm apart, and how places are rounded
-when edges without a gate are looked for.
-
-## Not verified
-
-- No file of a real game has been read, and no strip was tried in the game
-- That a strip is refused when a mesh would get more than 32,767 vertices, faces or edges
+On a retail DS2 and Scholar map, check the displayed offset, group assignment for a newly added mesh, ladder use in both directions and a one-way drop. Reopen the saved map and verify untouched geometry, the event-controlled flags and the selected gate links.

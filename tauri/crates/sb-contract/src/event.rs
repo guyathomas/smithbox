@@ -105,8 +105,6 @@ pub enum ViewportChange {
     Grids,
     /// The progress of what is being loaded.
     Loads,
-    /// The animations that its objects play. Not their time.
-    Animation,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
@@ -126,7 +124,7 @@ pub struct TexturesSaved {
     pub files: Vec<String>,
 }
 
-/// More pictures of models are there, or known to be impossible.
+/// The cached model pictures of this project were cleared.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct PreviewsChanged {

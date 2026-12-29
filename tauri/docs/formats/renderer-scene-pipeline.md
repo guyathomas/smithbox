@@ -6,8 +6,9 @@ Module `scene_pipeline` of `crates/sb-render`: how a scene becomes a picture. Th
 
 ## What is there
 
-- `ScenePipeline`: one for each viewport, owned by the thread that draws it. `draw` makes a picture, `pick` says what is under the
-  cursor. `add_pass` and `add_effect` take what later packages bring. Without any it draws what Editor mode shows.
+- The rendering thread owns a `ScenePipeline` per viewport. `draw` produces a frame and `pick` identifies the object
+  under the cursor. The pipeline includes [depth passes](renderer-shadows-depth.md), [fog](renderer-fog.md)
+  and [screen-space effects](renderer-post-screenspace.md). Use `add_pass` and `add_effect` to extend it.
 - `FrameInput` and `Frame`: what a frame is made of, and what follows from it (features of the mode, lightings, sun, background,
   whether there are shadows and rain).
 - `SceneParams` (`sceneparam`) and `LightingSet` (`lightingSets`): what shaders are told. `SceneParams.wgsl`, `SceneLighting.wgsl` and
@@ -16,8 +17,7 @@ Module `scene_pipeline` of `crates/sb-render`: how a scene becomes a picture. Th
 - `SceneTarget`: what the scene is drawn into. `scene_targets`, `overlay_targets`, `picking_targets` and `depth_state` are for the
   pipelines of meshes.
 - `ScenePass` and `PostPass`: what shadows, rain, fog and light clusters are, and what effects over the whole picture are.
-- Data that other packages fill or read: `MapLighting`, `PostEffects`, `LightingProfile`, `RenderProfile`, `SceneLight`. They were
-  planned for renderer-lighting and renderer-post-tonemap, but a frame can't be described without them.
+- `MapLighting`, `PostEffects`, `LightingProfile`, `RenderProfile` and `SceneLight` describe lighting and rendering settings.
 
 The order of a frame is in the documentation of the module.
 
@@ -56,7 +56,6 @@ The order of a frame is in the documentation of the module.
 
 ## Not checked
 
-- Nobody else has read it yet. The packages before it had one to four other readers.
 - The chain of effects and the order of the passes were only read in the C#, not run there.
 - DX12, Metal and any real card. `pick` uses a viewport that begins left of and above its target, which all three allow.
 
@@ -66,11 +65,8 @@ The order of a frame is in the documentation of the module.
   of the view can't be used while one of its textures is drawn.
 - A pass fills the fields that belong to it in `prepare`, together with the texture in `ViewTextures`.
 - The C# draws the volumetric fog and the distance fog over what is opaque: that is `after_opaque`.
-- `Frame::shadows` and `Frame::needs_rain_map` say whether the maps are needed. `Frame::can_glow` is known after `prepare`.
-- The lights of a map have more than a `SceneLight`: a colour for highlights and another width of the cone. That is left to
-  renderer-lighting, with the tables.
-- The names of files, the hours and the sources of the values in `GparamLighting` belong to who reads the GPARAMs, and the tables of
-  colours are `ColorLuts`, see [renderer-post-tonemap](renderer-post-tonemap.md).
-- `Matrix4x4.CreateLookAt` is only needed for looking from the sun, so it isn't in `sb_io::numerics` yet.
+- `Frame::shadows` and `Frame::needs_rain_map` determine whether to draw the maps. The scene list sets `Frame::can_glow`.
+- [Map lighting](renderer-lighting.md) supplies the tables for map-specific lights.
+  [Colour grading](renderer-post-tonemap.md) uses `ColorGradingLuts` to resolve the active area's lookup tables.
 
 Fixtures: `parity-app/Generators/RendererScenePipeline.cs`.

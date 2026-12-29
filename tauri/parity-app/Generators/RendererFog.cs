@@ -32,9 +32,30 @@ public sealed class RendererFog() : PostPictures(32, 20), IFixtureGenerator
         // The application would fill it with its first frame. The table of textures isn't made without it.
         var handles = (List<TexturePool.TextureHandle>)typeof(TexturePool).GetField("_handles", Hidden).GetValue(SceneRenderer.GlobalTexturePool);
         handles[0].FillWithGPUTexture(Upload(VkFormat.R8G8B8A8Unorm, new byte[Width * Height * 4]));
-        var bytes = new MemoryStream();
-        var cases = Enumerable.Range(0, CaseCount).Select(number => JsonSerializer.Serialize(Case(number, bytes), Options) + "\n").ToArray();
-        fixtures.Bytes("fog/cases.jsonl", Encoding.ASCII.GetBytes(string.Concat(cases)));
+        using var bytes = new MemoryStream();
+        using var placed = new MemoryStream();
+        var cases = Enumerable.Range(0, CaseCount).Select(number => JsonSerializer.Serialize(Case(number, bytes, placed), Options) + "\n").ToArray();
+        var json = Encoding.ASCII.GetBytes(string.Concat(cases));
+        // The shader uses a sine hash for noise and jitter. Different implementations of sin
+        // in software drivers change the noise. Keep a complete run of these pictures together.
+        if (Environment.GetEnvironmentVariable("SMITHBOX_FOG_BOXES") == "mesa25")
+        {
+            var directory = Path.Join(fixtures.Directory, "fog");
+            if (!json.AsSpan().SequenceEqual(File.ReadAllBytes(Path.Join(directory, "cases.jsonl"))))
+                throw new InvalidDataException("Fog settings differ from the reference cases.");
+            var original = File.ReadAllBytes(Path.Join(directory, "cases.bin"));
+            var record = original.Length / CaseCount;
+            var inputs = record - checked((int)(Width * Height * 8));
+            var current = bytes.ToArray();
+            if (current.Length != original.Length)
+                throw new InvalidDataException("Unexpected fog fixture size.");
+            for (int i = 0; i < CaseCount; ++i)
+                if (!current.AsSpan(i * record, inputs).SequenceEqual(original.AsSpan(i * record, inputs)))
+                    throw new InvalidDataException($"Fog inputs differ in case {i + 1}.");
+            fixtures.Bytes("fog/boxes-mesa25.bin", placed.ToArray());
+            return;
+        }
+        fixtures.Bytes("fog/cases.jsonl", json);
         fixtures.Bytes("fog/cases.bin", bytes.ToArray());
     }
 
@@ -126,7 +147,7 @@ public sealed class RendererFog() : PostPictures(32, 20), IFixtureGenerator
         return handle.TexHandle;
     }
 
-    private object Case(int number, Stream bytes)
+    private object Case(int number, Stream bytes, Stream placed)
     {
         var settings = Settings(number);
         var game = new[] { ProjectType.ER, ProjectType.SDT, ProjectType.DES, ProjectType.NR }[Random.Next(4)];
@@ -231,7 +252,10 @@ public sealed class RendererFog() : PostPictures(32, 20), IFixtureGenerator
             foreach (var box in boxes)
                 Draw(commands, pipeline, box.World, box.Fog, box.Height ? maps[0] : 0, box.Color ? maps[1] : 0);
         });
-        bytes.Write(Pixels(target.Color, SceneTarget.ColorFormat, 8));
+        var picture = Pixels(target.Color, SceneTarget.ColorFormat, 8);
+        bytes.Write(picture);
+        if (boxes.Count > 0)
+            placed.Write(picture);
         var made = new
         {
             Game = (int)game, Settings = settings, Lighting = Write(lighting), View = Numbers(view), Projection = Numbers(projection), Eye = eye,

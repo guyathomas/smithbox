@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { cdp } from 'vitest/browser'
+import { mouse, key, preparePointerLock } from './browser-input'
 import type { InputEvent } from '../../../../bindings/sb-render/presenter'
 import { listen } from '../input'
 
@@ -11,9 +11,6 @@ let stop: () => void
 
 const none = { ctrl: false, shift: false, alt: false }
 const pause = (time: number) => new Promise((resolve) => setTimeout(resolve, time))
-const tell = (name: string, args = {}) =>
-  (cdp() as { send(name: string, args: object): Promise<unknown> }).send(name, args)
-
 /** Events in short: their kind, and the button or the key. */
 const short = () =>
   events.map((event) => {
@@ -21,36 +18,12 @@ const short = () =>
     return 'code' in event ? `${event.kind} ${event.code}` : event.kind
   })
 
-const BUTTONS = { none: 0, left: 1, right: 2, middle: 4 }
-
-/** `x` and `y` are on the canvas. The tests run in a frame of a larger page. */
-async function mouse(
-  type: 'mouseMoved' | 'mousePressed' | 'mouseReleased' | 'mouseWheel',
-  [x, y]: [number, number],
-  button: keyof typeof BUTTONS = 'none',
-  more = {},
-) {
-  const frame = window.frameElement!.getBoundingClientRect()
-  const scale = frame.width / innerWidth
-  await tell('Input.dispatchMouseEvent', {
-    type,
-    x: frame.x + (10 + x) * scale,
-    y: frame.y + (20 + y) * scale,
-    button,
-    buttons: type === 'mouseReleased' ? 0 : BUTTONS[button],
-    clickCount: button !== 'none' && type !== 'mouseMoved' ? 1 : 0,
-    ...more,
-  })
-}
-
-const key = (type: 'keyDown' | 'keyUp', code: string, more = {}) =>
-  tell('Input.dispatchKeyEvent', { type, code, key: code, ...more })
-
-beforeEach(() => {
+beforeEach(async () => {
   canvas = document.createElement('canvas')
   canvas.tabIndex = 0
   canvas.style.cssText = 'position: fixed; left: 10px; top: 20px; width: 200px; height: 100px; outline: none'
   document.body.append(canvas)
+  await preparePointerLock(canvas)
   events = []
   stop = listen(canvas, { add: (event) => events.push(event), lock: () => [2] })
 })
@@ -85,6 +58,23 @@ test('the pointer is locked while the user looks around', async () => {
   expect(short()).toEqual(['move', 'down 2', 'move', 'up 2'])
   expect(events[2]).toEqual({ kind: 'move', at: [50, 50], by: [10, 5], modifiers: none })
   expect(events[3]).toMatchObject({ at: [50, 50] })
+})
+
+test.each(['throws', 'rejects'])('a captured drag continues outside when pointer lock %s', async (how) => {
+  const lock = vi.spyOn(canvas, 'requestPointerLock').mockImplementation(() => {
+    const error = new DOMException('Denied', 'NotAllowedError')
+    if (how === 'throws') throw error
+    return Promise.reject(error)
+  })
+  await mouse('mouseMoved', [50, 50])
+  await mouse('mousePressed', [50, 50], 'right')
+  await mouse('mouseMoved', [260, 60], 'right')
+  await mouse('mouseReleased', [260, 60], 'right')
+  expect(lock).toHaveBeenCalledOnce()
+  expect(document.pointerLockElement).toBe(null)
+  expect(short()).toEqual(['move', 'down 2', 'move', 'up 2', 'leave'])
+  expect(events[2]).toEqual({ kind: 'move', at: [260, 60], by: [210, 10], modifiers: none })
+  expect(events[3]).toMatchObject({ at: [260, 60] })
 })
 
 test('a short click does not leave the pointer locked', async () => {

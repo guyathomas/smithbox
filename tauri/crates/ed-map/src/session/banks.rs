@@ -54,16 +54,6 @@ pub trait MapBank: Send + Sync {
     }
 }
 
-/// Files that a tool edits and that belong to no map. They are documents of this editor, which its save writes too.
-/// Registered with `r.service::<dyn ToolFiles>(Arc::new(..))`.
-pub trait ToolFiles: Send + Sync {
-    /// What to write for those that are unsaved.
-    fn save(&self, project: &Project) -> Vec<PendingFile>;
-
-    /// The editor closes: drops them.
-    fn unload(&self, project: &mut Project);
-}
-
 /// Files that are written right after the MSB. When one can't be, the map stays unsaved.
 pub struct WithMsb {
     /// They are saved together with the map.
@@ -93,4 +83,12 @@ pub(super) fn banks(shared: &Shared) -> Vec<Arc<dyn MapBank>> {
 pub(super) fn guarded<R>(run: impl FnOnce() -> Result<R>) -> Result<R> {
     catch_unwind(AssertUnwindSafe(run))
         .unwrap_or_else(|_| Err(AppError::internal("Something went wrong inside Smithbox")))
+}
+
+/// Files owned by a map tool but independent of a particular open MSB, such as the world load list.
+/// Tool documents use the Map Editor's unsaved prompt and the same reserved save queue. A request
+/// to save one named MSB leaves them alone.
+pub trait ToolFiles: Send + Sync {
+    fn pending(&self, project: &Project) -> Result<Vec<PendingFile>>;
+    fn close(&self, project: &mut Project) -> Result<()>;
 }

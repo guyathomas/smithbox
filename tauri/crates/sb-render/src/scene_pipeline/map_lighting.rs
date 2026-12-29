@@ -166,6 +166,8 @@ pub struct MapLighting {
     pub sh_color: Vector3,
 
     pub post_effects: PostEffects,
+    /// Grading keys resolved against the project's shared LUT atlas.
+    pub grading: Option<super::GradingSlots>,
     pub tone_correction: ToneCorrection,
     pub env: EnvLighting,
 }
@@ -200,6 +202,7 @@ impl Default for MapLighting {
             sh_color: Vector3::ONE,
             post_effects: PostEffects::default(),
             tone_correction: ToneCorrection::default(),
+            grading: None,
             env: EnvLighting::default(),
         }
     }

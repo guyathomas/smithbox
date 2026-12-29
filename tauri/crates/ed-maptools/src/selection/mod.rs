@@ -1,6 +1,7 @@
 //! Ways to select objects, the groups that the user makes of them, and small things to do with a selection. Package
 //! `maptools-actions-selection` (tauri/docs/packages/maptools-actions-selection.md).
 
+mod contents;
 mod grid;
 mod groups;
 mod names;
@@ -14,6 +15,7 @@ use sb_contract::{AppError, Project, Registry};
 use sb_settings::Localization;
 
 pub fn register(r: &mut Registry) {
+    contents::register(r);
     select::register(r);
     groups::register(r);
     grid::register(r);

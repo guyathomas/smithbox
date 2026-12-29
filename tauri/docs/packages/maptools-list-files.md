@@ -1,49 +1,44 @@
-# maptools-list-files: load lists, entry file lists, part tokens and AI threads
+# Map lists and AI threads
 
-Crate `ed-maptools`, module `list_files`, and `ui/src/editors/map/list-files/`: the tools Map Lists and AI Thread Info. C#:
-`Tools/{Load List,Entry File List,Parts Token ID List,AI Thread Info}/*`.
+The Map Editor exposes four tools for its companion files. Load Lists edits Shift-JIS text, Entry File Lists edits ENFL
+paths and values, Parts Token ID Lists edits AC6 token binders, and AI Thread Info assigns enemies to thread slots.
+The Rust commands live in `ed-maptools/src/lists`. The panels live in `ui/src/editors/maptools/lists`.
+The C# references are the corresponding tools under `Tools/{Load List,Entry File List,Parts Token ID List,AI Thread Info}`.
 
-## Where
+## Document ownership
 
-- `store.rs` is what the four kinds share: a `ListFile` says how to read and write a type, and the store opens, edits, saves and reverts the
-  files of that type. Each edit is a step in the history of the view.
-- `load_list.rs` has the format, `load_lists.rs` its commands. `entry_lists.rs`, `part_tokens.rs` and `ai_threads.rs` have the others.
-- `MapLists.svelte` has a tab for each kind that the project has. `FileTable`, `FileList` and `FileActions` are shared by the tabs and by
-  `AiThreads.svelte`.
+The four panels share one project bank. Opening the same path in two views returns the same document. The editor checks
+the locator and the requested file type before decoding anything. New files are checked for conflicts again when saved.
+Each edit records a step in the view's Map Editor history. Other views see the new document version, and the backend
+rejects edits from outdated pages.
 
-## Lists and commands
-
-| Name | What it does |
+| Command under `map/lists/` | Purpose |
 |---|---|
-| `map/list-files/kinds`, `open` (task), `save` (task), `revert` | What the project has, and reading, writing and dropping the changes of a kind |
-| `map/load-lists/files`, `text`, `edit`, list `map/load-list` | The load lists by line or as text |
-| `map/entry-lists/state`, `copy`, `add` (task), `delete`, lists `map/entry-lists` and `map/entry-lists/entries` | The entry file list that is picked in the view |
-| `map/part-tokens/state`, `add`, `edit`, lists `map/part-tokens/lists` and `entries` | The part token lists, compared with the loaded map |
-| `map/ai-threads/state`, `block`, `add`, `edit`, lists `map/ai-threads/missions` and `entries` | The AI threads of the picked mission |
+| `files`, `show` | List the documents of a kind and page through rows, owners, map diagnostics and parameter names |
+| `open`, `create` | Read a listed file, copy an entry file, or create an AC6 mission |
+| `edit`, `import` | Change rows or text, generate assignments, or look up an entry in the other lists |
+| `blocks` | Find AC6 block numbers across open and unopened missions |
+| `save`, `revert` | Write one document or discard its edits and undo steps |
+| `save-kind`, `revert-kind` | Check the full set of dirty revisions before acting on a group |
 
-## For other packages
+The `ToolFiles` service contributes the same pending files to Map Editor Save All. A grouped save reports failures by
+file. An unsaved new file disappears on revert. A saved document reverts to its last saved snapshot.
 
-- `ToolFiles` of `ed_map::session`: a service for files that are edited beside the maps. Saving all of the Map Editor writes them too, and
-  closing the editor closes them.
-- `ed_map::page::tell_all` tells every view of the maps that something changed.
+## Format details
 
-## Different on purpose
+- The load list preserves original bytes when unchanged, including duplicate Shift-JIS encodings, line endings and padding.
+  The raw editor and the line view use the same model. Hiding blank lines keeps their row numbers and bytes.
+- For an ENFL import the editor prefers open documents and searches other files without opening more documents. It keeps
+  the spelling and opaque 64-bit value together. The source or explicit blank choice stays with the undoable edit.
+- Parts Token ID Lists compares the loaded map's enemies and dummy enemies with the selected token binder. Multiple binders
+  remain independently selectable.
+- AC6 mission labels come from `MissionParam`. Block lookup uses open documents first. Generation skips dummy enemies,
+  continues slot numbering across maps, and requires each listed map to be loaded. Invalid slot and enemy indices are rejected.
 
-- Edits can be undone, and saving the whole Map Editor writes these files as well. In C# each tool has only its own Save.
-- "Revert" also drops the steps that made the changes.
-- Only the entry file list that is picked is read. The search for a hash reads the others without keeping them.
-- "Part Token Lists" has the lists of one file. With several such files C# shows them together, but no game has more than one.
-- An ID, an index or a slot that is out of range is refused and stays in the field. C# clamps it.
+## Verification
 
-## Tested
-
-`tests/list_files.rs`: the bytes of load lists, part tokens and made AI threads against the C# code (`parity-app/Generators/MaptoolsListFiles.cs`),
-and all commands on made-up projects. `list-files.test.ts` tests the page, `e2e/map-list-files.spec.ts` all four kinds from opening to saving.
-
-## Left for others
-
-- The auto invade points come from the `AIP` bank of Elden Ring only, as in C#.
-
-## To check with real files
-
-G90 in [what is to verify](../PROGRESS/to-verify.md).
+The C# generator is `parity-app/Generators/MaptoolsListFiles.cs`. Byte comparisons live in `src/lists/reference.rs`.
+`tests/lists.rs` and `tests/list_files.rs` exercise the commands, histories, stale revisions and saved files in synthetic
+projects. `list-files.test.ts` exercises the four panels in Chromium. The end-to-end projects are covered by
+`e2e/map-lists.spec.ts` and `e2e/map-list-files.spec.ts`. Real game verification remains G90 in
+[what is to verify](../PROGRESS/to-verify.md).

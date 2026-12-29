@@ -198,6 +198,21 @@ const bad: CheckedModels = {
   stopsSave: true,
 }
 
+test('a closed or empty save check never requests model locations', async () => {
+  const { page, sent, api, id, mock } = await setup(SaveCheck, {
+    'settings/get': () => ({ ModelEditor_SaveCheck_Enabled: true }),
+    'model/check': () => ({ models: [9], problems: [], stopsSave: false }),
+  })
+  expect(sent('model/check/places')).toEqual([])
+  await checkNow(api, 9)
+  const dialog = page.getByRole('dialog', { name: 'MODEL_SaveCheck_Window_Title' })
+  await expect.element(dialog.getByRole('status')).toHaveTextContent('MODEL_SaveCheck_Summary_None')
+  mock.emit({ kind: 'view-changed', project: id, editor: 'model', view: 0, change: 'Filter' })
+  await dialog.getByRole('button', { name: 'MODEL_SaveCheck_Close' }).click()
+  await expect.element(dialog).not.toBeInTheDocument()
+  expect(sent('model/check/places')).toEqual([])
+})
+
 test('a save that is stopped', async () => {
   let checked = bad
   let isOn = true

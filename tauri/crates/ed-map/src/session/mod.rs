@@ -11,6 +11,7 @@ mod editor;
 mod entity;
 mod kinds;
 mod lights;
+pub(crate) use lights::preview_lights;
 mod loading;
 mod navigate;
 mod nested;
@@ -43,9 +44,8 @@ pub use edit::{MapEdit, NewValue};
 pub use entity::{Entity, EntityData, Node};
 pub use kinds::{EntityKind, FileKind};
 pub(crate) use loading::remove_dead;
-pub use loading::{hold_closed, load_map, load_maps, ClosedMaps, LoadOptions, LoadProgress, MapLoads};
+pub use loading::{load_map, load_maps, LoadOptions, LoadProgress, MapLoads, MapWriteClaim};
 pub use navigate::navigate;
-pub(crate) use offset::map_offset;
 pub use open_map::{NewEntity, OpenFile, OpenMap, Placed};
 pub use saving::{save_maps, MissingName, SaveError};
 pub use selection::select;
@@ -163,13 +163,15 @@ impl MapSession {
 
     /// Adds a file to an open map, and gives its document.
     pub fn open_file(project: &mut Project, map: DocId, file: NewFile) -> Result<DocId> {
-        let map_name = project.parts.get::<Self>()?.map(map)?.name().to_owned();
-        let name = match file.kind {
-            // These are for several maps, and each saves its own part
-            FileKind::AIP | FileKind::NVC => format!("{} ({map_name})", file.path),
-            // Dark Souls II has files of several kinds in one binder, and each is saved by itself
-            _ if file.path.has_extension(".gibhd") => format!("{} ({:?})", file.path, file.kind),
-            _ => file.path.to_string(),
+        project.parts.get::<Self>()?.map(map)?;
+        // Dark Souls II has files of several kinds in one binder, and each is saved by itself
+        let name = if file.kind == FileKind::AIP && file.path.key().contains(".aipbnd") {
+            // All open-world tiles share this binder but their entry documents are independent.
+            format!("{} ({}.aip)", file.path, project.parts.get::<Self>()?.map(map)?.name())
+        } else if file.path.has_extension(".gibhd") {
+            format!("{} ({:?})", file.path, file.kind)
+        } else {
+            file.path.to_string()
         };
         let doc = project.open_doc(DocKey::new(EDITOR, name), UnsavedRule::default())?;
         // Taken out, because the ids for its objects come from the project
@@ -187,6 +189,18 @@ impl MapSession {
         Ok(doc)
     }
 
+    /// An NVC has one physical file and one revision history across the tiles on either side.
+    pub(crate) fn attach_nvc(&mut self, map: DocId, file: OpenFile) -> Result<()> {
+        let target = self.maps.iter_mut().find(|m| m.id == map).ok_or_else(not_open)?;
+        if file.kind != FileKind::NVC || file.node.is_some() {
+            return Err(AppError::internal("Only tile connections can be shared"));
+        }
+        if !target.files.iter().any(|f| f.doc == file.doc) {
+            target.files.push(file);
+        }
+        Ok(())
+    }
+
     /// Moves a whole map to where the game shows it, such as a tile of the world of Elden Ring (`MapConnections_ER`).
     /// Its root keeps its name. The place is only shown and never saved: it is no step to undo, and the map doesn't
     /// become unsaved.
@@ -199,7 +213,21 @@ impl MapSession {
     /// Closes a map with all its files, whether they are saved or not. Drops the steps that touched it and gives their
     /// number.
     pub fn close(project: &mut Project, map: DocId) -> Result<usize> {
-        let files = project.parts.get::<Self>()?.map(map)?.files.iter().map(|file| file.doc).collect::<Vec<_>>();
+        let session = project.parts.get::<Self>()?;
+        let files = session
+            .map(map)?
+            .files
+            .iter()
+            .filter_map(|file| {
+                // A connection file can still be in use by its other tile.
+                let shared = file.kind == FileKind::NVC
+                    && session
+                        .maps
+                        .iter()
+                        .any(|other| other.id != map && other.files.iter().any(|f| f.doc == file.doc));
+                (!shared).then_some(file.doc)
+            })
+            .collect::<Vec<_>>();
         let mut dropped = 0;
         for doc in files.into_iter().chain([map]) {
             dropped += project.close_doc(doc)?;
@@ -209,6 +237,7 @@ impl MapSession {
         session.homes.retain(|_, home| *home != map);
         session.save_errors.remove(&map);
         session.snapshots.get_mut().remove(&map);
+        crate::visibility::closed(project, map);
         Ok(dropped)
     }
 }

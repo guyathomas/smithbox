@@ -1,12 +1,15 @@
 use std::collections::{HashMap, HashSet};
-use std::path::Path;
+use std::io::Write;
+use std::sync::Arc;
+
+use crate::extraction::Output;
 
 use sb_assets::tpf::{headerize, HeaderizedType, Texture};
 use sb_contract::{Result, TaskContext};
 use sb_project::locators::choose_container;
 use sb_project::locators::textures::{common_textures, system_textures};
 use sb_project::vfs::VfsPath;
-use sb_render::resources::{containers_by_name, ContainerError, StoredFiles};
+use sb_render::resources::{containers_by_name, ContainerError, Source, StoredFiles};
 use sb_settings::Localization;
 use sb_texture::{decode_dds, write_image_file, ExportFormat, Image};
 
@@ -19,6 +22,7 @@ const OPAQUE: u8 = 250;
 #[derive(Debug, Default)]
 pub struct WrittenTextures {
     files: HashMap<String, Written>,
+    names: HashSet<String>,
 }
 
 #[derive(Debug)]
@@ -42,8 +46,7 @@ impl WrittenTextures {
 /// Finds textures and writes them beside the OBJ.
 pub struct TextureExport<'a> {
     pub files: &'a StoredFiles<'a>,
-    /// Of the OBJ.
-    pub folder: &'a Path,
+    pub output: &'a mut Output,
     pub as_png: bool,
     pub words: &'a Localization,
     pub warnings: &'a mut Vec<String>,
@@ -57,8 +60,23 @@ impl TextureExport<'_> {
         cx: &TaskContext,
         names: HashSet<String>,
         containers: &[VfsPath],
+        sources: &HashMap<String, Arc<Source>>,
     ) -> Result<WrittenTextures> {
         let (count, mut missing, mut written) = (names.len(), names, WrittenTextures::default());
+        // The viewport knows the exact binder entry. If unavailable, search the
+        // game's model containers and texture index for the same texture.
+        for (name, source) in sources {
+            cx.check()?;
+            if missing.contains(name) {
+                match source.read_texture(self.files.project, self.files.options) {
+                    Ok(texture) => {
+                        self.write_one(name, &texture, &mut written)?;
+                        missing.remove(name);
+                    }
+                    Err(error) => self.warn("Texture_Container_Read", &source.container.path(), &error.to_string()),
+                }
+            }
+        }
         let mut tried = HashSet::new();
         let project = self.files.project;
         let common = [common_textures("common_body"), system_textures()];
@@ -107,36 +125,51 @@ impl TextureExport<'_> {
         }
         for (name, texture) in found {
             cx.check()?;
-            match self.write_one(&name, &texture) {
-                Ok(file) => _ = written.files.insert(name, file),
-                Err((key, error)) => self.warn(key, &name, &error),
-            }
+            self.write_one(&name, &texture, written)?;
         }
         Ok(())
     }
 
-    fn write_one(&self, name: &str, texture: &Texture) -> std::result::Result<Written, (&'static str, String)> {
-        let cannot_decode = |error: String| ("Texture_Decode", error);
-        let (dds, kind) = headerize(texture).map_err(|error| cannot_decode(error.to_string()))?;
-        let (bytes, extension, has_alpha) = if self.as_png && kind == HeaderizedType::Dds {
-            let image = decode_dds(&dds).map_err(|error| cannot_decode(error.to_string()))?;
-            let png = write_image_file(&image, ExportFormat::Png).map_err(|error| cannot_decode(error.to_string()))?;
-            (png.into(), ".png", is_transparent(&image))
-        } else {
-            (dds, kind.extension(), false)
+    fn write_one(&mut self, name: &str, texture: &Texture, written: &mut WrittenTextures) -> Result<()> {
+        let Encoded { bytes, extension, has_alpha } = match image(texture, self.as_png) {
+            Ok(image) => image,
+            Err(error) => {
+                self.warn("Texture_Decode", name, &error);
+                return Ok(());
+            }
         };
-        let file = format!("{FOLDER}/{}{extension}", super::obj::sanitize(name));
-        let write = || {
-            std::fs::create_dir_all(self.folder.join(FOLDER))?;
-            std::fs::write(self.folder.join(&file), &bytes)
-        };
-        write().map_err(|error| ("Texture_Write", error.to_string()))?;
-        Ok(Written { file, has_alpha })
+        let stem = super::sanitize(name);
+        let mut file = format!("{FOLDER}/{stem}{extension}");
+        let mut suffix = 0;
+        while !written.names.insert(file.to_lowercase()) {
+            suffix += 1;
+            file = format!("{FOLDER}/{stem}_{suffix}{extension}");
+        }
+        // A failed write invalidates the entire staged set.
+        self.output.create(&file)?.write_all(&bytes)?;
+        written.files.insert(name.into(), Written { file, has_alpha });
+        Ok(())
     }
 
     fn warn(&mut self, key: &str, what: &str, error: &str) {
         self.warnings.push(self.words.format(&format!("MAP_MapExtraction_Warning_{key}"), &[&what, &error]));
     }
+}
+
+struct Encoded {
+    bytes: Arc<[u8]>,
+    extension: &'static str,
+    has_alpha: bool,
+}
+
+fn image(texture: &Texture, png: bool) -> std::result::Result<Encoded, String> {
+    let (dds, kind) = headerize(texture).map_err(|error| error.to_string())?;
+    if !png || kind != HeaderizedType::Dds {
+        return Ok(Encoded { bytes: dds, extension: kind.extension(), has_alpha: false });
+    }
+    let image = decode_dds(&dds).map_err(|error| error.to_string())?;
+    let png = write_image_file(&image, ExportFormat::Png).map_err(|error| error.to_string())?;
+    Ok(Encoded { bytes: png.into(), extension: ".png", has_alpha: is_transparent(&image) })
 }
 
 /// It is RGBA with 8 bits a channel.

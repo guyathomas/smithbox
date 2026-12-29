@@ -1,4 +1,5 @@
-use sb_contract::{Changes, DocId, Result, TaskContext};
+use sb_contract::{AppError, Changes, DocId, Project, Result, TaskContext};
+use sb_edit::Edit;
 use sb_settings::Localization;
 use serde::Serialize;
 use ts_rs::TS;
@@ -7,7 +8,7 @@ use super::bank::read;
 use super::files::{Archive, Content, HavokFile, Place};
 use super::steps::{describe_collision, HavokStep};
 use super::store::{view_of, HavokFiles};
-use crate::session::FileKind;
+use crate::session::{FileKind, MapSession};
 
 /// What [`remove_collisions`] did.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, TS)]
@@ -22,10 +23,45 @@ pub struct Removal {
 /// Removes collision files from a map, as one step (`RemoveMapCollision`). The binders are written when the map is saved.
 /// Loose files stay unless they are new, as the game's own can't be removed by a project.
 pub fn remove_collisions(cx: &TaskContext, map: DocId, names: &[String]) -> Result<Removal> {
+    let prepared = prepare_removal(cx, map, names)?;
+    cx.edit(|project| prepared.run(project))
+}
+
+/// The original bytes are read on the worker. The caller can check its
+/// selection and pending brushes in the same project edit as the removal.
+pub struct PreparedRemoval {
+    map: DocId,
+    names: Vec<String>,
+    changes: u64,
+    archives: Vec<(DocId, Option<u32>)>,
+}
+
+fn versions(project: &Project, map: DocId) -> Result<Vec<(DocId, Option<u32>)>> {
+    Ok(project
+        .parts
+        .get::<HavokFiles>()?
+        .archives(map, FileKind::Collision)
+        .into_iter()
+        .map(|(doc, _)| (doc, project.documents().version(doc)))
+        .collect())
+}
+
+/// Retains damaged files as raw bytes when needed for undo.
+pub fn prepare_removal(cx: &TaskContext, map: DocId, names: &[String]) -> Result<PreparedRemoval> {
+    let (changes, archives) = cx.read(|p| Ok((p.parts.get::<MapSession>()?.map(map)?.changes(), versions(p, map)?)))?;
     let is_wanted = |file: &HavokFile| names.iter().any(|name| file.is_named(name));
     // What they have, for an undo
     read(cx, map, FileKind::Collision, &is_wanted, true)?;
-    cx.edit(|project| {
+    Ok(PreparedRemoval { map, names: names.to_vec(), changes, archives })
+}
+
+impl PreparedRemoval {
+    pub fn run(self, project: &mut Project) -> Result<Removal> {
+        let Self { map, names, changes, archives } = self;
+        if project.parts.get::<MapSession>()?.map(map)?.changes() != changes || versions(project, map)? != archives {
+            return Err(AppError::refused("The map or its collision changed while reading the files to remove"));
+        }
+        let is_wanted = |file: &HavokFile| names.iter().any(|name| file.is_named(name));
         let view = view_of(project, map)?;
         let words = project.shared.get::<Localization>();
         let (mut changes, mut removal) = (Vec::new(), Removal::default());
@@ -50,7 +86,7 @@ pub fn remove_collisions(cx: &TaskContext, map: DocId, names: &[String]) -> Resu
             removal.changes = Some(step.run(project)?);
         }
         Ok(removal)
-    })
+    }
 }
 
 /// A file that couldn't be read at all isn't, since it couldn't come back.

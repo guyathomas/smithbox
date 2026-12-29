@@ -8,7 +8,8 @@ rows of a whole pattern. C#: `ParamMapReferences`, `RandomAppearPanel`, `MapPlac
 
 - `places`: which map, object or model a row names, for every game. One table for the item lots in place of a function for each game.
 - `buttons`: `MapButtons`, which puts the buttons below the ID and below the fields with a model. The page draws them with the part `param/map-link`.
-- `treasures`: looks for the treasure of an item lot in its map. The map that was read last is kept until the maps are unloaded.
+- `treasures` looks for an item lot in the open map, including unsaved edits. For a closed map it caches one parsed
+  treasure list and reuses it only when the current project file bytes, game, map and read options still match.
 - `slots`: the 100 slots of a row of `RandomAppearParam`, and the row with the other half. `placement`: what the Map Placement panel says.
 - `patterns`: the rows of a pattern of Nightreign over the `LotResult…` params, and their copy.
 - The page: `sections.svelte.ts` keeps which sections are open, `scan.ts` has the one search over all maps, `places.ts` goes to the maps.
@@ -28,9 +29,12 @@ The objects that use a row come from `map/session-parts/scan`, and the region of
 ## What to know
 
 - The buttons follow the settings Map Link and Model Link of the field list. A button is only there when the Map Editor or the Model Editor is on.
-- The button for a treasure appears once its map was read, so it comes a moment after the row.
-- The list of maps names some that have no file. Ask `files.fs().exists(..)` before a map is read: reading one that is missing is an error of the kind `Io`.
-- The link `sessionpreview/<map>/<variation>` loads the map. Showing the variation belongs to `maptools-visibility-overlays`.
+- The treasure button appears after the lookup. Document changes and map loads invalidate it. A click checks again
+  in case another program replaced the file. The task rechecks the row and any newly opened map after file I/O.
+- Some maps have no file. A missing file from `files.fs().try_read(..)` means there is no treasure to show.
+- A link such as `map/select/<map>/<name>/Part` keeps slashes in the name and selects only a part. This also
+  distinguishes a treasure holder from a region or event with the same name.
+- The link `sessionpreview/<map>/<variation>` loads the map and previews the variation.
 
 ## Different on purpose
 

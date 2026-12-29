@@ -33,8 +33,10 @@ impl MapBank for NavDataBank {
         let Some(entry) = entry(&source.model, self.0, &source.map.name) else { return Ok(None) };
         let game = source.model.descriptor.project_type;
         let options = read_options(game, &source.settings);
-        let (nva, _) = match read(&source.model.files, &entry.path, &options, &source.text) {
-            Ok(file) => file,
+        let (nva, _) = match read_if_present(&source.model.files, &entry.path, &options, &source.text) {
+            Ok(Some(file)) => file,
+            // The locator includes possible companion paths. Plenty of maps have no nav mesh file.
+            Ok(None) => return Ok(None),
             Err(error) => {
                 tracing::error!(details = error.details.as_deref().unwrap_or_default(), "{error}");
                 return Ok(None);
@@ -73,7 +75,7 @@ impl MapBank for NavDataBank {
 }
 
 /// The objects of a file, by their paths in it.
-pub(crate) fn entries_of(nva: &Nva) -> Vec<String> {
+fn entries_of(nva: &Nva) -> Vec<String> {
     let count = |count: Option<usize>| 0..count.unwrap_or_default();
     let navmeshes = count(nva.navmeshes.as_ref().map(|section| section.entries.len()));
     let connectors = count(nva.level_connectors.as_ref().map(|section| section.entries.len()));
@@ -91,10 +93,22 @@ fn entry<'a>(model: &'a ProjectModel, kind: FileKind, map: &str) -> Option<&'a F
 }
 
 fn read(files: &ProjectFiles, path: &VfsPath, options: &ReadOptions, text: &Text) -> Result<(Nva, DcxType)> {
+    read_if_present(files, path, options, text)?
+        .ok_or_else(|| explained(text("MAP_Data_Failed_Find_VPS", &[path.as_str()]), files.fs().missing(path)))
+}
+
+fn read_if_present(
+    files: &ProjectFiles,
+    path: &VfsPath,
+    options: &ReadOptions,
+    text: &Text,
+) -> Result<Option<(Nva, DcxType)>> {
     let failed = |key: &str, error: AppError| explained(text(key, &[path.as_str()]), error);
     let data = files.fs().try_read(path).map_err(|error| failed("MAP_Data_Failed_Read_VPS", error))?;
-    let data = data.ok_or_else(|| failed("MAP_Data_Failed_Find_VPS", files.fs().missing(path)))?;
-    read_file_with::<Nva>(&data, options).map_err(|error| failed("MAP_Data_Failed_Read_NVA", error.into()))
+    data.map(|bytes| {
+        read_file_with::<Nva>(&bytes, options).map_err(|error| failed("MAP_Data_Failed_Read_NVA", error.into()))
+    })
+    .transpose()
 }
 
 fn pending_file(map: &OpenMap, file: &OpenFile, options: ReadOptions, text: Text) -> Result<PendingFile> {

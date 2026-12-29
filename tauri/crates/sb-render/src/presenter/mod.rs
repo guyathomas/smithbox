@@ -99,11 +99,6 @@ impl Viewports {
         self.open.lock().get(&id).map(|viewport| viewport.changed()).is_some()
     }
 
-    /// [`Viewport::work`] of one of them. False if it is closed.
-    pub fn work(&self, id: ViewportId) -> bool {
-        self.open.lock().get(&id).map(|viewport| viewport.work()).is_some()
-    }
-
     /// For what all scenes share, such as the settings and the textures
     pub fn all_changed(&self) {
         self.open.lock().values().for_each(|viewport| viewport.changed());

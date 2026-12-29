@@ -1,61 +1,66 @@
 use std::sync::{Arc, Weak};
 
 use parking_lot::{Mutex, MutexGuard};
-use sb_io::Matrix4x4;
+use sb_io::Vector3;
+use sb_settings::RenderFilter;
 use sb_viewport::BoundingBox;
 use wgpu::{BindGroupLayout, CompareFunction, DepthStencilState, PrimitiveState};
 
-use super::{Primitive, PrimitiveLook, ShapeKind};
+use super::{FogVolume, FogVolumeMaterial, Primitive, PrimitiveLook, Shape, ShapeKind};
 use crate::basic_shaders::DebugMaterial;
-use crate::gpu_core::{BufferSlot, Constants, PipelineState, RenderPipelineDesc};
+use crate::gpu_core::{BufferSlot, Constants, OutOfMemory, PipelineState, RenderPipelineDesc, ShaderKey};
 use crate::mesh_proxies::{MeshScene, ALPHA_BLEND};
+use crate::resources::{AccessLevel, Listener, Use};
 use crate::scene_core::{
-    DrawOrder, InstanceData, InstancePool, Instances, MeshPipelines, Pending, RenderScene, RenderSet, Renderable,
-    RenderableId,
+    DrawOrder, InstanceData, InstancePool, Instances, MeshDraw, MeshPipelines, Pending, RenderScene, RenderSet,
+    Renderable, RenderableId,
 };
-use crate::scene_pipeline::{depth_state, overlay_targets, picking_targets, scene_targets, LINEAR_OUTPUT};
+use crate::scene_pipeline::{depth_state, overlay_targets, picking_targets, scene_targets, Record, LINEAR_OUTPUT};
 
 /// A marker in a scene. Dropping it takes it out.
-pub struct PrimitiveProxy<L: ProxyLook = PrimitiveLook> {
-    shared: Arc<Shared<L>>,
+pub struct PrimitiveProxy {
+    shared: Arc<Shared>,
 }
 
-/// How something is drawn that has the shape of a [`Primitive`]
-pub trait ProxyLook: Clone + Send + 'static {
-    /// What of it needs other pipelines
-    type Pipelines: Copy + PartialEq + Send;
-    /// Of its record in the materials
-    const MATERIAL_SIZE: u64;
-
-    fn place(&self) -> Matrix4x4;
-    /// The record that its shader finds by the number of the material
-    fn material(&self) -> Vec<u8>;
-    /// Gives it the rest of the look, such as whether it is visible
-    fn dress(&self, renderable: Renderable) -> Renderable;
-    fn pipelines(&self, primitive: &Primitive) -> Self::Pipelines;
-    /// What it is drawn with, and what finds it by a click
-    fn describe(
-        primitive: &Primitive,
-        look: Self::Pipelines,
-        set: RenderSet,
-        layouts: &[BindGroupLayout],
-    ) -> (RenderPipelineDesc, Option<RenderPipelineDesc>);
-}
-
-struct Shared<L: ProxyLook> {
+struct Shared {
     scene: Arc<MeshScene>,
     primitive: Arc<Primitive>,
+    fog: Option<Box<Medium>>,
     /// For the callbacks that wait for something
     own: Weak<Self>,
-    state: Mutex<State<L>>,
+    state: Mutex<State>,
 }
 
-struct State<L: ProxyLook> {
-    look: L,
+struct Medium {
+    volume: FogVolume,
+    _textures: Vec<(Use, Listener)>,
+}
+
+impl Medium {
+    fn listen(volume: FogVolume, own: &Weak<Shared>) -> Box<Self> {
+        let textures = [&volume.height_map, &volume.color_map]
+            .into_iter()
+            .flatten()
+            .map(|texture| {
+                let proxy = own.clone();
+                let refresh = move |_| {
+                    if let Some(shared) = proxy.upgrade() {
+                        shared.request_refresh();
+                    }
+                };
+                (texture.acquire(), texture.listen(AccessLevel::Drawing, refresh))
+            })
+            .collect();
+        Box::new(Self { volume, _textures: textures })
+    }
+}
+
+struct State {
+    look: PrimitiveLook,
     is_gone: bool,
     pending: Pending,
     placed: Option<Placed>,
-    pipelines: Option<(L::Pipelines, MeshPipelines)>,
+    pipelines: Option<(PipelineLook, MeshPipelines)>,
     /// The upload of the geometry will call
     waits_for_geometry: bool,
 }
@@ -67,15 +72,39 @@ struct Placed {
     id: RenderableId,
 }
 
+/// What of a look needs other pipelines
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct PipelineLook {
+struct PipelineLook {
     writes_depth: bool,
     only_hidden: bool,
     can_be_clicked: bool,
+    fog: bool,
 }
 
-impl<L: ProxyLook> PrimitiveProxy<L> {
-    pub fn new(scene: &Arc<MeshScene>, primitive: &Arc<Primitive>, look: L) -> Self {
+impl PrimitiveProxy {
+    pub fn new(scene: &Arc<MeshScene>, primitive: &Arc<Primitive>, look: PrimitiveLook) -> Self {
+        Self::with_medium(scene, primitive, look, None)
+    }
+
+    /// A placed FVB. Pick its separate wire box, so that the fog itself never occludes a click.
+    /// The world matrix includes the size of the box. Flush the geometry as for any primitive.
+    pub fn fog_volume(scene: &Arc<MeshScene>, mut look: PrimitiveLook, volume: FogVolume) -> Result<Self, OutOfMemory> {
+        let half = Vector3::splat(0.5);
+        let mut shape = Shape::solid_box(-half, half);
+        shape.framing = shape.bounds();
+        let primitive = Primitive::new(&scene.resources, &shape)?;
+        look.order = DrawOrder::Transparent;
+        look.can_be_clicked = false;
+        look.filter = RenderFilter::FogVolume;
+        Ok(Self::with_medium(scene, &primitive, look, Some(volume)))
+    }
+
+    fn with_medium(
+        scene: &Arc<MeshScene>,
+        primitive: &Arc<Primitive>,
+        look: PrimitiveLook,
+        volume: Option<FogVolume>,
+    ) -> Self {
         let state = State {
             look,
             is_gone: false,
@@ -87,6 +116,7 @@ impl<L: ProxyLook> PrimitiveProxy<L> {
         let shared = Arc::new_cyclic(|own| Shared {
             scene: scene.clone(),
             primitive: primitive.clone(),
+            fog: volume.map(|value| Medium::listen(value, own)),
             own: own.clone(),
             state: Mutex::new(state),
         });
@@ -94,12 +124,12 @@ impl<L: ProxyLook> PrimitiveProxy<L> {
         Self { shared }
     }
 
-    pub fn look(&self) -> L {
+    pub fn look(&self) -> PrimitiveLook {
         self.shared.state.lock().look.clone()
     }
 
     /// Changes how it looks or where it is, from any thread. `change` can't use the proxy.
-    pub fn change(&self, change: impl FnOnce(&mut L)) {
+    pub fn change(&self, change: impl FnOnce(&mut PrimitiveLook)) {
         change(&mut self.shared.state.lock().look);
         self.shared.request_refresh();
     }
@@ -110,16 +140,9 @@ impl<L: ProxyLook> PrimitiveProxy<L> {
     }
 
     pub fn bounds(&self) -> BoundingBox {
-        self.shared.primitive.bounds.transform(&self.shared.state.lock().look.place())
+        world_bounds(&self.shared.primitive, &self.shared.state.lock().look)
     }
 
-    /// Draws it anew after something has changed that its look only refers to
-    pub(crate) fn refresher(&self) -> impl Fn() + Send + 'static {
-        self.shared.when_ready()
-    }
-}
-
-impl PrimitiveProxy {
     /// Before [`PrimitiveLook::world`]
     pub fn local_bounds(&self) -> BoundingBox {
         self.shared.primitive.bounds.transform(&self.shared.state.lock().look.shape)
@@ -131,7 +154,7 @@ impl PrimitiveProxy {
     }
 }
 
-impl<L: ProxyLook> Drop for PrimitiveProxy<L> {
+impl Drop for PrimitiveProxy {
     fn drop(&mut self) {
         let mut state = self.shared.state.lock();
         state.is_gone = true;
@@ -139,7 +162,7 @@ impl<L: ProxyLook> Drop for PrimitiveProxy<L> {
     }
 }
 
-impl<L: ProxyLook> Shared<L> {
+impl Shared {
     /// What is there already is changed before the next frame. What isn't yet waits its turn, as when a map is loaded.
     fn request_refresh(&self) {
         let state = self.state.lock();
@@ -147,7 +170,7 @@ impl<L: ProxyLook> Shared<L> {
         self.request(state, is_there);
     }
 
-    fn request(&self, mut state: MutexGuard<State<L>>, is_urgent: bool) {
+    fn request(&self, mut state: MutexGuard<State>, is_urgent: bool) {
         let Some(shared) = self.own.upgrade().filter(|_| state.pending.ask(is_urgent)) else { return };
         drop(state);
         // If the scene is gone, so is what was in it
@@ -159,7 +182,7 @@ impl<L: ProxyLook> Shared<L> {
     }
 
     /// For something that is being waited for: asks again when it is there
-    fn when_ready(&self) -> impl Fn() + Send + 'static {
+    fn when_ready(&self) -> impl FnOnce() + Send + 'static {
         let own = self.own.clone();
         move || {
             if let Some(shared) = own.upgrade() {
@@ -195,7 +218,7 @@ impl<L: ProxyLook> Shared<L> {
             }
         }
         let look = &state.look;
-        let pipeline_look = look.pipelines(primitive);
+        let pipeline_look = PipelineLook::of(primitive, look, self.fog.is_some());
         // Until the new pipelines are made it looks as it did, or isn't there yet
         if state.pipelines.as_ref().is_none_or(|(look, _)| *look != pipeline_look) {
             if let Some(ready) = self.pipelines(pipeline_look) {
@@ -205,9 +228,18 @@ impl<L: ProxyLook> Shared<L> {
         let Some((_, pipelines)) = &state.pipelines else { return };
 
         let new = |instance: &BufferSlot| {
-            let mesh = primitive.mesh(Instances::all_in(InstancePool::Meshes, instance))?;
-            let bounds = primitive.bounds.transform(&look.place());
-            Some(look.dress(Renderable::new(bounds, mesh, pipelines.clone())))
+            let instances = Instances::all_in(InstancePool::Meshes, instance);
+            let indices = 0..primitive.index_count;
+            let stride = Primitive::vertices().stride;
+            let mesh = MeshDraw::new(&primitive.geometry, stride, primitive.index_format, indices, instances)?;
+            Some(Renderable {
+                order: look.order,
+                filter: look.filter,
+                groups: look.groups.clone(),
+                visible: look.visible,
+                selects: look.selects,
+                ..Renderable::new(world_bounds(primitive, look), mesh, pipelines.clone())
+            })
         };
         if let Some(placed) = &state.placed {
             if let Some(new) = new(&placed.instance) {
@@ -216,8 +248,8 @@ impl<L: ProxyLook> Shared<L> {
         } else {
             let resources = &self.scene.resources;
             let instance = resources.instances.allocate(InstanceData::SIZE, InstanceData::SIZE);
-            let slots = instance
-                .and_then(|instance| Ok((instance, resources.materials.allocate(L::MATERIAL_SIZE, L::MATERIAL_SIZE)?)));
+            let size = if self.fog.is_some() { FogVolumeMaterial::SIZE } else { DebugMaterial::SIZE };
+            let slots = instance.and_then(|instance| Ok((instance, resources.materials.allocate(size, size)?)));
             match slots {
                 Ok((instance, material)) => {
                     let Some(new) = new(&instance) else { return };
@@ -228,13 +260,13 @@ impl<L: ProxyLook> Shared<L> {
             }
         }
         if let Some(placed) = &state.placed {
-            placed.write(look);
+            placed.write(look, self.fog.as_deref());
         }
     }
 
     /// `None` while some are being made, and for ever if the main one can't be
-    fn pipelines(&self, look: L::Pipelines) -> Option<MeshPipelines> {
-        let (main, picking) = L::describe(&self.primitive, look, self.scene.set, &self.scene.layouts);
+    fn pipelines(&self, look: PipelineLook) -> Option<MeshPipelines> {
+        let (main, picking) = describe(&self.primitive, look, self.scene.set, &self.scene.layouts);
         let request = |desc| self.scene.resources.pipelines.request(desc, self.when_ready());
         // Both are asked for at once, so that they are made side by side
         let (main, picking) = (request(&main), picking.as_ref().map(request));
@@ -251,58 +283,44 @@ impl<L: ProxyLook> Shared<L> {
 }
 
 impl Placed {
-    fn write<L: ProxyLook>(&self, look: &L) {
-        let instance = InstanceData {
-            material: self.material.index(L::MATERIAL_SIZE),
-            entity: self.id.entity(),
-            ..InstanceData::new(look.place())
-        };
+    fn write(&self, look: &PrimitiveLook, fog: Option<&Medium>) {
+        let world = look.shape * look.world;
+        let size = if fog.is_some() { FogVolumeMaterial::SIZE } else { DebugMaterial::SIZE };
+        let instance =
+            InstanceData { material: self.material.index(size), entity: self.id.entity(), ..InstanceData::new(world) };
         self.instance.write(&instance.to_bytes());
-        self.material.write(&look.material());
+        if let Some(fog) = fog {
+            self.material.write(&fog.volume.material(world).to_bytes());
+        } else {
+            self.material.write(&DebugMaterial { color: look.color(), ..look.material }.to_bytes());
+        }
     }
 }
 
-impl ProxyLook for PrimitiveLook {
-    type Pipelines = PipelineLook;
-    const MATERIAL_SIZE: u64 = DebugMaterial::SIZE;
-
-    fn place(&self) -> Matrix4x4 {
-        self.shape * self.world
-    }
-
-    fn material(&self) -> Vec<u8> {
-        DebugMaterial { color: self.color(), ..self.material }.to_bytes().to_vec()
-    }
-
-    fn dress(&self, renderable: Renderable) -> Renderable {
-        Renderable {
-            order: self.order,
-            filter: self.filter,
-            groups: self.groups.clone(),
-            visible: self.visible,
-            selects: self.selects,
-            ..renderable
-        }
-    }
-
-    fn pipelines(&self, primitive: &Primitive) -> PipelineLook {
-        PipelineLook {
-            writes_depth: !self.only_hidden && matches!(self.order, DrawOrder::Opaque | DrawOrder::OnTop),
-            only_hidden: self.only_hidden,
-            can_be_clicked: self.can_be_clicked && primitive.kind != ShapeKind::Grid,
-        }
-    }
-
-    fn describe(
-        primitive: &Primitive,
-        look: PipelineLook,
-        set: RenderSet,
-        layouts: &[BindGroupLayout],
-    ) -> (RenderPipelineDesc, Option<RenderPipelineDesc>) {
-        describe(primitive, look, set, layouts)
+#[cfg(test)]
+impl Primitive {
+    pub(crate) fn fog_pipeline(&self, layouts: &[BindGroupLayout]) -> RenderPipelineDesc {
+        let look = PipelineLook::of(self, &PrimitiveLook::new([255; 4]), true);
+        describe(self, look, RenderSet::Scene, layouts).0
     }
 }
 
+impl PipelineLook {
+    fn of(primitive: &Primitive, look: &PrimitiveLook, fog: bool) -> Self {
+        Self {
+            writes_depth: !fog && !look.only_hidden && matches!(look.order, DrawOrder::Opaque | DrawOrder::OnTop),
+            only_hidden: look.only_hidden,
+            can_be_clicked: !fog && look.can_be_clicked && primitive.kind != ShapeKind::Grid,
+            fog,
+        }
+    }
+}
+
+fn world_bounds(primitive: &Primitive, look: &PrimitiveLook) -> BoundingBox {
+    primitive.bounds.transform(&(look.shape * look.world))
+}
+
+/// What it is drawn with, and what finds it by a click
 fn describe(
     primitive: &Primitive,
     look: PipelineLook,
@@ -311,7 +329,7 @@ fn describe(
 ) -> (RenderPipelineDesc, Option<RenderPipelineDesc>) {
     let depth = depth_state(look.writes_depth);
     let main = RenderPipelineDesc {
-        shader: primitive.shader(),
+        shader: if look.fog { ShaderKey::new("FogVolume") } else { primitive.shader() },
         vertex: "vs_main",
         fragment: Some("fs_main"),
         // What the overlay is drawn on isn't linear
@@ -319,10 +337,12 @@ fn describe(
         layouts: layouts.to_vec(),
         vertices: Some(Primitive::vertices()),
         primitive: PrimitiveState { topology: primitive.topology(), ..Default::default() },
-        depth: Some(match look.only_hidden {
+        depth: Some(match (look.fog, look.only_hidden) {
+            // Its exit face can be behind a wall. Intersect the ray with the copied scene depth.
+            (true, _) => DepthStencilState { depth_compare: Some(CompareFunction::Always), ..depth },
             // The depth is reversed, so what is behind has less of it
-            true => DepthStencilState { depth_compare: Some(CompareFunction::Less), ..depth },
-            false => depth,
+            (_, true) => DepthStencilState { depth_compare: Some(CompareFunction::Less), ..depth },
+            _ => depth,
         }),
         targets: match set {
             RenderSet::Scene => scene_targets(Some(ALPHA_BLEND), false),
@@ -353,11 +373,11 @@ mod tests {
 
     impl PrimitiveProxy {
         pub fn seen(&self) -> Seen {
-            let Shared { scene, primitive, state, .. } = &*self.shared;
+            let Shared { scene, primitive, state, fog, .. } = &*self.shared;
             let state = state.lock();
             let placed = state.placed.as_ref().unwrap();
             let (main, picking) =
-                PrimitiveLook::describe(primitive, state.look.pipelines(primitive), scene.set, &scene.layouts);
+                describe(primitive, PipelineLook::of(primitive, &state.look, fog.is_some()), scene.set, &scene.layouts);
             scene.resources.update();
             let read = |pool: &crate::gpu_core::BufferPool, slot: &BufferSlot| {
                 let range = slot.offset()..slot.offset() + slot.size();

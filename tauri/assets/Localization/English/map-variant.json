@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Variant_Wait",
+      "Text": "Checking the source and destination files…"
+    },
+    {
+      "Key": "MAP_Variant_Group",
+      "Text": "Project group"
+    },
+    {
+      "Key": "MAP_Variant_Group_Range",
+      "Text": "Enter a group between 0 and 999."
+    },
+    {
+      "Key": "MAP_Variant_Textures",
+      "Text": "Textures"
+    },
+    {
+      "Key": "MAP_Variant_No_Suffix",
+      "Text": "No suffix"
+    },
+    {
+      "Key": "MAP_Variant_Hue",
+      "Text": "Hue"
+    },
+    {
+      "Key": "MAP_Variant_Saturation",
+      "Text": "Saturation"
+    },
+    {
+      "Key": "MAP_Variant_Brightness",
+      "Text": "Brightness"
+    },
+    {
+      "Key": "MAP_Variant_Saved",
+      "Text": "Saved {0} files."
+    }
+  ]
+}

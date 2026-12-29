@@ -36,6 +36,8 @@ impl Part for ModelBank {}
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ModelContainer {
     pub id: u32,
+    /// The first list that found the file, including alternate game layouts.
+    pub(crate) list: ModelList,
     /// Of the header, when it is a split binder.
     pub path: VfsPath,
     /// Without folder and extensions.
@@ -79,7 +81,7 @@ impl ModelBank {
         let map = list.has_maps().then(|| map_of(entry.path.as_str(), game)).flatten();
         let (path, form) = (entry.path.clone(), FileForm::of(&entry.path));
         self.by_path.insert(path.key().to_owned(), id);
-        self.containers.insert(id, ModelContainer { id, path, name: entry.name.clone(), map, form });
+        self.containers.insert(id, ModelContainer { id, list, path, name: entry.name.clone(), map, form });
         files.push(id);
         id
     }
@@ -137,7 +139,7 @@ impl ModelBank {
     }
 
     /// A save of a file begins, and has reserved it before the lock of the project is given back.
-    pub(super) fn note_save(&self, container: u32) {
+    pub fn note_save(&self, container: u32) {
         *self.saves.lock().entry(container).or_default() += 1;
     }
 

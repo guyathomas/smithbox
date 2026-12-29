@@ -66,7 +66,7 @@ pub fn read_vanilla(cx: &TaskContext, map: DocId) -> Result<bool> {
         if project.parts.get::<MapSession>()?.map(map).is_ok() {
             project.parts.get_mut::<VanillaMaps>()?.0.insert(map, entries);
             // Marks and comparisons waited for it
-            crate::page::emit_to_all(project);
+            crate::page::tell_all(project);
         }
         Ok(())
     })?;

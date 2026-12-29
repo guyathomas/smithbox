@@ -50,7 +50,7 @@ pub fn edit_property(project: &Project, objects: &[u32], edit: &PropertyEdit) ->
     let mut values = Vec::new();
     for object in &objects {
         // It checks every kind of edit
-        if let Some(value) = edited(fields_of(project, *object)?.get(), edit, &words)? {
+        if let Some(value) = edited(&*fields_of(project, *object)?, edit, &words)? {
             values.push(NewValue { object: *object, path: path.clone(), value });
         }
     }
@@ -78,7 +78,7 @@ fn set_same(project: &Project, objects: &[u32], path: &FieldPath, values: Vec<Ne
 /// `Set {0} on {1}`
 fn field_text(project: &Project, key: &str, objects: &[u32], path: &FieldPath) -> Result<String> {
     let field = match objects.first() {
-        Some(object) => field_name(fields_of(project, *object)?.get(), path),
+        Some(object) => field_name(&*fields_of(project, *object)?, path),
         None => path.to_string(),
     };
     let objects = texts::name_objects(project, objects)?;
@@ -92,7 +92,7 @@ fn with_field(project: &Project, objects: &[u32], path: &FieldPath) -> Result<Ve
     for object in objects {
         session.map_of(*object)?;
         let fields = fields_of(project, *object);
-        if fields.is_ok_and(|fields| path.get(fields.get()).is_ok()) && seen.insert(*object) {
+        if fields.is_ok_and(|fields| path.get(&*fields).is_ok()) && seen.insert(*object) {
             found.push(*object);
         }
     }
@@ -113,7 +113,7 @@ pub fn add_item(
 ) -> Result<Option<MapStep>> {
     let mut changes = Vec::with_capacity(objects.len());
     for object in objects {
-        let Some(count) = path.get(fields_of(project, *object)?.get())?.len() else { return Err(no_items(path)) };
+        let Some(count) = path.get(&*fields_of(project, *object)?)?.len() else { return Err(no_items(path)) };
         let (path, value) = (path.clone(), value.clone());
         changes.push(Change::AddItem { object: *object, path, index: index.min(count), value });
     }
@@ -153,13 +153,13 @@ pub fn set_groups(project: &Project, groups: Vec<NewGroups>) -> Result<Option<Ma
     let (mut values, mut objects) = (Vec::new(), Vec::new());
     for NewGroups { object, path, mut groups } in groups {
         let mut path = path;
-        if let Some(condition) = condition_of(fields_of(project, object)?.get(), &path) {
+        if let Some(condition) = condition_of(&*fields_of(project, object)?, &path) {
             let value = Value::I32(split_condition(&mut groups, condition));
             values.push(NewValue { object, path: path.child(Step::Field(CONDITION.to_owned())), value });
             path = path.child(Step::Field(GROUPS_WITH_CONDITION.to_owned()));
         }
         // Sekiro has some as signed numbers
-        let held = path.get(fields_of(project, object)?.get())?;
+        let held = path.get(&*fields_of(project, object)?)?;
         let bits = |(index, group): (usize, u32)| match held.item(index) {
             Some(Value::I32(_)) => Value::I32(group as i32),
             _ => Value::U32(group),
@@ -198,7 +198,7 @@ fn split_condition(groups: &mut [u32], condition: i32) -> i32 {
 }
 
 fn new_items(project: &Project, object: u32, path: &FieldPath, values: &[Value]) -> Result<Vec<NewValue>> {
-    let Some(count) = path.get(fields_of(project, object)?.get())?.len() else {
+    let Some(count) = path.get(&*fields_of(project, object)?)?.len() else {
         return Err(no_items(path));
     };
     let item = |(index, value): (usize, &Value)| NewValue {
@@ -212,22 +212,13 @@ fn new_items(project: &Project, object: u32, path: &FieldPath, values: &[Value])
 /// What an object holds, or for rows of params what their columns hold.
 pub(crate) enum Fields<'a> {
     Own(&'a dyn Object),
-    Rows(Loose),
-}
-
-impl Fields<'_> {
-    pub fn get(&self) -> &dyn Object {
-        match self {
-            Self::Own(object) => *object,
-            Self::Rows(rows) => rows.get(),
-        }
-    }
+    Rows(sb_fields::ObjectValue),
 }
 
 pub(crate) fn fields_of(project: &Project, object: u32) -> Result<Fields<'_>> {
     let map = project.parts.get::<MapSession>()?.map_of(object)?;
     match map.entity(object)?.data() {
-        rows @ EntityData::Rows { .. } => Ok(Fields::Rows(Loose::copy_of(project, rows)?)),
+        rows @ EntityData::Rows { .. } => Ok(Fields::Rows(super::rows::LooseRows::copy_of(project, rows)?.fields)),
         _ => map.fields(object).map(Fields::Own).ok_or_else(no_fields),
     }
 }
@@ -318,7 +309,7 @@ fn property(object: &dyn Object, path: &FieldPath) -> Option<FieldDesc> {
 }
 
 /// Whether a field can have another value.
-pub(crate) fn can_set(object: &dyn Object, path: &FieldPath) -> bool {
+pub fn can_set(object: &dyn Object, path: &FieldPath) -> bool {
     property(object, path).is_some_and(|field| !is_locked(&field, path))
 }
 
@@ -334,4 +325,14 @@ fn field_name(object: &dyn Object, path: &FieldPath) -> String {
 
 fn no_items(path: &FieldPath) -> AppError {
     AppError::invalid(format!("{path} has no items"))
+}
+
+impl<'a> std::ops::Deref for Fields<'a> {
+    type Target = dyn Object + 'a;
+    fn deref(&self) -> &Self::Target {
+        match self {
+            Self::Own(object) => *object,
+            Self::Rows(rows) => rows,
+        }
+    }
 }

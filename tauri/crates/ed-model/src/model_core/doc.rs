@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 use std::ops::Range;
-use std::sync::Arc;
+use std::sync::{Arc, Weak};
 
 use parking_lot::Mutex;
 use sb_assets::flver::flver2::{Flver2, Material, Mesh, SkeletonSet};
@@ -34,6 +34,9 @@ pub struct ModelDoc {
     /// Its name in the file.
     pub name: String,
     flver: Arc<Flver2>,
+    /// The exact model revision read or last written. A weak reference
+    /// lets Arc::make_mut invalidate it without keeping an old FLVER alive.
+    pub(super) stored_flver: StoredFlver,
     /// What only Demon's Souls keeps in a model.
     pub(super) origin: Option<Arc<Flver0Origin>>,
     pub(super) compression: DcxType,
@@ -47,6 +50,7 @@ pub struct ModelDoc {
     pub(super) grass: Option<Sidecar<Grass>>,
     pub(super) acb: Option<Sidecar<Acb>>,
     collision: Option<(u32, Collision)>,
+    pub(crate) collision_files: Option<Arc<crate::collision::files::Files>>,
     /// `None` until a view shows the model.
     pub(super) edge_placements: Option<Vec<EdgePlacement>>,
     /// The one of [`edge_placements`](Self::edge_placements) that is shown.
@@ -61,6 +65,7 @@ pub struct ModelDoc {
 /// from, a new mesh none. A save changes them as soon as the file is written, because the model can still stay unsaved when
 /// another file of it failed. A model that is replaced gets new ones, which a save of the one before doesn't have.
 pub(super) type MeshSources = Arc<Mutex<HashMap<u32, usize>>>;
+pub(super) type StoredFlver = Arc<Mutex<Weak<Flver2>>>;
 
 /// The ids of the objects, in the order of the lists of the model.
 #[derive(Debug, Clone, Default)]
@@ -119,6 +124,7 @@ pub struct Collision {
     pub binder: Option<String>,
     /// `None` when it can't be read.
     pub document: Option<Arc<HavokDocument>>,
+    pub(crate) digest: [u8; 32],
 }
 
 /// How a map places a map piece and the collision that has its EDGE file.
@@ -211,7 +217,7 @@ impl<T> Sidecar<T> {
         self.added.is_some() && self.file().is_none()
     }
 
-    pub(super) fn file(&self) -> Option<String> {
+    pub(crate) fn file(&self) -> Option<String> {
         self.file.clone().or_else(|| self.added.as_ref()?.lock().clone())
     }
 }
@@ -226,14 +232,15 @@ impl ModelDoc {
     /// `ids` has one for every object, as many as [`object_count`].
     pub(super) fn new(id: DocId, container: u32, files: ModelFiles, mut ids: Range<u32>) -> Self {
         let ModelFiles { name, model, file, clm2, hkxpwv, edge, grass, acb, collision, edge_placements } = files;
-        let flver = model.flver;
+        let flver = Arc::new(model.flver);
         let lists = Ids::new(&flver, &mut ids);
         let mut doc = Self {
             id,
             container,
             name,
             mesh_sources: Arc::new(Mutex::new(lists.meshes.iter().copied().zip(0..).collect())),
-            flver: Arc::new(flver),
+            stored_flver: Arc::new(Mutex::new(Arc::downgrade(&flver))),
+            flver,
             origin: model.origin,
             compression: model.compression,
             file,
@@ -245,6 +252,7 @@ impl ModelDoc {
             grass: Sidecar::new(&mut ids, grass),
             acb: Sidecar::new(&mut ids, acb),
             collision: collision.and_then(|collision| Some((ids.next()?, collision))),
+            collision_files: None,
             edge_placements,
             edge_placement: 0,
             display_rotation: Quaternion::IDENTITY,
@@ -291,6 +299,17 @@ impl ModelDoc {
 
     pub fn collision(&self) -> Option<&Collision> {
         self.collision.as_ref().map(|(_, collision)| collision)
+    }
+
+    /// The normal model mesh keeps showing the LOD chosen on load even
+    /// when the tool is editing the other layer.
+    pub(crate) fn set_collision_files(&mut self, files: Arc<crate::collision::files::Files>) {
+        if let Some((_, collision)) = self.collision.as_mut() {
+            if let Some(slot) = files.slots.iter().find(|s| s.matches(collision)) {
+                collision.document = slot.document();
+            }
+        }
+        self.collision_files = Some(files);
     }
 
     /// Sekiro: the EDGE file is that of the collision with the number of this map piece. It is only shown here.

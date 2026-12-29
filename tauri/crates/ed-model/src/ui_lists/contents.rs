@@ -406,6 +406,14 @@ fn info(project: &Project, args: OfView) -> Result<Option<ContentsInfo>> {
 }
 
 impl ModelView {
+    pub(crate) fn set_preview_visible(&mut self, object: u32, visible: bool) {
+        if visible {
+            self.page.hidden.remove(&object);
+        } else {
+            self.page.hidden.insert(object);
+        }
+    }
+
     /// Whether the user hid an object of the model in the viewport.
     pub fn is_hidden(&self, object: u32) -> bool {
         self.page.hidden.contains(&object)

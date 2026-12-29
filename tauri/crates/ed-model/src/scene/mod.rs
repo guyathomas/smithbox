@@ -1,196 +1,275 @@
-//! The viewport of the Model Editor: the model of a view, its bones, dummies and collision. Package `visual-model-scene`
-//! (`docs/packages/visual-model-scene.md`). C#: `ModelUniverse`, `ModelViewportView` and the drawing part of
-//! `ModelContainer`.
-//!
-//! - [`picture`]: what the viewport has to know of the project, read in one go.
-//! - [`resources`]: which textures a model needs, and the loads that all viewports of a project share.
-//! - [`shown`]: what is in the scene.
-//! - [`owner`]: the editor's side of the viewport, which keeps the scene as the project is.
-//! - [`commands`]: what the page can ask.
-//!
-//! The model is always drawn from what the editor holds, not from the file: it is written into memory and loaded like a
-//! file. After an edit that is done again on a thread of its own, and the one that is drawn stays until the new one is there.
-
-mod commands;
+//! The Model Editor's 3D view. A view takes immutable snapshots of its open FLVER. It can prepare a replacement
+//! while the old scene is drawn, without holding a project lock or writing an incomplete model to disk.
+mod character;
+mod collision;
+mod draw;
+mod edge;
+mod filters;
+mod overlay;
 mod owner;
-mod picture;
-mod resources;
-mod shown;
 #[cfg(test)]
 mod tests;
+mod textures;
+mod turntable;
+pub(crate) use textures::textures;
+pub use turntable::Turntable;
 
-use std::collections::HashMap;
-use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
-use std::sync::{Arc, OnceLock, Weak};
-
-use ed_map::scene::EnvironmentLight;
-use parking_lot::Mutex;
-use sb_contract::services::ProjectExtension;
-use sb_contract::{AppError, Event, EventSink, Host, Part, Project, ProjectId, Registry, Result, TaskContext};
+use parking_lot::{Mutex, RwLock};
+use sb_contract::{AppError, Changes, DocId, Project, ProjectId, Registry, Result, TaskContext};
+use sb_io::Vector3;
+use sb_project::project_model::ProjectModel;
+use sb_render::debug_primitives::Markers;
+use sb_render::editor::{self, Assets};
 use sb_render::presenter::ViewportId;
-use sb_render::viewport_host::{self, Graphics, ViewportHandle, ViewportOptions};
-use sb_settings::Settings;
+use sb_render::viewport_host::{Stage, ViewportOptions};
+use sb_settings::{GizmosOrigin, Settings};
 use sb_viewport::GridEditor;
+use serde::{Deserialize, Serialize};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+use ts_rs::TS;
 
-use crate::model_core::EDITOR;
+use crate::model_core::{ModelBank, ModelViews, ObjectKind, EDITOR};
+use crate::model_edits::{movable, nothing_selected, pull_to_in, with_model};
+use draw::{Drawn, Snapshot};
 use owner::Owner;
-use resources::ModelResources;
-use shown::Shown;
-
-pub use commands::ModelLabel;
 
 pub fn register(r: &mut Registry) {
-    r.service::<dyn ProjectExtension>(Arc::new(Extension));
-    commands::register(r);
+    r.task("model/viewport/open", open);
+    r.task("model/viewport/sync", sync);
+    r.query("model/viewport/frame", frame);
+    r.edit("model/viewport/pull", pull);
+    r.query("model/viewport/labels", labels);
+    filters::register(r);
+    turntable::register(r);
 }
 
-struct Extension;
-
-impl ProjectExtension for Extension {
-    fn opened(&self, host: &Arc<Host>, project: &mut Project) -> Result<()> {
-        project.parts.insert(ModelScenes(Arc::new(Scenes {
-            host: Arc::downgrade(host),
-            project: project.id,
-            resources: Mutex::default(),
-            making: Mutex::default(),
-            open: Mutex::default(),
-            is_listening: OnceLock::new(),
-        })));
-        Ok(())
-    }
-}
-
-/// The viewports of the Model Editor of a project
-#[derive(Clone)]
-struct ModelScenes(Arc<Scenes>);
-
-impl Part for ModelScenes {}
-
-struct Scenes {
-    host: Weak<Host>,
-    project: ProjectId,
-    /// Once a viewport was opened
-    resources: Mutex<Option<Arc<ModelResources>>>,
-    /// Held while they are made
-    making: Mutex<()>,
-    open: Mutex<HashMap<ViewportId, Arc<Open>>>,
-    is_listening: OnceLock<()>,
-}
-
-/// A viewport that is open. Don't lock the project while something in it is locked.
-struct Open {
-    /// Of the Model Editor
+#[derive(Debug, Deserialize, TS)]
+struct OpenModelViewport {
     view: u32,
-    handle: ViewportHandle,
-    /// The project may have something new
-    is_stale: AtomicBool,
-    /// The model is to be made anew, also when the user has switched off that this happens by itself
-    is_refresh_wanted: AtomicBool,
-    shows_meshes: AtomicBool,
-    shows_collision: AtomicBool,
-    shown: Mutex<Shown>,
 }
 
-impl Open {
-    fn tell(&self) {
-        self.is_stale.store(true, Relaxed);
-        self.handle.changed();
-    }
+#[derive(Debug, Deserialize, TS)]
+struct DrawModel {
+    viewport: ViewportId,
+    reload: bool,
 }
 
-impl ModelScenes {
-    fn of(project: &Project) -> Result<Self> {
-        Ok(project.parts.get::<Self>()?.clone())
-    }
+#[derive(Debug, Deserialize, TS)]
+struct FrameModel {
+    viewport: ViewportId,
+    selection: bool,
+}
 
-    /// `NotFound` when it is closed
-    fn open_viewport(&self, viewport: ViewportId) -> Result<Arc<Open>> {
-        let open = self.0.open.lock().get(&viewport).cloned();
-        open.ok_or_else(|| AppError::not_found("The viewport is closed"))
-    }
+#[derive(Debug, Default, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelPicture {
+    pub doc: Option<DocId>,
+    pub meshes: u32,
+    pub triangles: u32,
+    pub character_parts: u32,
+    pub preview_params: Vec<DocId>,
+    pub labels: Vec<ModelLabel>,
+    pub label_scale: f32,
+    pub angles: [f32; 3],
+    pub spinning: bool,
+}
 
-    /// Those of the graphics card that is there now
-    fn resources(&self, cx: &TaskContext) -> Result<Arc<ModelResources>> {
-        let _making = self.0.making.lock();
-        let card = cx.shared().get::<Graphics>().card(cx.shared())?;
-        if let Some(made) = self.0.resources.lock().clone().filter(|made| Arc::ptr_eq(&made.card, &card)) {
-            return Ok(made);
-        }
-        let made = Arc::new(ModelResources::new(cx, card)?);
-        let before = self.0.resources.lock().replace(made.clone());
-        drop(before);
-        Ok(made)
-    }
+#[derive(Debug, Serialize, TS)]
+pub struct ModelLabel {
+    text: String,
+    position: [f32; 3],
+    selected: bool,
+}
 
-    fn open(&self, cx: &TaskContext, view: u32) -> Result<ViewportId> {
-        let resources = self.resources(cx)?;
-        self.0.is_listening.get_or_init(|| cx.host().subscribe(Arc::new(Listener(Arc::downgrade(&self.0)))));
-        let game = resources.resources.default_pool().project().descriptor.project_type;
-        let options = ViewportOptions {
-            editor: EDITOR,
-            game,
-            grids: Some(GridEditor::Model),
-            lights: EnvironmentLight::options(game),
-        };
-        let mut opened = None;
-        let (id, stage) = viewport_host::open(cx.host(), options, |stage| {
-            let open = Arc::new(Open {
-                view,
-                handle: stage.viewport.clone(),
-                is_stale: true.into(),
-                is_refresh_wanted: false.into(),
-                shows_meshes: true.into(),
-                shows_collision: true.into(),
-                shown: Mutex::new(Shown::new(stage)),
-            });
-            opened = Some(open.clone());
-            Owner::new(stage, self.0.project, open, &resources)
-        })?;
-        stage.show_resources(&resources.resources);
-        self.0.open.lock().extend(opened.map(|open| (id, open)));
-        // The project can have been closed meanwhile, and then nobody else closes it
-        if !cx.host().is_open(self.0.project) {
-            self.close(cx.host(), id);
-        }
+struct Scene {
+    preview: Arc<ed_map::scene::rendering::Preview>,
+    stage: Stage,
+    animation: Arc<ed_preview::animation::Controller>,
+    project: ProjectId,
+    view: u32,
+    assets: Arc<Assets>,
+    markers: Markers,
+    loading: Mutex<()>,
+    spin: AtomicBool,
+    pulled: AtomicBool,
+    filters: Mutex<filters::Filters>,
+    drawn: RwLock<Drawn>,
+}
+
+/// A disconnected viewport for one capture when no panel is mounted.
+/// The caller owns this lease and releases it with editor::release.
+pub fn open_capture(cx: &TaskContext, view: u32) -> Result<ViewportId> {
+    open(cx.clone(), OpenModelViewport { view })
+}
+
+fn open(cx: TaskContext, args: OpenModelViewport) -> Result<ViewportId> {
+    let game = cx.read(|project| {
+        project.parts.get::<ModelViews>()?.get(args.view)?;
+        Ok(project.parts.get::<ProjectModel>()?.profile.project_type)
+    })?;
+    let project = cx.project()?;
+    let options = ViewportOptions {
+        editor: EDITOR,
+        game,
+        grids: Some(GridEditor::Model),
+        lights: ed_map::scene::rendering::Preview::lights(game),
+    };
+    let id = editor::open_view(&cx, options, args.view, |stage, assets| {
+        let scene = Arc::new(Scene {
+            preview: ed_map::scene::rendering::Preview::new(stage, &assets),
+            stage: stage.clone(),
+            animation: ed_preview::animation::Controller::new(stage),
+            project,
+            view: args.view,
+            markers: Markers::new(&assets.card.resources),
+            assets,
+            loading: Mutex::new(()),
+            spin: AtomicBool::new(false),
+            pulled: AtomicBool::new(false),
+            filters: Mutex::default(),
+            drawn: RwLock::default(),
+        });
+        (Owner::new(scene.clone()), scene)
+    })?;
+    let linked = cx.edit(|project| {
+        let scene = editor::state::<Scene>(project, id)?;
+        project.parts.get::<ModelViews>()?.get(scene.view)?;
+        ed_preview::animation::attach(project, id, &scene.animation);
+        ed_map::scene::rendering::attach(project, id, scene.view, &scene.preview);
         Ok(id)
+    });
+    if linked.is_err() {
+        let _ = cx.uncancellable().edit(|project| editor::release(project, id));
     }
-
-    fn close(&self, host: &Host, viewport: ViewportId) {
-        if self.0.open.lock().remove(&viewport).is_some() {
-            viewport_host::close(host, viewport);
-        }
-    }
+    linked
 }
 
-impl Drop for Scenes {
-    fn drop(&mut self) {
-        let Some(host) = self.host.upgrade() else { return };
-        for viewport in self.open.get_mut().keys() {
-            viewport_host::close(&host, *viewport);
-        }
-    }
+fn sync(cx: TaskContext, args: DrawModel) -> Result<ModelPicture> {
+    draw(cx, args, true)
 }
 
-/// Lets the viewports look at the project again after a change
-struct Listener(Weak<Scenes>);
-
-impl EventSink for Listener {
-    fn send(&self, event: &Event) {
-        let Some(scenes) = self.0.upgrade() else { return };
-        let is_ours = match event {
-            Event::DocChanged(change) => change.project == scenes.project,
-            Event::ViewChanged(change) => change.project == scenes.project && change.editor == EDITOR,
-            Event::SettingsChanged(_) => {
-                let resources = scenes.resources.lock().clone();
-                if let Some((resources, host)) = resources.zip(scenes.host.upgrade()) {
-                    resources.set_settings(&host.shared.get::<Settings>());
-                }
-                false
-            }
-            _ => false,
+fn draw(cx: TaskContext, args: DrawModel, from_panel: bool) -> Result<ModelPicture> {
+    let scene = cx.read(|project| editor::state::<Scene>(project, args.viewport))?;
+    let _sync = scene.loading.lock();
+    cx.check()?;
+    let (snapshot, pulled) = cx.edit(|project| {
+        crate::preview::refresh_mask(project, scene.view)?;
+        let (_, current) = turntable::attach(project, scene.view, 0.0)?;
+        scene.spin.store(current.running(), Ordering::Release);
+        Ok((Snapshot::of(project, scene.view)?, scene.pulled.swap(false, Ordering::AcqRel)))
+    })?;
+    let Some(snapshot) = snapshot else {
+        scene.animation.select(None);
+        *scene.drawn.write() = Drawn::default();
+        scene.stage.viewport.changed();
+        return Ok(ModelPicture::default());
+    };
+    let lighting_docs = scene.preview.sync(&cx, args.reload, None)?;
+    let settings = cx.shared().get::<Settings>();
+    let visibility = scene.visibility(&settings);
+    let (is_new, rebuild) = {
+        let drawn = scene.drawn.read();
+        let paused = from_panel && !pulled && !settings.model_editor.ModelEditor_Viewport_Live_Preview;
+        (drawn.doc != Some(snapshot.doc), args.reload || !drawn.can_reuse(&snapshot, paused))
+    };
+    let mut snapshot = snapshot;
+    let mut result = if rebuild {
+        let _load = scene.stage.changes.start_load();
+        let mut drawn = Drawn::build(&cx, &scene, &snapshot, &settings)?;
+        cx.check()?;
+        let Some(now) = cx.read(|project| Snapshot::of(project, scene.view))? else {
+            return Ok(ModelPicture::default());
         };
-        if is_ours {
-            scenes.open.lock().values().for_each(|open| open.tell());
+        if !drawn.matches(&now) {
+            return Ok(ModelPicture::default());
         }
+        snapshot = now;
+        let result = drawn.apply(&snapshot, &settings, visibility);
+        if is_new {
+            if let Some(bounds) = drawn.bounds(None, visibility) {
+                editor::frame(&scene.stage.viewport, bounds);
+            }
+        }
+        scene.animation.select(drawn.animation.as_ref());
+        *scene.drawn.write() = drawn;
+        result
+    } else {
+        scene.drawn.write().apply(&snapshot, &settings, visibility)
+    };
+    result.preview_params.extend(lighting_docs);
+    scene.stage.viewport.changed();
+    Ok(result)
+}
+
+/// Prepare the open view for a settled capture, using the panel's own
+/// synchronization queue. Never report bounds for an obsolete document.
+pub fn synchronize(cx: &TaskContext, view: u32) -> Result<Option<sb_viewport::BoundingBox>> {
+    let viewport = cx.read(|p| editor::lookup(p, EDITOR, view))?;
+    let picture = draw(cx.clone(), DrawModel { viewport, reload: false }, false)?;
+    cx.read(|p| {
+        let scene = editor::state::<Scene>(p, viewport)?;
+        let drawn = scene.drawn.read();
+        let Some(snapshot) = Snapshot::of(p, view)? else { return Ok(None) };
+        if picture.doc != Some(snapshot.doc) || !drawn.matches(&snapshot) {
+            return Err(sb_contract::AppError::conflict("The model changed during capture preparation"));
+        }
+        let visibility = scene.filters.lock().shown;
+        Ok(drawn.bounds(None, visibility))
+    })
+}
+
+fn labels(project: &Project, id: ViewportId) -> Result<Vec<ModelLabel>> {
+    let scene = editor::state::<Scene>(project, id)?;
+    let labels = scene.drawn.read().labels(&project.shared.get::<Settings>());
+    Ok(labels)
+}
+
+fn frame(project: &Project, args: FrameModel) -> Result<()> {
+    let scene = editor::state::<Scene>(project, args.viewport)?;
+    let view = project.parts.get::<ModelViews>()?.get(scene.view)?;
+    let drawn = scene.drawn.read();
+    if view.model() != drawn.doc {
+        return Ok(());
     }
+    let visibility = scene.filters.lock().shown;
+    if let Some(bounds) = drawn.bounds(args.selection.then_some(view), visibility) {
+        editor::frame(&scene.stage.viewport, bounds);
+    }
+    Ok(())
+}
+
+/// Pull the selection together in the space of the displayed model. Only marker bounds can override
+/// the gizmo origin. Mesh edits use their geometry, as in PullToCameraAction.
+fn pull(project: &mut Project, viewport: ViewportId) -> Result<Option<Changes>> {
+    let scene = editor::state::<Scene>(project, viewport)?;
+    let settings = project.shared.get::<Settings>();
+    let camera = scene.stage.viewport.camera().transform;
+    let point =
+        camera.position + Vector3::UNIT_Z.rotate(camera.rotation) * settings.map_editor.Toolbar_Move_to_Camera_Offset;
+    let by_box = settings.viewport.Viewport_Gizmo_Origin == GizmosOrigin::BoundingBox;
+    let changes = with_model(project, scene.view, |project, doc, objects| {
+        let model = project.parts.get::<ModelBank>()?.open(doc)?;
+        if movable(model, objects).is_empty() {
+            return Err(nothing_selected(project));
+        }
+        let display = project.parts.get::<ModelViews>()?.get(scene.view)?.display_rotation();
+        let drawn = scene.drawn.read();
+        if drawn.doc != Some(doc) {
+            return Err(AppError::conflict("The viewport is switching models"));
+        }
+        pull_to_in(project, doc, objects, point, display, |id| {
+            let object = drawn.objects.get(&id)?;
+            if by_box && matches!(object.kind, ObjectKind::Node | ObjectKind::Dummy) {
+                Some(object.bounds()?.center())
+            } else {
+                None
+            }
+        })
+    })?;
+    // A deliberate move must update the drawn meshes even if property preview is paused.
+    if changes.is_some() {
+        scene.pulled.store(true, Ordering::Release);
+    }
+    Ok(changes)
 }

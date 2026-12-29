@@ -12,7 +12,7 @@ features: Array<string>, objects: number, triangles: number,
 /**
  * Of this program
  */
-version: string, };
+version: string, adapterType: string, debugBuild: boolean, };
 
 export type Quality = { viewport: ViewportId, planes: boolean, scale: number, };
 

@@ -62,7 +62,7 @@ impl Appearance {
 
     /// The variations of the map that have the part. Empty when all have it.
     pub fn variations(&self, map: &str) -> impl Iterator<Item = i32> + use<'_> {
-        let plus_10 = (self.also_plus_10 && allows_plus_10(map)).then_some(self.variation + 10);
+        let plus_10 = self.variation.checked_add(10).filter(|_| self.also_plus_10 && allows_plus_10(map));
         [self.variation].into_iter().chain(plus_10).filter(|_| self.variation >= 0)
     }
 

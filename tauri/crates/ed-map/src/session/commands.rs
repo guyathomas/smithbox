@@ -141,7 +141,11 @@ pub(super) fn register(r: &mut Registry) {
     r.edit("map/load-all", |project, args: LoadAllArgs| {
         load_maps(project, args.view, &args.maps, args.preferred.as_deref())
     });
-    r.task(loading::LOAD, |cx, args| loading::run(&cx, &args));
+    r.task_with_queued_cancel(
+        loading::LOAD,
+        |cx, args| loading::run(&cx, &args),
+        |cx, args| loading::cancelled(&cx, &args),
+    );
     r.task("map/unload", |cx, args: UnloadArgs| unload_maps(&cx, &args.maps, args.answer));
     r.task("map/unload-all", |cx, args: CloseArgs| unload_all(&cx, args.view, args.answer));
     r.task("map/save", |cx, args: MapsArgs| save_maps(&cx, Some(&args.maps)));

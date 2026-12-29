@@ -8,7 +8,7 @@ import type { ChosenMaps, MapContentsInfo, MapListFilter, MapListInfo } from '..
 import type { MapItem, SaveError, Unloaded } from '../../bindings/ed-map/session'
 import { projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
-import { setTexts, type MenuItem } from '$lib/kit'
+import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import Panel from './Panel.test.svelte'
 import Contents from './ui/Contents.svelte'
@@ -16,7 +16,6 @@ import History from './ui/History.svelte'
 import Maps from './ui/Maps.svelte'
 import { checkBeforeSave } from './ui/save-check.svelte'
 import SaveCheck from './ui/SaveCheck.svelte'
-import { sharedOf } from './ui/shared.svelte'
 import './ui/panels'
 
 setTexts({
@@ -104,6 +103,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
       { id: 92, cells: ['Enemy', '', 'type', 'Part', '', '', '2', '1', 'Enemy'], heading: true, depth: 2, open: true },
       { id: 20, cells: ['c1000_9000', 'Ape', 'object', 'Part', '', '', '', '', 'c1000_9000'], depth: 3 },
       { id: 21, cells: ['c1000_9001', '', 'object', 'Part', '1', '', '', '', 'c1000_9001'], depth: 3 },
+      { id: 70, cells: ['m10_0000.btl', '', 'file', 'Light', '', '', '0', '0', 'm10_0000.btl'], depth: 2 },
     ],
   })
   const mock = mockBackend({
@@ -119,13 +119,21 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
     'map/views': () => [{ view: 0, isActive: true, map: A, objects: [20] }],
     'map/load-all': nothing,
     'map/contents/info': () => contentsInfo,
+    'map/create/maps': () => [
+      { target: { view: 0, instance: 18, map: 9, version: 2 }, name: A, active: true, parts: [], regions: [] },
+    ],
+    'map/create/targets': () => [
+      { kind: 'Light', class: 'Light', parent: 70, file: 'm10_0000.btl' },
+      { kind: 'Light', class: 'Light', parent: 71, file: 'm10_0001.btl' },
+    ],
+    'map/create/blank': () => 40,
     'map/contents/group': () => ({ objects: [20, 21], deletable: [21] }),
     'map/contents/fold': nothing,
     'map/contents/reveal': () => 21,
     'map/contents/set-visible': nothing,
     'map/selection': () => ({ objects: [20], hasLights: false, hasOrder: true }),
-    'map/selection/about': () => ({ count: 1, hasModel: true, hasLayer: false, partner: 'Collision' }),
     'map/names/available': () => false,
+    'map/selection/about': () => ({ count: 1, hasModel: true, hasLayer: false, partner: null }),
     'map/select': nothing,
     'map/light-files': () => [{ node: 70, name: 'm10_0000' }],
     'map/object/copied': () => clipboard,
@@ -138,6 +146,8 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
     'map/object/reorder': () => changes,
     'map/object/broken-references': () => ({ references: [], question: null }),
     'map/field/clear-references': () => changes,
+    'map/world/game': () => 'ER',
+    'map/variant/supported': () => false,
     'map/entities/info': ({ objects }) =>
       objects.map((id) => ({
         id,
@@ -300,39 +310,6 @@ test('the menu of an object has what can be done with the selection', async () =
   await vi.waitFor(() => expect(sent('map/object/reorder')).toEqual([{ objects: [20], direction: 'top' }]))
 })
 
-test('a viewport shows objects, and has their menu', async () => {
-  const { id, sent } = await setup(Contents, {
-    'map/viewport/frame': nothing,
-    'map/viewport/placement': () => ({ position: [1, 2, 3] }),
-  })
-  const shared = sharedOf(id)
-  await expect.element(screen.getByText('c1000_9000')).toBeVisible()
-  // Without one, nothing happens
-  await screen.getByText('c1000_9000').dblClick()
-  expect(sent('map/viewport/frame')).toEqual([])
-  shared.scenes[0] = { key: 1, viewport: 7 }
-  await screen.getByText('c1000_9001').dblClick()
-  await openMenu('c1000_9000')
-  await menuItem('MAP_Actions_Frame').click()
-  await shared.select(projectApi(id), 0, 21)
-  await vi.waitFor(() =>
-    expect(sent('map/viewport/frame')).toEqual([
-      { viewport: 7, objects: [21] },
-      { viewport: 7, objects: null },
-      { viewport: 7, objects: null },
-    ]),
-  )
-  const labels = (items: MenuItem[]) => items.flatMap((item) => (item !== '-' && 'label' in item ? [item.label] : []))
-  expect(labels(await shared.menus[0]!.object())).toContain('MAP_Actions_Frame')
-  const empty = shared.menus[0]!.empty()
-  expect(labels(empty)).toEqual(expect.arrayContaining(['MAP_Contents_Create', 'Paste (Ape)']))
-  const [create] = empty as { items: { label: string; items: { label: string; onselect: () => void }[] }[] }[]
-  create!.items[0]!.items[1]!.onselect()
-  await vi.waitFor(() =>
-    expect(sent('map/object/create')).toEqual([{ map: 9, kind: 'Part', class: 'Player', fields: [], at: [1, 2, 3] }]),
-  )
-})
-
 test('deleting asks what happens to the references', async () => {
   const { sent } = await setup(Contents, {
     'map/object/broken-references': () => ({ references: [], question: '2 will break' }),
@@ -364,6 +341,21 @@ test('groups are selected, deleted and added to', async () => {
   await menuItem('Player').click()
   await vi.waitFor(() =>
     expect(sent('map/object/create')).toEqual([{ map: 9, kind: 'Part', class: 'Player', fields: [], at: null }]),
+  )
+})
+
+test('a file row creates its light under that exact parent', async () => {
+  const { sent } = await setup(Contents)
+  await vi.waitFor(() => expect(sent('map/create/targets')).toHaveLength(1))
+  await openMenu('m10_0000.btl')
+  await menuItem('MAP_Contents_Create').click()
+  await vi.waitFor(() =>
+    expect(sent('map/create/blank')).toEqual([
+      {
+        target: { view: 0, instance: 18, map: 9, version: 2 },
+        destination: { kind: 'Light', class: 'Light', parent: 70, file: 'm10_0000.btl' },
+      },
+    ]),
   )
 })
 

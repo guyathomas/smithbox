@@ -38,6 +38,16 @@
              Condition="'$(Only)' == '' Or '$(Only)' == 'MaptoolsCollisionWorld'" />
     <Compile Include="..\..\src\Smithbox.Program\Editors\Havok Editor\Utilities\HavokCompressedMeshGenerator_hk2014.cs"
              Condition="'$(Only)' == 'MaptoolsCollisionWorld'" />
+    <Compile Include="..\..\src\Smithbox.Program\Editors\Project Editor\Enums\ProjectType.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Map Piece Port\MapPieceRename.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Texture Transfer\MapTextureTransferProfile.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Texture Transfer\MapTextureTransferScan.cs;..\..\src\Smithbox.Program\Editors\Material Editor\Utils\TpfTextureNames.cs"
+             Link="Transfer\%(Filename).cs" Condition="'$(Only)' == '' Or '$(Only)' == 'MaptoolsAssetTransfer'" />
+    <Compile Include="..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Map Piece Port\MapPieceRename.cs"
+             Link="Variant\%(Filename).cs" Condition="'$(Only)' == 'MaptoolsAssetVariant'" />
+    <Compile Include="..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Asset Variant\AssetVariantFork.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Asset Variant\ObjectVariantFork.cs"
+             Link="Variant\%(Filename).cs" Condition="'$(Only)' == '' Or '$(Only)' == 'MaptoolsAssetVariant'" />
+    <Compile Include="..\..\src\Smithbox.Program\Editors\Map Editor\Enums\WorldMapTileType.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\World Map\WorldMapLayout.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\World Map\Map Info\MapInfoLayer.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\World Map\Map Info\MapInfoTexTile.cs"
+             Link="WorldMap\%(Filename).cs" Condition="'$(Only)' == '' Or '$(Only)' == 'MaptoolsWorldMap'" />
+    <Compile Include="..\..\src\Smithbox.Program\Editors\Model Editor\Tools\Grass Builder\GrassBuilder.cs"
+             Link="ModelGrass\%(Filename).cs" Condition="'$(Only)' == '' Or '$(Only)' == 'ModelGrass'" />
     <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />
     <Compile Include="Generators\$(Only).cs" Condition="'$(Only)' != ''" />
     <!-- Builders of the app itself, which nothing below references -->

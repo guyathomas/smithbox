@@ -1,6 +1,6 @@
 import type { Component } from 'svelte'
 import { expect, test, vi } from 'vitest'
-import { page as screen, userEvent } from 'vitest/browser'
+import { page as screen } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
 import type { ModelViewState } from '../../bindings/ed-model/model_edits'
 import type { ViewedFile } from '../../bindings/ed-model/ui_lists'
@@ -113,7 +113,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
   const page = await render(Panel, { of, project: id })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   const changed = () => mock.emit({ kind: 'view-changed', project: id, editor: 'model', view: 0, change: 'Active' })
-  return { page, sent, changed }
+  return { page, sent, changed, id }
 }
 const item = (name: string | RegExp) => screen.getByRole('menuitem', { name })
 
@@ -241,6 +241,45 @@ test('the menus of the contents', async () => {
   await item('MODEL_Root_Reload').click()
   await screen.getByRole('button', { name: 'MODEL_Root_Reload_Confirm_Yes' }).click()
   await vi.waitFor(() => expect(sent('model/view/reload')).toEqual([{ view: 0 }]))
+})
+
+test('contents frame, pull and refresh only the viewport of their view', async () => {
+  const { page, sent, id } = await setup(Contents, {
+    'model/viewport/frame': nothing,
+    'model/viewport/pull': () => changes,
+    'settings/get': () => ({ ModelEditor_Viewport_Live_Preview: false }),
+  })
+  const refresh = vi.fn()
+  const { viewports } = sharedOf(id)
+  viewports[1] = { id: 6, refresh: vi.fn() }
+  viewports[0] = { id: 7, refresh }
+  const row = page.getByRole('treeitem').filter({ hasText: 'Hand' })
+  await row.click({ button: 'right' })
+  await item('MODEL_Tools_Action_Frame_Context_Title').click()
+  await vi.waitFor(() => expect(sent('model/viewport/frame')).toEqual([{ viewport: 7, selection: true }]))
+  await row.click({ button: 'right' })
+  await item('MODEL_Tools_Action_Pull_Title').click()
+  await vi.waitFor(() => expect(sent('model/viewport/pull')).toEqual([7]))
+  await vi.waitFor(() => expect(refresh).toHaveBeenCalledTimes(1))
+  await page.getByRole('button', { name: 'MODEL_Contents_Header: options' }).click()
+  await item('MODEL_Contents_Refresh_Viewport').click()
+  expect(refresh).toHaveBeenCalledTimes(2)
+  delete viewports[0]
+  await row.click({ button: 'right' })
+  await expect.element(item('MODEL_Tools_Action_Pull_Title')).toBeDisabled()
+})
+
+test('the model root can fork the parent asset even when its FLVER has a different name', async () => {
+  const { page, sent } = await setup(Contents, {
+    'model/contents/info': () => ({ ...info, path: '/asset/aeg/aeg001/AEG001_020.geombnd.dcx' }),
+    'map/variant/supported': () => true,
+  })
+  await vi.waitFor(() => expect(sent('map/variant/supported')).toHaveLength(1))
+  await page
+    .getByRole('treeitem')
+    .filter({ hasText: /c1000\*/ })
+    .click({ button: 'right' })
+  await expect.element(item('MAP_AssetVariant_Context')).toBeVisible()
 })
 
 test('bones and dummies are dropped on bones', async () => {
@@ -381,27 +420,4 @@ test('a dummy leads to those with its reference ID', async () => {
   await page.getByRole('treeitem', { name: /Hand/ }).click({ button: 'right' })
   await expect.element(item('MODEL_Tools_Action_Delete_Title')).toBeVisible()
   await expect.element(item('MODEL_Dummy_Context_Change')).not.toBeInTheDocument()
-})
-
-test('what the contents can do in the viewport', async () => {
-  const { page, sent } = await setup(Contents, {
-    'model/viewport/frame': nothing,
-    'model/viewport/pull': nothing,
-    'model/viewport/refresh': nothing,
-  })
-  const row = page.getByRole('treeitem', { name: /^Hand/ })
-  await row.click({ button: 'right' })
-  await expect.element(item('MODEL_Tools_Action_Pull_Title')).toBeDisabled()
-  await userEvent.keyboard('{Escape}')
-  // The panel of the viewport tells which it has
-  sharedOf(project).viewports[0] = 7
-  await row.click({ button: 'right' })
-  await item('MODEL_Tools_Action_Frame_Context_Title').click()
-  await vi.waitFor(() => expect(sent('model/viewport/frame')).toEqual([{ viewport: 7 }]))
-  await row.click({ button: 'right' })
-  await item('MODEL_Tools_Action_Pull_Title').click()
-  await vi.waitFor(() => expect(sent('model/viewport/pull')).toEqual([{ viewport: 7 }]))
-  await page.getByRole('button', { name: 'MODEL_Contents_Header: options' }).click()
-  await item('MODEL_Contents_Refresh_Viewport').click()
-  await vi.waitFor(() => expect(sent('model/viewport/refresh')).toEqual([{ viewport: 7 }]))
 })

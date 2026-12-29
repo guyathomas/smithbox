@@ -1,6 +1,6 @@
-use wgpu::{BindGroup, Buffer, CommandEncoder, TextureView};
+use wgpu::{BindGroup, CommandEncoder, TextureView};
 
-use super::{Again, Frame, FrameLook, SceneTarget, ViewTextures};
+use super::{Frame, FrameLook, SceneTarget, ViewTextures};
 use crate::scene_core::{RenderScene, SceneResources, SharedGroups};
 
 /// Something that is drawn or computed around the scene: shadows, the map of the rain, light clusters, fog, or a test
@@ -68,13 +68,19 @@ pub trait PostPass: Send {
     }
 
     /// In each frame before anything else, whether it is active or not
-    fn begin_frame(&mut self, _frame: &Frame) {}
+    fn begin_frame(&mut self) {}
 
     fn is_active(&self, frame: &Frame) -> bool;
 
     /// Whether the picture has to be moved by a part of a pixel in each frame, for one that is active
     fn needs_jitter(&self) -> bool {
         false
+    }
+
+    /// Reserve intermediate textures before switching the chain to its new destination.
+    /// A pass that cannot allocate them leaves the previous picture intact.
+    fn prepare(&mut self, _resources: &SceneResources, _frame: &Frame) -> bool {
+        true
     }
 
     /// Writes to all of the destination. Without one there is nothing to write: one that [measures](PostKind::Measures)
@@ -91,38 +97,6 @@ pub struct PostDraw<'a, 'f> {
     pub source: &'a TextureView,
     /// [`POST_FORMAT`](super::POST_FORMAT), as large as the scene
     pub destination: Option<&'a TextureView>,
-    pub found: &'a mut Found,
-    /// For an effect that goes on after the picture stands still
-    pub again: &'a Again,
-}
-
-impl PostDraw<'_, '_> {
-    /// The depth of what is opaque, for effects that look at the surfaces
-    pub fn depth(&self) -> &TextureView {
-        self.target.depth_copy().unwrap_or(&self.target.depth)
-    }
-
-    /// Leaves the picture as it is, for an effect that can't be drawn
-    pub fn pass_on(&mut self) {
-        if let Some(destination) = self.destination {
-            let from = self.source.texture();
-            let to = destination.texture().as_image_copy();
-            self.encoder.copy_texture_to_texture(from.as_image_copy(), to, from.size());
-        }
-    }
-}
-
-/// What the passes of a frame leave for those after them, besides the picture
-#[derive(Debug, Clone)]
-pub struct Found {
-    /// The `exposureState` of `ExposureState.wgsl`, for a uniform. All of it is 0 if nothing measures the light.
-    pub exposure: Buffer,
-    /// How much of the light from around reaches each place, in half the size
-    pub occlusion: Option<TextureView>,
-    /// The reflections of the screen, in half the size
-    pub reflections: Option<TextureView>,
-    /// The picture was made to be shown as it is, without an exposure or a curve
-    pub is_display: bool,
 }
 
 /// Light that is added at the end. The texture can be smaller than the picture.

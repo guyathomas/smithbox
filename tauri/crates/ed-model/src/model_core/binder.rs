@@ -95,6 +95,11 @@ pub fn data_path(header: &VfsPath) -> Result<VfsPath> {
 }
 
 impl ModelBinder {
+    /// A character binder already converted in memory, before publication.
+    pub fn character(binder: Bnd4, compression: DcxType) -> Self {
+        Self { binder: AnyBinder::Bnd4(binder), compression }
+    }
+
     /// `None` when it isn't there, or not a binder.
     pub fn read(fs: &dyn FileSystem, path: &VfsPath, reading: &Reading) -> Result<Option<Self>> {
         match FileForm::of(path) {

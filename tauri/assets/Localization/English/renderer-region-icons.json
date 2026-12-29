@@ -1,0 +1,9 @@
+{
+  "Entries": [
+    { "Key": "VIEWPORT_Region_Icons", "Text": "Show regions as icons" },
+    { "Key": "VIEWPORT_Region_Icons_Occlusion", "Text": "Hide icons behind geometry" },
+    { "Key": "VIEWPORT_Region_Icons_Settings", "Text": "Region icon appearance" },
+    { "Key": "VIEWPORT_Region_Icons_Distance", "Text": "Maximum distance" },
+    { "Key": "VIEWPORT_Region_Icons_Color", "Text": "Icon color" }
+  ]
+}

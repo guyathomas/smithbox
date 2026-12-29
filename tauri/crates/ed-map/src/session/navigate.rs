@@ -92,8 +92,20 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
         },
         ["select", map] => select_root(project, map).map(drop),
         ["select", map, name, rest @ ..] => {
-            let kind = rest.first().and_then(|kind| kind_named(kind));
-            select_when_open(project, view, map, LinkTarget::Name { name: (*name).to_owned(), kind })
+            // Typed links emitted by the other editors have the kind at the
+            // end. Slashes before it are part of the object's display name.
+            let target = match rest.last().and_then(|kind| kind_named(kind)) {
+                Some(kind) => LinkTarget::Name { name: command[2..command.len() - 1].join("/"), kind: Some(kind) },
+                None => LinkTarget::Name { name: (*name).to_owned(), kind: rest.first().and_then(|k| kind_named(k)) },
+            };
+            select_when_open(project, view, map, target)
+        }
+        ["propsearch", field, rest @ ..] if !field.is_empty() => {
+            if rest.contains(&"selectFirstResult") {
+                let value = rest.first().filter(|v| **v != "selectFirstResult").copied().unwrap_or_default();
+                select_first_match(project, view, field, value)?;
+            }
+            Ok(())
         }
         ["idselect", rest @ ..] => {
             let target = match rest {
@@ -123,12 +135,22 @@ pub fn navigate(project: &mut Project, command: &[&str]) -> Result<()> {
             "The map placebase command needs a base map, an attach map and a region name: {}",
             command.join("/")
         ))),
-        // Which variation the map is shown with is for the tools of its visibility
-        ["sessionpreview", map, _, ..] if !map.is_empty() => {
-            match project.parts.get::<MapSession>()?.find(map).is_some() {
-                true => Ok(()),
-                false => load_map(project, view, map, LoadOptions { select: true, at_once: false }),
+        ["sessionpreview", map, variation, ..] if !map.is_empty() => {
+            if project.parts.get::<sb_project::project_model::ProjectModel>()?.descriptor.project_type
+                != sb_contract::ProjectType::NR
+            {
+                return Err(AppError::unsupported("Session preview is available in Nightreign"));
             }
+            let variation = variation.parse::<i32>().map_err(|_| AppError::invalid("Invalid map variation"))?;
+            let target = project.parts.get::<MapSession>()?.find(map).map(OpenMap::view);
+            if target.is_none() {
+                load_map(project, view, map, LoadOptions { select: true, at_once: false })?;
+            }
+            let view = target.unwrap_or(view);
+            let mut info = crate::visibility::info(project, view)?;
+            info.options.enabled = true;
+            info.options.variations.insert(map.to_ascii_lowercase(), variation);
+            crate::visibility::preview(project, view, info.instance, info.options)
         }
         ["sessionpreview", ..] => Err(AppError::invalid(format!(
             "The map sessionpreview command needs a map ID and a variation: {}",
@@ -201,4 +223,36 @@ pub(super) fn follow_link(project: &mut Project) {
     if let Err(error) = result {
         tracing::error!("{error}");
     }
+}
+
+/// The local search tool opens on the navigation event. A jump also works in a headless editor.
+fn select_first_match(project: &mut Project, view: u32, field: &str, value: &str) -> Result<()> {
+    use sb_maps::meta::MapData;
+    use sb_maps::query_core::{open_sources, search, Comparison, MapAccess, Query};
+    use sb_project::project_model::ProjectModel;
+    use sb_settings::Settings;
+    let model = project.parts.get::<ProjectModel>()?;
+    let editor = super::HeldMaps::new(project.parts.get::<MapSession>()?, Some(view));
+    let options = sb_maps::read::read_options(model.descriptor.project_type, &project.shared.get::<Settings>());
+    let text = sb_core::app_host::text(&project.shared);
+    let access = MapAccess {
+        project: model,
+        names: &*project.parts.get::<MapData>()?.meta,
+        editor: Some(&editor),
+        options: &options,
+        text: &text,
+    };
+    let query = Query {
+        field: field.to_owned(),
+        value: value.to_owned(),
+        comparison: Comparison::Equals,
+        exact: true,
+        ..Query::default()
+    };
+    let mut first = None;
+    search(&access, &*query.filter(), &open_sources(&editor), 1, &(), &mut |found| first = found.entry.id)?;
+    if let Some(id) = first {
+        select(project, view, &[id], SelectMode::Replace)?;
+    }
+    Ok(())
 }

@@ -106,7 +106,7 @@ fn split_digits(name: &str) -> Option<(&str, usize, u32)> {
 }
 
 /// The model of a part. `None` without one, and for what is no part.
-pub(super) fn model_of(map: &OpenMap, object: u32) -> Option<String> {
+pub(crate) fn model_of(map: &OpenMap, object: u32) -> Option<String> {
     if map.entity(object).ok()?.kind() != EntityKind::Part {
         return None;
     }

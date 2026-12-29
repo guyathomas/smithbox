@@ -23,11 +23,15 @@
   } from '../../../bindings/ed-maptools/asset_transfer'
   import { isOf, run, useMaps } from '../ui/shared.svelte'
   import ConfirmTransfer from './ConfirmTransfer.svelte'
-  import { partsOf, result } from './state.svelte'
+  import { partsOf, result, reviewTextures } from './state.svelte'
 
   const { api, view } = useMaps()
   const shown = $derived(partsOf(api.id, view.view))
-  const settings = settingsOf(['MapEditor_PartTransfer_Rename_Parts', 'MapEditor_PartTransfer_Copy_Textures'])
+  const settings = settingsOf([
+    'MapEditor_PartTransfer_Move_To_Orb',
+    'MapEditor_PartTransfer_Rename_Parts',
+    'MapEditor_PartTransfer_Copy_Textures',
+  ])
   const isOld = (event: Event) =>
     isOf(event, api.id, view.view) || (event.kind === 'doc-changed' && event.project === api.id)
 
@@ -75,16 +79,18 @@
     pending = { args: asked, plan: await api.call('map/part-transfer/plan', asked) }
   }
 
-  async function transfer(args: MapPartTransferArgs, textures: MapTexturesToCopy) {
+  async function transfer(args: MapPartTransferArgs, plan: MapPartTransferPlan, textures: MapTexturesToCopy) {
     const at = shown
+    const approved = await reviewTextures(api, plan.target, textures)
+    if (!approved) return
     at.report = undefined
     at.report = await result(at.running, (options) =>
-      api.startTask('map/part-transfer/run', { ...args, textures }, options),
+      api.startTask('map/part-transfer/run', { ...args, plan, textures, ...approved }, options),
     )
   }
 </script>
 
-{#snippet option(key: 'Rename_Parts' | 'Copy_Textures')}
+{#snippet option(key: 'Move_To_Orb' | 'Rename_Parts' | 'Copy_Textures')}
   <Checkbox
     checked={settings.values[`MapEditor_PartTransfer_${key}`] ?? false}
     onchange={(on) => settings.set({ [`MapEditor_PartTransfer_${key}`]: on })}
@@ -127,6 +133,7 @@
   </Section>
   {#if source && !isSame}
     <Section title={t('MAP_PartTransfer_Options_Header')} tip={t('MAP_PartTransfer_Options_Header_TT')}>
+      {@render option('Move_To_Orb')}
       {@render option('Rename_Parts')}
       {#if info.value.textures === 'Copy'}
         {@render option('Copy_Textures')}
@@ -245,7 +252,7 @@
     {plan}
     textures={info.value.textures}
     onclose={() => (pending = undefined)}
-    onapply={(textures) => run(transfer(args, textures))}
+    onapply={(textures) => run(transfer(args, plan, textures))}
   />
 {/if}
 

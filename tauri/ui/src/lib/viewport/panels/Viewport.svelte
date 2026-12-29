@@ -8,6 +8,7 @@
   import { liveSettings } from '$lib/settings'
   import type { ViewportId } from '../../../bindings/sb-render/presenter'
   import { ViewportCanvas, type PictureInfo } from '../canvas'
+  import type { MouseLook } from '../canvas/mouse-look'
   import { info, liveCamera } from './commands.svelte'
   import LoadPanel from './LoadPanel.svelte'
   import type { EditorMenus } from './menus'
@@ -16,6 +17,7 @@
 
   interface Props {
     viewport: ViewportId
+    look?: MouseLook
     menus?: EditorMenus
     /** Buttons in the bar for what the editor shows. */
     quick?: Snippet
@@ -25,9 +27,10 @@
     children?: Snippet<[PictureInfo]>
     /** The viewport was closed, or can't be reached. */
     onended?: () => void
+    onvisibility?: (visible: boolean) => void
   }
 
-  const { viewport, menus, quick, lines, children, onended }: Props = $props()
+  const { viewport, menus, quick, lines, children, onended, onvisibility, look }: Props = $props()
 
   const settings = liveSettings()
   const camera = liveCamera(() => viewport)
@@ -40,7 +43,7 @@
   {#if about.value}<ViewportMenu info={about.value} {settings} {camera} {menus} {quick} />{/if}
   <div class="picture">
     <!-- The right button turns the camera, however far the mouse goes -->
-    <ViewportCanvas {viewport} {onended} lock={[2]} onpicture={(next) => (picture = next)}>
+    <ViewportCanvas {viewport} {onended} {onvisibility} {look} lock={[2]} onpicture={(next) => (picture = next)}>
       {#if picture}{@render children?.(picture)}{/if}
       <Overlay {viewport} {settings} {camera} {picture}>{@render lines?.()}</Overlay>
     </ViewportCanvas>
@@ -60,5 +63,6 @@
   .picture {
     flex: 1;
     min-height: 0;
+    container: viewport-image / size;
   }
 </style>

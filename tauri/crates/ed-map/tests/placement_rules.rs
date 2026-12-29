@@ -28,6 +28,9 @@ use serde_json::json;
 const SMALL: &str = "m32_10_00_00";
 const TILE: &str = "m60_11_09_02";
 
+#[path = "placement_rules/properties.rs"]
+mod properties;
+
 #[test]
 fn bindings() {
     sb_contract::bindings::assert_bindings("ed-map/placement-rules", ed_map::placement_rules::register);
@@ -114,6 +117,7 @@ impl World {
         sb_edit::register(&mut registry);
         registry.module("ed-map/session", ed_map::session::register);
         registry.module("ed-map/placement-rules", ed_map::placement_rules::register);
+        registry.module("ed-map/properties", ed_map::properties::register);
         let host = Host::new(shared, registry);
         let mut banks = ParamBanks::default();
         banks.primary =

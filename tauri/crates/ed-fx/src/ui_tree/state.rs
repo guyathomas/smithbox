@@ -20,7 +20,7 @@ pub struct TreeState {
     /// Of an effect that is made of several.
     pub(super) variant: usize,
     /// The state whose configs the labels and the viewport are about.
-    pub(super) state: usize,
+    pub(crate) state: usize,
     /// The value of the selected action that the curve editor shows.
     pub(crate) property: Option<String>,
     /// The nodes that playback leaves out, with everything below them. They stay hidden while another effect is shown.

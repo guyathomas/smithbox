@@ -1,223 +1,374 @@
-//! The viewport of the Map Editor: the parts, regions, lights and collision of the maps of a view. Package `map-scene`
-//! (`docs/packages/map-scene.md`). C#: `MapViewportView`, `MapViewportHandler`, `MapResourceHandler`, `BasicFilters` and the
-//! drawing part of `Entity` and `MsbEntity`.
-//!
-//! - [`groups`]: which draw groups an object has.
-//! - [`drawn`]: what an object is drawn as. Only descriptions, without a graphics card.
-//! - [`picture`]: what the viewport has to know of the project, read in one go.
-//! - [`resources`]: which files a map needs, and the loads that all viewports of a project share.
-//! - [`shown`]: what is in the scene.
-//! - [`dress`]: what else the objects show, such as grass.
-//! - [`owner`]: the editor's side of the viewport, which keeps the scene as the maps are.
-//! - [`commands`]: what the page can ask.
-
-mod commands;
-mod drawn;
-mod dress;
-mod environment;
-mod groups;
-mod light;
-mod light_files;
-mod owner;
-mod picture;
-pub mod rendering;
-mod resources;
-mod shown;
+//! Map Editor viewports, shared by the object lists and tools. Each canvas has its own
+//! presenter and camera. The canvases in a view share maps, selection and resource pools.
+mod animation;
+mod assets;
+pub mod backdrop;
+pub mod capture;
+mod character;
+pub mod display;
+mod draw;
+mod draw_param;
+mod dressing;
 #[cfg(test)]
-mod tests;
+#[path = "tests/dressing.rs"]
+mod dressing_tests;
+mod environment;
+pub mod gparam;
+mod grass;
+mod groups;
+mod icons;
+mod irradiance;
+mod light_files;
+#[cfg(test)]
+#[path = "tests/light.rs"]
+mod light_tests;
+pub mod lighting;
+mod lightmaps;
+mod lights;
+mod owner;
+mod prefabs;
+pub mod rendering;
+mod sekiro;
+mod slicing;
+mod snapshot;
+mod tools;
+pub mod walls;
 
-use std::collections::HashMap;
-use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
-use std::sync::{Arc, OnceLock, Weak};
-
-use parking_lot::Mutex;
-use sb_contract::event::ViewChange;
-use sb_contract::services::ProjectExtension;
-use sb_contract::{AppError, Event, EventSink, Host, Part, Project, ProjectId, Registry, Result, TaskContext};
+use parking_lot::{Mutex, RwLock};
+use sb_contract::{AppError, DocId, Project, ProjectId, Registry, Result, TaskContext};
+use sb_io::Vector3;
+use sb_project::project_model::ProjectModel;
+use sb_render::debug_primitives::Markers;
+use sb_render::editor::{self, Assets};
 use sb_render::presenter::ViewportId;
-use sb_render::viewport_host::{self, Graphics, LightOptions, ViewportHandle, ViewportOptions};
+use sb_render::viewport_host::{LightOptions, Stage, ViewportOptions};
 use sb_settings::Settings;
 use sb_viewport::GridEditor;
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::sync::Arc;
+use ts_rs::TS;
 
-use crate::session::EDITOR;
-use environment::Environments;
-use light_files::SharedLight;
+use crate::session::{self, MapViews, EDITOR};
+use draw::{Changes, Drawn};
+pub use groups::{draw_groups, group_owner};
 use owner::Owner;
-use resources::MapResources;
-use shown::Shown;
-
-pub use drawn::{read_drawn, Drawn, Dress, MarkerShape, Member, Shadow, Shape};
-pub use environment::EnvironmentLight;
-pub use groups::{groups_of, Grouped, Groups};
+pub use sekiro::highlight_edge;
+pub(crate) use tools::close_view;
+pub use tools::{
+    cursor, frame, local_bounds, object_models, placement, remove_tools, resources, set_display_groups,
+    set_display_mask, set_draw_groups, set_layer_visible, set_overlay, set_tools, set_visible, snap_depth, stage,
+    tool_visible, Cursor, Handles, ObjectModel, Overlay, ToolTarget, Tools,
+};
+use tools::{Layer, Toolbox, Views};
 
 pub fn register(r: &mut Registry) {
-    r.service::<dyn ProjectExtension>(Arc::new(Extension));
-    commands::register(r);
+    r.service::<dyn sb_contract::services::ProjectExtension>(Arc::new(light_files::Extension));
+    rendering::register(r);
+    r.task("map/viewport/open", open);
+    r.task("map/viewport/sync", sync);
+    r.task("map/viewport/poses", animation::play);
+    r.edit("map/viewport/focus", focus);
+    r.query("map/viewport/look-as", look_as);
+    r.query("map/viewport/frame", frame_map);
+    r.edit("map/viewport/region", region);
+    r.query("map/viewport/icons", icons::page);
+    slicing::register(r);
 }
 
-struct Extension;
-
-impl ProjectExtension for Extension {
-    fn opened(&self, host: &Arc<Host>, project: &mut Project) -> Result<()> {
-        let (light, environments) = (SharedLight::default(), Environments::default());
-        environments.listen(host, project.id, &light.0);
-        project.parts.insert(light);
-        project.parts.insert(environments);
-        project.parts.insert(MapScenes(Arc::new(Scenes {
-            host: Arc::downgrade(host),
-            project: project.id,
-            resources: Mutex::default(),
-            making: Mutex::default(),
-            open: Mutex::default(),
-            is_listening: OnceLock::new(),
-        })));
-        Ok(())
-    }
-}
-
-/// The viewports of the Map Editor of a project. A view can have several, each with its own camera.
-#[derive(Clone)]
-struct MapScenes(Arc<Scenes>);
-
-impl Part for MapScenes {}
-
-struct Scenes {
-    host: Weak<Host>,
-    project: ProjectId,
-    /// Once a viewport was opened
-    resources: Mutex<Option<Arc<MapResources>>>,
-    /// Held while they are made
-    making: Mutex<()>,
-    open: Mutex<HashMap<ViewportId, Arc<Open>>>,
-    is_listening: OnceLock<()>,
-}
-
-/// A viewport that is open. Don't lock the project while something in it is locked.
-struct Open {
-    /// Of the Map Editor
+#[derive(Debug, Deserialize, TS)]
+struct OpenMapViewport {
     view: u32,
-    handle: ViewportHandle,
-    /// The project may have something new
-    is_stale: AtomicBool,
-    /// Something that lights the maps is there, or another one
-    has_new_light: AtomicBool,
-    /// The objects whose files were loaded since the last picture
-    loaded: Mutex<Vec<u32>>,
-    /// What was worked out for them since then
-    dressed: Mutex<Vec<dress::Made>>,
-    shown: Mutex<Shown>,
+}
+#[derive(Debug, Deserialize, TS)]
+struct DrawMap {
+    viewport: ViewportId,
+    reload: bool,
+}
+#[derive(Debug, Deserialize, TS)]
+enum FrameScope {
+    All,
+    Active,
+    Selection,
+}
+#[derive(Debug, Deserialize, TS)]
+struct FrameMap {
+    viewport: ViewportId,
+    scope: FrameScope,
+}
+#[derive(Debug, Deserialize, TS)]
+struct ShowRegion {
+    viewport: ViewportId,
+    name: Option<String>,
+    shown: bool,
 }
 
-impl Open {
-    fn tell(&self) {
-        self.is_stale.store(true, Relaxed);
-        self.handle.changed();
+#[derive(Debug, Default, Serialize, TS)]
+pub struct MapPicture {
+    pub docs: Vec<DocId>,
+    pub active: Option<String>,
+    pub maps: u32,
+    pub objects: u32,
+    pub visible: u32,
+    pub meshes: u32,
+    pub labels: Vec<MapLabel>,
+    pub regions: Vec<RegionFilter>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+pub struct MapLabel {
+    text: String,
+    position: [f32; 3],
+    selected: bool,
+}
+
+impl MapLabel {
+    fn new(position: Vector3, text: String, selected: bool) -> Self {
+        Self { position: [position.x, position.y, position.z], text, selected }
     }
 }
 
-impl MapScenes {
-    fn of(project: &Project) -> Result<Self> {
-        Ok(project.parts.get::<Self>()?.clone())
-    }
+#[derive(Debug, Serialize, TS)]
+pub struct RegionFilter {
+    name: String,
+    count: u32,
+    shown: bool,
+}
 
-    /// `NotFound` when it is closed
-    fn open_viewport(&self, viewport: ViewportId) -> Result<Arc<Open>> {
-        let open = self.0.open.lock().get(&viewport).cloned();
-        open.ok_or_else(|| AppError::not_found("The viewport is closed"))
-    }
+#[derive(Default)]
+struct Loader {
+    environment: environment::Cache,
+    grass: grass::Cache,
+    prefabs: prefabs::Cache,
+    sekiro: sekiro::Cache,
+}
+struct Scene {
+    stage: Stage,
+    playback: ed_preview::clips::Playback,
+    animation: Arc<ed_preview::animation::Controller>,
+    assets: Arc<Assets>,
+    lamp_counts: Mutex<(usize, u32)>,
+    markers: Markers,
+    project: ProjectId,
+    view: u32,
+    loading: Mutex<Loader>,
+    edge_highlight: RwLock<Option<sekiro::Highlight>>,
+    drawn: RwLock<Drawn>,
+    tools: Arc<Toolbox>,
+    overlays: RwLock<BTreeMap<String, Layer>>,
+    cursor: Mutex<Option<Cursor>>,
+    slice: RwLock<slicing::Plane>,
+    icons: icons::State,
+}
 
-    /// Those of the graphics card that is there now
-    fn resources(&self, cx: &TaskContext) -> Result<Arc<MapResources>> {
-        let _making = self.0.making.lock();
-        let card = cx.shared().get::<Graphics>().card(cx.shared())?;
-        if let Some(made) = self.0.resources.lock().clone().filter(|made| Arc::ptr_eq(&made.card, &card)) {
-            return Ok(made);
+fn failed(error: impl std::fmt::Display) -> AppError {
+    AppError::internal(error.to_string())
+}
+
+/// A disconnected viewport for one capture when no panel is mounted.
+/// The caller owns this lease and releases it with editor::release.
+pub fn open_capture(cx: &TaskContext, view: u32) -> Result<ViewportId> {
+    open(cx.clone(), OpenMapViewport { view })
+}
+
+fn open(cx: TaskContext, args: OpenMapViewport) -> Result<ViewportId> {
+    let (game, tools, instance) = cx.edit(|project| {
+        let instance = project.parts.get::<MapViews>()?.get(args.view)?.instance();
+        let game = project.parts.get::<ProjectModel>()?.profile.project_type;
+        Ok((game, project.parts.get_or_default::<Views>().tools.entry(args.view).or_default().clone(), instance))
+    })?;
+    let project = cx.project()?;
+    let options = ViewportOptions {
+        editor: EDITOR,
+        game,
+        grids: Some(GridEditor::Map),
+        lights: LightOptions { map: true, volumes: true },
+    };
+    let id = editor::open_view(&cx, options, args.view, |stage, assets| {
+        let scene = Arc::new(Scene {
+            stage: stage.clone(),
+            playback: ed_preview::clips::Playback::default(),
+            animation: ed_preview::animation::Controller::new(stage),
+            markers: Markers::new(&assets.card.resources),
+            project,
+            view: args.view,
+            assets,
+            loading: Mutex::default(),
+            edge_highlight: RwLock::default(),
+            drawn: RwLock::default(),
+            tools,
+            overlays: RwLock::default(),
+            cursor: Mutex::default(),
+            slice: RwLock::default(),
+            icons: Default::default(),
+            lamp_counts: Default::default(),
+        });
+        (Owner::new(scene.clone()), scene)
+    })?;
+    let linked = cx.edit(|project| {
+        let scene = editor::state::<Scene>(project, id)?;
+        if project.parts.get::<MapViews>()?.get(args.view)?.instance() != instance {
+            return Err(AppError::not_found("The map view was closed while loading the viewport"));
         }
-        let made = Arc::new(MapResources::new(cx, card)?);
-        let before = self.0.resources.lock().replace(made.clone());
-        drop(before);
-        Ok(made)
-    }
-
-    fn open(&self, cx: &TaskContext, view: u32) -> Result<ViewportId> {
-        let resources = self.resources(cx)?;
-        self.0.is_listening.get_or_init(|| cx.host().subscribe(Arc::new(Listener(Arc::downgrade(&self.0)))));
-        let options = ViewportOptions {
-            editor: EDITOR,
-            game: resources.resources.default_pool().project().descriptor.project_type,
-            grids: Some(GridEditor::Map),
-            lights: LightOptions { volumes: true, map: true },
-        };
-        let mut opened = None;
-        let (id, stage) = viewport_host::open(cx.host(), options, |stage| {
-            let open = Arc::new(Open {
-                view,
-                handle: stage.viewport.clone(),
-                is_stale: true.into(),
-                has_new_light: false.into(),
-                loaded: Mutex::default(),
-                dressed: Mutex::default(),
-                shown: Mutex::new(Shown::new(stage)),
-            });
-            opened = Some(open.clone());
-            Owner::new(stage, self.0.project, open, &resources)
-        })?;
-        stage.show_resources(&resources.resources);
-        self.0.open.lock().extend(opened.map(|open| (id, open)));
-        // The project can have been closed meanwhile, and then nobody else closes it
-        if !cx.host().is_open(self.0.project) {
-            self.close(cx.host(), id);
-        }
+        ed_preview::clips::attach(project, id, &scene.stage.viewport, clip_placement, &scene.playback);
+        ed_preview::animation::attach(project, id, &scene.animation);
+        let panels = project.parts.get_or_default::<Views>().open.entry(args.view).or_default();
+        panels.retain(|entry| entry.strong_count() > 0);
+        panels.push(Arc::downgrade(&scene));
         Ok(id)
+    });
+    if linked.is_err() {
+        let _ = cx.uncancellable().edit(|project| editor::release(project, id));
     }
+    linked
+}
 
-    fn close(&self, host: &Host, viewport: ViewportId) {
-        if self.0.open.lock().remove(&viewport).is_some() {
-            viewport_host::close(host, viewport);
-        }
+fn clip_placement(project: &Project, viewport: ViewportId, wanted: Option<&str>) -> Result<(String, sb_io::Matrix4x4)> {
+    use crate::entities::Places;
+    let scene = editor::state::<Scene>(project, viewport)?;
+    let current = project.parts.get::<MapViews>()?.get(scene.view)?.map();
+    let session = project.parts.get::<session::MapSession>()?;
+    let candidate = |name: &str| session.find(name).filter(|map| map.view() == scene.view);
+    let map = match wanted {
+        Some(name) => candidate(name),
+        None => current.and_then(candidate).or_else(|| session.maps().iter().find(|map| map.view() == scene.view)),
+    };
+    match map {
+        Some(map) => Ok((map.name().to_owned(), Places::of(project, map).world_matrix(map.root())?)),
+        None => Ok((String::new(), sb_io::Matrix4x4::IDENTITY)),
     }
 }
 
-impl Drop for Scenes {
-    fn drop(&mut self) {
-        let Some(host) = self.host.upgrade() else { return };
-        for viewport in self.open.get_mut().keys() {
-            viewport_host::close(&host, *viewport);
-        }
+fn sync(cx: TaskContext, args: DrawMap) -> Result<MapPicture> {
+    let scene = cx.read(|project| editor::state::<Scene>(project, args.viewport))?;
+    let mut loader = scene.loading.lock();
+    cx.check()?;
+    let settings = cx.shared().get::<Settings>();
+    let (mut snapshot, marks) = cx.read(|project| {
+        let mut snapshot = loader.environment.snapshot(project, scene.view)?;
+        loader.grass.snapshot(project, &mut snapshot);
+        loader.prefabs.snapshot(project, &snapshot);
+        let marks = sekiro::Sources::of(
+            project,
+            scene.stage.options.game,
+            &snapshot,
+            &settings,
+            scene.edge_highlight.read().as_ref(),
+        );
+        Ok((snapshot, marks))
+    })?;
+    if args.reload {
+        scene.animation.clear_library();
     }
+    let opening = if settings.map_editor.MapEditor_Hold_Idle_Poses_On_Load {
+        let drawn = scene.drawn.read();
+        snapshot.maps.iter().filter(|map| !drawn.has_map(map.id)).map(|map| map.id).collect()
+    } else {
+        std::collections::HashSet::new()
+    };
+    let _loading = scene.stage.changes.start_load();
+    let environment = loader.environment.prepare(&cx, &scene, &snapshot, &settings, args.reload)?;
+    snapshot.grass = loader.grass.prepare(&cx, &scene, &snapshot, &settings, args.reload)?;
+    snapshot.prefabs = loader.prefabs.prepare(&cx, &scene, &snapshot, &settings, args.reload)?;
+    snapshot.sekiro = loader.sekiro.prepare(&cx, &scene, marks, &settings, args.reload)?;
+    let picture = Changes::run(&scene, &cx, snapshot, &settings, args.reload, environment)?;
+    if !opening.is_empty() {
+        animation::apply(&cx, &scene, Some(&opening), animation::Scope::Assets, true)?;
+    }
+    Ok(picture)
 }
 
-/// Lets the viewports look at the project again after a change
-struct Listener(Weak<Scenes>);
+/// Bring the open view up to date before requesting a settled capture.
+/// The returned bounds are those of Frame All. Pending GPU work is
+/// finished by the viewport's capture queue.
+pub fn synchronize(cx: &TaskContext, view: u32) -> Result<Option<sb_viewport::BoundingBox>> {
+    let viewport = cx.read(|p| editor::lookup(p, EDITOR, view))?;
+    sync(cx.clone(), DrawMap { viewport, reload: false })?;
+    cx.read(|p| {
+        let scene = editor::state::<Scene>(p, viewport)?;
+        let bounds = scene.drawn.read().bounds(None, &[]);
+        Ok(bounds)
+    })
+}
 
-impl EventSink for Listener {
-    fn send(&self, event: &Event) {
-        let Some(scenes) = self.0.upgrade() else { return };
-        let is_ours = match event {
-            Event::DocChanged(change) => change.project == scenes.project,
-            Event::ViewChanged(change) => {
-                // Loaded params say so with this, and grass is in them
-                let has_params = change.editor == "param" && change.change == ViewChange::Active;
-                change.project == scenes.project && (change.editor == EDITOR || has_params)
+fn focus(project: &mut Project, viewport: ViewportId) -> Result<()> {
+    // Only the map editor can opt its canvases into explicit focus.
+    editor::state::<Scene>(project, viewport)?;
+    editor::focus(project, viewport)
+}
+
+#[derive(Debug, Deserialize, TS)]
+struct LookAsViewport {
+    viewport: ViewportId,
+    other: ViewportId,
+    view: sb_viewport::PresetView,
+}
+
+/// AddAxisViews copies the source focus and scale, then turns the new camera along an axis.
+fn look_as(project: &Project, args: LookAsViewport) -> Result<()> {
+    let target = editor::state::<Scene>(project, args.viewport)?;
+    let source = editor::state::<Scene>(project, args.other)?;
+    if target.view != source.view || args.viewport == args.other {
+        return Err(AppError::invalid("Choose another viewport of this map view"));
+    }
+    let from = source.stage.viewport.camera();
+    target.stage.viewport.move_camera(move |order| {
+        let camera = &mut *order.camera;
+        camera.transform = from.transform;
+        camera.focus_distance = from.focus_distance;
+        camera.orthographic_size = from.orthographic_size;
+        camera.view_mode = from.view_mode;
+        camera.set_view_mode(sb_viewport::ViewMode::Orthographic, order.settings);
+        camera.set_preset_view(args.view, order.settings);
+    });
+    Ok(())
+}
+
+fn frame_map(project: &Project, args: FrameMap) -> Result<()> {
+    let scene = editor::state::<Scene>(project, args.viewport)?;
+    let drawn = scene.drawn.read();
+    let bounds = match args.scope {
+        FrameScope::Selection if drawn.selected.is_empty() => None,
+        FrameScope::Selection => drawn.bounds(None, &drawn.selected),
+        FrameScope::Active => drawn.active.and_then(|map| drawn.bounds(Some(map), &[])),
+        FrameScope::All => drawn.bounds(None, &[]),
+    };
+    if let Some(bounds) = bounds {
+        editor::frame(&scene.stage.viewport, bounds);
+    }
+    Ok(())
+}
+
+fn region(project: &mut Project, args: ShowRegion) -> Result<()> {
+    use session::EntityKind::{DS2EventLocation, Region};
+
+    let scene = editor::state::<Scene>(project, args.viewport)?;
+    // RegionFilters.cs sets EditorVisible on the existing objects. This also
+    // updates the contents list, new canvases, and the list's Show All command.
+    let mut objects = Vec::new();
+    let maps = project.parts.get::<session::MapSession>()?.maps();
+    for map in maps.iter().filter(|map| map.view() == scene.view) {
+        for &id in map.objects() {
+            if !matches!(map.entity(id)?.kind(), Region | DS2EventLocation) {
+                continue;
             }
-            Event::SettingsChanged(_) => {
-                let resources = scenes.resources.lock().clone();
-                if let Some((resources, host)) = resources.zip(scenes.host.upgrade()) {
-                    resources.set_settings(&host.shared.get::<Settings>());
+            if let Some(name) = &args.name {
+                if map.type_name(id)? != *name {
+                    continue;
                 }
-                true
             }
-            Event::FilesChanged(change) => {
-                let is_ours = change.project == scenes.project;
-                if let (true, Some(resources)) = (is_ours, scenes.resources.lock().as_ref()) {
-                    resources.dressing.forget_saved();
-                }
-                is_ours
-            }
-            _ => false,
-        };
-        if is_ours {
-            scenes.open.lock().values().for_each(|open| open.tell());
+            objects.push(id);
         }
     }
+    crate::page::set_objects_visible(project, scene.view, &objects, Some(args.shown))?;
+    // Refresh picks immediately, before a canvas can submit its next sync.
+    let views = project.parts.get::<Views>()?;
+    for panel in views.open.get(&scene.view).into_iter().flatten().filter_map(std::sync::Weak::upgrade) {
+        if !panel.stage.viewport.is_open() {
+            continue;
+        }
+        panel.drawn.write().show_objects(&objects, args.shown);
+        panel.stage.viewport.changed();
+    }
+    Ok(())
 }

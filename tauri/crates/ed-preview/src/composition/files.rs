@@ -18,8 +18,8 @@ use super::facegen::{FaceGenFiles, SliderTable};
 pub struct CharacterFiles {
     /// With how many files it was made of, as the lists of a project can grow.
     parts: Mutex<Option<(usize, Arc<PartNames>)>>,
-    body: OnceLock<Arc<Body>>,
-    facegen: OnceLock<Arc<FaceGenFiles>>,
+    body: Arc<OnceLock<Arc<Body>>>,
+    facegen: Arc<OnceLock<Arc<FaceGenFiles>>>,
     sliders: OnceLock<Option<Arc<SliderTable>>>,
 }
 
@@ -118,6 +118,27 @@ impl CharacterFiles {
 
     pub(super) fn body(&self, model: &ProjectModel, options: &ReadOptions) -> &Body {
         self.body.get_or_init(|| Arc::new(Body::read(model, options)))
+    }
+
+    /// A weapon needs the default body's rig and dummy points. Read those on the calling task
+    /// without holding the lock on the open project.
+    pub fn prepare_body(cx: &sb_contract::TaskContext) -> sb_contract::Result<()> {
+        let (body, model, options) = cx.read(|project| {
+            let characters = super::Characters::of(project)?;
+            Ok((characters.files.body.clone(), characters.model.clone(), characters.options))
+        })?;
+        body.get_or_init(|| Arc::new(Body::read(&model, &options)));
+        cx.check()
+    }
+
+    /// Start a face viewport without reading the bundle under the project lock.
+    pub fn prepare_facegen(cx: &sb_contract::TaskContext) -> sb_contract::Result<()> {
+        let (bundle, model, options) = cx.read(|project| {
+            let characters = super::Characters::of(project)?;
+            Ok((characters.files.facegen.clone(), characters.model.clone(), characters.options))
+        })?;
+        bundle.get_or_init(|| Arc::new(FaceGenFiles::read(model.files.fs(), &options)));
+        cx.check()
     }
 
     /// The FaceGen files of the project's game. They stay as they were when they were first asked for.

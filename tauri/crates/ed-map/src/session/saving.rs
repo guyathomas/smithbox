@@ -1,18 +1,20 @@
 //! Writes the maps to the project (`MapUniverse.SaveMap`, `SaveMSB`, `SaveAllMaps`).
 
+use std::collections::HashSet;
 use std::sync::Arc;
 
 use parking_lot::Mutex;
 use sb_contract::event::ViewChange;
 use sb_contract::{AppError, DocId, InFile, Project, Result, SaveReport, TaskContext};
 use sb_edit::{Edit, PendingFile};
+use sb_maps::meta::MapGroupsList;
 use sb_maps::read::MapFile;
 use sb_msb::Msb;
 use sb_settings::{Localization, Settings};
 use serde::Serialize;
 use ts_rs::TS;
 
-use super::banks::{banks, guarded, ToolFiles, WithMsb};
+use super::banks::{banks, guarded, WithMsb};
 use super::loading::{log_duplicate_ids, MapLoads};
 use super::snapshot::{references_to, Contents};
 use super::views::emit;
@@ -50,6 +52,8 @@ pub struct MissingName {
 #[derive(Default)]
 struct Outcome {
     errors: Mutex<Vec<(DocId, SaveError)>>,
+    /// Last successful Map Groups.json snapshot in this save. Failed jobs leave it untouched.
+    groups: Mutex<Option<MapGroupsList>>,
     /// Unsaved files that a line in the log is for when they were written.
     announced: Mutex<Vec<Announced>>,
 }
@@ -123,16 +127,24 @@ fn pending_files(project: &Project, names: Option<&[String]>, outcome: &Arc<Outc
         }
     }
     let mut files = Vec::new();
+    let mut connections = HashSet::new();
     for map in session.in_file_order(project)?.into_iter().filter(|map| is_wanted(map.name())) {
-        files.extend(files_of(project, map, outcome));
+        files.extend(files_of(project, map, outcome, &mut connections));
     }
     if names.is_none() {
-        files.extend(project.shared.services::<dyn ToolFiles>().iter().flat_map(|tool| tool.save(project)));
+        for tool in project.shared.services::<dyn super::ToolFiles>() {
+            files.extend(tool.pending(project)?);
+        }
     }
     Ok(files)
 }
 
-fn files_of(project: &Project, map: &OpenMap, outcome: &Arc<Outcome>) -> Vec<PendingFile> {
+fn files_of(
+    project: &Project,
+    map: &OpenMap,
+    outcome: &Arc<Outcome>,
+    connections: &mut HashSet<DocId>,
+) -> Vec<PendingFile> {
     let words = project.shared.get::<Localization>();
     let documents = project.documents();
     let is_always = project.shared.get::<Settings>().map_editor.MapEditor_Allow_Unmodified_Save;
@@ -146,7 +158,9 @@ fn files_of(project: &Project, map: &OpenMap, outcome: &Arc<Outcome>) -> Vec<Pen
     let mut files = Vec::new();
     for bank in banks(&project.shared) {
         let of_kind = map.files().iter().filter(|file| file.kind == bank.kind()).map(|file| file.doc);
-        let due: Vec<_> = of_kind.filter(is_due).collect();
+        // One NVC is attached to both of its tiles. Either map can save it, but Save All writes it once.
+        let due: Vec<_> =
+            of_kind.filter(is_due).filter(|doc| bank.kind() != FileKind::NVC || !connections.contains(doc)).collect();
         if !due.is_empty() {
             match guarded(|| bank.save(project, map, &due)) {
                 Ok(pending) => files.extend(pending),
@@ -154,23 +168,25 @@ fn files_of(project: &Project, map: &OpenMap, outcome: &Arc<Outcome>) -> Vec<Pen
             }
         }
     }
-    let lists = ChangedLists::unsaved(project, map.name());
+    connections.extend(map.files().iter().filter(|f| f.kind == FileKind::NVC).map(|f| f.doc));
+    let lists = ChangedLists::for_save(project, map.name());
     if is_due(&map.id()) {
         files.push(msb_file(project, map, lists, outcome.clone()));
     } else if let Some(lists) = lists {
         // A light was renamed, which isn't in the MSB
-        files.push(lists_file(map, map.docs().filter(is_due).collect(), lists));
+        files.push(lists_file(map, map.docs().filter(is_due).collect(), lists, outcome.clone()));
     }
     files
 }
 
 /// What the project keeps about the objects of a map, when its MSB isn't written. The map stays unsaved without it.
-fn lists_file(map: &OpenMap, docs: Vec<DocId>, lists: UnsavedLists) -> PendingFile {
+fn lists_file(map: &OpenMap, docs: Vec<DocId>, lists: UnsavedLists, outcome: Arc<Outcome>) -> PendingFile {
     let on_saved = lists.on_saved();
     match lists.paths() {
-        Ok(paths) => {
-            PendingFile::new(map.name(), docs, paths, move |files| lists.write(files.files())).on_saved(on_saved)
-        }
+        Ok(paths) => PendingFile::new(map.name(), docs, paths, move |files| {
+            lists.write_in_batch(files.files(), &mut outcome.groups.lock())
+        })
+        .on_saved(on_saved),
         Err(error) => PendingFile::failed(map.name(), docs, error),
     }
 }
@@ -196,7 +212,7 @@ fn msb_file(project: &Project, map: &OpenMap, lists: Option<UnsavedLists>, outco
     let banks = banks(&project.shared).into_iter();
     let others = banks.filter_map(|bank| guarded(|| bank.save_with_msb(project, map)).transpose());
     let lists_saved = lists.as_ref().map(UnsavedLists::on_saved);
-    let lists = lists.map(with_msb);
+    let lists = lists.map(|lists| with_msb(lists, outcome.clone()));
     let others = match others.chain(lists).collect::<Result<Vec<_>>>() {
         Ok(others) => others,
         Err(error) => {
@@ -230,9 +246,13 @@ fn msb_file(project: &Project, map: &OpenMap, lists: Option<UnsavedLists>, outco
     })
 }
 
-fn with_msb(lists: UnsavedLists) -> Result<WithMsb> {
+fn with_msb(lists: UnsavedLists, outcome: Arc<Outcome>) -> Result<WithMsb> {
     let paths = lists.paths()?;
-    Ok(WithMsb { docs: Vec::new(), paths, write: Box::new(move |files| lists.write(files.files())) })
+    Ok(WithMsb {
+        docs: Vec::new(),
+        paths,
+        write: Box::new(move |files| lists.write_in_batch(files.files(), &mut outcome.groups.lock())),
+    })
 }
 
 /// The first reference that keeps a map from being written.

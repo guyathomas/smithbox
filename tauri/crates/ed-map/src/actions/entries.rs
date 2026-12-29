@@ -3,7 +3,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use sb_contract::Result;
+use sb_contract::{DocId, Result};
 use sb_fields::{FieldPath, Value};
 use sb_maps::read::MapEntry;
 
@@ -25,11 +25,18 @@ pub fn prefix_entries(entries: &mut [Arc<dyn MapEntry>], prefix: &str) -> Result
 /// Gives entries that go into a map other names where theirs are taken in its lists, and corrects the references
 /// between them (`MakeUniqueWithReferences`). Gives the number of new names.
 pub fn make_entries_unique(entries: &mut [Arc<dyn MapEntry>], map: &OpenMap) -> Result<usize> {
-    let mut used = HashMap::new();
+    unique(entries, &mut HashMap::new(), |kind| UsedNames::of_kind(map, kind, &HashSet::new()))
+}
+
+fn unique(
+    entries: &mut [Arc<dyn MapEntry>],
+    used: &mut HashMap<EntityKind, UsedNames>,
+    initial: impl Fn(EntityKind) -> UsedNames,
+) -> Result<usize> {
     let mut names = HashMap::new();
     for (index, entry) in entries.iter().enumerate() {
         let Some(kind) = EntityKind::of(entry.as_ref()) else { continue };
-        let used = used.entry(kind).or_insert_with(|| UsedNames::of_kind(map, kind, &HashSet::new()));
+        let used = used.entry(kind).or_insert_with(|| initial(kind));
         let name = used.unique(entry.name());
         if name != entry.name() {
             names.insert(index, name);
@@ -41,7 +48,35 @@ pub fn make_entries_unique(entries: &mut [Arc<dyn MapEntry>], map: &OpenMap) -> 
 
 /// Empties the references of an entry that mean none of these (`StripMsbReference`).
 pub fn strip_references(entry: &mut Arc<dyn MapEntry>, kept: &[Arc<dyn MapEntry>]) -> Result<()> {
-    let targets = targets_in(kept);
+    strip(entry, &targets_in(kept))
+}
+
+/// Preserve selection order while keeping references local to their source
+/// map. A selected collision in a second map can have the very same name as
+/// an unselected one in the first.
+pub fn combine_entries(entries: Vec<(DocId, Arc<dyn MapEntry>)>) -> Result<Vec<Arc<dyn MapEntry>>> {
+    let mut sources = indexmap::IndexMap::<DocId, Vec<usize>>::new();
+    let mut result = Vec::with_capacity(entries.len());
+    for (map, entry) in entries {
+        sources.entry(map).or_default().push(result.len());
+        result.push(entry);
+    }
+    let mut names = HashMap::new();
+    for indices in sources.into_values() {
+        let mut group: Vec<_> = indices.iter().map(|&i| result[i].clone()).collect();
+        let targets = targets_in(&group);
+        for entry in &mut group {
+            strip(entry, &targets)?;
+        }
+        unique(&mut group, &mut names, |_| UsedNames::default())?;
+        for (i, entry) in indices.into_iter().zip(group) {
+            result[i] = entry;
+        }
+    }
+    Ok(result)
+}
+
+fn strip(entry: &mut Arc<dyn MapEntry>, targets: &Targets<usize>) -> Result<()> {
     let mut lost = Vec::new();
     visit_references(entry.as_ref(), &mut |path, scope, name| {
         if targets.find(scope, name).is_none() {

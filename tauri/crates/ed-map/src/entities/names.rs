@@ -220,7 +220,7 @@ fn row<'a>(params: &'a ParamBanks, param: &str, id: i32) -> Option<(&'a ParamDoc
     Some((doc, index))
 }
 
-pub(crate) fn param_integer(doc: &ParamDoc, row: usize, column: &str) -> Option<i32> {
+fn param_integer(doc: &ParamDoc, row: usize, column: &str) -> Option<i32> {
     let value = doc.param().value(row, doc.param().column(column)?).ok()?;
     integer(rows::to_field_value(value))
 }

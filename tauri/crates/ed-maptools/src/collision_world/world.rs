@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
-use ed_map::companion_banks::prefab_members;
+use ed_map::companion::prefab;
 use ed_map::entities::{Places, Role};
 use ed_map::havok_banks::HavokFiles;
 use ed_map::session::{EntityKind, FileKind, MapSession, OpenMap};
@@ -201,6 +201,7 @@ pub fn build(cx: &TaskContext) -> Result<Arc<CollisionSet>> {
             settings: &settings,
             state: &state,
             assets: HashMap::new(),
+            prefabs: HashMap::new(),
             jobs: Vec::new(),
             left_out: 0,
         };
@@ -236,6 +237,7 @@ struct Gathering<'a> {
     settings: &'a Settings,
     state: &'a State,
     assets: HashMap<String, Option<Arc<Candidate>>>,
+    prefabs: HashMap<String, Arc<[prefab::Member]>>,
     jobs: Vec<Job>,
     left_out: usize,
 }
@@ -278,13 +280,21 @@ impl Gathering<'_> {
                 }
                 Role::PrefabAsset if wanted.assets => {
                     let world = places.world_matrix(part)?;
-                    let members = prefab_members(self.model, self.settings, model).unwrap_or_else(|error| {
-                        tracing::warn!("{error}");
-                        Arc::default()
-                    });
+                    let members = self
+                        .prefabs
+                        .entry(model.to_owned())
+                        .or_insert_with(|| {
+                            prefab::members(self.model, model, &read_options(game, self.settings))
+                                .unwrap_or_else(|error| {
+                                    tracing::warn!("{error}");
+                                    Vec::new()
+                                })
+                                .into()
+                        })
+                        .clone();
                     for (slot, member) in members.iter().enumerate() {
                         if let Some(candidate) = self.asset_candidate(&member.model) {
-                            self.jobs.push(job(MeshKind::Asset, slot, member.place * world, vec![candidate]));
+                            self.jobs.push(job(MeshKind::Asset, slot, member.world * world, vec![candidate]));
                         }
                     }
                 }

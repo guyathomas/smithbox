@@ -1,111 +1,129 @@
-//! Compares joining navmeshes with the Navigation tool's (tauri/parity, MaptoolsNavRules.cs).
-
+//! Geometry and order of proposals, atomic undo, incomplete NVA pairs, and a new cross-map NVC.
 mod common;
 
-use std::collections::BTreeMap;
-use std::fmt::Write as _;
-
 use common::*;
-use sb_navmesh::nav_stitch::plan::{self, StitchRequest};
-use sb_navmesh::nav_stitch::StitchParameters;
-use serde_json::{json, Value};
+use sb_containers::{write_file, DcxType};
+use sb_io::Vector3;
+use sb_navmesh::nav_model::{edit::ConnectionState, NavigationMap, NavmeshSet};
+use sb_navmesh::nav_stitch::*;
+use serde_json::Value;
 
-fn strings(value: &Value) -> Vec<&str> {
-    value.as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect()
-}
-
-fn check(world: &str) {
-    let lines = lines(&format!("nav_stitch/{world}.jsonl"));
-    let ids = strings(&lines[0]["Ids"]);
-    let pairs = || ids.iter().flat_map(|a| ids.iter().map(move |b| (*a, *b)));
-    let offsets = pairs().map(|(a, b)| plan::tile_offset(a, b).map_or(json!([]), |at| json!([at.x, at.y, at.z])));
-    let expected = lines[0]["Offsets"].as_array().unwrap();
-    assert!(offsets.zip(expected).all(|(a, b)| a
-        .as_array()
-        .unwrap()
-        .iter()
-        .zip(b.as_array().unwrap())
-        .all(|(a, b)| a.as_f64() == b.as_f64())));
-    assert_eq!(json!(ids.iter().map(|id| plan::grid_neighbours(id)).collect::<Vec<_>>()), lines[0]["Neighbours"]);
-    assert_eq!(json!(pairs().map(|(a, b)| plan::nvc_name(a, b)).collect::<Vec<_>>()), lines[0]["Names"]);
-
-    let mut map = read_world(world);
-    let mut others = BTreeMap::new();
-    for (i, line) in lines.iter().enumerate().skip(1) {
-        if line["Op"] == "Reset" {
-            map = read_world(world);
-            assert_eq!(json!(state(&map)), line["State"]);
-            continue;
+#[test]
+fn fits_plans_and_written_nv_as_match_the_navigation_tool() {
+    let cases: Vec<Value> = serde_json::from_str(&text("nav_stitch/plans.json")).unwrap();
+    let mut current = String::new();
+    let mut pristine = None;
+    for item in cases {
+        let name = item["Name"].as_str().unwrap();
+        if current != name {
+            current = name.to_owned();
+            pristine = Some(world(name));
         }
-        line["Changes"].as_array().unwrap().iter().for_each(|change| spoil(&mut map, change));
-        let known = strings(&line["Known"]);
-        for id in &known {
-            others.entry((*id).to_owned()).or_insert_with(|| other(world, id, false));
+        let mut map = pristine.as_ref().unwrap().clone();
+        let set = if item["Set"] == "N" { NavmeshSet::N } else { NavmeshSet::O };
+        let parameters =
+            Parameters { max_separation: 0.55, max_step_height: 1.25, min_overlap: 0.1, min_alignment: 0.8 };
+        let meshes = meshes(&map, set, Vector3::ZERO);
+        let fits = find_with_fit(&meshes, &parameters, |_, _| true).unwrap();
+        let samples = fits
+            .iter()
+            .map(|(_, f)| Vector3::new(f.alignment, f.separation, f.step))
+            .chain(fits.iter().map(|(pair, f)| Vector3::new(f.overlap, pair.face_a as f32, pair.edge_a as f32)));
+        assert_eq!(item["Fits"], points(samples), "{name} {set:?}");
+        let first = meshes[0].name_id;
+        let index = map.find_navmesh(first).unwrap();
+        let mode = item["Mode"].as_u64().unwrap();
+        if mode == 1 || mode == 3 {
+            map.nva.navmeshes.as_mut().unwrap().entries[index].position += Vector3::new(1., 13., -2.);
         }
-        let request = StitchRequest {
-            set: set(&line["Set"]),
-            parameters: StitchParameters {
-                max_separation: number(&line["MaxSeparation"]),
-                max_step_height: number(&line["MaxStepHeight"]),
-                min_overlap: number(&line["MinOverlap"]),
-                min_alignment: number(&line["MinAlignment"]),
-            },
-            only: line["Only"].as_i64().map(|only| only as i32),
-            is_open_edges_only: line["Open"] == true,
-            creates_nvcs: line["Creates"] == true,
+        let list = &mut map.nva.connectors.as_mut().unwrap().entries;
+        if mode == 2 {
+            list.clear()
+        }
+        if mode == 3 && !list.is_empty() {
+            if let Some(c) = list.last_mut().unwrap().nav_mesh_connections.first_mut() {
+                c.edge_index = -1
+            }
+            list.remove(0);
+        }
+        let before = map.nva.clone();
+        let save = ConnectionState::new(&map);
+        let options = PlanOptions {
+            parameters,
+            only_name_id: (mode == 1).then_some(first),
+            open_edges_only: mode != 2,
+            create_nvcs: false,
         };
-        let plan = plan::plan(&map, &|id| others.get(id).filter(|_| known.contains(&id)), &request).unwrap();
-
-        let mut broken = String::new();
-        for (b, gap) in &plan.broken {
-            let c = &b.connection;
-            writeln!(
-                broken,
-                "{} {} {} {} {} {} {} {} {} {}",
-                b.nvc.map_or(-1, |nvc| nvc as i32),
-                b.map_a,
-                b.main_name_id,
-                b.map_b,
-                b.target_name_id,
-                c.face_index,
-                c.edge_index,
-                c.opposite_face_index,
-                c.opposite_edge_index,
-                gap.to_bits() as i32
-            )
-            .unwrap();
-        }
-        let mut added = String::new();
-        for [a, b] in &plan.added {
-            let end = |end: &sb_navmesh::nav_stitch::StitchEnd<String>| {
-                format!("{} {} {} {}", end.map, end.name_id, end.face, end.edge)
-            };
-            writeln!(added, "{} {}", end(a), end(b)).unwrap();
-        }
-        let [in_map, across] = plan.added_counts();
-        let actual = json!({
-            "Checked": plan.checked, "Broken": plan.broken.len(), "BrokenHash": Hash::of(broken.as_bytes()),
-            "Added": plan.added.len(), "AddedHash": Hash::of(added.as_bytes()), "AddedInMap": in_map,
-            "AddedCrossMap": across, "MissingReverse": plan.missing_reverse, "Neighbours": plan.neighbours,
-            "NewNvcs": plan.new_nvcs, "IsEmpty": plan.is_empty(),
-        });
-        assert_eq!(actual, line["Plan"], "{world} {i}: {line}\n{broken}\n{added}");
-
-        for name in &plan.new_nvcs {
-            let id = others.keys().find(|id| plan::nvc_name(&map.map_id, id) == *name).unwrap();
-            let file = plan::new_nvc(name, &map, &others[id]);
-            map.nvcs.push(file);
-        }
-        let result = plan::apply(&mut map, &plan, line["Removes"] == true, line["Adds"] == true);
-        let result = json!({
-            "Dropped": result.dropped, "Changed": result.changed, "Nva": result.is_nva_changed, "Nvcs": result.nvcs_changed,
-        });
-        assert_eq!(result, line["Result"], "{world} {i}: {line}");
-        assert_eq!(json!(state(&map)), line["State"], "{world} {i}: {line}");
+        let plan = plan(&map, set, |_| None, &options).unwrap();
+        assert_eq!(item["Checked"], plan.checked, "{name} {set:?} {mode}");
+        assert_eq!(item["MissingReverse"], plan.missing_reverse);
+        let gaps = plan.broken.iter().map(|(s, d)| Vector3::new(*d, s.pair.edge_a as f32, s.pair.edge_b as f32));
+        assert_eq!(item["Broken"], points(gaps), "{name} {set:?} {mode}");
+        let result = apply(&mut map, &plan, true, true);
+        assert_eq!(item["Dropped"], result.dropped);
+        assert_eq!(item["Changed"], result.changed);
+        assert_eq!(item["NvaChanged"], result.is_nva_changed);
+        assert_eq!(item["State"], Hash::of(&write_file(&map.nva, DcxType::None).unwrap()), "{name} {set:?} {mode}");
+        save.restore(&mut map);
+        assert_eq!(before, map.nva);
     }
 }
 
-macro_rules! worlds {
-    ($($world:ident),*) => { $(#[test] fn $world() { check(stringify!($world)) })* };
+#[test]
+fn adjoining_loaded_tiles_make_one_nvc_in_packed_order() {
+    let mut a = world("er_tile");
+    let mut b = a.clone();
+    b.map_id = "m60_45_36_10".to_owned();
+    a.nvcs.clear();
+    b.nvcs.clear();
+    for n in &mut b.nva.navmeshes.as_mut().unwrap().entries {
+        n.position.x -= 256.;
+    }
+    let options = PlanOptions {
+        create_nvcs: true,
+        open_edges_only: false,
+        parameters: Parameters {
+            max_separation: 0.55,
+            max_step_height: 1.25,
+            min_alignment: 0.8,
+            ..Default::default()
+        },
+        ..Default::default()
+    };
+    let check = |map: &NavigationMap, other: &NavigationMap| {
+        plan(map, NavmeshSet::N, |id| (id == other.map_id).then_some(other), &options).unwrap()
+    };
+    let forward = check(&a, &b);
+    let reverse = check(&b, &a);
+    let name = nvc_name(&a.map_id, &b.map_id);
+    assert_eq!(forward.new_nvcs, std::slice::from_ref(&name));
+    assert_eq!(reverse.new_nvcs, forward.new_nvcs);
+    assert!(forward.added_cross_map() > 0);
+    let mut without = a.clone();
+    let result = apply(&mut without, &forward, true, true);
+    assert!(result.nvcs_changed.is_empty());
+    assert_eq!(result.changed, forward.added_in_map());
+    a.nvcs.push(new_nvc(&name, &a, &b));
+    let result = apply(&mut a, &forward, true, true);
+    assert!(result.nvcs_changed.contains(&0));
+    let stored = stored(&a);
+    assert_eq!(stored.iter().filter(|s| s.nvc == Some(0)).count(), forward.added_cross_map());
+    assert!(stored.iter().all(|s| s.nvc.is_none() || (s.pair.map_a == a.map_id && s.pair.map_b == b.map_id)));
+    assert_eq!(check(&a, &b).added_cross_map(), 0);
 }
-worlds!(er, er_tile, nr, db_nt, ac6, ds3, bb, sdt);
+
+#[test]
+fn tile_edges_scales_and_degenerate_segments() {
+    assert_eq!(grid_neighbours("m60_00_99_10"), ["m60_00_98_10", "m60_01_98_10", "m60_01_99_10"]);
+    assert!(grid_neighbours("m13_00_00_00").is_empty());
+    assert_eq!(tile_offset("m60_44_36_00", "m60_22_18_01"), Some(Vector3::new(128., 0., 128.)));
+    assert_eq!(tile_offset("m60_44_36_00", "m60_11_09_02"), Some(Vector3::new(384., 0., 384.)));
+    assert_eq!(tile_offset("m60_44_36_10", "m61_44_36_00"), None);
+    let (o, x, y) = (Vector3::ZERO, Vector3::UNIT_X, Vector3::UNIT_Y);
+    assert_eq!(segment_distance(o, o, x, x), 1.);
+    assert_eq!(segment_distance(o, x, y, y), 1.);
+    assert_eq!(segment_distance(o, x, y, -y), 0.);
+    assert!(Parameters::default().accepts(&fit(o, x, x, o)));
+    assert!(!Parameters::default().accepts(&fit(o, x, o, x)));
+    assert!(!Parameters::default().accepts(&fit(o, y, y, o)));
+}

@@ -1,41 +1,38 @@
-# maptools-world-map: the world map and map information
+# World map and map information
 
-Crate `ed-maptools`, module `world_map`, and `ui/src/editors/map/world-map/`: the panel Map Information of the Map Editor for Elden Ring and
-Nightreign, with the modes World Map and Map Information Editor.
-C#: `World Map/{WorldMapTool,WorldMapLayout,WorldMapTileSet}.cs`, `World Map/Map Info/*`.
+The Map Information panel (`map/world`) is available for Elden Ring and Nightreign. Both games support map selection
+and loading. Elden Ring also supports painting map information. The panel lives in `ui/src/editors/maptools/world`
+and uses the commands in `ed-maptools/src/world`. The C# references are
+`World Map/{WorldMapTool,WorldMapLayout,WorldMapTileSet}.cs` and `World Map/Map Info`.
 
-## Where
+## Images and coordinates
 
-- `layout.rs`: where each map is on the image of the world map.
-- `images.rs`: which files hold the tiles of the images (`menu/71_maptile*`), and their pictures.
-- `info/tile.rs`: a `.mapinfotexbnd`, with a pixel for each 4 m in four layers.
-- `info/paint.rs`: brush strokes and fills across tiles. `info/palette.rs`: the rows of the layer's param with their colours.
-- `info/mod.rs`: the open files, saving, and the commands `map/map-info/*`. `mod.rs` has `map/world-map/*`.
-- UI: `state.svelte.ts` (what is open and shown), `squares.svelte.ts` (the pictures and layers that are drawn), `Canvas.svelte` (the image and
-  the pointer), `MapsPanel.svelte` and `InfoPanel.svelte` (the column of each mode).
+- `layout.rs` places each map on its game's grid. The finest level has one image pixel per metre. A map information
+  pixel covers four metres on each axis. Increasing map rows run up the image.
+- `tiles.rs` selects the most complete available Elden Ring image for each fragment mask. `FileSystem::try_read_part`
+  reads just the selected range of the menu data file, including from game archives. Nightreign underground maps reuse
+  surface images in cells without an underground replacement.
+- `map/world/image` returns the width and height as two little-endian 32-bit integers followed by RGBA pixels.
+  `map/world/plane` returns 65,536 unfiltered layer values. `cache.ts` limits active requests and releases evicted bitmaps.
+- `Canvas.svelte` can draw and edit information even if the menu image is missing. The panel remembers the source, camera,
+  selection and brush settings for each view. `map/world/at` reports all available layers under the pointer.
+  `map/world/find` applies the editor's search syntax to palette names, IDs and field values.
 
-## For other packages
+## Editing and saving
 
-- `FileSystem::try_read_part` reads a part of a file, also out of the game's encrypted archives, without the rest of it.
-- `definePanels` takes `games`: the panel is only in the View menu of these. `shell.gameOf(project)` gives the game.
-- `list_files::store::replace` makes one step out of new versions of several files.
+`tile.rs` reads the two independently optional bitmaps of a `.mapinfotexbnd` and keeps the binder's other files and
+bitmap headers. `paint.rs` applies a stroke or connected fill to private copies of the affected pixel data. A single
+step can cross tile boundaries. The Map Information history is shared among views and holds up to 100 steps.
 
-## Different on purpose
+`bank.rs` owns one document for each open tile. The `ToolFiles` service includes dirty tiles in the Map Editor's
+Save All. The panel can also save one tile or every modified tile. Reloading a tile or all open tiles reads the requested
+files before replacing any edits. A failed read, a changed revision or a concurrent save cancels replacement.
+Reload clears the map information history because one step can affect more than one tile.
 
-- Map information is the same in all views and has a history of its own, which the panel's Undo and Redo and its shortcuts use.
-- Tiles that were undone back to what is in the file are no longer unsaved. Reload asks first when something is unsaved.
-- A stroke is sent and is one step when the button is let go. Until then the page draws it.
-- Pixels of map information aren't blurred when they are enlarged.
-- The switch for the underground is only there where the image has one.
-- A right-click where no map is leaves the picked maps as they are.
-- WorldMapLayoutTool isn't ported: a developer's tool, for layouts that nothing reads.
+## Verification
 
-## Tested
-
-`tests/world_map.rs`: places of the maps, strokes and fills byte for byte, colours and which files are read against the C# code
-(`parity-app/Generators/MaptoolsWorldMap.cs`). `world-map.test.ts` tests the page, `e2e/map-world-map.spec.ts` the image, picking maps,
-painting, Undo and saving in a made-up project.
-
-## To check with real files
-
-G93 in [what is to verify](../PROGRESS/to-verify.md).
+The C# generator is `parity-app/Generators/MaptoolsWorldMap.cs`. The layout and tile modules compare positions,
+pixel values and round trips with the reference data. `tests/world.rs` and `tests/world_map.rs` cover both sets
+of fixtures, brush and fill results, undo, masks, underground images and failed reloads. The UI tests are
+`geometry.test.ts`, `world-map.test.ts`, `e2e/map-world.spec.ts` and `e2e/map-world-map.spec.ts`.
+Real game verification remains G93 in [what is to verify](../PROGRESS/to-verify.md).

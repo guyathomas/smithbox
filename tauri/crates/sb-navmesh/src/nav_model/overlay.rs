@@ -9,7 +9,7 @@ use sb_nav::nva::Navmesh;
 
 use super::gates::{self, GateStatus};
 use super::mesh::{edge, edges_of, user_edges_of};
-use super::{compare_floats, connections, max, min, setups, NavMeshExt, NavigationMap, NavmeshSet, Placement, NO_FACE};
+use super::{compare_floats, connections, setups, NavMeshExt, NavigationMap, NavmeshSet, Placement, NO_FACE};
 
 /// The things the overlay can draw, each in a colour of its own; faces in one colour for each face data value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -166,12 +166,28 @@ pub fn build(
     layers: OverlayLayers,
     only: &EntryFilter,
 ) -> Result<Overlay> {
+    build_with_previews(map, set, entry_world, map_world, layers, only, |_, _| Ok(None))
+}
+
+/// Render edited positions for selected entries without copying the rest of the map.
+/// Setups and gate nodes are still placed by the original document.
+pub fn build_with_previews(
+    map: &NavigationMap,
+    set: NavmeshSet,
+    entry_world: &Placement,
+    map_world: &Matrix4x4,
+    layers: OverlayLayers,
+    only: &EntryFilter,
+    mut preview: impl FnMut(usize, &NavMesh) -> Result<Option<NavMesh>>,
+) -> Result<Overlay> {
     let mut overlay = Overlay::default();
     let ends = ConnectionEnds::new(map);
     let entries = || map.entries_of(set).filter(|(i, entry)| only(*i, entry));
 
     for (i, entry) in entries() {
         if let Some(mesh) = map.mesh_of(entry) {
+            let replacement = preview(i, mesh)?;
+            let mesh = replacement.as_ref().unwrap_or(mesh);
             add_mesh(&mut overlay, entry, mesh, &entry_world(i, entry), layers, &ends)?;
         }
     }
@@ -544,63 +560,4 @@ pub(crate) fn ray_triangle(origin: Vector3, direction: Vector3, [a, b, c]: [Vect
     }
     let t = e2.dot(q) * inverse;
     (t > 0.0).then_some(t)
-}
-
-pub(crate) fn ray_hits_box(origin: Vector3, direction: Vector3, low: Vector3, high: Vector3) -> bool {
-    let (mut near, mut far) = (0.0, f32::MAX);
-    let axes = [
-        [origin.x, direction.x, low.x, high.x],
-        [origin.y, direction.y, low.y, high.y],
-        [origin.z, direction.z, low.z, high.z],
-    ];
-    for [origin, direction, low, high] in axes {
-        if direction.abs() < 1e-12 {
-            if origin < low || origin > high {
-                return false;
-            }
-            continue;
-        }
-        let (a, b) = ((low - origin) / direction, (high - origin) / direction);
-        let (first, last) = if a > b { (b, a) } else { (a, b) };
-        (near, far) = (max(near, first), min(far, last));
-        if near > far {
-            return false;
-        }
-    }
-    true
-}
-
-/// The outline of a triangle.
-pub(crate) fn outline(batch: &mut OverlayBatch, corners: [Vector3; 3], lift: Vector3) {
-    let [a, b, c] = corners.map(|corner| corner + lift);
-    batch.lines.extend([[a, b], [b, c], [c, a]]);
-}
-
-/// A cross on the ground with a line up from it.
-pub(crate) fn draw_node(batch: &mut OverlayBatch, at: Vector3, size: f32) {
-    let half = size / 2.0;
-    let (x, z) = (Vector3::new(half, 0.0, 0.0), Vector3::new(0.0, 0.0, half));
-    batch.lines.extend([[at - x, at + x], [at - z, at + z], [at, at + Vector3::new(0.0, size, 0.0)]]);
-}
-
-/// The nearest triangle on a ray in the world, of those of a mesh that is somewhere in it.
-pub(crate) fn pick_triangle(
-    triangles: impl Iterator<Item = Option<[Vector3; 3]>>,
-    world: &Matrix4x4,
-    inverse: &Matrix4x4,
-    origin: Vector3,
-    direction: Vector3,
-) -> Option<FaceHit> {
-    let (local_origin, local_direction) = (origin.transform(inverse), direction.transform_normal(inverse));
-    let mut best: Option<FaceHit> = None;
-    for (face, triangle) in triangles.enumerate() {
-        let t = triangle.and_then(|corners| ray_triangle(local_origin, local_direction, corners));
-        let Some(t) = t else { continue };
-        let point = (local_origin + local_direction * t).transform(world);
-        let distance = origin.distance(point);
-        if best.is_none_or(|best| distance < best.distance) {
-            best = Some(FaceHit { entry: 0, face, distance, point });
-        }
-    }
-    best
 }

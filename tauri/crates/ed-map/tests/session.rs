@@ -303,6 +303,7 @@ impl World {
         let mut registry = Registry::default();
         sb_edit::register(&mut registry);
         registry.module("ed-map/session", ed_map::session::register);
+        registry.module("ed-map/properties", ed_map::properties::register);
         for kind in banks {
             registry.service::<dyn MapBank>(Arc::new(TestBank { kind: *kind, gate: gate.clone() }));
         }
@@ -963,7 +964,8 @@ fn a_load_that_is_cancelled_is_over() {
     let limit = std::thread::available_parallelism().unwrap().get().max(2);
     let names: Vec<_> = (0..=limit).map(|index| format!("m40_{index:02}_00_00")).collect();
     let map = small_map();
-    let maps: Vec<_> = names.iter().map(|name| (name.as_str(), map.as_slice())).collect();
+    let mut maps: Vec<_> = names.iter().map(|name| (name.as_str(), map.as_slice())).collect();
+    maps.push((B, map.as_slice()));
     let world = World::new(ProjectType::ER, &maps, &[FileKind::AIP]);
     world.gate.hold(&names.iter().map(String::as_str).collect::<Vec<_>>());
     for name in &names {
@@ -972,16 +974,21 @@ fn a_load_that_is_cancelled_is_over() {
     world.gate.changed.wait_while(&mut world.gate.loads.lock(), |loads| loads.arrived.len() < limit);
     let tasks = world.host.shared.tasks();
     let waiting = tasks.list().into_iter().find(|task| task.state == TaskState::Waiting).unwrap();
+    // B waits in the editor's queue, behind a load in the host's queue.
+    world.request(0, B, true);
     tasks.cancel(waiting.id).unwrap();
     let is_missing = |name: &&String| !world.gate.loads.lock().arrived.contains(name);
     let cancelled = names.iter().find(is_missing).unwrap();
     names.iter().for_each(|name| world.gate.release(name));
     world.finish_loads();
 
-    // Its task never ran, and nothing waits for it
+    // The cancelled task never read a map. B proceeded and selected its
+    // root on its own, without another load request to prompt it.
     let refused = world.read(|project| world.editor().refuse(project, history(0)));
-    assert_eq!((refused, world.progress(0)), (None, (limit as u32 + 1, limit as u32 + 1)));
-    assert_eq!(world.states(0).matches("Open").count(), limit);
+    assert_eq!((refused, world.progress(0)), (None, (0, 0)));
+    assert_eq!(world.picked(0).as_deref(), Some(B));
+    assert_eq!(world.states(0).matches("Open").count(), limit + 1);
+    assert!(!world.gate.loads.lock().arrived.contains(cancelled));
     assert!(!world.states(0).contains("Loading"));
     world.open(cancelled);
     assert_eq!(world.progress(0), (0, 0));
@@ -1073,7 +1080,7 @@ fn banks_take_part_in_the_order_of_their_files() {
     world.edit(|project| project.execute(history(0), Set::text(light, "Name", "lamp")));
     assert_eq!((world.is_unsaved(doc), world.is_unsaved(files[0].1)), (false, true));
     let names = |world: &World| world.read(|project| world.editor().unsaved(project)).into_iter().map(|file| file.name);
-    assert_eq!(names(&world).collect::<Vec<_>>(), [format!("/other/{A}.AIP ({A})")]);
+    assert_eq!(names(&world).collect::<Vec<_>>(), [format!("/other/{A}.AIP")]);
     let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
     assert_eq!(report.saved, ["AIP"]);
     assert_eq!(done(), ["save AIP", "saved AIP"].map(|text| format!("{text} {A}")));
@@ -1918,6 +1925,9 @@ fn links_load_maps_and_select_objects() {
     }
     assert!(sb_maps::read::set_entity_id(&mut piece, 700));
     map.parts_mut().insert(0, &piece).unwrap();
+    let named = "m000000_0000/bridge/Region";
+    sb_fields::set(&mut piece, "Name", Value::String(named.to_owned())).unwrap();
+    map.parts_mut().insert(1, &piece).unwrap();
     map.rebuild_models(A);
     let world = World::new(ProjectType::ER, &[(A, &map.to_bytes().unwrap())], &[]);
     let go = |command: &str| {
@@ -1939,6 +1949,9 @@ fn links_load_maps_and_select_objects() {
     assert_eq!(world.selected(0), [root]);
     go(&format!("select/{A}/first/Region")).unwrap();
     selected("first");
+    go(&format!("select/{A}/{named}/Part")).unwrap();
+    selected(named);
+    assert_eq!(go(&format!("select/{A}/{named}/Region")).unwrap_err().code, ErrorCode::NotFound);
     assert_eq!(go(&format!("select/{A}/first/Part")).unwrap_err().code, ErrorCode::NotFound);
     // Not a kind, so any will do
     go(&format!("select/{A}/treasure/Something")).unwrap();
@@ -2065,6 +2078,19 @@ impl World {
         self.edit(|project| rename(project, vec![(object, to.to_owned())], true)?.unwrap().run(project).map(drop));
     }
 
+    fn community_name(&self, map: &str, key: &str, name: &str) -> Result<()> {
+        let object = self.object(map, key);
+        self.call("map/properties/community-name", json!({ "object": object, "name": name })).map(drop)
+    }
+
+    fn set_group_member(&self, map: &str, object: &str) {
+        self.edit(|project| {
+            ed_map::actions::change_groups(project, |groups| {
+                groups.maps.get_mut(map).unwrap().groups[0].objects = vec![object.to_owned()];
+            })
+        });
+    }
+
     /// The names of the objects in the group of each map, as they are now and in the file.
     fn groups(&self) -> [Option<[String; 2]>; 2] {
         let of = |groups: &MapGroupsList| [A, B].map(|map| groups.of(map)[0].objects.join(" "));
@@ -2073,14 +2099,18 @@ impl World {
         [Some(now), file.map(|data| of(&serde_json::from_slice(&data).unwrap()))]
     }
 
+    fn name_lists(&self, map: &str) -> [Option<MapObjectNames>; 2] {
+        let names = self.read(|project| project.parts.get::<MapData>().unwrap().object_names.of(map).cloned()).unwrap();
+        let file = fs::read(self.folder.join("project").join(names.path().unwrap().as_str().trim_start_matches('/')));
+        [Some(names), file.ok().map(|data| serde_json::from_slice(&data).unwrap())]
+    }
+
     /// The object that has a community name, as it is now and in the file.
     fn named(&self, map: &str, name: &str) -> [Option<String>; 2] {
         let of = |names: &MapObjectNames| {
             names.entries.iter().find(|entry| entry.name == name).map(|entry| entry.id.clone()).unwrap_or_default()
         };
-        let names = self.read(|project| project.parts.get::<MapData>().unwrap().object_names.of(map).cloned()).unwrap();
-        let file = fs::read(self.folder.join("project").join(names.path().unwrap().as_str().trim_start_matches('/')));
-        [Some(of(&names)), file.ok().map(|data| of(&serde_json::from_slice(&data).unwrap()))]
+        self.name_lists(map).map(|names| names.as_ref().map(of))
     }
 }
 
@@ -2119,6 +2149,208 @@ fn names_and_groups_are_saved_with_their_map() {
     world.call("map/save", json!({ "maps": [B] })).unwrap();
     assert_eq!(world.groups(), [both("first_a", old), both("first_a", old)]);
     assert_eq!(world.named(B, "Barrel"), [Some(old.into()), Some(old.into())]);
+}
+
+#[test]
+fn direct_community_names_survive_discard_without_publishing_unrelated_renames() {
+    let world = world_with_lists();
+    let old = "AEG001_001_9000";
+    let mut original = world.edit(|project| {
+        let names = &mut project.parts.get_mut::<MapData>()?.object_names;
+        let mut file = names.of(A).unwrap().clone();
+        let mut duplicate = file.entries[0].clone();
+        duplicate.name = "Older label".into();
+        duplicate.unknown.insert("Future".into(), json!({"keep":true}));
+        file.entries.insert(0, duplicate);
+        names.restore(file.clone());
+        Ok(file)
+    });
+    world.rename_with_lists(A, old, "moved");
+    world.community_name(A, "first", "Garden").unwrap();
+    original.set("first", "Garden");
+    assert_eq!(world.name_lists(A)[1].as_ref(), Some(&original));
+    assert_eq!(world.named(A, "Barrel"), [Some("moved".into()), Some(old.into())]);
+    assert_eq!(world.named(A, "Garden"), [Some("first".into()), Some("first".into())]);
+    assert_eq!(world.named(B, "Barrel"), [Some(old.into()), None]);
+    assert!(world.is_unsaved(world.doc(A)));
+    assert!(world.groups()[1].is_none());
+
+    unload(&world, &[A], Some("Discard")).unwrap();
+    assert_eq!(world.name_lists(A), [Some(original.clone()), Some(original)]);
+    assert_eq!(world.named(A, "Barrel"), [Some(old.into()), Some(old.into())]);
+    assert_eq!(world.named(A, "Garden"), [Some("first".into()), Some("first".into())]);
+    world.open(A);
+    world.community_name(A, "first", "").unwrap();
+    assert_eq!(world.named(A, "Garden"), [Some(String::new()), Some(String::new())]);
+    assert!(!world.is_unsaved(world.doc(A)));
+}
+
+#[test]
+fn direct_community_names_follow_a_pending_rename_through_undo_and_save() {
+    let world = world_with_lists();
+    let old = "AEG001_001_9000";
+    world.rename_with_lists(A, old, "moved");
+    world.community_name(A, "moved", "Cask").unwrap();
+    assert_eq!(world.named(A, "Cask"), [Some("moved".into()), None]);
+    world.edit(|project| project.undo(history(0)));
+    assert_eq!(world.named(A, "Barrel"), [Some("moved".into()), None]);
+    world.edit(|project| project.redo(history(0)));
+    world.call("map/save", json!({ "maps": [A] })).unwrap();
+    assert_eq!(world.named(A, "Cask"), [Some("moved".into()), Some("moved".into())]);
+    assert!(!world.is_unsaved(world.doc(A)));
+}
+
+#[test]
+fn discarding_a_concurrent_rename_returns_to_the_alias_file_just_saved() {
+    let world = world_with_lists();
+    world.rename_with_lists(A, "AEG001_001_9000", "saved");
+    world.gate.loads.lock().arrived.clear();
+    world.gate.hold(&[A]);
+    std::thread::scope(|scope| {
+        let save = scope.spawn(|| world.editor().save(&world.cx(), SaveScope::All).unwrap());
+        world.gate.wait_for(A);
+        world.rename_with_lists(A, "saved", "later");
+        world.gate.release(A);
+        assert_eq!(save.join().unwrap().saved, [A]);
+    });
+    assert_eq!(world.named(A, "Barrel"), [Some("later".into()), Some("saved".into())]);
+    world.community_name(A, "first", "Garden").unwrap();
+    unload(&world, &[A], Some("Discard")).unwrap();
+    assert_eq!(world.named(A, "Barrel"), [Some("saved".into()), Some("saved".into())]);
+    assert_eq!(world.named(A, "Garden"), [Some("first".into()), Some("first".into())]);
+    let [live, disk] = world.name_lists(A);
+    assert_eq!(live, disk);
+}
+
+#[test]
+fn first_community_name_waits_for_an_unsaved_key() {
+    let world = world_with_lists();
+    world.rename_with_lists(A, "first", "east");
+    world.community_name(A, "east", "Garden").unwrap();
+    assert_eq!(world.named(A, "Garden"), [Some("east".into()), None]);
+    unload(&world, &[A], Some("Discard")).unwrap();
+    assert_eq!(world.named(A, "Garden"), [Some(String::new()), None]);
+
+    world.open(A);
+    world.rename_with_lists(A, "first", "west");
+    world.call("map/save", json!({ "maps": [A] })).unwrap();
+    world.community_name(A, "west", "Park").unwrap();
+    assert_eq!(world.named(A, "Park"), [Some("west".into()), Some("west".into())]);
+    assert!(!world.is_unsaved(world.doc(A)));
+}
+
+#[test]
+fn direct_community_names_allow_unrelated_edits_while_writing() {
+    use std::sync::mpsc::channel;
+    use std::time::Duration;
+
+    let world = world_with_lists();
+    let old = "AEG001_001_9000";
+    let files = world.read(|project| project.parts.get::<ProjectModel>().unwrap().files.clone());
+    let (started, writing) = channel();
+    let (finish, released) = channel();
+    let released = Mutex::new(released);
+    let timeout = Duration::from_secs(10);
+    files.before_write(move |_| {
+        started.send(()).unwrap();
+        released.lock().recv_timeout(timeout).map_err(|_| AppError::invalid("Project locked during write"))
+    });
+    std::thread::scope(|scope| {
+        let writer = scope.spawn(|| world.community_name(A, "first", "Garden"));
+        writing.recv_timeout(timeout).unwrap();
+        let id = world.object(A, "first");
+        let blocked =
+            world.try_edit(|project| rename(project, vec![(id, "east".to_owned())], true)?.unwrap().run(project));
+        world.rename_with_lists(A, old, "moved");
+        finish.send(()).unwrap();
+        writer.join().unwrap().unwrap();
+        assert!(blocked.is_err());
+    });
+    assert_eq!(world.named(A, "Barrel"), [Some("moved".into()), Some(old.into())]);
+    assert_eq!(world.named(A, "Garden"), [Some("first".into()), Some("first".into())]);
+    world.rename_with_lists(A, "first", "east");
+    assert_eq!(world.named(A, "Garden"), [Some("east".into()), Some("first".into())]);
+}
+
+#[test]
+fn direct_community_names_are_published_only_after_a_successful_write() {
+    let world = world_with_lists();
+    let old = "AEG001_001_9000";
+    let files = world.read(|project| project.parts.get::<ProjectModel>().unwrap().files.clone());
+    files.before_write(|_| Err(AppError::invalid("Names file is locked")));
+    assert!(world.community_name(A, old, "Cask").is_err());
+    assert_eq!(world.named(A, "Barrel"), [Some(old.into()), None]);
+    files.before_write(|_| Ok(()));
+    world.community_name(A, old, "Cask").unwrap();
+    assert_eq!(world.named(A, "Cask"), [Some(old.into()), Some(old.into())]);
+    assert!(!world.is_unsaved(world.doc(A)));
+}
+
+#[test]
+fn save_all_keeps_selection_groups_from_every_map() {
+    let world = world_with_lists();
+    world.set_group_member(A, "first");
+    world.rename_with_lists(B, "AEG001_001_9000", "renamed_b");
+    let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
+    assert!(report.failed.is_empty());
+    assert_eq!(report.saved, [A, B]);
+    assert_eq!(world.groups(), [both("first", "renamed_b"), both("first", "renamed_b")]);
+    assert!(!world.is_unsaved(world.doc(A)) && !world.is_unsaved(world.doc(B)));
+}
+
+#[test]
+fn save_all_keeps_selection_groups_from_successful_writes_through_failure_and_retry() {
+    for failed in [0, 1] {
+        let world = world_with_lists();
+        let old = "AEG001_001_9000";
+        world.set_group_member(A, "first");
+        world.set_group_member(B, "light");
+        let files = world.read(|project| project.parts.get::<ProjectModel>().unwrap().files.clone());
+        let writes = AtomicU32::new(0);
+        files.before_write(move |files| {
+            if files.iter().any(|(path, _)| path.file_name() == "Map Groups.json")
+                && writes.fetch_add(1, Relaxed) == failed
+            {
+                return Err(AppError::invalid("Groups file is locked"));
+            }
+            Ok(())
+        });
+        let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
+        let (retry, saved, on_disk) = if failed == 0 { (A, B, both(old, "light")) } else { (B, A, both("first", old)) };
+        assert_eq!(report.saved, [saved]);
+        assert_eq!(report.failed.len(), 1);
+        assert_eq!(report.failed[0].name, retry);
+        assert_eq!(world.groups(), [both("first", "light"), on_disk]);
+        assert!(world.is_unsaved(world.doc(retry)) && !world.is_unsaved(world.doc(saved)));
+
+        let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
+        assert_eq!(report.saved, [retry]);
+        assert!(report.failed.is_empty());
+        assert_eq!(world.groups(), [both("first", "light"), both("first", "light")]);
+        assert!(!world.is_unsaved(world.doc(A)) && !world.is_unsaved(world.doc(B)));
+    }
+}
+
+#[test]
+fn save_all_keeps_selection_groups_at_the_reviewed_revision_during_a_concurrent_edit() {
+    let world = world_with_lists();
+    world.set_group_member(A, "first");
+    world.set_group_member(B, "light");
+    world.gate.loads.lock().arrived.clear();
+    world.gate.hold(&[B]);
+    std::thread::scope(|scope| {
+        let save = scope.spawn(|| world.editor().save(&world.cx(), SaveScope::All).unwrap());
+        world.gate.wait_for(B);
+        // A has already written its snapshot, and B has yet to update the shared file.
+        world.set_group_member(A, "light");
+        world.gate.release(B);
+        assert_eq!(save.join().unwrap().saved, [A, B]);
+    });
+    assert_eq!(world.groups(), [both("light", "light"), both("first", "light")]);
+    assert!(world.is_unsaved(world.doc(A)) && !world.is_unsaved(world.doc(B)));
+    let report = world.editor().save(&world.cx(), SaveScope::All).unwrap();
+    assert_eq!(report.saved, [A]);
+    assert_eq!(world.groups(), [both("light", "light"), both("light", "light")]);
 }
 
 #[test]

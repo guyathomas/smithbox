@@ -1,0 +1,252 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Table_Overview",
+      "Text": "Overview"
+    },
+    {
+      "Key": "MAP_Table_Categories",
+      "Text": "Categories"
+    },
+    {
+      "Key": "MAP_Table_Columns",
+      "Text": "Columns"
+    },
+    {
+      "Key": "MAP_Table_NoMap",
+      "Text": "Choose a loaded map to see its data."
+    },
+    {
+      "Key": "MAP_Table_Changed",
+      "Text": "Changed"
+    },
+    {
+      "Key": "MAP_Table_Issues",
+      "Text": "Issues"
+    },
+    {
+      "Key": "MAP_Table_Used",
+      "Text": "Used by"
+    },
+    {
+      "Key": "MAP_Table_Name",
+      "Text": "Name"
+    },
+    {
+      "Key": "MAP_Table_Alias",
+      "Text": "Alias"
+    },
+    {
+      "Key": "MAP_Table_CopyId",
+      "Text": "Copy entity ID"
+    },
+    {
+      "Key": "MAP_Table_CopyName",
+      "Text": "Copy name"
+    },
+    {
+      "Key": "MAP_Table_SelectUsers",
+      "Text": "Show references"
+    },
+    {
+      "Key": "MAP_Table_New",
+      "Text": "New {0}"
+    },
+    {
+      "Key": "MAP_Table_Entries",
+      "Text": "{0} entries"
+    },
+    {
+      "Key": "MAP_Table_Follow",
+      "Text": "Follow selection"
+    },
+    {
+      "Key": "MAP_Table_ShowEmpty",
+      "Text": "Empty categories"
+    },
+    {
+      "Key": "MAP_Table_ShowSub",
+      "Text": "Empty types"
+    },
+    {
+      "Key": "MAP_Table_Find",
+      "Text": "Find by name, alias or value"
+    },
+    {
+      "Key": "MAP_Table_NoRows",
+      "Text": "No matching entries."
+    },
+    {
+      "Key": "MAP_Table_Defaults",
+      "Text": "Reset to defaults"
+    },
+    {
+      "Key": "MAP_Table_Shown",
+      "Text": "Shown columns"
+    },
+    {
+      "Key": "MAP_Table_Available",
+      "Text": "Available fields"
+    },
+    {
+      "Key": "MAP_Table_ColumnSearch",
+      "Text": "Filter fields"
+    },
+    {
+      "Key": "MAP_Table_Earlier",
+      "Text": "Move {0} left"
+    },
+    {
+      "Key": "MAP_Table_Later",
+      "Text": "Move {0} right"
+    },
+    {
+      "Key": "MAP_Table_Bulk",
+      "Text": "Editing a selected row updates {0} selected {1} entries."
+    },
+    {
+      "Key": "MAP_Table_Summary",
+      "Text": "{0} errors and {1} warnings"
+    },
+    {
+      "Key": "MAP_Table_Ids",
+      "Text": "Entity IDs"
+    },
+    {
+      "Key": "MAP_Table_Range",
+      "Text": "{0} unique IDs from {1} to {2}"
+    },
+    {
+      "Key": "MAP_Table_Gaps",
+      "Text": "Unused ranges"
+    },
+    {
+      "Key": "MAP_Table_Models",
+      "Text": "Most used models"
+    },
+    {
+      "Key": "MAP_Table_Unused",
+      "Text": "Unused models"
+    },
+    {
+      "Key": "MAP_Table_Changes",
+      "Text": "Changes from the game"
+    },
+    {
+      "Key": "MAP_Table_Removed",
+      "Text": "Removed entries"
+    },
+    {
+      "Key": "MAP_Table_Restore",
+      "Text": "Restore {0}"
+    },
+    {
+      "Key": "MAP_Table_Placement",
+      "Text": "Session placement"
+    },
+    {
+      "Key": "MAP_Table_Always",
+      "Text": "{0} of {1} always present"
+    },
+    {
+      "Key": "MAP_Table_Variation",
+      "Text": "Variation {0}"
+    },
+    {
+      "Key": "MAP_Table_Random",
+      "Text": "Random appearance row {0}"
+    },
+    {
+      "Key": "MAP_Table_None",
+      "Text": "None"
+    },
+    {
+      "Key": "MAP_Table_ModelsTab",
+      "Text": "Models"
+    },
+    {
+      "Key": "MAP_Table_Part",
+      "Text": "Parts"
+    },
+    {
+      "Key": "MAP_Table_Event",
+      "Text": "Events"
+    },
+    {
+      "Key": "MAP_Table_Region",
+      "Text": "Regions"
+    },
+    {
+      "Key": "MAP_Table_Layers",
+      "Text": "Layers"
+    },
+    {
+      "Key": "MAP_Table_Routes",
+      "Text": "Routes"
+    },
+    {
+      "Key": "MAP_Table_PartPose",
+      "Text": "Part poses"
+    },
+    {
+      "Key": "MAP_Table_Sort",
+      "Text": "Sort by {0}"
+    },
+    {
+      "Key": "MAP_Table_Original",
+      "Text": "File order"
+    },
+    {
+      "Key": "MAP_Table_Select",
+      "Text": "Select {0}"
+    },
+    {
+      "Key": "MAP_Table_Exact",
+      "Text": "Exact"
+    },
+    {
+      "Key": "MAP_Table_All",
+      "Text": "Show all"
+    },
+    {
+      "Key": "MAP_Table_Edit",
+      "Text": "{0} of {1}"
+    },
+    {
+      "Key": "MAP_Table_Loading",
+      "Text": "Reading map data…"
+    },
+    {
+      "Key": "MAP_Table_Clear",
+      "Text": "Clear filters"
+    },
+    {
+      "Key": "MAP_Table_Check",
+      "Text": "Map checks"
+    },
+    {
+      "Key": "MAP_Table_UsedCount",
+      "Text": "{0} uses"
+    },
+    {
+      "Key": "MAP_Table_Show",
+      "Text": "Show {0}"
+    },
+    {
+      "Key": "MAP_Table_Hide",
+      "Text": "Hide {0}"
+    },
+    {
+      "Key": "MAP_Table_Undo",
+      "Text": "Undo"
+    },
+    {
+      "Key": "MAP_Table_Revert",
+      "Text": "Revert {0}"
+    },
+    {
+      "Key": "MAP_Table_RemoveColumn",
+      "Text": "Remove {0}"
+    }
+  ]
+}

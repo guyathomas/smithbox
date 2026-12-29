@@ -1,0 +1,292 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_Filters_Navmesh_Models_Title",
+      "Text": "Navmesh models"
+    },
+    {
+      "Key": "MAP_Filters_Navmesh_Models_TT",
+      "Text": "Show the map's original navmesh geometry separately from the Navigation tool overlay."
+    },
+    {
+      "Key": "MAP_FileTool_NoRow",
+      "Text": "No row with this ID in PartsTokenParam"
+    },
+    {
+      "Key": "MAP_FileTool_NoParam",
+      "Text": "PartsTokenParam is not loaded"
+    },
+    {
+      "Key": "MAP_FileTool_Above",
+      "Text": "Insert above"
+    },
+    {
+      "Key": "MAP_FileTool_Below",
+      "Text": "Insert below"
+    },
+    {
+      "Key": "MAP_FileTool_Load",
+      "Text": "Load Lists"
+    },
+    {
+      "Key": "MAP_FileTool_Entry",
+      "Text": "Entry File Lists"
+    },
+    {
+      "Key": "MAP_FileTool_Tokens",
+      "Text": "Parts Token ID Lists"
+    },
+    {
+      "Key": "MAP_FileTool_Threads",
+      "Text": "AI Thread Info"
+    },
+    {
+      "Key": "MAP_FileTool_Edit",
+      "Text": "Edit map list"
+    },
+    {
+      "Key": "MAP_FileTool_Cancel",
+      "Text": "Cancel"
+    },
+    {
+      "Key": "MAP_FileTool_Number",
+      "Text": "Enter an integer from {0} to {1}."
+    },
+    {
+      "Key": "MAP_FileTool_File",
+      "Text": "File"
+    },
+    {
+      "Key": "MAP_FileTool_Choose",
+      "Text": "Choose a file"
+    },
+    {
+      "Key": "MAP_FileTool_Save",
+      "Text": "Save file"
+    },
+    {
+      "Key": "MAP_FileTool_Revert",
+      "Text": "Revert"
+    },
+    {
+      "Key": "MAP_FileTool_RevertDetail",
+      "Text": "Discard the changes to {0} and its undo history?"
+    },
+    {
+      "Key": "MAP_FileTool_NoFiles",
+      "Text": "No list files found"
+    },
+    {
+      "Key": "MAP_FileTool_ListName",
+      "Text": "New list name"
+    },
+    {
+      "Key": "MAP_FileTool_Copy",
+      "Text": "Duplicate list"
+    },
+    {
+      "Key": "MAP_FileTool_Mission",
+      "Text": "Mission number"
+    },
+    {
+      "Key": "MAP_FileTool_NewMission",
+      "Text": "New file"
+    },
+    {
+      "Key": "MAP_FileTool_All",
+      "Text": "All maps"
+    },
+    {
+      "Key": "MAP_FileTool_RemoveMap",
+      "Text": "Remove map"
+    },
+    {
+      "Key": "MAP_FileTool_RemoveDetail",
+      "Text": "Remove {0} and all its entries from this file?"
+    },
+    {
+      "Key": "MAP_FileTool_Generate",
+      "Text": "Generate"
+    },
+    {
+      "Key": "MAP_FileTool_ConfirmGenerate",
+      "Text": "Replace the entries with assignments from the loaded maps, including unsaved changes?"
+    },
+    {
+      "Key": "MAP_FileTool_Blank",
+      "Text": "Add with blank hash"
+    },
+    {
+      "Key": "MAP_FileTool_BlankDetail",
+      "Text": "Add {0} with a value of zero? The game may skip it."
+    },
+    {
+      "Key": "MAP_FileTool_Copied",
+      "Text": "Copied the spelling and value from {0}."
+    },
+    {
+      "Key": "MAP_FileTool_BlankAdded",
+      "Text": "Added the path with a blank hash."
+    },
+    {
+      "Key": "MAP_FileTool_Owner",
+      "Text": "Owner"
+    },
+    {
+      "Key": "MAP_FileTool_Assumed",
+      "Text": "Possible invasion point {0}. This link is unconfirmed for Dark Souls III."
+    },
+    {
+      "Key": "MAP_FileTool_Invasion",
+      "Text": "Auto invade point {0}"
+    },
+    {
+      "Key": "MAP_FileTool_LoadMap",
+      "Text": "Load map"
+    },
+    {
+      "Key": "MAP_FileTool_Default",
+      "Text": "Default list for this map"
+    },
+    {
+      "Key": "MAP_FileTool_NoOwner",
+      "Text": "No matching object in this map"
+    },
+    {
+      "Key": "MAP_FileTool_Maps",
+      "Text": "Maps"
+    },
+    {
+      "Key": "MAP_FileTool_Map",
+      "Text": "Map ID"
+    },
+    {
+      "Key": "MAP_FileTool_BlockValue",
+      "Text": "Block {0}"
+    },
+    {
+      "Key": "MAP_FileTool_Matches",
+      "Text": "Matches all {0} enemies"
+    },
+    {
+      "Key": "MAP_FileTool_Different",
+      "Text": "Differs from the {0} enemies in the map"
+    },
+    {
+      "Key": "MAP_FileTool_Block",
+      "Text": "Block"
+    },
+    {
+      "Key": "MAP_FileTool_AddMap",
+      "Text": "Add map"
+    },
+    {
+      "Key": "MAP_FileTool_TokensHint",
+      "Text": "Generate uses enemies followed by dummy enemies in map order. It skips token ID −1 and keeps duplicates."
+    },
+    {
+      "Key": "MAP_FileTool_ThreadsHint",
+      "Text": "Load every listed map before generating. Only enemies receive slots. Slot numbering continues across maps."
+    },
+    {
+      "Key": "MAP_FileTool_Redistribute",
+      "Text": "Redistribute slots"
+    },
+    {
+      "Key": "MAP_FileTool_AddToken",
+      "Text": "Add token"
+    },
+    {
+      "Key": "MAP_FileTool_Entries",
+      "Text": "Entries ({0})"
+    },
+    {
+      "Key": "MAP_FileTool_Raw",
+      "Text": "Raw text"
+    },
+    {
+      "Key": "MAP_FileTool_Apply",
+      "Text": "Apply"
+    },
+    {
+      "Key": "MAP_FileTool_Path",
+      "Text": "Path"
+    },
+    {
+      "Key": "MAP_FileTool_Add",
+      "Text": "Add entry"
+    },
+    {
+      "Key": "MAP_FileTool_Comment",
+      "Text": "Add comment"
+    },
+    {
+      "Key": "MAP_FileTool_Filter",
+      "Text": "Filter entries"
+    },
+    {
+      "Key": "MAP_FileTool_Previous",
+      "Text": "Previous"
+    },
+    {
+      "Key": "MAP_FileTool_Next",
+      "Text": "Next"
+    },
+    {
+      "Key": "MAP_FileTool_Enabled",
+      "Text": "Enabled"
+    },
+    {
+      "Key": "MAP_FileTool_Up",
+      "Text": "Move up"
+    },
+    {
+      "Key": "MAP_FileTool_Down",
+      "Text": "Move down"
+    },
+    {
+      "Key": "MAP_FileTool_Duplicate",
+      "Text": "Duplicate"
+    },
+    {
+      "Key": "MAP_FileTool_Remove",
+      "Text": "Remove"
+    },
+    {
+      "Key": "MAP_FileTool_Note",
+      "Text": "Comment"
+    },
+    {
+      "Key": "MAP_FileTool_EmptyHash",
+      "Text": "Blank hash"
+    },
+    {
+      "Key": "MAP_FileTool_Token",
+      "Text": "Token ID"
+    },
+    {
+      "Key": "MAP_FileTool_Expected",
+      "Text": "Enemy token ID is {0}."
+    },
+    {
+      "Key": "MAP_FileTool_Index",
+      "Text": "Enemy"
+    },
+    {
+      "Key": "MAP_FileTool_Slot",
+      "Text": "Slot / {0}"
+    },
+    {
+      "Key": "MAP_Extract_Confirm",
+      "Text": "Export the selection ({0}) to {1} and write its materials and any selected textures?"
+    },
+    {
+      "Key": "MAP_Extract_New",
+      "Text": "Create new files"
+    },
+    {
+      "Key": "MAP_Extract_Replace",
+      "Text": "Replace existing files"
+    }
+  ]
+}

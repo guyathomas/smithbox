@@ -1,16 +1,16 @@
 {
   "Entries": [
-    {
-      "Key": "VIEWPORT_Rendering_DrawParam_Env_Textures",
-      "Text": "Env: diffuse {0} x {1}; specular {2} x {3}"
-    },
-    {
-      "Key": "VIEWPORT_Rendering_BTL_Near",
-      "Text": "Lights near the camera: {0}"
-    },
-    {
-      "Key": "VIEWPORT_Menubar_Map_Lighting_Lit",
-      "Text": "Lit from {0}"
-    }
+    { "Key": "VIEWPORT_Shading_SH", "Text": "Spherical harmonics" },
+    { "Key": "VIEWPORT_Shading_Dominant", "Text": "Dominant light" },
+    { "Key": "VIEWPORT_Shading_Tone", "Text": "Tone curve" },
+    { "Key": "VIEWPORT_Shading_ShadowSplits", "Text": "Shadow cascade splits" },
+    { "Key": "VIEWPORT_Shading_ShadowRange", "Text": "Shadow distance" },
+    { "Key": "VIEWPORT_Shading_Adaptation", "Text": "Exposure range" },
+    { "Key": "VIEWPORT_Shading_Bloom", "Text": "Bloom threshold and alpha" },
+    { "Key": "VIEWPORT_Shading_Glow", "Text": "Glow scale" },
+    { "Key": "VIEWPORT_Shading_Fog", "Text": "Fog range" },
+    { "Key": "VIEWPORT_Rendering_DrawParam_Env_Textures", "Text": "Env: diffuse {0} x {1}; specular {2} x {3}" },
+    { "Key": "VIEWPORT_Rendering_BTL_Near", "Text": "Lights near the camera: {0}" },
+    { "Key": "VIEWPORT_Menubar_Map_Lighting_Lit", "Text": "Lit from {0}" }
   ]
 }

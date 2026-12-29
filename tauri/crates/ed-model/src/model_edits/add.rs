@@ -23,6 +23,17 @@ fn single(model: &ModelDoc, kind: ObjectKind, objects: &[u32]) -> Option<usize> 
 /// The games hang every dummy off a group node, its parent bone, whose space it is in. It is the one that most dummies on the
 /// same attach bone have, or else most of the model.
 pub fn new_dummy(project: &Project, doc: DocId, selected: &[u32], point: Vector3) -> Result<AddObject> {
+    let display = project.parts.get::<ModelBank>()?.open(doc)?.display_rotation;
+    new_dummy_in(project, doc, selected, point, display)
+}
+
+pub(super) fn new_dummy_in(
+    project: &Project,
+    doc: DocId,
+    selected: &[u32],
+    point: Vector3,
+    display: sb_io::Quaternion,
+) -> Result<AddObject> {
     let model = project.parts.get::<ModelBank>()?.open(doc)?;
     let flver = model.flver();
     let (nodes, dummies) = (&flver.nodes, &flver.dummies);
@@ -41,7 +52,7 @@ pub fn new_dummy(project: &Project, doc: DocId, selected: &[u32], point: Vector3
         let bone = bone as i16;
         (group_of(nodes, dummies, bone), bone, world(bone).translation())
     } else {
-        let from_display = invert(&Matrix4x4::from_quaternion(model.display_rotation));
+        let from_display = invert(&Matrix4x4::from_quaternion(display));
         let point = from_display.map_or(point, |from_display| point.transform(&from_display));
         (group_of(nodes, dummies, -1), -1, point)
     };

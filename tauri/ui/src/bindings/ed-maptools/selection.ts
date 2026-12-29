@@ -12,10 +12,20 @@ add: boolean, view: number, group: string, };
 
 export type DescribeMapObjects = { view: number, language: MapNameLanguage, };
 
+export type DeveloperNames = { view: number, map: DocId, japanese: boolean, };
+
+export type Expand = { view: number, map: DocId, by: SelectionBy, commands: Array<string>, any: boolean, };
+
 /**
  * C#: `ViewportGridType`
  */
 export type GridKind = "Primary" | "Secondary" | "Tertiary";
+
+export type GroupAction = "Create" | "Rename" | "Add" | "Remove" | "Delete" | "DeleteWithObjects";
+
+export type GroupEdit = { view: number, map: DocId, guid: string, name: string, objects: Array<number>, action: GroupAction, clear: boolean, };
+
+export type GroupList = { map: DocId, name: string, game: ProjectType, groups: Array<SelectionGroup>, selected: Array<number>, };
 
 /**
  * What a collision and the parts on it are to each other.
@@ -61,6 +71,13 @@ any: boolean, };
 
 export type OfMapGroup = { view: number, group: string, };
 
+export type OfView = { view: number, };
+
+/**
+ * The game of a project. In files and on the page it is the number the C# program uses.
+ */
+export type ProjectType = number;
+
 export type RenameMapGroup = { name: string, view: number, group: string, };
 
 /**
@@ -81,10 +98,26 @@ add: boolean, view: number, group: string, };
  */
 export type SelectMapObjectsLike = "Type" | "ModelName" | "Layer";
 
+export type SelectionBy = "Commands" | "Type" | "Model" | "Ceremony" | "ReferencedCollision" | "ReferencingParts";
+
+export type SelectionGroup = { guid: string, name: string, objects: Array<number>, missing: Array<string>, };
+
 export type ShowMapGroup = { visible: boolean, view: number, group: string, };
+
+export type SnapGrid = { view: number, grid: GridKind, };
+
+export type ViewAction = "Frame" | "Pull" | "Show" | "Hide" | "Flip";
+
+export type ViewObjects = { view: number, map: DocId, objects: Array<number>, command: ViewAction, };
 
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {
+  'map/selection/expand': 'edit',
+  'map/selection/groups': 'query',
+  'map/selection/group': 'edit',
+  'map/selection/grid': 'edit',
+  'map/selection/view': 'edit',
+  'map/selection/developer-names': 'task',
   'map/selection/about': 'query',
   'map/selection/names': 'query',
   'map/selection/like': 'edit',
@@ -106,6 +139,11 @@ export const kinds = {
 
 declare module '$lib/api' {
   interface ProjectCommands {
+    'map/selection/expand': { args: Expand; result: number }
+    'map/selection/groups': { args: OfView; result: GroupList | null }
+    'map/selection/group': { args: GroupEdit; result: Changes | null }
+    'map/selection/grid': { args: SnapGrid; result: Changes | null }
+    'map/selection/view': { args: ViewObjects; result: Changes | null }
     'map/selection/about': { args: MapQueryOfView; result: MapSelectionAbout }
     'map/selection/names': { args: MapQueryOfView; result: string }
     'map/selection/like': { args: SelectLike; result: number }
@@ -124,6 +162,7 @@ declare module '$lib/api' {
     'map/names/available': { args: null; result: boolean }
   }
   interface ProjectTasks {
+    'map/selection/developer-names': { args: DeveloperNames; result: Changes | null }
     'map/names/describe': { args: DescribeMapObjects; result: Changes | null }
   }
 }

@@ -5,7 +5,7 @@
 mod common;
 
 use common::*;
-use ed_map::session::{hold_closed, load_map, LoadOptions};
+use ed_map::session::{load_map, LoadOptions, MapWriteClaim};
 use sb_contract::*;
 use sb_fields::Value as Field;
 use sb_maps::read::MapFile;
@@ -220,7 +220,8 @@ fn an_edit_is_one_step_of_the_loaded_maps_and_is_written_to_the_others() {
     assert!(changes[2].ends_with("NPCParamID: 30 -> 60"), "{changes:?}");
 
     // Another plan than the one that the user sees isn't carried out
-    let apply = |plan: &Value| world.call("map/mass-edit/apply", json!({ "view": 0, "plan": plan }));
+    let apply =
+        |plan: &Value| world.call("map/mass-edit/apply", json!({ "view": 0, "plan": plan, "unloaded": [CLOSED] }));
     let old = plan["id"].clone();
     let plan = world.plan(&steps);
     assert_eq!(apply(&old).unwrap_err().code, ErrorCode::Refused);
@@ -237,17 +238,105 @@ fn an_edit_is_one_step_of_the_loaded_maps_and_is_written_to_the_others() {
 }
 
 #[test]
+fn a_closed_map_is_never_written_without_the_reviewed_list() {
+    for delete in [false, true] {
+        let world = world();
+        let found = world.find("LoadedMaps", json!({ "name": "c1000_9001" })).unwrap()["found"].clone();
+        let plan = world.plan(&[step("NPCParamID", "Set", "777")]);
+        assert_eq!(found["unloaded"], json!([]));
+        assert_eq!(plan["unloaded"], json!([]));
+        world.call("map/unload", json!({ "maps": [OPEN], "answer": null })).unwrap();
+        let result = if delete {
+            world.call("map/mass-edit/delete", json!({ "view": 0, "found": found["id"], "unloaded": [] }))
+        } else {
+            world.call("map/mass-edit/apply", json!({ "view": 0, "plan": plan["id"], "unloaded": [] }))
+        };
+        world.load(OPEN);
+        assert_eq!(world.enemies(OPEN), ["c1000_9000 10", "c1000_9001 20", "c1000_9002 30"]);
+        assert_eq!(result.unwrap_err().code, ErrorCode::Refused);
+    }
+}
+
+#[test]
+fn closing_a_map_while_the_task_writes_another_does_not_expand_the_write_list() {
+    let world = world();
+    // OPEN sorts before CLOSED. Make the first one the disk write and the second one live.
+    world.load(CLOSED);
+    world.call("map/unload", json!({ "maps": [OPEN], "answer": null })).unwrap();
+    let found = world.find("AllMaps", json!({ "name": "c1000_9001|c1000_9005" })).unwrap()["found"].clone();
+    assert_eq!(found["unloaded"], json!([OPEN]));
+    let host = std::sync::Arc::downgrade(&world.host);
+    let id = world.id;
+    world
+        .host
+        .read_project(id, |project| {
+            project.parts.get::<sb_project::vfs::ProjectFiles>()?.before_write(move |files| {
+                if files.iter().any(|(path, _)| path.as_str().contains(OPEN)) {
+                    let cx = TaskContext::detached(&host.upgrade().unwrap(), Some(id));
+                    let outcome = ed_map::session::unload_maps(&cx, &[CLOSED.to_owned()], None)?;
+                    assert_eq!(outcome, ed_map::session::Unloaded::Done);
+                }
+                Ok(())
+            });
+            Ok(())
+        })
+        .unwrap();
+    let args = json!({ "view": 0, "found": found["id"], "unloaded": found["unloaded"] });
+    let applied = world.call("map/mass-edit/delete", args).unwrap()["applied"].clone();
+    assert_eq!((&applied["written"], &applied["count"], &applied["otherView"]), (&json!(1), &json!(1), &json!(1)));
+    assert_eq!(world.enemies(CLOSED), ["c1000_9000 10", "c1000_9005 50"]);
+}
+
+#[test]
+fn a_rename_during_another_maps_write_invalidates_the_live_target() {
+    for delete in [false, true] {
+        let world = world();
+        let found = world.find("AllMaps", json!({ "name": "c1000_9001|c1000_9005" })).unwrap()["found"].clone();
+        let plan = world.plan(&[step("NPCParamID", "Set", "777")]);
+        // The engine has already read OPEN when it reaches the writer for CLOSED.
+        let host = std::sync::Arc::downgrade(&world.host);
+        let id = world.id;
+        world
+            .host
+            .read_project(id, |project| {
+                let map = project.parts.get::<ed_map::session::MapSession>()?.find(OPEN).unwrap();
+                let target = map.of_kind(ed_map::session::EntityKind::Part).nth(1).unwrap().0;
+                project.parts.get::<sb_project::vfs::ProjectFiles>()?.before_write(move |_| {
+                    host.upgrade().unwrap().edit_project(id, |project| {
+                        let step = ed_map::actions::rename(project, vec![(target, "c1000_9800".into())], false)?;
+                        step.unwrap().run(project)?;
+                        Ok(())
+                    })
+                });
+                Ok(())
+            })
+            .unwrap();
+        let result = if delete {
+            world.call("map/mass-edit/delete", json!({ "view": 0, "found": found["id"], "unloaded": [CLOSED] }))
+        } else {
+            world.call("map/mass-edit/apply", json!({ "view": 0, "plan": plan["id"], "unloaded": [CLOSED] }))
+        };
+        let applied = result.unwrap()["applied"].clone();
+        assert_eq!(applied["written"], 1, "{applied}");
+        assert_eq!(world.enemies(OPEN), ["c1000_9000 10", "c1000_9800 20", "c1000_9002 30"]);
+        assert_eq!((&applied["count"], &applied["stale"], &applied["unsaved"]), (&json!(1), &json!(1), &json!(false)));
+        world.undo();
+        assert_eq!(world.enemies(OPEN)[1], "c1000_9001 20");
+    }
+}
+
+#[test]
 fn a_map_is_not_loaded_while_it_is_written() {
     let world = world();
-    let closed = || [CLOSED.to_owned()].into_iter().collect();
-    let held = world.host.edit_project(world.id, |project| hold_closed(project, closed())).unwrap();
+    let closed = [CLOSED.to_owned()];
+    let held = world.host.edit_project(world.id, |project| MapWriteClaim::acquire(project, &closed)).unwrap();
     let load = |project: &mut Project| load_map(project, 0, CLOSED, LoadOptions::default());
     assert_eq!(world.host.edit_project(world.id, load).unwrap_err().code, ErrorCode::Refused);
     drop(held);
     // Nor written while it is loaded
-    let refused = world
-        .host
-        .edit_project(world.id, |project| load(project).map(|()| hold_closed(project, closed()).err().unwrap()));
+    let refused = world.host.edit_project(world.id, |project| {
+        load(project).map(|()| MapWriteClaim::acquire(project, &closed).err().unwrap())
+    });
     assert_eq!(refused.unwrap().code, ErrorCode::Refused);
     world.wait();
     assert_eq!(world.enemies(CLOSED), ["c1000_9000 10", "c1000_9005 50"]);
@@ -267,13 +356,15 @@ fn what_cannot_be_edited_or_changed_since_is_left_alone() {
 
     let first = |project: &Project| {
         let map = project.parts.get::<ed_map::session::MapSession>()?.find(OPEN).unwrap();
-        Ok(map.of_kind(ed_map::session::EntityKind::Part).next().unwrap().0)
+        Ok((map.id(), map.of_kind(ed_map::session::EntityKind::Part).next().unwrap().0))
     };
-    let first = world.host.read_project(world.id, first).unwrap();
+    let (map, first) = world.host.read_project(world.id, first).unwrap();
     let set = json!({
-        "view": 0, "category": "Part", "name": "Enemy", "object": first, "path": "NPCParamID", "text": "11",
+        "view": 0, "map": map, "objects": [first], "path": "NPCParamID", "text": "11",
     });
-    assert_eq!(world.call("map/data/set", set).unwrap(), Value::Null);
+    let changed = world.call("map/data/set", set).unwrap();
+    assert_eq!(changed["docs"], json!([map]));
+    assert_eq!(changed["ids"]["These"], json!([first]));
     let applied = world.call("map/mass-edit/apply", json!({ "view": 0, "plan": plan["id"] })).unwrap();
     assert_eq!((&applied["applied"]["count"], &applied["applied"]["stale"]), (&json!(1), &json!(1)));
     assert_eq!(world.enemies(OPEN), ["c1000_9000 11", "c1000_9001 20", "c1000_9002 20"]);
@@ -309,7 +400,8 @@ fn only_the_selected_objects_are_looked_through() {
 fn what_was_found_is_deleted_in_one_step() {
     let world = world();
     let found = world.find("AllMaps", json!({ "name": "c1000_9001|c1000_9005" })).unwrap()["found"].clone();
-    let delete = |found: &Value| world.call("map/mass-edit/delete", json!({ "view": 0, "found": found }));
+    let delete =
+        |found: &Value| world.call("map/mass-edit/delete", json!({ "view": 0, "found": found, "unloaded": [CLOSED] }));
     assert_eq!(delete(&json!(1_000_000)).unwrap_err().code, ErrorCode::Refused);
     let applied = delete(&found["id"]).unwrap()["applied"].clone();
     assert_eq!((&applied["action"], &applied["count"]), (&json!("Delete"), &json!(2)));
@@ -338,7 +430,8 @@ fn a_closed_view_leaves_nothing_to_the_next() {
     world.call("map/mass-edit/find", find).unwrap();
     let steps = json!({ "view": view, "steps": [step("NPCParamID", "Set", "7")] });
     let plan = world.call("map/mass-edit/plan", steps).unwrap()["plan"].clone();
-    let applied = world.call("map/mass-edit/apply", json!({ "view": view, "plan": plan["id"] })).unwrap();
+    let args = json!({ "view": view, "plan": plan["id"], "unloaded": plan["unloaded"] });
+    let applied = world.call("map/mass-edit/apply", args).unwrap();
     assert_eq!((&applied["applied"]["otherView"], &applied["applied"]["count"]), (&json!(3), &json!(2)));
 
     let of = json!({ "view": view, "mode": "Global" });

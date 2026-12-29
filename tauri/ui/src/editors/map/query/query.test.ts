@@ -283,7 +283,7 @@ test('changing the objects that were found', async () => {
   await button('MAP_MassEditTool_Apply').click()
   await expect.element(page.getByText('Applied to 2 objects.')).toBeVisible()
   await expect.element(page.getByText('m12 failed: It is read-only')).toBeVisible()
-  expect(sent('map/mass-edit/apply')).toHaveLength(1)
+  expect(sent('map/mass-edit/apply')).toMatchObject([{ unloaded: [] }])
 })
 
 test('maps that are not loaded are written after a question', async () => {
@@ -300,6 +300,7 @@ test('maps that are not loaded are written after a question', async () => {
   expect(sent('map/mass-edit/apply')).toEqual([])
   await dialog.getByRole('button', { name: 'MAP_MassEditTool_Apply', exact: true }).click()
   await expect.element(page.getByText('Wrote 1 maps.')).toBeVisible()
+  expect(sent('map/mass-edit/apply')).toMatchObject([{ unloaded: ['m11_00_00_00'] }])
 })
 
 test('each kind of field has its own values', async () => {
@@ -340,4 +341,20 @@ test('objects are deleted after a question, unless the inputs are others', async
   expect(sent('map/mass-edit/delete')).toEqual([])
   await dialog.getByRole('button', { name: 'MAP_MassEditTool_Delete', exact: true }).click()
   await expect.element(page.getByText('Deleted 2 objects.')).toBeVisible()
+  expect(sent('map/mass-edit/delete')).toMatchObject([{ unloaded: [] }])
+})
+
+test('deletion sends the same unloaded maps that were named in the warning', async () => {
+  const { button, choose, page, sent } = await setup(MassEdit)
+  await choose('MAP_MassEditTool_Scope', 'MAP_MassEditTool_Scope_All_Maps')
+  await button('MAP_MassEditTool_Find').click()
+  await expect.element(page.getByText('3 objects in 2 maps')).toBeVisible()
+  await page.getByRole('tab', { name: editTab }).click()
+  await choose('MAP_MassEditTool_Action_Header', 'MAP_MassEditTool_Action_Delete')
+  await button('MAP_MassEditTool_Delete').click()
+  await expect.element(dialog.getByText(/m11_00_00_00/)).toBeVisible()
+  expect(sent('map/mass-edit/delete')).toEqual([])
+  await dialog.getByRole('button', { name: 'MAP_MassEditTool_Delete', exact: true }).click()
+  await expect.element(page.getByText('Deleted 2 objects.')).toBeVisible()
+  expect(sent('map/mass-edit/delete')).toMatchObject([{ unloaded: ['m11_00_00_00'] }])
 })

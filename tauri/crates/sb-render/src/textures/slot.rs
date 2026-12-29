@@ -58,6 +58,33 @@ impl TextureSlot {
         self.index
     }
 
+    /// An image made by an editor, such as the FaceGen texture. Replacing it
+    /// preserves the index already written to the character's materials.
+    pub fn fill_srgb(&self, label: &str, width: u32, height: u32, rgba: Vec<u8>) -> Result<(), super::LoadError> {
+        if self.kind != TextureKind::D2 {
+            return Err(FillError("an RGBA image needs a 2D slot").into());
+        }
+        super::data::check_size(self.kind, width as i32, height as i32, 1)?;
+        let bytes = rgba.len();
+        if (width as usize).checked_mul(height as usize).and_then(|n| n.checked_mul(4)) != Some(bytes) {
+            return Err(FillError("the image does not have four bytes per pixel").into());
+        }
+        let data = super::TextureData {
+            kind: self.kind,
+            format: wgpu::TextureFormat::Rgba8UnormSrgb,
+            width,
+            height,
+            depth: 1,
+            levels: 1,
+            legacy_srgb_bc1: false,
+            start: 0,
+            layer_size: bytes,
+            bytes: rgba.into(),
+        };
+        self.fill(super::upload(self.tables.gpu(), label, &data)?)?;
+        Ok(())
+    }
+
     /// Puts a texture into the slot, in place of the one before if there was one. It can't be a depth texture, or any that
     /// can't be filtered: a pass must bind those by itself.
     ///

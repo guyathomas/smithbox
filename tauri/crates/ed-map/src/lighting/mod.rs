@@ -10,6 +10,7 @@
 
 pub mod draw_params;
 pub mod environment;
+pub mod files;
 pub mod gparams;
 pub mod lightmaps;
 pub mod probes;
@@ -26,7 +27,7 @@ use sb_render::scene_pipeline::{LightingProfile, MapLighting};
 use sb_scripts::gparam::Gparam;
 use sb_settings::ViewportSettings;
 
-use crate::dressing::gparams::{area, has_file, weather_overlays, AreaFiles};
+use crate::lighting::files::{area, has_file, weather_overlays, AreaFiles};
 use gparams::{resolve, wetness, Chain, MODEL_SET, SCENE_SET};
 
 /// The light of a map at the time of day and in the weather of the settings

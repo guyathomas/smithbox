@@ -15,19 +15,13 @@ use sb_render::gpu_core::*;
 use sb_render::scene_core::{self, *};
 use sb_render::scene_pipeline::{self, *};
 use sb_render::textures::{self, TableSizes, TextureKind, TextureSlot};
-use sb_render::{flver_shaders, fog, lighting};
+use sb_render::{flver_shaders, lighting};
 use serde_json::Value;
 use wgpu::util::DeviceExt;
 use wgpu::{BufferUsages, Extent3d, TextureFormat, TextureUsages, TextureView};
 
-const FILES: &[ShaderFiles] = &[
-    scene_pipeline::SHADERS,
-    basic_shaders::SHADERS,
-    lighting::SHADERS,
-    fog::SHADERS,
-    flver_shaders::SHADERS,
-    DEPTH_FILES,
-];
+const FILES: &[ShaderFiles] =
+    &[scene_pipeline::SHADERS, basic_shaders::SHADERS, lighting::SHADERS, flver_shaders::SHADERS, DEPTH_FILES];
 /// Puts a colour into a depth texture, which nothing can be copied to
 const DEPTH_FILES: ShaderFiles = &[(
     "TestDepth.wgsl",

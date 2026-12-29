@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { editorProject } from './editor-project'
 
-// A map in 3D. The maps are made by crates/ed-map/tests/page.rs, and have no files of models: markers are in their place. What a
-// picture shows is tested from Rust (crates/ed-map/src/scene/tests.rs)
 const project = editorProject({
   name: 'map-scene',
   editor: 'map',
@@ -11,73 +9,79 @@ const project = editorProject({
   enables: { EnableMapEditor: true },
 })
 
-test('a map in its viewports', async ({ page }) => {
-  test.setTimeout(600_000)
+test('frame a loaded map, select a part and change the viewport filters', async ({ page }) => {
+  test.setTimeout(300_000)
   const problems: string[] = []
   page.on('pageerror', (error) => problems.push(error.message))
   await page.setViewportSize({ width: 1720, height: 1000 })
   await project.open(page)
-  const viewport = project.panel(page, 'viewport')
+  const maps = project.panel(page, 'maps')
   const contents = project.panel(page, 'contents')
-  const button = (name: string) => viewport.getByRole('button', { name, exact: true })
+  const scene = project.panel(page, 'viewport')
   const tree = (name: RegExp) => contents.getByRole('treeitem', { name })
-  const menuItem = (name: RegExp) => page.locator('.kit-popup').getByRole('menuitem', { name })
-  await expect(button('Characters')).toBeVisible({ timeout: 120_000 })
+  const menu = async (name: string) => {
+    await scene.getByRole('button', { name: 'Settings', exact: true }).click()
+    await page.getByRole('menuitem', { name, exact: true }).hover()
+  }
 
-  await project
-    .panel(page, 'maps')
-    .getByRole('option', { name: /m10_00_00_00/ })
-    .click({ button: 'right' })
-  await menuItem(/^Load Map( |$)/).click()
-  await expect(tree(/^\s*Part/)).toBeVisible({ timeout: 30_000 })
+  await maps.getByRole('textbox').fill('m10_00')
+  await maps.getByRole('option', { name: /m10_00_00_00/ }).click({ button: 'right' })
+  await page.getByRole('menuitem', { name: /^Load Map( |$)/ }).click()
+  await expect(tree(/^\s*m10_00_00_00/)).toBeVisible({ timeout: 30_000 })
+  await expect(scene.locator('canvas')).toBeVisible({ timeout: 120_000 })
+  await expect(scene).toContainText('6 of 6 objects visible', { timeout: 30_000 })
   await tree(/^\s*Part/).dblclick()
-  await tree(/^\s*Enemy/).dblclick()
-
-  // Framed, it is in the middle, where a click finds it
-  const enemy = tree(/^\s*c1000_9000/)
-  await enemy.dblclick()
-  await expect(enemy).toHaveAttribute('aria-selected', 'true')
-  const canvas = viewport.locator('canvas').first()
-  const clickInMiddle = async () => {
-    const box = (await canvas.boundingBox())!
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
-    await page.waitForTimeout(300)
-    return enemy.getAttribute('aria-selected')
-  }
-  await tree(/^\s*c0000_9000/).click()
-  await expect(enemy).toHaveAttribute('aria-selected', 'false')
-  await expect.poll(clickInMiddle, { timeout: 60_000 }).toBe('true')
-  await project.picture(page, '1-framed')
-
-  // Three more, each with its own camera
-  await page.getByRole('menuitem', { name: 'View', exact: true }).click()
-  await menuItem(/^Add Top, Front and Right Viewports/).click()
-  await expect(viewport.locator('canvas')).toHaveCount(4, { timeout: 60_000 })
-  await page.waitForTimeout(3000)
-  await project.picture(page, '2-axes')
-
-  await button('Characters').first().click()
-  await expect(button('Characters').first()).toHaveAttribute('aria-pressed', 'false')
-
-  // The regions of a type
-  const openTypes = async () => {
-    await button('Settings').first().click()
-    await menuItem(/^Region Types/).hover()
-  }
-  await openTypes()
-  const type = page.locator('.kit-popup').getByRole('menuitemcheckbox').last()
-  await expect(type).toBeVisible()
-  await project.picture(page, '3-regions')
+  await tree(/^\s*Collision/).dblclick()
+  await tree(/^\s*h000100/).click()
+  await scene.getByRole('button', { name: 'Frame selection', exact: true }).click()
+  await expect(scene.getByText('h000100', { exact: true })).toBeVisible({ timeout: 60_000 })
+  await project.picture(page, '1-selection')
+  await menu('Object filters')
+  await page.getByRole('menuitemcheckbox', { name: 'Characters', exact: true }).click()
+  await expect(scene).toContainText('4 of 6 objects visible')
   await page.keyboard.press('Escape')
   await page.keyboard.press('Escape')
+  await menu('Region types')
+  await page.getByRole('menuitemcheckbox', { name: /Other \(1\)/ }).click()
+  await expect(scene).toContainText('3 of 6 objects visible')
   await page.keyboard.press('Escape')
-
-  // The tool for the look of the active viewport
+  await page.keyboard.press('Escape')
+  await project.picture(page, '2-filters')
   const tools = page.locator('[data-panel^="map/tools"]')
-  await tools.getByRole('button', { name: 'Viewport Rendering', exact: true }).click()
+  const picker = tools.getByRole('combobox', { name: 'The tool to show' })
+  const button = (name: string) => tools.getByRole('button', { name, exact: true })
+  const choose = async (name: string) => {
+    if (await picker.count()) {
+      await picker.click()
+      await page.getByRole('option', { name: new RegExp(`${name}$`) }).click()
+    } else {
+      await button(name).click()
+    }
+  }
+  await choose('Record Camera')
+  const mode = tools.getByRole('checkbox', { name: 'Record Mode', exact: true })
+  await mode.click()
+  await expect(scene.getByText(/^Record Mode: press /)).toBeVisible()
+  await button('Record').click()
+  await expect(scene.getByRole('status').filter({ hasText: /Recording .* to stop/ })).toBeVisible({ timeout: 30_000 })
+  await scene.getByRole('button', { name: 'Frame all', exact: true }).click()
+  await expect(tools.getByText(/^Recording: .* (?:[2-9]|\d{2,}) samples\./)).toBeVisible({ timeout: 30_000 })
+  await project.picture(page, '3-camera')
+  await mode.click()
+  await expect(tools.getByText(/^Saved clip /)).toBeVisible({ timeout: 30_000 })
+  const clip = tools.getByRole('textbox', { name: 'Rename', exact: true }).first()
+  await clip.fill('Camera Path')
+  await clip.press('Enter')
+  await expect(clip).toHaveValue('Camera Path')
+  await button('Play').first().click()
+  await expect(tools.getByText(/^Playing Camera Path/)).toBeVisible()
+  await button('Stop Playback').click()
+  await button('Delete').first().click()
+  await button('Confirm').click()
+  await expect(clip).toHaveCount(0)
+  await choose('Viewport Rendering')
   await tools.getByText('Shadows', { exact: true }).click()
-  const shadows = tools.getByRole('checkbox', { name: 'Sun Shadows', exact: true })
-  await expect(shadows).toBeVisible()
+  await expect(tools.getByRole('checkbox', { name: 'Sun Shadows', exact: true })).toBeVisible()
   await tools.getByText('Map Lighting', { exact: true }).click()
   await expect(tools.getByRole('combobox', { name: /^GPARAM: / })).toBeVisible()
   await project.picture(page, '4-rendering')

@@ -16,6 +16,7 @@ export const settingKeys = [
   'ModelEditor_Contents_Auto_Open_Tree',
   'ModelEditor_Contents_Node_Hierarchy',
   'ModelEditor_Contents_NodeNameInMeshEntry',
+  'ModelEditor_Viewport_Live_Preview',
   'ModelEditor_Vanilla_Highlight',
   'ModelEditor_Properties_Enable_Commmunity_Names',
   'ModelEditor_Properties_Enable_Type_Column',
@@ -40,6 +41,8 @@ export const isOf = (event: Event, project: number, view: number) =>
 
 /** What a project keeps while no panel shows it. */
 export class Shared {
+  /** Only the mounted viewport may handle actions from the Contents panel. */
+  readonly viewports = $state<Record<number, { id: number; refresh: () => void } | undefined>>({})
   /** The list of files that a view shows. */
   readonly lists = $state<Record<number, ModelList>>({})
   /** Reads the chosen file and model of a view. */
@@ -51,11 +54,10 @@ export class Shared {
     return known
   }
 
-  /** The viewport of each view that shows its model in 3D. */
-  readonly viewports = $state<Record<number, number>>({})
-
   /** The views whose contents are to show what is selected, once. */
   readonly wanted = $state<Record<number, boolean>>({})
+  /** The model root opened Make Variant in this view. */
+  readonly makeVariant = $state<Record<number, string | undefined>>({})
   /** Selects an object as a click in the contents does. */
   async select(api: ProjectApi, view: number, object: number) {
     await api.call('model/view/select', { view, objects: [object], mode: 'Replace' })

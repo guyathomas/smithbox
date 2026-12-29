@@ -4,7 +4,10 @@ import { render } from 'vitest-browser-svelte'
 import { ApiError } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
+import { toolId, toolsOf } from '$lib/shell/define'
 import Panel from '../Panel.test.svelte'
+import './panels'
+import '../../maptools/extraction/panels'
 import ObjExport from './ObjExport.svelte'
 
 setTexts({ MAP_MapExtraction_Selection_Count: '{0} selected.' })
@@ -18,14 +21,26 @@ async function setup(more: MockHandlers = {}, selected = 2) {
       MapEditor_MapExtraction_OutputDirectory: 'C:\\Old',
     }),
     'settings/set': () => null,
-    'map/obj-export/selected': () => selected,
-    'map/obj-export/run': () => ({ text: 'Exported 2 objects\n1 warnings:', notes: ['It has no texture'] }),
+    'map/extract/selection': () => ({ objects: [7, 8].slice(0, selected), path: 'C:\\Old\\castle.obj' }),
+    'map/extract/export': ({ path }) => ({
+      path,
+      parts: 2,
+      textures: 0,
+      text: 'Exported 2 objects\n1 warnings:',
+      warnings: ['It has no texture'],
+    }),
     ...more,
   })
   const page = await render(Panel, { of: ObjExport, project: ++project })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   return { page, sent, button: (name: string) => page.getByRole('button', { name, exact: true }) }
 }
+
+test('the old and new tool links open a single Map Extraction entry', () => {
+  expect(toolId('map/extraction')).toBe('map/extraction')
+  expect(toolId('map/obj-export')).toBe('map/extraction')
+  expect(toolsOf('map').filter(([, tool]) => tool.title === 'MAP_MapExtraction_Header')).toHaveLength(1)
+})
 
 test('the options are settings', async () => {
   const { page, sent, button } = await setup({
@@ -56,19 +71,36 @@ test('the selection is written, and what was left out is listed', async () => {
   const { page, sent, button } = await setup()
   await expect.element(page.getByText('2 selected.')).toBeInTheDocument()
   await button('MAP_MapExtraction_Export').click()
+  await screen.getByRole('dialog').getByRole('button', { name: 'MAP_Extract_New' }).click()
   await expect.element(page.getByRole('status')).toHaveTextContent('Exported 2 objects 1 warnings:')
   await expect.element(page.getByText('It has no texture')).toBeInTheDocument()
-  expect(sent('map/obj-export/run')).toEqual([{ view: 0 }])
+  expect(sent('map/extract/export')).toEqual([
+    { view: 0, objects: [7, 8], path: 'C:\\Old\\castle.obj', replace: false },
+  ])
+})
+
+test('only the explicit replace choice permits overwrites', async () => {
+  const { sent, button } = await setup()
+  await button('MAP_MapExtraction_Export').click()
+  const dialog = screen.getByRole('dialog')
+  await dialog.getByRole('button', { name: 'MAP_MapExtraction_Cancel' }).click()
+  expect(sent('map/extract/export')).toEqual([])
+  await button('MAP_MapExtraction_Export').click()
+  await dialog.getByRole('button', { name: 'MAP_Extract_Replace' }).click()
+  await expect
+    .poll(() => sent('map/extract/export'))
+    .toEqual([{ view: 0, objects: [7, 8], path: 'C:\\Old\\castle.obj', replace: true }])
 })
 
 test('it says why nothing was written', async () => {
   const error = new ApiError({ code: 'Refused', message: 'set a folder', details: null })
   const { page, button } = await setup({
-    'map/obj-export/run': () => {
+    'map/extract/export': () => {
       throw error
     },
   })
   await button('MAP_MapExtraction_Export').click()
+  await screen.getByRole('dialog').getByRole('button', { name: 'MAP_Extract_New' }).click()
   await expect.element(page.getByText('set a folder')).toBeInTheDocument()
 })
 

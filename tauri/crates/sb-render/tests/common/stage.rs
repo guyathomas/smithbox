@@ -31,7 +31,6 @@ pub struct Stage {
 }
 
 impl Stage {
-    #[allow(dead_code, reason = "not every test has only markers and plain meshes")]
     pub fn new(gpu: &Arc<Gpu>, set: RenderSet) -> Self {
         Self::with_shaders(gpu, set, &[])
     }
@@ -40,7 +39,8 @@ impl Stage {
         let textures = TableSizes { textures: 64, cubes: 4, volumes: 4, fill_up: false };
         // Room for 10 instances in the grass
         let sizes = SceneSizes { instances: 384, grass: 960, materials: 1 << 12, bones: 1 << 10, textures };
-        let shaders = [&[scene_pipeline::SHADERS, basic_shaders::SHADERS], more].concat();
+        let mut shaders = vec![scene_pipeline::SHADERS, basic_shaders::SHADERS, sb_render::fx::SHADERS];
+        shaders.extend_from_slice(more);
         let resources = SceneResources::new(gpu, sizes, &shaders).unwrap();
         let layout = Arc::new(ViewLayout::new(&resources).unwrap());
         let (changes, queue) = scene_changes();
@@ -99,7 +99,6 @@ impl Stage {
             lighting: None,
             part_lighting: &[],
             lights: &[],
-            luts: None,
             tables: LightTables::default(),
             material_time: 0.0,
             nav_volume_slice: NavVolumeSlice::default(),

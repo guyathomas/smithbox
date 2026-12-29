@@ -2,7 +2,7 @@ use std::sync::Arc;
 
 use wgpu::{
     BlendState, ColorTargetState, ColorWrites, CompareFunction, DepthStencilState, Extent3d, RenderPass,
-    RenderPassColorAttachment, RenderPassDepthStencilAttachment, Texture, TextureFormat, TextureUsages, TextureView,
+    RenderPassColorAttachment, RenderPassDepthStencilAttachment, TextureFormat, TextureUsages, TextureView,
 };
 
 use crate::gpu_core::Gpu;
@@ -68,6 +68,9 @@ pub struct SceneTarget {
     copied: u64,
     /// Made when it is first needed
     color_copy: Option<TextureView>,
+    /// Only opaque materials write surface, indirect and glow. Preserve their matching colour
+    /// across fog and the transparent draws for material comparisons.
+    pub(crate) opaque_color: Option<TextureView>,
 }
 
 impl SceneTarget {
@@ -87,6 +90,7 @@ impl SceneTarget {
             depth_copies: [copy()?, copy()?],
             copied: 0,
             color_copy: None,
+            opaque_color: None,
         })
     }
 
@@ -139,8 +143,21 @@ impl SceneTarget {
     }
 
     pub(super) fn copy_depth(&mut self, encoder: &mut wgpu::CommandEncoder) {
+        if let Some(opaque) = &self.opaque_color {
+            copy(encoder, self.color(), opaque);
+        }
         self.copied += 1;
         copy(encoder, &self.depth, &self.depth_copies[self.copied as usize % 2]);
+    }
+
+    pub(super) fn reserve_opaque_color(&mut self, gpu: &Gpu, enabled: bool) -> bool {
+        if !enabled {
+            self.opaque_color = None;
+        } else if self.opaque_color.is_none() {
+            let usage = TextureUsages::COPY_DST | TextureUsages::COPY_SRC;
+            self.opaque_color = texture(gpu, "opaque material colour", self.size, SCENE_FORMATS[0], usage);
+        }
+        !enabled || self.opaque_color.is_some()
     }
 
     /// `None` without memory for it
@@ -155,16 +172,6 @@ impl SceneTarget {
     }
 
     /// Begins a pass that draws into all of it. With a `background` it is emptied before.
-    /// To draw over all of the scene, without what is in front of it
-    pub(crate) fn begin_without_depth<'e>(&self, encoder: &'e mut wgpu::CommandEncoder, label: &str) -> RenderPass<'e> {
-        let attachments = [0, 1, 2, 3, 4].map(|number| Some(attachment(&self.colors[number], None)));
-        encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-            label: Some(label),
-            color_attachments: &attachments,
-            ..Default::default()
-        })
-    }
-
     pub(crate) fn begin<'e>(
         &self,
         encoder: &'e mut wgpu::CommandEncoder,
@@ -198,7 +205,7 @@ pub(super) fn attachment(view: &TextureView, clear: Option<wgpu::Color>) -> Rend
     }
 }
 
-pub(crate) fn depth_attachment(view: &TextureView, clears: bool) -> RenderPassDepthStencilAttachment<'_> {
+pub(super) fn depth_attachment(view: &TextureView, clears: bool) -> RenderPassDepthStencilAttachment<'_> {
     let load = if clears { wgpu::LoadOp::Clear(0.0) } else { wgpu::LoadOp::Load };
     RenderPassDepthStencilAttachment {
         view,
@@ -208,36 +215,25 @@ pub(crate) fn depth_attachment(view: &TextureView, clears: bool) -> RenderPassDe
 }
 
 /// A texture with one level, or `None` without memory for it
-pub(crate) fn texture(
-    gpu: &Gpu,
-    label: &str,
-    size: [u32; 2],
-    format: TextureFormat,
-    usage: TextureUsages,
-) -> Option<TextureView> {
-    Some(texture_with_levels(gpu, label, size, 1, format, usage)?.create_view(&Default::default()))
-}
-
-/// `None` without memory for it
-pub(crate) fn texture_with_levels(
+pub(super) fn texture(
     gpu: &Gpu,
     label: &str,
     [width, height]: [u32; 2],
-    levels: u32,
     format: TextureFormat,
     usage: TextureUsages,
-) -> Option<Texture> {
-    gpu.create_texture(&wgpu::TextureDescriptor {
+) -> Option<TextureView> {
+    let texture = gpu.create_texture(&wgpu::TextureDescriptor {
         label: Some(label),
         size: Extent3d { width, height, depth_or_array_layers: 1 },
-        mip_level_count: levels,
+        mip_level_count: 1,
         sample_count: 1,
         dimension: wgpu::TextureDimension::D2,
         format,
         usage,
         view_formats: &[],
         texture_binding_view_dimension: None,
-    })
+    })?;
+    Some(texture.create_view(&Default::default()))
 }
 
 fn copy(encoder: &mut wgpu::CommandEncoder, from: &TextureView, to: &TextureView) {

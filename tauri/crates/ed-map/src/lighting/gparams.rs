@@ -9,7 +9,7 @@ use sb_io::{Vector2, Vector3, Vector4};
 use sb_render::scene_pipeline::{DirectionalLight, ExposureModel, LightingProfile, MapLighting};
 use sb_scripts::gparam::{Field, Gparam};
 
-use crate::dressing::gparams::{self, keys_around, value_at, FromReading};
+use crate::lighting::files::{self as gparams, keys_around, value_at, FromReading};
 
 const LIGHT_SET: &str = "LightSet ParamEditor";
 const TONE_MAP: &str = "Tone Map[Yebis]";

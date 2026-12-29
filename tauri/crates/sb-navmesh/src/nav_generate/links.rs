@@ -1,226 +1,257 @@
-//! Links between the faces of a generated navmesh that characters jump or fall along.
-//!
-//! How those of the games are: a jump always goes both ways, and in navmeshes for humans less than 4.5 m up or down. A fall
-//! goes one way, up to 15.8 m down, and the high byte of its data is the height in tenths of a metre. Both start and end 0.4 to
-//! 1 m inside of their faces. Nothing about their shapes says what is a jump and what a fall, so here the height does.
+//! Sample outward from open edges. A jump can be used both ways. A fall records the drop in decimetres.
 
+use super::{
+    surface::{Grid, Solids},
+    triangles::xz,
+    Polygon,
+};
+use crate::nav_model::{
+    mesh::{edge, edges_of},
+    queue::PriorityQueue,
+    NavGenParameters, NavMeshExt, NO_FACE,
+};
+use crate::nav_rules::{
+    bounds,
+    user_edges::{UserLink, DEFAULT_CLEARANCE},
+};
+use sb_hkgeom::nav::NavMesh;
+use sb_io::{Error, Result, Vector2, Vector3};
 use std::collections::{HashMap, HashSet};
 
-use sb_hkgeom::nav::NavMesh;
-use sb_io::{Result, Vector2, Vector3};
-
-use super::grid::{weights, Cells, Solids, Triangle};
-use crate::nav_model::mesh::{edge, edges_of};
-use crate::nav_model::queue::PriorityQueue;
-use crate::nav_model::{max, min, NavGenParameters, NavMeshExt, NO_FACE};
-use crate::nav_rules::user_edges::{UserEdgeLink, DEFAULT_CLEARANCE};
-
-/// The edge data of a jump.
-pub const JUMP_DATA: i32 = 0x2;
-/// A link starts at every so many metres of an edge.
-const SPACING: f32 = 1.0;
-/// How far inside of its faces a link starts and ends.
 const INSET: f32 = 0.4;
-/// How far apart the places are that are looked at for a landing.
 const STEP: f32 = 0.2;
-const MAX_LINKS_PER_FACE: usize = 6;
-
-/// The edge data of a fall: its height is in it.
+const MAX_LINKS: usize = 6;
+pub const JUMP_DATA: i32 = 0x2;
 pub fn fall_data(drop: f32) -> i32 {
-    0x4 | (((drop * 10.0 + 1e-3).floor() as i32).clamp(0, 0xFF) << 8)
+    0x4 | (((drop * 10. + 1e-3).floor() as i32).clamp(0, 0xff) << 8)
 }
 
-/// The links of a navmesh that were found.
 #[derive(Debug, Clone, Default, PartialEq)]
-pub struct FoundLinks {
-    pub links: Vec<UserEdgeLink>,
+pub struct LinkSet {
+    pub links: Vec<UserLink>,
     pub jumps: usize,
     pub falls: usize,
 }
 
-/// The faces of a navmesh by where they are.
-struct Faces<'a> {
-    mesh: &'a NavMesh,
-    corners: Vec<Vec<Vector3>>,
+struct Faces {
+    grid: Grid<2>,
     centres: Vec<Vector3>,
-    cells: Cells,
+    polygons: Vec<Polygon>,
 }
 
-impl<'a> Faces<'a> {
-    fn new(mesh: &'a NavMesh) -> Result<Self> {
-        let faces = 0..mesh.faces.len();
-        let corners: Vec<_> = faces.clone().map(|f| mesh.face_corners(f)).collect::<Result<_>>()?;
-        let mut cells = Cells::new(2.0);
-        for (f, corners) in corners.iter().enumerate() {
-            cells.add(corners, f);
-        }
-        let centres = faces.map(|f| mesh.face_centre(f)).collect::<Result<_>>()?;
-        Ok(Self { mesh, corners, centres, cells })
-    }
-
-    /// The highest face over a place between two heights, other than one.
-    fn highest(&self, x: f32, z: f32, except: usize, [bottom, top]: [f32; 2]) -> Option<(usize, f32)> {
-        let faces = self.cells.at(x, z).iter().filter(|&&f| f != except);
-        let heights = faces.filter_map(|&f| Some((f, self.height_in(f, x, z)?)));
-        let heights = heights.filter(|&(_, y)| y <= top && y >= bottom);
-        heights.reduce(|best, face| if face.1 > best.1 { face } else { best })
-    }
-
-    fn height_in(&self, face: usize, x: f32, z: f32) -> Option<f32> {
-        const NEAR: f32 = 1e-4;
-        let (&a, others) = self.corners[face].split_first()?;
-        others.windows(2).find_map(|pair| {
-            let [b, c] = [pair[0], pair[1]];
-            let [u, v] = weights([a, b, c], x, z)?;
-            let is_in = u >= -NEAR && v >= -NEAR && u + v <= 1.0 + NEAR;
-            is_in.then_some(u * a.y + v * b.y + (1.0 - u - v) * c.y)
-        })
-    }
-
-    /// A place inside of a face, near one on its edge.
-    fn inside(&self, face: usize, on_edge: Vector3) -> Vector3 {
-        let to_centre = self.centres[face] - on_edge;
-        let distance = Vector2::new(to_centre.x, to_centre.z).length();
-        let at = if distance > 1e-4 { on_edge + to_centre * min(1.0, INSET / distance) } else { on_edge };
-        Vector3 { y: self.height_in(face, at.x, at.z).unwrap_or(at.y), ..at }
-    }
-
-    /// Whether the way on foot between two faces is not much longer than the straight one.
-    fn is_short_walk(&self, from: usize, to: usize, straight: f32) -> Result<bool> {
-        let limit = straight * 3.0 + 4.0;
-        let mut best = HashMap::from([(from, 0.0)]);
-        let mut queue = PriorityQueue::new();
-        queue.push(from, 0.0);
-        while let Some((face, cost)) = queue.pop() {
-            if face == to {
-                return Ok(true);
+impl Faces {
+    fn new(mesh: &NavMesh) -> Result<Self> {
+        let mut grid = Grid::<2>::default();
+        let mut centres = Vec::with_capacity(mesh.faces.len());
+        let mut polygons = Vec::with_capacity(mesh.faces.len());
+        for f in 0..mesh.faces.len() {
+            let polygon = mesh.face_corners(f)?;
+            if polygon.len() < 3 || polygon.iter().any(|&v| !super::finite(v)) {
+                return Err(Error::invalid_data("Invalid navigation face in link generator"));
             }
-            if cost > best[&face] {
+            let (lo, hi) = bounds(polygon.iter().copied());
+            grid.insert(f, lo, hi);
+            centres.push(polygon.iter().copied().fold(Vector3::ZERO, |s, v| s + v) / polygon.len() as f32);
+            polygons.push(polygon);
+        }
+        Ok(Self { grid, centres, polygons })
+    }
+
+    fn height(&self, f: usize, q: Vector3) -> Option<f32> {
+        let corners = &self.polygons[f];
+        let a = corners[0];
+        for pair in corners[1..].windows(2) {
+            let (b, c) = (pair[0], pair[1]);
+            let d = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z);
+            if d.abs() < 1e-9 {
                 continue;
             }
-            for e in edges_of(&self.mesh.faces[face]) {
-                let opposite = edge(self.mesh, e)?.opposite_face;
-                let next = (opposite & 0x3F_FFFF) as usize;
-                if opposite == NO_FACE || next >= self.mesh.faces.len() {
-                    continue;
-                }
-                let cost = cost + self.centres[face].distance(self.centres[next]);
-                if cost > limit || best.get(&next).is_some_and(|&old| old <= cost) {
-                    continue;
-                }
-                best.insert(next, cost);
-                queue.push(next, cost);
+            let u = ((b.z - c.z) * (q.x - c.x) + (c.x - b.x) * (q.z - c.z)) / d;
+            let v = ((c.z - a.z) * (q.x - c.x) + (a.x - c.x) * (q.z - c.z)) / d;
+            if u < -1e-4 || v < -1e-4 || u + v > 1. + 1e-4 {
+                continue;
+            }
+            return Some(u * a.y + v * b.y + (1. - u - v) * c.y);
+        }
+        None
+    }
+
+    fn highest(&self, q: Vector3, except: usize, top: f32, bottom: f32) -> Option<(usize, f32)> {
+        let mut best = None;
+        for f in self.grid.at(q.x, q.z) {
+            if f == except {
+                continue;
+            }
+            let Some(y) = self.height(f, q) else { continue };
+            if y > top || y < bottom {
+                continue;
+            }
+            if best.is_none_or(|(i, h)| y > h || (y == h && f < i)) {
+                best = Some((f, y))
             }
         }
+        best
+    }
+
+    fn inside(&self, f: usize, on_edge: Vector3) -> Vector3 {
+        let delta = self.centres[f] - on_edge;
+        let flat = xz(delta).length();
+        let mut point = if flat > 1e-4 { on_edge + delta * (INSET / flat).min(1.) } else { on_edge };
+        if let Some(y) = self.height(f, point) {
+            point.y = y
+        }
+        point
+    }
+
+    /// Avoid linking nearby points already connected by a short walk through ordinary faces.
+    fn short_walk(
+        &self,
+        mesh: &NavMesh,
+        from: usize,
+        to: usize,
+        straight: f32,
+        known: &mut HashMap<(usize, usize), bool>,
+    ) -> Result<bool> {
+        let pair = (from.min(to), from.max(to));
+        if let Some(&reached) = known.get(&pair) {
+            return Ok(reached);
+        }
+        let limit = straight * 3. + 4.;
+        let mut best = HashMap::from([(from, 0.)]);
+        let mut queue = PriorityQueue::new();
+        queue.push(from, 0.);
+        while let Some((f, cost)) = queue.pop() {
+            if f == to {
+                known.insert(pair, true);
+                return Ok(true);
+            }
+            if cost > best[&f] {
+                continue;
+            }
+            for e in edges_of(&mesh.faces[f]) {
+                let opposite = edge(mesh, e)?.opposite_face;
+                let next = (opposite & 0x3fffff) as usize;
+                if opposite == NO_FACE || next >= mesh.faces.len() {
+                    continue;
+                }
+                let c = cost + self.centres[f].distance(self.centres[next]);
+                if c > limit || best.get(&next).is_some_and(|&old| old <= c) {
+                    continue;
+                }
+                best.insert(next, c);
+                queue.push(next, c);
+            }
+        }
+        known.insert(pair, false);
         Ok(false)
     }
 }
 
-/// Whether nothing is in the way at a height: up or across first, whichever is higher, and then to the end.
-fn is_clear(solids: &Solids, start: Vector3, end: Vector3, height: f32) -> bool {
-    let up = Vector3::new(0.0, height, 0.0);
-    let corner =
-        if end.y > start.y { Vector3::new(start.x, end.y, start.z) } else { Vector3::new(end.x, start.y, end.z) };
-    !solids.block(start + up, corner + up) && !solids.block(corner + up, end + up)
+fn clear(solids: &mut Solids, start: Vector3, end: Vector3, height: f32) -> bool {
+    let up = Vector3::new(0., height, 0.);
+    let corner = if end.y > start.y { Vector3 { y: end.y, ..start } } else { Vector3 { y: start.y, ..end } };
+    !solids.hits(start + up, corner + up) && !solids.hits(corner + up, end + up)
 }
 
-/// Looks for links from every edge without a neighbour to the first face that is out there.
-pub fn find(mesh: &NavMesh, solids: &[Triangle], parameters: &NavGenParameters) -> Result<FoundLinks> {
-    let mut found = FoundLinks::default();
-    let p = parameters;
-    if mesh.faces.is_empty() || p.link_reach <= 0.0 || (p.jump_height <= 0.0 && p.fall_height <= p.max_climb) {
-        return Ok(found);
+/// `solids` includes both the collision and the unexpanded blocker triangles.
+pub fn find(mesh: &NavMesh, solids: &[Vector3], p: &NavGenParameters) -> Result<LinkSet> {
+    let mut result = LinkSet::default();
+    if mesh.faces.is_empty() || p.link_reach <= 0. || (p.jump_height <= 0. && p.fall_height <= p.max_climb) {
+        return Ok(result);
+    }
+    if ![p.link_reach, p.jump_height, p.fall_height, p.agent_height, p.max_climb].into_iter().all(f32::is_finite)
+        || p.link_reach + STEP <= p.link_reach
+    {
+        return Err(Error::invalid_data("Invalid navigation link parameters"));
     }
     let faces = Faces::new(mesh)?;
-    let solids = Solids::new(solids);
-    let mut count = vec![0; mesh.faces.len()];
+    let mut collision = Solids::new(solids);
+    let mut links_of = vec![0; mesh.faces.len()];
     let mut made = HashSet::new();
-    let mut walks = HashMap::new();
-    let key = |from: usize, to: usize, both: bool| if both && to < from { (to, from) } else { (from, to) };
-    let jump_height = max(0.0, p.jump_height);
-    let min_drop = max(jump_height, p.max_climb);
-    // What is higher is overhead, as a bridge or a ceiling, and not in the way
+    let mut known = HashMap::new();
+    let jump_height = p.jump_height.max(0.);
+    let min_drop = jump_height.max(p.max_climb);
     let overhead = min_drop + p.agent_height;
-    let deepest = max(p.fall_height, jump_height);
-
+    let heights = [p.agent_height * 0.5, p.agent_height * 0.9];
     for (f, face) in mesh.faces.iter().enumerate() {
+        let centre = faces.centres[f];
         for e in edges_of(face) {
             let edge = edge(mesh, e)?;
             if edge.opposite_face != NO_FACE {
                 continue;
             }
             let (a, b) = (mesh.vertex(edge.a)?, mesh.vertex(edge.b)?);
-            let along = Vector2::new(b.x - a.x, b.z - a.z);
+            let along = xz(b - a);
             let length = along.length();
             if length < 0.1 {
                 continue;
             }
             let mut outward = Vector2::new(along.y, -along.x).normalize();
-            let (middle, centre) = ((a + b) / 2.0, faces.centres[f]);
-            if outward.dot(Vector2::new(middle.x - centre.x, middle.z - centre.z)) < 0.0 {
-                outward = -outward;
+            if outward.dot(xz((a + b) / 2. - centre)) < 0. {
+                outward = -outward
             }
-            let outward = Vector3::new(outward.x, 0.0, outward.y);
-            let samples = ((length / SPACING).round_ties_even() as i32).max(1);
-            for sample in 0..samples {
-                if count[f] >= MAX_LINKS_PER_FACE {
+            let out = Vector3::new(outward.x, 0., outward.y);
+            let samples = length.round_ties_even().max(1.) as usize;
+            super::check_count(samples)?;
+            for s in 0..samples {
+                if links_of[f] >= MAX_LINKS {
                     break;
                 }
-                let on_edge = a.lerp(b, (sample as f32 + 0.5) / samples as f32);
+                let on_edge = a.lerp(b, (s as f32 + 0.5) / samples as f32);
                 let start = faces.inside(f, on_edge);
                 let mut distance = STEP;
-                let mut landing = None;
                 while distance <= p.link_reach {
-                    let at = on_edge + outward * distance;
-                    landing =
-                        faces.highest(at.x, at.z, f, [start.y - deepest, start.y + overhead]).map(|hit| (at, hit));
-                    if landing.is_some() {
+                    let q = on_edge + out * distance;
+                    let next = distance + STEP;
+                    if next <= distance {
+                        return Err(Error::invalid_data("Navigation link search exceeds floating point precision"));
+                    }
+                    distance = next;
+                    let Some((target, y)) =
+                        faces.highest(q, f, start.y + overhead, start.y - p.fall_height.max(jump_height))
+                    else {
+                        continue;
+                    };
+                    let rise = y - start.y;
+                    let jump = jump_height > 0. && rise.abs() <= jump_height;
+                    let fall = !jump && -rise > min_drop && -rise <= p.fall_height;
+                    if !jump && !fall {
                         break;
                     }
-                    distance += STEP;
-                }
-                let Some((at, (target, y))) = landing else { continue };
-                let rise = y - start.y;
-                let is_jump = jump_height > 0.0 && rise.abs() <= jump_height;
-                let is_fall = !is_jump && -rise > min_drop && -rise <= p.fall_height;
-                if (!is_jump && !is_fall)
-                    || count[target] >= MAX_LINKS_PER_FACE
-                    || made.contains(&key(f, target, is_jump))
-                    || made.contains(&key(target, f, true))
-                {
-                    continue;
-                }
-                let further = at + outward * INSET;
-                let end = match faces.height_in(target, further.x, further.z) {
-                    Some(y) => Vector3 { y, ..further },
-                    None => Vector3 { y, ..at },
-                };
-                let walk = match walks.get(&(f, target)) {
-                    Some(&walk) => walk,
-                    None => {
-                        let walk = faces.is_short_walk(f, target, start.distance(end))?;
-                        walks.extend([((f, target), walk), ((target, f), walk)]);
-                        walk
+                    let sorted = (f.min(target), f.max(target));
+                    let key = if jump { sorted } else { (f, target) };
+                    if links_of[target] >= MAX_LINKS || made.contains(&key) || made.contains(&sorted) {
+                        break;
                     }
-                };
-                if walk || ![0.5, 0.9].iter().all(|part| is_clear(&solids, start, end, p.agent_height * part)) {
-                    continue;
+                    let further = q + out * INSET;
+                    let end = faces.height(target, further).map_or(Vector3 { y, ..q }, |y| Vector3 { y, ..further });
+                    if faces.short_walk(mesh, f, target, start.distance(end), &mut known)? {
+                        break;
+                    }
+                    if heights.into_iter().any(|h| !clear(&mut collision, start, end, h)) {
+                        break;
+                    }
+                    result.links.push(UserLink {
+                        from_face: f,
+                        from_point: start,
+                        to_face: target,
+                        to_point: end,
+                        bidirectional: jump,
+                        edge_data: if jump { JUMP_DATA } else { fall_data(start.y - end.y) },
+                        clearance: DEFAULT_CLEARANCE,
+                    });
+                    made.insert(key);
+                    links_of[f] += 1;
+                    links_of[target] += 1;
+                    if jump {
+                        result.jumps += 1
+                    } else {
+                        result.falls += 1
+                    }
+                    break;
                 }
-                found.links.push(UserEdgeLink {
-                    from_face: f,
-                    from: start,
-                    to_face: target,
-                    to: end,
-                    is_bidirectional: is_jump,
-                    edge_data: if is_jump { JUMP_DATA } else { fall_data(start.y - end.y) },
-                    clearance: DEFAULT_CLEARANCE,
-                });
-                made.insert(key(f, target, is_jump));
-                count[f] += 1;
-                count[target] += 1;
-                *if is_jump { &mut found.jumps } else { &mut found.falls } += 1;
             }
         }
     }
-    Ok(found)
+    Ok(result)
 }

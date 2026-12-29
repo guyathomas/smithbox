@@ -282,9 +282,16 @@
     icon="QuestionCircle"
     label={t('VIEWPORT_Menubar_Toggle_Controls')}
     aria-expanded={hint}
+    onkeydown={(event) => {
+      if (hint && event.key === 'Escape') {
+        event.preventDefault()
+        event.stopPropagation()
+        hint = false
+      }
+    }}
     onclick={() => (hint = !hint)}
   />
-  <Popup bind:open={hint} anchor={hintButton}>
+  <Popup bind:open={hint} anchor={hintButton} role="note" aria-label={t('VIEWPORT_Menubar_Toggle_Controls')}>
     <p>
       {t(
         camera.value && camera.value.mode !== 'Perspective'

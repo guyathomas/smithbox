@@ -302,6 +302,11 @@ impl Doing<'_> {
 
 impl Change {
     fn run(self, project: &mut Project, touched: &mut Touched) -> Result<Self> {
+        if let Self::Set { object, path, value: Value::String(name) } = &self {
+            if matches!(path.steps(), [sb_fields::Step::Field(field)] if field == "Name") {
+                super::ChangedLists::check_rename(project, *object, name)?;
+            }
+        }
         let session = project.parts.get_mut::<MapSession>()?;
         Ok(match self {
             Self::Set { object, path, value } => {
@@ -369,6 +374,17 @@ impl Change {
                 Self::InsertRows { doc, rows: removed }
             }
             Self::List { map, change } => {
+                if let ListChange::CommunityName { owner: Some(id), .. } = &change {
+                    touched.add(session.map_of(*id)?, &[*id])?;
+                }
+                // A group can be edited without changing any object. Charge the pending JSON to
+                // its owning map so save, close and undo include the change.
+                if matches!(change, ListChange::SetGroups(_)) {
+                    let owner = session.find(&map).ok_or_else(|| sb_contract::AppError::invalid("Map is closed"))?;
+                    if !touched.docs.contains(&owner.id()) {
+                        touched.docs.push(owner.id())
+                    }
+                }
                 let change = change.run(project, &map)?;
                 Self::List { map, change }
             }

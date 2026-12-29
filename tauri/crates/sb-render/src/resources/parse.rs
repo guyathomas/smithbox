@@ -57,7 +57,12 @@ fn load(
     match data {
         // Materials read textures in whole blocks, as the C# has them
         Data::Texture(texture) => match TextureResource::load(&shared.tables, texture, Sizes::WholeBlocks) {
-            Ok(resource) => Ok(Some(Arc::new(resource))),
+            Ok(resource) => {
+                if let Some(observe) = shared.consumption.get() {
+                    observe(Kind::Texture, &texture.name, texture.bytes.len());
+                }
+                Ok(Some(Arc::new(resource)))
+            }
             Err(error) if error.is_expected() => Ok(None),
             Err(error) => Err(error.into()),
         },

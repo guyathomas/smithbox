@@ -8,6 +8,7 @@ pub mod behavior_tools;
 pub mod behavior_ui;
 pub mod bhv_backend;
 pub mod bhv_ui;
+pub mod collision_material;
 pub mod doc_model;
 pub mod editor_ui;
 pub mod properties_ui;
@@ -25,6 +26,7 @@ pub fn register(r: &mut Registry) {
     r.module("ed-havok/behavior_ui", behavior_ui::register);
     r.module("ed-havok/bhv_backend", bhv_backend::register);
     r.module("ed-havok/bhv_ui", bhv_ui::register);
+    r.module("ed-havok/collision-material", collision_material::register);
     r.module("ed-havok/doc_model", doc_model::register);
     r.module("ed-havok/editor_ui", editor_ui::register);
     r.module("ed-havok/properties_ui", properties_ui::register);

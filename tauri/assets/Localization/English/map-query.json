@@ -1,0 +1,22 @@
+{
+  "Entries": [
+    {"Key":"MAP_Query_Local","Text":"Local Search"},
+    {"Key":"MAP_Query_Global","Text":"Global Search"},
+    {"Key":"MAP_Query_Mass_Preview","Text":"Preview Mass Edits"},
+    {"Key":"MAP_Query_Preview","Text":"Preview changes"},
+    {"Key":"MAP_Query_Comparison","Text":"Comparison"},
+    {"Key":"MAP_Query_Bound","Text":"Upper value"},
+    {"Key":"MAP_Query_Remove","Text":"Remove"},
+    {"Key":"MAP_Query_More","Text":"Next page"},
+    {"Key":"MAP_Query_Previous","Text":"Previous page"},
+    {"Key":"MAP_Query_Counter","Text":"{0}–{1} of {2}"},
+    {"Key":"MAP_Query_Filter","Text":"Filter results"},
+    {"Key":"MAP_Query_Operation","Text":"Operation"},
+    {"Key":"MAP_Query_Skips","Text":"Skipped objects ({0})"},
+    {"Key":"MAP_Query_Plan","Text":"Preview"},
+    {"Key":"MAP_Query_Confirm","Text":"Write to the project"},
+    {"Key":"MAP_Query_Cancelled","Text":"Stopped before all maps were processed."},
+    {"Key":"MAP_Query_Clear_References","Text":"Clear references to deleted objects in loaded maps"},
+    {"Key":"MAP_Query_Open_Failed","Text":"Some maps could not be read."}
+  ]
+}

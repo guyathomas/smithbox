@@ -1,10 +1,12 @@
 import { SvelteMap, SvelteSet } from 'svelte/reactivity'
-import { ApiError, type Task, type TaskOptions } from '$lib/api'
+import { ApiError, type ProjectApi, type Task, type TaskOptions } from '$lib/api'
+import { confirm, t } from '$lib/kit'
 import { Job } from '$lib/shell'
 import type { DocId } from '../../../bindings/contract'
 import type {
   AddedMapTextures,
   MapPartTransferReport,
+  MapTextureReview,
   MapTextureScan,
   MapTexturesToCopy,
 } from '../../../bindings/ed-maptools/asset_transfer'
@@ -26,6 +28,33 @@ export async function result<R>(job: Job<R>, start: (options: TaskOptions) => Ta
     if (ApiError.from(error).code === 'Cancelled') return undefined
     throw error
   })
+}
+
+/** Saving a binder also saves pending Texture Editor changes. Bind approval to the current document revisions. */
+export async function reviewTextures(
+  api: ProjectApi,
+  map: string,
+  choice: MapTexturesToCopy | number,
+): Promise<{ review?: MapTextureReview } | undefined> {
+  if (typeof choice !== 'number' && choice.kind === 'None') return {}
+  const review = await api.call('map/texture-transfer/review', map)
+  const messages: string[] = []
+  if (typeof choice === 'number') {
+    messages.push(t('MAP_TextureTransfer_Confirm', choice, map, review.binders.join(', ')))
+  }
+  if (review.dirty.length) {
+    messages.push(t('MAP_TextureTransfer_Confirm_Edits'), review.dirty.map(({ path }) => path).join('\n'))
+  }
+  if (
+    messages.length &&
+    !(await confirm({
+      title: t('MAP_TextureTransfer_Confirm_Title'),
+      text: messages.join('\n\n'),
+      accept: t('MAP_TextureTransfer_Confirm_Add'),
+    }))
+  )
+    return undefined
+  return { review }
 }
 
 /** What a scan found, for a transfer that comes after it. */
@@ -69,5 +98,6 @@ class PartTransfer {
   report = $state.raw<MapPartTransferReport>()
   running = new Job<MapPartTransferReport>()
   tab = $state('parts')
+  chooseDestination = $state(false)
 }
 export const partsOf = perView(() => new PartTransfer())

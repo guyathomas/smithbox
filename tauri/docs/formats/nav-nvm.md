@@ -1,44 +1,19 @@
-# Port: nav-nvm
+# Legacy navigation and individual face edits
 
-## Crate
+Package `maptools-nav-nvm` lives in `sb-navmesh`.
 
-sb-navmesh (tauri/crates/sb-navmesh), module `nav_nvm`. Generator parity/Generators/MaptoolsNavNvm.cs, tests in
-tests/nav_nvm.rs. Package maptools-nav-nvm. Written again from the C# on 2026-12-27, like [nav-rules](nav-rules.md).
+- `nav_nvm::NvmMap` joins an ordered list of MSB parts with the binder, MCP rooms and MCG gate graph. A room can reference a missing file or share its NVM with another part. Pass the MSB placements from the current editor session to `NvmMap::build`, or use the byte and part readers in `nav_nvm::read`.
+- The NVM, MCP and MCG edits work on copies. Preserve the original documents for undo. Moving vertices rebuilds the quadtree using the old root padding. Pass every affected placement to `with_room_boxes` and `with_nodes_following` to carry the room margins and gate positions. The graph weights scale with the ratio of new to old length.
+- `update_binder` replaces edited members and handles additions and removals. The caller preserves the container compression and also supplies the loose files for DeS.
+- `nav_faces` inserts and removes triangles in either NVM or Havok data. Havok triangles join oppositely wound open edges and splice in front of user edges. Deleting a face removes its links, opens adjacent edges, deletes unused corners and updates clearance blocks, trees and graph clusters. Feed `Change::face_map` and `edge_map` to the map's connector and node bank remapper. Legacy removals also return an updated MCG, or refuse to orphan a referenced gate.
+- `nav_nvm::overlay` provides lines, triangles and picking for placed rooms and their graph. Both rendering and picking accept a working set of brush vertices. `validate` reports damaged topology, placements, entity references and graph inconsistencies.
 
-## Ported
+## Verification
 
-- `NvmMap`, `NvmGameProfile`, `read`, `part_world`: the NVM files, MCP and MCG of a map of Demon's Souls or Dark Souls, and
-  where its parts place them (NavigationNvm.cs)
-- `geometry`, `edit`: moved vertices, entities, nodes and edges of the graph, and the room boxes and nodes that follow an edit
-  (NavigationNvm.cs)
-- `boxes`: the tree of boxes that the game looks triangles up with (NavigationNvmBoxes.cs)
-- `models`: NVMs from polygons, the binder, names, rooms, gates and nodes (NavigationNvmModels.cs)
-- `overlay`: what is drawn, and what is under the cursor (NavigationNvmOverlay.cs)
-- `validator`: the 20 checks (NavigationNvmValidator.cs)
-- `faces`: moving, adding and removing triangles (NavigationNvmVertexEdit.cs, NavigationFaceAdd.cs, NavigationFaceRemove.cs)
+Run `cargo test --locked -p sb-navmesh --test nav_nvm --test nav_faces --test nav_nvm_scripts`. The original C# editors supply the fixtures via `dotnet run --project parity -c Release-linux -p:Only=MaptoolsNavNvm -- MaptoolsNavNvm` and the equivalent command for `MaptoolsNavFaces`.
 
-## Not ported
+The tests compare the entire generated DeS and DS1R NVM files byte for byte, including all 64 leaves. A pair of adjoining placed rooms and a third external room exercise gate painting, entity lists, graph updates, edits, overlays, selection, ray tests and deliberately damaged files. All eight generated Havok maps plus the three-cache ER mesh exercise user links during face edits. Tests check saved document hashes, clearance counts, graph updates, refusal reasons and every old index in the remap.
 
-- Reading the MSB: the caller gives `read` the navmesh parts, so this crate doesn't need the map formats
-- `WithFlags` and `WithEdgeCost`: a caller sets the field
-- `NvmModelEdit.DefaultParameters`: belongs to generating
+The `MaptoolsNavNvmScripts` generator adds DeS, DS1 and DS1R maps with six parts each, including shared and missing files and scaled and rotated parts. The tests compare file bytes, visibility, picking and diagnostics after each step. A request to remove an out-of-range room reports an error in Rust and leaves the files unchanged. In C# it leaves them unchanged without an error. The low-level graph operation can represent a loop, and the Map Editor still rejects requests to connect a node to itself.
 
-## Deliberate differences
-
-- An edit changes the map or file it gets. C# returns copies. For undo a caller keeps a clone, which shares unchanged NVMs
-- Rooms, files and entities are named by their position. C# holds on to the objects
-- What leads out of a file is left out: triangles from drawings, gates and boxes, ends from edges. C# throws in some places
-- A room whose part can't be placed (a size of 0 on one axis) is edited as if it stood at the origin
-
-## Tests
-
-- Three made maps, one for each game, with six parts: two share a file, one has none, and others are turned and scaled
-- `*.jsonl`: 24 runs of 12 random steps, and 60 runs that make up to three values wrong before the checks and two more steps.
-  After each step the bytes of all files are compared, and what the step returned
-
-28 deliberate mistakes were tried. Those that no test finds: gates at exactly the same distance, and how far a node may be
-from a gate (between 5 and 6 metres).
-
-## Not verified
-
-- No file of a real game has been read. What the C# comments say about the games' files was taken over
+Still to verify on retail data are DeS loose-file and binder consistency after a save, DS1R room margins after a brush stroke, AI traversal of a new gate, and a face removed at a cross-map connector followed by undo and reopen.

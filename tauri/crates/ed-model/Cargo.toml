@@ -11,26 +11,36 @@ license.workspace = true
 unused_dependencies = "allow"
 
 [dependencies]
+roxmltree = "0.20"
 ed-map.workspace = true
-ed-material.workspace = true
+ed-param.workspace = true
+ed-preview.workspace = true
 ed-project.workspace = true
 sb-contract.workspace = true
 sb-settings.workspace = true
 sb-project.workspace = true
-sb-render.workspace = true
 sb-edit.workspace = true
 sb-core.workspace = true
+sb-render.workspace = true
+sb-resources.workspace = true
+sb-viewport = { path = "../sb-viewport" }
 sb-assets.workspace = true
+sb-anim = { path = "../sb-anim" }
+sb-clip = { path = "../sb-clip" }
+sb-collision = { path = "../sb-collision" }
 sb-containers.workspace = true
 sb-fields.workspace = true
 sb-havok.workspace = true
+sb-hkgeom = { path = "../sb-hkgeom" }
 sb-io.workspace = true
 sb-mapfiles.workspace = true
 sb-maps.workspace = true
 sb-msb.workspace = true
 sb-params.workspace = true
-sb-viewport = { path = "../sb-viewport" }
+sb-scripts.workspace = true
+sha2 = "0.11"
 base64.workspace = true
+chrono.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
 serde.workspace = true

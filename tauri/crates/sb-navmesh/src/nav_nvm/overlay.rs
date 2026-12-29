@@ -1,204 +1,199 @@
-//! What the viewport draws of an [`NvmMap`], and what is under the cursor.
+//! Room and graph overlays, including an in-progress vertex brush stroke.
 
+use indexmap::IndexSet;
 use sb_io::Vector3;
-use sb_nav::{Mcg, Nvm};
+use sb_nav::nvm::{triangle_flags::GATE, Triangle};
 
-use super::geometry::{corners, is_gate, neighbours_of, triangle};
-use super::NvmMap;
+use super::{indices, neighbours, NvmMap};
 use crate::nav_model::overlay::{
-    draw_node, outline, pick_triangle, FaceHit, Overlay, OverlayBatch, OverlayLayer, OverlayLayers, GATE_SIZE, LIFT,
+    ray_triangle, FaceHit, Overlay, OverlayBatch, OverlayLayer as L, OverlayLayers, GATE_SIZE, LIFT,
 };
+use crate::nav_rules::corner;
 
-/// Other places for the vertices of a room, while they are being moved.
-pub type MovedVertices<'a> = dyn Fn(usize) -> Option<&'a [Vector3]> + 'a;
-
-/// What is chosen, to be drawn over the rest.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct NvmSelection {
-    /// A room, and the number of an entity in its file
+#[derive(Debug, Default, Clone, Copy)]
+pub struct Selection {
     pub entity: Option<(usize, usize)>,
     pub node: Option<usize>,
     pub edge: Option<usize>,
 }
 
-/// The overlay of the rooms that `is_shown` allows.
+pub type Vertices<'a> = dyn Fn(usize) -> Option<&'a [Vector3]> + 'a;
+pub type Filter<'a> = dyn Fn(usize) -> bool + 'a;
+
+fn triangle(t: &Triangle, vertices: &[Vector3]) -> Option<[Vector3; 3]> {
+    let [a, b, c] = indices(t).map(|i| vertices.get(i as usize).copied());
+    Some([a?, b?, c?])
+}
+
 pub fn build(
     map: &NvmMap,
     layers: OverlayLayers,
-    vertices: &MovedVertices,
-    is_shown: &dyn Fn(usize) -> bool,
-    selection: &NvmSelection,
+    vertices: Option<&Vertices>,
+    include: Option<&Filter>,
+    selection: Selection,
 ) -> Overlay {
     let mut overlay = Overlay::default();
-    let lift = Vector3::new(0.0, LIFT, 0.0);
-    for (r, room, nvm) in map.meshes().filter(|&(r, ..)| is_shown(r)) {
-        let local = vertices(r).unwrap_or(&nvm.vertices);
-        let placed: Vec<_> = local.iter().map(|vertex| vertex.transform(&room.world) + lift).collect();
-        draw_triangles(&mut overlay, layers, nvm, &placed);
-        if layers.contains(OverlayLayer::NvmEntities) {
-            for (e, entity) in nvm.entities.iter().enumerate() {
-                let is_chosen = selection.entity == Some((r, e));
-                let layer = if is_chosen { OverlayLayer::Highlight } else { OverlayLayer::NvmEntities };
-                for corners in entity.triangle_indices.iter().filter_map(|&t| corners(triangle(nvm, t)?, &placed)) {
-                    outline(overlay.batch(layer, 0), corners, lift);
+    let lift = Vector3::UNIT_Y * LIFT;
+    for (room, r) in map.rooms.iter().enumerate() {
+        if include.is_some_and(|f| !f(room)) {
+            continue;
+        }
+        let Some(nvm) = map.nvm(room) else { continue };
+        let local = vertices.and_then(|f| f(room)).unwrap_or(&nvm.vertices);
+        let placed: Vec<_> = local.iter().map(|v| v.transform(&r.part.world) + lift).collect();
+        for (i, t) in nvm.triangles.iter().enumerate() {
+            let Some([a, b, c]) = triangle(t, &placed) else { continue };
+            if layers.contains(L::Faces) {
+                let batch = overlay.batch(L::Faces, t.flags as u32);
+                batch.triangles.push([a, b, c]);
+                batch.face_count += 1;
+            }
+            for (n, line) in neighbours(t).into_iter().zip([[a, b], [b, c], [a, c]]) {
+                if n as usize >= nvm.triangles.len() {
+                    if layers.contains(L::OpenEdges) {
+                        overlay.batch(L::OpenEdges, 0).lines.push(line)
+                    }
+                } else if n as usize > i && layers.contains(L::InnerEdges) {
+                    overlay.batch(L::InnerEdges, 0).lines.push(line);
+                }
+            }
+            if t.flags & GATE != 0 && layers.contains(L::NvmGates) {
+                outline(overlay.batch(L::NvmGates, 0), [a, b, c], lift);
+            }
+        }
+        if layers.contains(L::NvmEntities) {
+            for (i, entity) in nvm.entities.iter().enumerate() {
+                let layer = if selection.entity == Some((room, i)) { L::Highlight } else { L::NvmEntities };
+                for &index in &entity.triangle_indices {
+                    if let Some(t) = nvm.triangles.get(index as usize).and_then(|t| triangle(t, &placed)) {
+                        outline(overlay.batch(layer, 0), t, lift);
+                    }
                 }
             }
         }
     }
-    if layers.contains(OverlayLayer::McpRooms) {
-        for room in map.mcp.iter().flat_map(|mcp| &mcp.rooms).filter(|room| room.map_id == map.map_uid) {
-            let local = usize::try_from(room.local_index).ok().filter(|&local| local < map.rooms.len());
-            // A room without a part is drawn too as long as all are
-            if local.map_or_else(|| (0..map.rooms.len()).all(is_shown), is_shown) {
-                draw_box(overlay.batch(OverlayLayer::McpRooms, 0), room.bounding_box_min, room.bounding_box_max);
+    // With no hidden parts, draw orphaned MCP rooms and their MCG edges too. The editor always supplies a filter.
+    let include = include.filter(|visible| !(0..map.rooms.len()).all(*visible));
+    if let Some(mcp) = map.mcp.as_ref().filter(|_| layers.contains(L::McpRooms)) {
+        for room in &mcp.rooms {
+            let local = room.local_index as usize;
+            if room.map_id != map.map_uid || include.is_some_and(|f| local >= map.rooms.len() || !f(local)) {
+                continue;
+            }
+            let c = |i| corner(room.bounding_box_min, room.bounding_box_max, i);
+            let batch = overlay.batch(L::McpRooms, 0);
+            for axis in [1, 2, 4] {
+                batch.lines.extend((0..8).filter(|i| i & axis == 0).map(|i| [c(i), c(i | axis)]));
             }
         }
     }
-    if let Some(mcg) = &map.mcg {
-        draw_graph(&mut overlay, layers, map, mcg, is_shown, selection);
+    if let Some(mcg) = map.mcg.as_ref().filter(|_| layers.contains(L::McgNodes) || layers.contains(L::McgEdges)) {
+        let node = |i: usize| mcg.nodes.get(i).map(|n| n.position + lift * 4.);
+        let mut shown = IndexSet::new();
+        for (i, edge) in mcg.edges.iter().enumerate() {
+            let (a, b) = (edge.node_index_a as usize, edge.node_index_b as usize);
+            let (Some(p), Some(q)) = (node(a), node(b)) else { continue };
+            if edge.map_id != map.map_uid
+                || include.is_some_and(|f| !map.room_of_mcp(edge.mcp_room_index as usize).is_some_and(f))
+            {
+                continue;
+            }
+            shown.extend([a, b]);
+            if layers.contains(L::McgEdges) && selection.edge != Some(i) {
+                overlay.batch(L::McgEdges, 0).lines.push([p, q]);
+            }
+        }
+        if layers.contains(L::McgNodes) {
+            for i in shown {
+                if selection.node != Some(i) {
+                    if let Some(p) = node(i) {
+                        cross(overlay.batch(L::McgNodes, 0), p, GATE_SIZE)
+                    }
+                }
+            }
+        }
+        if let Some(p) = selection.node.and_then(node) {
+            cross(overlay.batch(L::McgSelected, 0), p, GATE_SIZE * 1.5);
+        }
+        if let Some(e) = selection.edge.and_then(|i| mcg.edges.get(i)) {
+            if let (Some(a), Some(b)) = (node(e.node_index_a as usize), node(e.node_index_b as usize)) {
+                overlay.batch(L::McgSelected, 0).lines.push([a, b]);
+            }
+        }
     }
     overlay
 }
 
-fn draw_triangles(overlay: &mut Overlay, layers: OverlayLayers, nvm: &Nvm, placed: &[Vector3]) {
-    for (t, triangle) in nvm.triangles.iter().enumerate() {
-        let Some([a, b, c]) = corners(triangle, placed) else { continue };
-        if layers.contains(OverlayLayer::Faces) {
-            let batch = overlay.batch(OverlayLayer::Faces, u32::from(triangle.flags));
-            batch.triangles.push([a, b, c]);
-            batch.face_count += 1;
-        }
-        for (ends, neighbour) in [[a, b], [b, c], [a, c]].into_iter().zip(neighbours_of(triangle)) {
-            let neighbour = usize::try_from(neighbour).ok().filter(|&other| other < nvm.triangles.len());
-            let layer = match neighbour {
-                None => OverlayLayer::OpenEdges,
-                // An inner edge is drawn once
-                Some(other) if other > t => OverlayLayer::InnerEdges,
-                Some(_) => continue,
-            };
-            if layers.contains(layer) {
-                overlay.batch(layer, 0).lines.push(ends);
-            }
-        }
-        if is_gate(triangle) && layers.contains(OverlayLayer::NvmGates) {
-            outline(overlay.batch(OverlayLayer::NvmGates, 0), [a, b, c], Vector3::new(0.0, LIFT, 0.0));
-        }
-    }
+pub(crate) fn outline(batch: &mut OverlayBatch, triangle: [Vector3; 3], lift: Vector3) {
+    let [a, b, c] = triangle.map(|v| v + lift);
+    batch.lines.extend([[a, b], [b, c], [c, a]]);
 }
 
-/// The edges through the shown rooms and their nodes, and those that are chosen.
-fn draw_graph(
-    overlay: &mut Overlay,
-    layers: OverlayLayers,
-    map: &NvmMap,
-    mcg: &Mcg,
-    is_shown: &dyn Fn(usize) -> bool,
-    selection: &NvmSelection,
-) {
-    let (has_nodes, has_edges) = (layers.contains(OverlayLayer::McgNodes), layers.contains(OverlayLayer::McgEdges));
-    if !has_nodes && !has_edges {
-        return;
-    }
-    let lift = Vector3::new(0.0, LIFT, 0.0) * 4.0;
-    let shows_all = (0..map.rooms.len()).all(is_shown);
-    let mut nodes = Vec::new();
-    for (e, edge) in mcg.edges.iter().enumerate().filter(|(_, edge)| edge.map_id == map.map_uid) {
-        let Some(ends) = ends_of(mcg, edge) else { continue };
-        if !map.room_of_mcp(edge.mcp_room_index).map_or(shows_all, is_shown) {
-            continue;
-        }
-        nodes.extend(ends);
-        if has_edges && selection.edge != Some(e) {
-            let line = ends.map(|n| mcg.nodes[n].position + lift);
-            overlay.batch(OverlayLayer::McgEdges, 0).lines.push(line);
-        }
-    }
-    if has_nodes {
-        for n in distinct(nodes, mcg.nodes.len()).into_iter().filter(|&n| selection.node != Some(n)) {
-            let batch = overlay.batch(OverlayLayer::McgNodes, 0);
-            draw_node(batch, mcg.nodes[n].position + lift, GATE_SIZE);
-        }
-    }
-    if let Some(node) = selection.node.and_then(|n| mcg.nodes.get(n)) {
-        draw_node(overlay.batch(OverlayLayer::McgSelected, 0), node.position + lift, GATE_SIZE * 1.5);
-    }
-    if let Some(ends) = selection.edge.and_then(|e| ends_of(mcg, mcg.edges.get(e)?)) {
-        let line = ends.map(|n| mcg.nodes[n].position + lift);
-        overlay.batch(OverlayLayer::McgSelected, 0).lines.push(line);
-    }
+pub(crate) fn cross(batch: &mut OverlayBatch, p: Vector3, size: f32) {
+    let x = Vector3::UNIT_X * (size / 2.);
+    let z = Vector3::UNIT_Z * (size / 2.);
+    batch.lines.extend([[p - x, p + x], [p - z, p + z], [p, p + Vector3::UNIT_Y * size]]);
 }
 
-/// The nodes of an edge. `None` if one isn't there.
-pub(crate) fn ends_of(mcg: &Mcg, edge: &sb_nav::mcg::Edge) -> Option<[usize; 2]> {
-    let node = |n: i32| usize::try_from(n).ok().filter(|&n| n < mcg.nodes.len());
-    Some([node(edge.node_index_a)?, node(edge.node_index_b)?])
-}
-
-/// Numbers below `count`, each only where it comes first.
-fn distinct(numbers: Vec<usize>, count: usize) -> Vec<usize> {
-    let mut seen = vec![false; count];
-    numbers.into_iter().filter(|&n| !std::mem::replace(&mut seen[n], true)).collect()
-}
-
-/// The outline of a triangle.
-pub fn highlight(map: &NvmMap, room: usize, triangle: usize, vertices: Option<&[Vector3]>) -> Overlay {
+pub fn highlight(map: &NvmMap, hit: FaceHit, vertices: Option<&[Vector3]>) -> Overlay {
     let mut overlay = Overlay::default();
-    let Some(nvm) = map.nvm(room) else { return overlay };
-    let corners = nvm.triangles.get(triangle).and_then(|t| corners(t, vertices.unwrap_or(&nvm.vertices)));
-    if let Some(corners) = corners {
-        let lift = Vector3::new(0.0, LIFT * 2.0, 0.0);
-        let placed = corners.map(|corner| corner.transform(&map.rooms[room].world) + lift);
-        outline(overlay.batch(OverlayLayer::Highlight, 0), placed, Vector3::ZERO);
+    if let Some(nvm) = map.nvm(hit.entry) {
+        let world = &map.rooms[hit.entry].part.world;
+        if let Some(t) = nvm.triangles.get(hit.face).and_then(|t| triangle(t, vertices.unwrap_or(&nvm.vertices))) {
+            outline(overlay.batch(L::Highlight, 0), t.map(|p| p.transform(world)), Vector3::UNIT_Y * (LIFT * 2.));
+        }
     }
     overlay
 }
 
-/// The nearest triangle of the shown rooms on a ray. The hit's entry is the room.
 pub fn pick(
     map: &NvmMap,
     origin: Vector3,
     direction: Vector3,
-    vertices: &MovedVertices,
-    is_shown: &dyn Fn(usize) -> bool,
+    vertices: Option<&Vertices>,
+    include: Option<&Filter>,
 ) -> Option<FaceHit> {
     let mut best: Option<FaceHit> = None;
-    for (r, room, nvm) in map.meshes().filter(|&(r, ..)| is_shown(r)) {
-        let Some(inverse) = room.world.invert() else { continue };
-        let vertices = vertices(r).unwrap_or(&nvm.vertices);
-        let triangles = nvm.triangles.iter().map(|t| corners(t, vertices));
-        let Some(hit) = pick_triangle(triangles, &room.world, &inverse, origin, direction) else { continue };
-        if best.is_none_or(|best| hit.distance < best.distance) {
-            best = Some(FaceHit { entry: r, ..hit });
+    for (entry, r) in map.rooms.iter().enumerate() {
+        if include.is_some_and(|f| !f(entry)) {
+            continue;
+        }
+        let Some(nvm) = map.nvm(entry) else { continue };
+        let Some(inverse) = r.part.world.invert() else { continue };
+        let local = vertices.and_then(|f| f(entry)).unwrap_or(&nvm.vertices);
+        let start = origin.transform(&inverse);
+        let dir = direction.transform_normal(&inverse);
+        for (face, t) in nvm.triangles.iter().enumerate() {
+            let Some(points) = triangle(t, local) else { continue };
+            let Some(d) = ray_triangle(start, dir, points) else { continue };
+            let point = (start + dir * d).transform(&r.part.world);
+            let distance = origin.distance(point);
+            if distance.is_finite() && best.as_ref().is_none_or(|hit| distance < hit.distance) {
+                best = Some(FaceHit { entry, face, distance, point });
+            }
         }
     }
     best
 }
 
-/// The first node of the map's edges that a ray passes within a distance of.
 pub fn pick_node(map: &NvmMap, origin: Vector3, direction: Vector3, within: f32) -> Option<usize> {
     let mcg = map.mcg.as_ref()?;
-    let direction = direction.normalize();
-    let own = mcg.edges.iter().filter(|edge| edge.map_id == map.map_uid);
-    let own = own.flat_map(|edge| [edge.node_index_a, edge.node_index_b]);
-    let own = own.filter_map(|n| usize::try_from(n).ok().filter(|&n| n < mcg.nodes.len()));
-    let mut best = (None, f32::MAX);
-    for n in distinct(own.collect(), mcg.nodes.len()) {
-        let at = mcg.nodes[n].position;
-        let along = (at - origin).dot(direction);
-        if along >= 0.0 && along < best.1 && (origin + direction * along).distance(at) <= within {
-            best = (Some(n), along);
+    let dir = direction.normalize();
+    let mut best = None;
+    let mut along = f32::MAX;
+    let own: IndexSet<_> = mcg
+        .edges
+        .iter()
+        .filter(|e| e.map_id == map.map_uid)
+        .flat_map(|e| [e.node_index_a as usize, e.node_index_b as usize])
+        .collect();
+    for i in own {
+        let Some(node) = mcg.nodes.get(i) else { continue };
+        let d = (node.position - origin).dot(dir);
+        if d >= 0. && d < along && (origin + dir * d).distance(node.position) <= within {
+            along = d;
+            best = Some(i);
         }
     }
-    best.0
-}
-
-fn draw_box(batch: &mut OverlayBatch, low: Vector3, high: Vector3) {
-    let corner = |k: usize| {
-        let on = |bit: usize, low: f32, high: f32| if k & bit != 0 { high } else { low };
-        Vector3::new(on(1, low.x, high.x), on(2, low.y, high.y), on(4, low.z, high.z))
-    };
-    for bit in [1, 2, 4] {
-        let starts = (0..8).filter(|k| k & bit == 0);
-        batch.lines.extend(starts.map(|k| [corner(k), corner(k | bit)]));
-    }
+    best
 }

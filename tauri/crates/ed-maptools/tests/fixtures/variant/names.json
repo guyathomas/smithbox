@@ -1,0 +1,15 @@
+{
+  "AssetRow": 1379,
+  "ObjectRow": 120045,
+  "Names": [
+    "AEG001_379_Ice",
+    "Common"
+  ],
+  "Aet": "/asset/aet/aet012/aet012_343.tpf.dcx",
+  "Low": "/asset/environment/texture/aet999_007_l.tpf.dcx",
+  "Paths": [
+    "/asset/aeg/aeg001/aeg001_379.geombnd.dcx",
+    "/asset/environment/geometry/aeg001_379.geombnd.dcx",
+    "/obj/o120045.objbnd.dcx"
+  ]
+}

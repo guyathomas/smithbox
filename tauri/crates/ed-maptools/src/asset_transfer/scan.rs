@@ -141,7 +141,14 @@ pub fn scan(cx: &TaskContext, input: &ScanInput) -> Result<TextureScan> {
         let names = || -> Result<Option<Vec<String>>> {
             let Some(header) = input.files.fs().try_read(path)? else { return Ok(None) };
             let files = packed_files(&header, &input.containers);
-            Ok(files.map(|files| files.iter().map(|file| stem(file.name.as_deref().unwrap_or_default())).collect()))
+            Ok(files.map(|files| {
+                files
+                    .iter()
+                    .filter_map(|file| file.name.as_deref())
+                    .filter(|name| ed_texture::bank::is_tpf_name(name))
+                    .map(stem)
+                    .collect()
+            }))
         };
         Ok(names())
     });
@@ -265,19 +272,21 @@ impl ScanInput {
     fn read(&self, model: &Model) -> Result<Option<ModelTextures>> {
         let fs = self.files.fs();
         let Some(path) = &model.container else { return Ok(None) };
-        let Some(data) = fs.try_read(path)? else { return Ok(None) };
         let mut found =
             Found { containers: &self.containers, has_model: false, paths: Vec::new(), own: HashSet::new() };
         if path.as_str().to_ascii_lowercase().ends_with("bhd") {
             // Dark Souls II: all map pieces of the map, so only the one that is named
             let packed = VfsPath::new(&format!("{}bdt", &path.as_str()[..path.as_str().len() - 3]))?;
-            let Some(packed) = fs.try_read(&packed)? else { return Ok(None) };
+            let [Some(data), Some(packed)] = self.files.read_pair(path, &packed, |file| fs.try_read(file))? else {
+                return Ok(None);
+            };
             let files = packed_files(&data, &self.containers).unwrap_or_default();
             let inner = stem(&model.inner);
             for file in files.iter().filter(|file| stem(file.name.as_deref().unwrap_or_default()) == inner) {
                 found.add(&file.contents(&packed, &self.containers.options)?.0, 0..2)?;
             }
         } else {
+            let Some(data) = fs.try_read(path)? else { return Ok(None) };
             found.add(&data, 0..3)?;
         }
         let mut seen = HashSet::new();

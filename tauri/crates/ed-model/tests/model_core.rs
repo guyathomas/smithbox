@@ -200,6 +200,20 @@ fn a_view_keeps_the_history_of_the_model_before() {
 }
 
 #[test]
+fn a_tool_keeps_the_model_selection_and_history_when_editing_again() {
+    let (world, first) = World::with_model();
+    let mesh = world.objects(first, ObjectKind::Mesh)[1];
+    world.edit(|project| ModelViews::select(project, 0, &[mesh], SelectMode::Replace));
+    rename(&world, 0, "One");
+    let shown = show_model_while(&world.cx(), 0, world.file("c1000"), "C1000", |_| Ok(())).unwrap();
+    assert_eq!(shown, Some(first));
+    assert_eq!(world.view(0, |view| view.selection().to_vec()), [mesh]);
+    assert_eq!(material(&world, 0), "One");
+    assert!(undo(&world, 0));
+    assert_eq!(material(&world, 0), "Cloth");
+}
+
+#[test]
 fn views_keep_as_many_models_as_the_settings_say() {
     let (world, first) = World::with_model();
     world.set(|settings| settings.ModelEditor_History_Parked_Limit = 1);
@@ -614,6 +628,41 @@ fn what_was_read_before_a_save_is_read_again() {
     assert_eq!(material(&world, view), "Saved");
 }
 
+#[test]
+fn a_reload_started_before_the_save_note_stays_clean() {
+    use std::sync::mpsc::channel;
+    let (world, model) = World::with_model();
+    rename(&world, 0, "Written");
+    assert_eq!(written(&world, SaveScope::All).len(), 1);
+    let file = world.file("c1000");
+    let (began, ready) = channel();
+    let (release, wait) = channel();
+    let cx = world.cx();
+    std::thread::scope(|scope| {
+        let saving = scope.spawn(|| {
+            // Model bytes are already visible. Hold the save until the
+            // reload starts, without holding the path reservation.
+            sb_edit::save(&cx, |project| {
+                bank(project).note_save(file);
+                Ok(vec![sb_edit::PendingFile::new("models", vec![model], vec![], move |_| {
+                    began.send(()).unwrap();
+                    wait.recv_timeout(Duration::from_secs(60)).unwrap();
+                    Ok(())
+                })])
+            })
+        });
+        ready.recv_timeout(Duration::from_secs(60)).unwrap();
+        let reload = scope.spawn(|| reload_from_disk(&cx, 0));
+        world.wait_for_load(0);
+        assert!(!reload.is_finished());
+        release.send(()).unwrap();
+        assert!(saving.join().unwrap().unwrap().failed.is_empty());
+        reload.join().unwrap().unwrap();
+    });
+    assert_eq!(material(&world, 0), "Written");
+    assert!(!world.is_unsaved(model));
+}
+
 /// `LoadModel` clears the history of the view when nothing was shown, too.
 #[test]
 fn an_empty_view_has_no_steps_of_other_models() {
@@ -822,6 +871,75 @@ fn a_file_that_goes_back_after_half_a_save_is_written() {
     put(ModelObject::Clm2(old));
     assert_eq!(written(&world, SaveScope::All), [path]);
     assert_eq!(in_file(), 1);
+}
+
+#[test]
+fn one_bad_edge_does_not_leave_other_models_in_the_binder_dirty() {
+    let path = "obj/o000100.objbnd.dcx";
+    let world = World::new(&[(path, binder(&[("o000100", model()), ("odd", model())]))]);
+    let file = world.file("o000100");
+    let first = show_model(&world.cx(), 0, file, "o000100").unwrap().unwrap();
+    let view = world.edit(ModelViews::open);
+    let second = show_model(&world.cx(), view, file, "odd").unwrap().unwrap();
+    rename(&world, 0, "First");
+    rename(&world, view, "Second");
+    // A new EDGE needs an object number, and "odd" has none.
+    let edge = world.edit(|project| {
+        let id = project.new_id();
+        let doc = project.parts.get_mut::<ModelBank>()?.open_mut(second)?;
+        let file = Edge { id: 42, edges: vec![EdgeEntry::default()] };
+        doc.insert(0, id, ModelObject::Edge(Sidecar::created(file)))?;
+        project.mark_unsaved(second);
+        Ok(id)
+    });
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.failed.len(), 1);
+    assert!(!world.is_unsaved(first));
+    assert!(world.is_unsaved(second));
+    let saved = Bnd4::from_bytes(&world.saved(path)).unwrap();
+    let model = Flver2::from_bytes(&saved.files[0].bytes).unwrap();
+    assert_eq!(model.materials[0].name, "First");
+    assert!(undo(&world, 0));
+    assert!(world.is_unsaved(first));
+    world.edit(|project| project.parts.get_mut::<ModelBank>()?.open_mut(second)?.remove(edge));
+    assert_eq!(written(&world, SaveScope::All), [path]);
+    assert!(!world.is_unsaved(first) && !world.is_unsaved(second));
+}
+
+#[test]
+fn a_missing_sidecar_only_blocks_the_save_when_it_has_edits() {
+    let path = "obj/o000100.objbnd.dcx";
+    let mut files = Bnd4::from_bytes(&binder(&[("o000100", model())])).unwrap();
+    let edge = Edge { id: 1, edges: vec![EdgeEntry::default()] }.to_bytes().unwrap();
+    files.files.push(BinderFile::new(FileFlags::FLAG1, 1300, Some("e000100.edge".to_owned()), edge));
+    let world = World::new(&[(path, files.to_bytes().unwrap())]);
+    let model = show_model(&world.cx(), 0, world.file("o000100"), "o000100").unwrap().unwrap();
+    let sidecar = files.files.pop().unwrap();
+    let project = world.folder.join("project").join(path);
+    std::fs::create_dir_all(project.parent().unwrap()).unwrap();
+    std::fs::write(&project, files.to_bytes().unwrap()).unwrap();
+    rename(&world, 0, "First");
+    let report = world.save(SaveScope::All);
+    assert!(report.failed.is_empty() && !world.is_unsaved(model));
+    assert_eq!(report.warnings.len(), 1);
+
+    let edge = world.objects(model, ObjectKind::Edge)[0];
+    world.edit(|project| {
+        let edit = EditFields::new(project, model, vec![FieldEdit::set_field(edge, "ID", 42)])?.unwrap();
+        project.execute(history(0), Box::new(edit))
+    });
+    rename(&world, 0, "Second");
+    let report = world.save(SaveScope::All);
+    assert_eq!(report.failed.len(), 1);
+    assert!(world.is_unsaved(model));
+    let mut files = Bnd4::from_bytes(&world.saved(path)).unwrap();
+    assert_eq!(Flver2::from_bytes(&files.files[0].bytes).unwrap().materials[0].name, "Second");
+    files.files.push(sidecar);
+    std::fs::write(project, files.to_bytes().unwrap()).unwrap();
+    assert_eq!(written(&world, SaveScope::All), [path]);
+    let saved = Bnd4::from_bytes(&world.saved(path)).unwrap();
+    assert_eq!(Edge::from_bytes(&saved.files[1].bytes).unwrap().id, 42);
+    assert!(!world.is_unsaved(model));
 }
 
 #[test]

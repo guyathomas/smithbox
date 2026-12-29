@@ -2,13 +2,13 @@
 
 Crate `ed-map`, module `page`, and `ui/src/editors/map/ui/`. The list of maps, the contents of the map a view shows, the check before a save and the
 history. C#: `MapEditorScreen`, `MapEditorView`, `MapListView`, `MapTargetPicker`, `MapSaveCheckWindow`, `MapContentView`, `MapEntityTypeCache`,
-`MapShortcuts`, `MapListFilterTool`, `PinnedMapStore`, `MapHistoryTool`. The viewport comes with `map-scene`.
+`MapShortcuts`, `MapListFilterTool`, `PinnedMapStore`, `MapHistoryTool`. The [viewport](map-scene.md), [properties](map-properties-ui.md) and [Map Data](map-data-ui.md) share the view's selection.
 
 ## Where
 
 - Rust `page`: `maps` is the list, `contents` the tree, `asks` the smaller questions of the page, `stored` the pins and the filters of a project.
   `Page` has what each view has open and chosen. It follows the views of the session.
-- `panels.ts` says what the editor has: views, the check before a save, the two panels and the tool History.
+- `panels.ts` registers the editor views, their panels, the check before a save and the History tool.
 - `shared.svelte.ts` is what the panels share: settings, selection, what was copied, which object the tree has to show.
 - `actions.ts` are the steps of a selection, with their questions. `menus.ts` has the entries of all menus. `files.ts` saves and unloads.
 - `SaveCheck.svelte` is a floating window, and `save-check.svelte.ts` runs the check. `ToMap.svelte` asks for the map to copy or move to.
@@ -33,12 +33,9 @@ history. C#: `MapEditorScreen`, `MapEditorView`, `MapListView`, `MapTargetPicker
 - `defineViews` with a `close` that fails with `Cancelled` keeps the view.
 - `MapEditor_Map_List_Enable_Load_on_Double_Click` is off from the start, as in C#: maps are loaded from their menu.
 - The pins and the filters are in the files of the C#, `.smithbox/MSB/Pinned Maps.json` and `Map List Filters.json`.
-- Whatever makes objects passes `at: null` until there is a viewport to put them in.
-
-## Left for others
-
-- `map-scene`: the viewport and its menus, Frame, Pull to Camera, the outlines of tiles.
-- `maptools-*`: the other tools, their entries in the Edit menu, the button Map Information, new lights, fog volumes and edges.
+- Rust tools can store state in `session::ViewData`. The UI equivalent is `ui/per-view.ts`. Both clear the old state when a view closes so a reused view number starts fresh.
+- Use `page::tell` or `page::tell_all` to refresh lists after a tool changes what the view shows. The contents tree and the selection dialog share messages in `ui/search-texts.ts`.
+- `actions::change_groups` applies an edit to the selection groups of one open map. The C# tool writes groups immediately. Here the edit and any renames share the map's undo history. Saving the map writes its groups to `.smithbox/MSB/Map Groups.json` and preserves the other maps' saved groups. Closing without saving rolls back the pending changes.
 
 ## Different on purpose
 
@@ -56,4 +53,4 @@ one go, so nothing was compared with it: the tests follow its rules. No file of 
 
 ## To verify by hand
 
-G85 in [the list](../PROGRESS/to-verify.md).
+See G85 for the panels and G72, G89 and G102 for names, groups and selection in [the verification list](../PROGRESS/to-verify.md).

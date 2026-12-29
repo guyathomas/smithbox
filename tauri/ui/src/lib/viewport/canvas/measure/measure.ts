@@ -18,9 +18,13 @@ export interface Setup {
 /** Times are in milliseconds. */
 export interface Result {
   setup: Setup
+  /** Actual sample sizes, excluding warmup. */
+  elapsed: number
+  pictures: number
+  inputs: number
   /** Frames of the screen with a new picture, per second. */
   fps: number
-  /** From something the user does until its picture is painted. */
+  /** From a move entering the client to submission of its first canvas paint. */
   latency: number
   /** 19 of 20 are faster. */
   latencySlow: number
@@ -53,9 +57,13 @@ const MOVES = 4
 const frame = () => new Promise<number>(requestAnimationFrame)
 const pause = (time: number) => new Promise((resolve) => setTimeout(resolve, time))
 
+/** Median, or the nearest-rank percentile when a different fraction is specified. */
 export function middle(numbers: number[], part = 0.5): number {
   const sorted = [...numbers].sort((a, b) => a - b)
-  return sorted[Math.min(Math.floor(sorted.length * part), sorted.length - 1)] ?? NaN
+  const count = sorted.length
+  if (!count) return NaN
+  if (part === 0.5 && count % 2 === 0) return (sorted[count / 2 - 1]! + sorted[count / 2]!) / 2
+  return sorted[Math.max(0, Math.min(Math.ceil(count * part) - 1, count - 1))]!
 }
 
 /** Frames of the screen per second. */
@@ -80,6 +88,7 @@ export async function measure(
   let shown = 0
   let last: Picture | undefined
   let isMeasured = false
+  let measuringSince = Infinity
   let isNew = false
   const [latencies, draws, waits]: [number[], number[], number[]] = [[], [], []]
 
@@ -90,12 +99,18 @@ export async function measure(
     paint(picture) {
       painter.paint(picture, size)
       const now = performance.now()
+      const covered = Math.min(picture.input, happened.length - 1)
       if (isMeasured) {
-        for (let input = shown + 1; input <= picture.input; input++) latencies.push(now - happened[input]!)
+        // Include all the moves coalesced into this frame, except the ones
+        // made during warmup. Each move is counted once, on its first paint.
+        for (let input = shown + 1; input <= covered; input++) {
+          const moved = happened[input]
+          if (moved !== undefined && moved >= measuringSince && moved <= now) latencies.push(now - moved)
+        }
         draws.push(picture.drawTime)
         waits.push(picture.waitTime)
       }
-      shown = Math.max(shown, picture.input)
+      shown = Math.max(shown, covered)
       last = picture
       isNew = true
     },
@@ -103,8 +118,10 @@ export async function measure(
   const modifiers = { ctrl: false, shift: false, alt: false }
   const at: [number, number] = [0, 0]
   const act = (event: Parameters<typeof client.add>[0]) => {
-    happened[client.add(event)] = performance.now()
+    const now = performance.now()
+    happened[client.add(event)] = now
   }
+  let moving = true
 
   try {
     client.resize(...size)
@@ -119,10 +136,12 @@ export async function measure(
     const shownAt: number[] = []
     for (;;) {
       const now = await frame()
+      if (client.interrupted) throw new Error('The connection broke during the orbit')
       if (isNew && isMeasured) shownAt.push(now)
       isNew = false
       if (now >= begin && !isMeasured) {
         isMeasured = true
+        measuringSince = performance.now()
         first = now
       }
       if (isMeasured && now - first >= duration) {
@@ -134,11 +153,12 @@ export async function measure(
       const y = Math.sin(now / 300) * 3
       for (let i = 0; i < MOVES; i++) {
         const later = ((i + Math.random()) / MOVES) * (now - before) * 0.9
-        setTimeout(() => act({ kind: 'move', at, by: [5 / MOVES, y / MOVES], modifiers }), later)
+        setTimeout(() => moving && act({ kind: 'move', at, by: [5 / MOVES, y / MOVES], modifiers }), later)
       }
       before = now
     }
     isMeasured = false
+    moving = false
     act({ kind: 'up', button: 0, at, modifiers })
 
     const paints: number[] = []
@@ -152,6 +172,9 @@ export async function measure(
     const marks = [first, ...shownAt, previous]
     return {
       setup,
+      elapsed: previous - first,
+      pictures: shownAt.length,
+      inputs: latencies.length,
       fps: (shownAt.length * 1000) / (previous - first),
       latency: middle(latencies),
       latencySlow: middle(latencies, 0.95),
@@ -161,6 +184,7 @@ export async function measure(
       paint: middle(paints),
     }
   } finally {
+    moving = false
     client.close()
     painter.close()
   }

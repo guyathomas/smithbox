@@ -35,6 +35,11 @@ impl Layer {
         let letter = name.chars().next()?.to_ascii_lowercase();
         Self::ALL.into_iter().find(|layer| layer.letter() == letter)
     }
+
+    /// ListLooseCollision in DES and DS1 recognizes the high and low layers.
+    pub(super) fn is_loose(name: &str) -> bool {
+        name.to_ascii_lowercase().ends_with(".hkx") && matches!(Self::of(name), Some(Self::High | Self::Low))
+    }
 }
 
 /// What is in a file, now or on the disk.
@@ -155,6 +160,17 @@ impl Archive {
 
     /// Whether a new file with this name goes here.
     pub fn takes(&self, name: &str) -> bool {
-        self.kind == FileKind::Navmesh || self.layer.is_none_or(|layer| Layer::of(name) == Some(layer))
+        if self.kind == FileKind::Navmesh {
+            return true;
+        }
+        // Collision entries keep the whole filename. Adding a subpath or omitting
+        // the expected extension would save a file that the next scan cannot see.
+        if name.contains(['/', '\\', ':', '\0']) {
+            return false;
+        }
+        match self.place {
+            Place::Folder(_) => Layer::is_loose(name),
+            Place::Binder(_) => name.ends_with(".hkx.dcx") && self.layer == Layer::of(name),
+        }
     }
 }

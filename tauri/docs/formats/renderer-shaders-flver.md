@@ -17,8 +17,8 @@ Everything else is decided by constants of the pipeline, by the material's recor
 - **Lights and light volumes** that can't reach a pixel are left out after reading two rows instead of the whole entry.
 - **The wireframe view** has no geometry shader. See [renderer-shaders-basic.md](renderer-shaders-basic.md).
 - **A material that multiplies** what is behind it leaves the other four targets undefined in the C#. Here they are defined.
-- **Left out**: the sixth kind of the lighting check, which writes what a material does for `MaterialOracleCapture`. It belongs to
-  renderer-preview-capture.
+- **Lighting debug view 6** writes the dry material into the comparison targets in UV space.
+  [Material snapshots](../packages/visual-model-snapshots.md) describes the capture format and how to run it.
 
 ## How it was compared
 
@@ -33,8 +33,9 @@ all five targets.
 - A third of them was also clicked in 6 places, and drawn into a map of shadows. Both found the same pixels.
 - `MapSpotCone` of renderer-lighting, how light falls off in a cone, is compared with these.
 
-The first test takes a minute and a half when the shaders have changed, since the card in software needs a second to compile each
-material. After that it has them in its cache.
+Shader compilation time varies widely with the driver and the cache. Allow extra time for the first run on software Vulkan.
+The model snapshot test `snapshots_and_uv_space_oracle_write_complete_runs_without_changing_the_view` separately checks the
+UV-space capture path with a fixture model.
 
 ## Not checked
 

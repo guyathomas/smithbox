@@ -398,6 +398,24 @@ fn read_level(gpu: &TestGpu, texture: &wgpu::Texture, layer: u32, level: u32) ->
     bytes.chunks(padded as usize).flat_map(|line| &line[..row as usize]).copied().collect()
 }
 
+#[test]
+fn light_probes_keep_half_precision_colours_and_slice_order() {
+    let Some(gpu) = gpu() else { return };
+    let colours = std::array::from_fn::<_, 12, _>(|i| [i as f32, -1.0, 0.125, 1.0]);
+    let data = TextureData::volume([3, 2, 2], &colours);
+    assert_eq!(data.kind, TextureKind::Volume);
+    assert_eq!(data.format, TextureFormat::Rgba16Float);
+    let texture = upload(&gpu, "light probes", &data).unwrap();
+    let bytes = read_level(&gpu, &texture, 0, 0);
+    let decoded: Vec<_> = bytes
+        .as_chunks::<8>()
+        .0
+        .iter()
+        .map(|sample| std::array::from_fn(|i| half::f16::from_le_bytes([sample[i * 2], sample[i * 2 + 1]]).to_f32()))
+        .collect();
+    assert_eq!(decoded, colours);
+}
+
 /// Of every size and block, on the graphics card as they were in memory
 #[test]
 fn uploads_keep_every_byte() {
@@ -906,4 +924,27 @@ fn no_shader_reads_a_table_without_a_check() {
         }
     }
     assert!(reads >= 8, "{reads} in {} files", found.len());
+}
+
+#[test]
+fn generated_probe_grids_preserve_signed_hdr_values_and_interpolate_in_xyz() {
+    let Some(gpu) = gpu() else { return };
+    let viewer = Viewer::new(&gpu, SMALL);
+    let samples: [[f32; 4]; 8] = std::array::from_fn(|i| [(i & 1) as f32, (i & 2) as f32, (i & 4) as f32, -0.25]);
+    assert!(viewer.tables.upload_grid("bad grid", [1, 2, 2], &samples).is_err());
+    let slot = viewer.tables.upload_grid("probes", [2, 2, 2], &samples).unwrap();
+    let probes = [[0.25; 3], [0.5; 3], [0.75; 3], [0.25, 0.75, 0.25]].map(|at| probe(&slot, at, 0));
+    assert_colors(&viewer.look(&probes), &[samples[0], [0.5, 1., 2., -0.25], samples[7], samples[2]]);
+}
+
+#[test]
+fn lightmap_metadata_survives_the_texture_loader() {
+    let Some(gpu) = gpu() else {
+        return;
+    };
+    let viewer = Viewer::new(&gpu, SMALL);
+    let mut texture = dx10(28, [2, 2, 1], 1, &[0; 16]);
+    texture.float_struct = Some(sb_assets::tpf::FloatStruct { unk00: 0, values: vec![2., 4., 3., 1.] });
+    let loaded = TextureResource::load(&viewer.tables, &texture, Sizes::Any).unwrap();
+    assert_eq!(loaded.hdr_scale, Some(sb_io::Vector3::new(2., 4., 3.)));
 }

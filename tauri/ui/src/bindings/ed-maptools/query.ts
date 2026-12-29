@@ -1,6 +1,22 @@
 // Written by the tests of the Rust crate; UPDATE_BINDINGS=1 cargo test -p <crate> updates it.
 
+export type Apply = { view: number, search: number, preview: number, 
+/**
+ * Exactly the names in the warning the user accepted, empty when all edits are undoable.
+ */
+write: Array<string>, clearReferences: boolean, };
+
+export type ChangesOf = { view: number, search: number, preview: number, start: number, count: number, skipped: boolean, };
+
 export type FailedMassEditMap = { map: string, error: string, };
+
+export type Find = { view: number, global: boolean, selectedMap: boolean, query: MapQuery, 
+/**
+ * Zero returns all matches.
+ */
+limit: number, };
+
+export type Hit = { map: string, category: string, typeName: string, name: string, object: number | null, path: string | null, value: string | null, label: string, };
 
 /**
  * How the input is compared with a value (`MsbQueryComparison`).
@@ -75,13 +91,13 @@ export type MapMassEditApply = { view: number,
 /**
  * The id of the plan that the user sees. Another one can have been made since.
  */
-plan: number, };
+plan: number, unloaded: Array<string>, };
 
 export type MapMassEditDelete = { view: number, 
 /**
  * The id of what the user sees. Something else can have been found since.
  */
-found: number, };
+found: number, unloaded: Array<string>, };
 
 /**
  * What a mass edit is to find (`MsbMassEditFilter`): entries that meet all conditions. The matches keep their fields
@@ -257,6 +273,34 @@ export type MapSkips = { reason: string, count: number, };
  */
 export type MapStepOperator = "Set" | "Add" | "Subtract" | "MultiplyBy" | "DivideBy" | "AtLeast" | "AtMost" | "SetRandom" | "AddRandom" | "Toggle" | "Prefix" | "Suffix" | "Replace";
 
+export type MassChange = { map: string, label: string, path: string, old: string, new: string, reason: string, };
+
+export type MassField = { path: string, label: string, kind: string, count: number, operators: Array<MapStepOperator>, };
+
+export type MassFind = { view: number, scope: MassScope, filter: MapMassEditFilter, };
+
+export type MassMatches = { search: number, count: number, fields: Array<MassField>, failed: Array<string>, };
+
+export type MassPreview = { preview: number, changed: number, unchanged: number, changes: number, skipped: number, unopened: Array<string>, maps: number, };
+
+export type MassResult = { applied: number, stale: number, otherView: number, written: Array<string>, failed: Array<string>, cancelled: boolean, };
+
+export type MassScope = "SelectedObjects" | "SelectedMap" | "LoadedMaps" | "AllMaps";
+
+export type MassWindow = { count: number, hits: Array<Hit>, };
+
+export type MatchWindow = { view: number, search: number, start: number, count: number, filter: string, };
+
+export type Matches = { hits: Array<Hit>, truncated: boolean, failed: Array<string>, };
+
+export type OfSearch = { view: number, search: number, };
+
+export type PlanEdit = { view: number, search: number, 
+/**
+ * Null is Delete. An empty array of steps does nothing.
+ */
+steps: Array<MapMassEditStep> | null, };
+
 export type RunMapSearch = { view: number, mode: MapSearchMode, 
 /**
  * For a local search the map that is shown or the loaded ones.
@@ -265,6 +309,13 @@ scope: MapQueryScope, query: MapQuery, };
 
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {
+  'map/mass/find': 'task',
+  'map/mass/matches': 'query',
+  'map/mass/preview': 'edit',
+  'map/mass/changes': 'query',
+  'map/mass/apply': 'task',
+  'map/mass/clear': 'edit',
+  'map/query/find': 'task',
   'map/query/unavailable': 'query',
   'map/query/fields': 'query',
   'map/search/run': 'task',
@@ -283,6 +334,10 @@ export const kinds = {
 
 declare module '$lib/api' {
   interface ProjectCommands {
+    'map/mass/matches': { args: MatchWindow; result: MassWindow }
+    'map/mass/preview': { args: PlanEdit; result: MassPreview }
+    'map/mass/changes': { args: ChangesOf; result: Array<MassChange> }
+    'map/mass/clear': { args: OfSearch; result: null }
     'map/query/unavailable': { args: MapQueryOfScope; result: string | null }
     'map/query/fields': { args: MapQueryOfView; result: MapPickFields | null }
     'map/search/state': { args: MapSearchOf; result: MapSearchState | null }
@@ -295,6 +350,9 @@ declare module '$lib/api' {
     'map/mass-edit/plan': { args: MapMassEditPlan; result: MapMassEditState }
   }
   interface ProjectTasks {
+    'map/mass/find': { args: MassFind; result: MassMatches }
+    'map/mass/apply': { args: Apply; result: MassResult }
+    'map/query/find': { args: Find; result: Matches }
     'map/search/run': { args: RunMapSearch; result: MapSearchState | null }
     'map/mass-edit/find': { args: MapMassEditFind; result: MapMassEditState }
     'map/mass-edit/apply': { args: MapMassEditApply; result: MapMassEditState }

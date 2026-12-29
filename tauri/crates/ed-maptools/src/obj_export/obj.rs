@@ -1,27 +1,15 @@
-use std::collections::{HashMap, HashSet};
-use std::fmt::Write;
-
+//! The in-memory API for C# parity uses the same writer as desktop exports.
+pub use crate::extraction::wavefront::sanitize;
+use crate::extraction::wavefront::Obj;
 use sb_assets::flver::flver2::{FaceSet, Flver2, Mesh};
 use sb_assets::flver::{compute_bone_world_matrix, LayoutSemantic, LayoutType, Vertex};
 use sb_io::{Matrix4x4, Vector3};
-use sb_params::format_f32;
+use std::collections::HashMap;
 
-/// What stands on top of both files.
-pub(super) const HEADER: &str = "# Exported from the Smithbox Map Editor\n";
-
-/// Writes models one after another as the text of an OBJ (`MapObjExporter`).
 pub struct ObjText {
     pub text: String,
-    /// Its materials in the order they are first used.
     pub materials: Vec<UsedMaterial>,
-    flip_uvs: bool,
-    /// The older games keep no node beside a normal that is stored as a colour.
-    has_node_in_color: bool,
-    names: HashSet<String>,
-    objects: HashSet<String>,
-    /// The number of the next vertex and UV. They are counted from 1 through the whole file.
-    vertex: usize,
-    uv: usize,
+    writer: Obj<Vec<u8>, (usize, i32)>,
 }
 
 /// A material of the MTL.
@@ -48,87 +36,20 @@ pub struct Placed<'a> {
 
 impl ObjText {
     pub fn new(mtl: &str, flip_uvs: bool, has_node_in_color: bool) -> Self {
-        Self {
-            text: format!("{HEADER}mtllib {mtl}\n\n"),
-            materials: Vec::new(),
-            flip_uvs,
-            has_node_in_color,
-            names: HashSet::new(),
-            objects: HashSet::new(),
-            vertex: 1,
-            uv: 1,
-        }
+        let mut writer =
+            Obj::writer(Vec::new(), mtl, flip_uvs, has_node_in_color, None).expect("Writing an OBJ header to memory");
+        Self { text: writer.take_text(), materials: Vec::new(), writer }
     }
 
-    pub fn add(&mut self, placed: &Placed) {
-        let name = unique(sanitize(placed.name), &mut self.objects);
-        self.line(format_args!("o {name}"));
-        let flver = placed.flver;
-        let nodes = node_matrices(flver);
-        for (index, mesh) in flver.meshes.iter().enumerate() {
-            let Some(faces) = shown_faces(mesh).filter(|_| !mesh.vertices.is_empty()) else { continue };
-            let material = flver.materials.get(mesh.material_index as usize).map_or("", |material| &material.name);
-            // Materials of different models can share a name but not their textures
-            let material = sanitize(&format!("{}_{}_{material}", placed.model.0, mesh.material_index));
-            self.line(format_args!("g {name}_{index}"));
-            self.line(format_args!("usemtl {material}"));
-            if self.names.insert(material.clone()) {
-                self.materials.push(UsedMaterial { name: material, model: placed.model.1, index: mesh.material_index });
-            }
-            let transforms = MeshTransforms::new(flver, mesh, &nodes, &placed.transform, self.has_node_in_color);
-            self.mesh(mesh, faces, &transforms);
+    pub fn add(&mut self, placed: &Placed) -> sb_contract::Result<()> {
+        self.writer.part(placed.name, placed.model.0, placed.transform, placed.flver, |i| {
+            (placed.model.1, placed.flver.meshes[i].material_index)
+        })?;
+        self.text.push_str(&self.writer.take_text());
+        for (name, &(model, index)) in self.writer.materials.iter().skip(self.materials.len()) {
+            self.materials.push(UsedMaterial { name: name.clone(), model, index });
         }
-        self.text.push('\n');
-    }
-
-    fn mesh(&mut self, mesh: &Mesh, faces: &FaceSet, transforms: &MeshTransforms) {
-        let vertices = &mesh.vertices;
-        for vertex in vertices {
-            let place = vertex.position.transform(&transforms.of(vertex).place);
-            self.line(format_args!("v {}", numbers(&[place.x, place.y, place.z])));
-        }
-        let has_uvs = !vertices[0].uvs.is_empty();
-        if has_uvs {
-            for vertex in vertices {
-                let uv = vertex.uvs.first().copied().unwrap_or_default();
-                let v = if self.flip_uvs { 1.0 - uv.y } else { uv.y };
-                self.line(format_args!("vt {}", numbers(&[uv.x, v])));
-            }
-        }
-        for vertex in vertices {
-            let normal = or_up(vertex.normal).transform_normal(&transforms.of(vertex).normal);
-            let normal = normalized(or_up(normal));
-            self.line(format_args!("vn {}", numbers(&[normal.x, normal.y, normal.z])));
-        }
-        let corner = |index: usize| {
-            let vertex = index + self.vertex;
-            match has_uvs {
-                true => format!("{vertex}/{}/{vertex}", index + self.uv),
-                false => format!("{vertex}//{vertex}"),
-            }
-        };
-        let triangles = faces.triangulate(vertices.len() < usize::from(u16::MAX), false);
-        let mut lines = String::new();
-        for triangle in triangles.as_chunks::<3>().0 {
-            let corners = [triangle[0] as usize, triangle[1] as usize, triangle[2] as usize];
-            if corners.iter().any(|corner| *corner >= vertices.len()) {
-                continue;
-            }
-            let [a, mut b, mut c] = corners;
-            // A transform that mirrors turns the faces inside out, unless they are wound the other way with it
-            if transforms.of(&vertices[a]).is_mirrored {
-                (b, c) = (c, b);
-            }
-            let _ = writeln!(lines, "f {} {} {}", corner(a), corner(b), corner(c));
-        }
-        self.text.push_str(&lines);
-        self.vertex += vertices.len();
-        self.uv += if has_uvs { vertices.len() } else { 0 };
-    }
-
-    fn line(&mut self, line: std::fmt::Arguments) {
-        // Writing to a string never fails
-        let _ = writeln!(self.text, "{line}");
+        Ok(())
     }
 }
 
@@ -143,20 +64,20 @@ pub fn positions(flver: &Flver2, transform: &Matrix4x4, has_node_in_color: bool)
 }
 
 /// Those of the highest detail.
-fn shown_faces(mesh: &Mesh) -> Option<&FaceSet> {
+pub(crate) fn shown_faces(mesh: &Mesh) -> Option<&FaceSet> {
     mesh.face_sets.iter().find(|faces| faces.flags == 0).or(mesh.face_sets.first())
 }
 
-fn node_matrices(flver: &Flver2) -> Vec<Matrix4x4> {
+pub(crate) fn node_matrices(flver: &Flver2) -> Vec<Matrix4x4> {
     let matrix = |index| compute_bone_world_matrix(&flver.nodes, index).unwrap_or(Matrix4x4::IDENTITY);
     (0..flver.nodes.len()).map(matrix).collect()
 }
 
 #[derive(Debug, Clone, Copy)]
-struct Transform {
-    place: Matrix4x4,
-    normal: Matrix4x4,
-    is_mirrored: bool,
+pub(crate) struct Transform {
+    pub place: Matrix4x4,
+    pub normal: Matrix4x4,
+    pub is_mirrored: bool,
 }
 
 impl Transform {
@@ -169,13 +90,19 @@ impl Transform {
 }
 
 /// Meshes that aren't skinned are placed by their node, or each vertex by the one in its normal, as the viewport draws them.
-struct MeshTransforms {
+pub(crate) struct MeshTransforms {
     mesh: Transform,
     by_node: Option<HashMap<i32, Transform>>,
 }
 
 impl MeshTransforms {
-    fn new(flver: &Flver2, mesh: &Mesh, nodes: &[Matrix4x4], placed: &Matrix4x4, has_node_in_color: bool) -> Self {
+    pub(crate) fn new(
+        flver: &Flver2,
+        mesh: &Mesh,
+        nodes: &[Matrix4x4],
+        placed: &Matrix4x4,
+        has_node_in_color: bool,
+    ) -> Self {
         if mesh.use_bone_weights {
             return Self { mesh: Transform::new(*placed), by_node: None };
         }
@@ -203,39 +130,8 @@ impl MeshTransforms {
         Self { mesh: Transform::new(*placed), by_node: Some(by_node) }
     }
 
-    fn of(&self, vertex: &Vertex) -> &Transform {
+    pub(crate) fn of(&self, vertex: &Vertex) -> &Transform {
         let by_node = self.by_node.as_ref().and_then(|nodes| nodes.get(&(vertex.normal_w & 0xFF)));
         by_node.unwrap_or(&self.mesh)
     }
-}
-
-fn or_up(normal: Vector3) -> Vector3 {
-    if normal == Vector3::ZERO {
-        Vector3::UNIT_Y
-    } else {
-        normal
-    }
-}
-
-fn normalized(vector: Vector3) -> Vector3 {
-    let length = vector.dot(vector).sqrt();
-    Vector3::new(vector.x / length, vector.y / length, vector.z / length)
-}
-
-fn numbers(values: &[f32]) -> String {
-    values.iter().map(|value| format_f32(*value)).collect::<Vec<_>>().join(" ")
-}
-
-/// A name that OBJ files and Windows allow (`Sanitize`).
-pub fn sanitize(name: &str) -> String {
-    if name.trim().is_empty() {
-        return "unnamed".to_owned();
-    }
-    let is_bad = |c: char| c.is_whitespace() || c.is_control() || "#\"<>|:*?\\/".contains(c);
-    name.chars().map(|c| if is_bad(c) { '_' } else { c }).collect()
-}
-
-fn unique(name: String, used: &mut HashSet<String>) -> String {
-    let mut names = std::iter::once(name.clone()).chain((1..).map(|number| format!("{name}_{number}")));
-    names.find(|name| used.insert(name.clone())).unwrap_or(name)
 }

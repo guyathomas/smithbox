@@ -5,7 +5,7 @@ use wgpu::{vertex_attr_array, IndexFormat, PrimitiveTopology, VertexStepMode};
 
 use super::{Shape, ShapeKind};
 use crate::gpu_core::{GeometrySlot, OutOfMemory, ShaderKey, VertexLayout};
-use crate::scene_core::{Instances, MeshDraw, SceneResources};
+use crate::scene_core::SceneResources;
 
 /// A [`Shape`] on the graphics card. Any number of [`PrimitiveProxy`](super::PrimitiveProxy) can show it.
 pub struct Primitive {
@@ -39,16 +39,7 @@ impl Primitive {
         }))
     }
 
-    pub(crate) fn geometry(&self) -> &GeometrySlot {
-        &self.geometry
-    }
-
-    /// Draws it so many times. `None` while it isn't on the card.
-    pub(crate) fn mesh(&self, instances: Instances) -> Option<MeshDraw> {
-        MeshDraw::new(&self.geometry, STRIDE, self.index_format, 0..self.index_count, instances)
-    }
-
-    pub(crate) fn vertices() -> VertexLayout {
+    pub(super) fn vertices() -> VertexLayout {
         let attributes = vertex_attr_array![0 => Float32x3].to_vec();
         VertexLayout { stride: STRIDE, step: VertexStepMode::Vertex, attributes }
     }
@@ -57,7 +48,7 @@ impl Primitive {
         ShaderKey::new(if self.kind == ShapeKind::Grid { "ViewportGrid" } else { "DebugWire" })
     }
 
-    pub(crate) fn topology(&self) -> PrimitiveTopology {
+    pub(super) fn topology(&self) -> PrimitiveTopology {
         match self.kind {
             ShapeKind::Lines => PrimitiveTopology::LineList,
             ShapeKind::Triangles | ShapeKind::Grid => PrimitiveTopology::TriangleList,

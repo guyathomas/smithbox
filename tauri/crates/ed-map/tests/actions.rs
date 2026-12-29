@@ -1286,6 +1286,26 @@ impl Drop for TempFolder {
 }
 
 #[test]
+fn selection_tool_changes_use_map_history_and_save() {
+    let mut world = World::new(ProjectType::ER, &[PARTS]);
+    let map = world.map(0).name().to_owned();
+    world.project.parts.insert(MapData::default());
+    let group = MapGroupEntry { guid: "1".into(), objects: vec!["a".into()], ..MapGroupEntry::default() };
+    let invalid = change_groups(&mut world.project, |groups| {
+        groups.add(&map, group.clone());
+        groups.add("closed", group.clone());
+    });
+    assert!(invalid.is_err());
+    assert_eq!(ChangedLists::unsaved(&world.project, &map), None);
+    change_groups(&mut world.project, |groups| groups.add(&map, group.clone())).unwrap();
+    change_groups(&mut world.project, |_| {}).unwrap();
+    let pending = ChangedLists::unsaved(&world.project, &map).unwrap().groups.unwrap();
+    assert_eq!(pending.of(&map), &[group]);
+    world.undo();
+    assert!(world.project.parts.get::<MapData>().unwrap().groups.of(&map).is_empty());
+}
+
+#[test]
 fn the_lists_of_the_project_follow_a_name() {
     let shared = new_shared();
     let mut world = World::with(shared.clone(), ProjectType::ER, &[PARTS]);

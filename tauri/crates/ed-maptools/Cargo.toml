@@ -1,48 +1,56 @@
 [package]
 name = "ed-maptools"
-description = "The tools of the Map Editor"
+description = "Map Editor tools"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 
+[lints.cargo]
+# Until its packages are written. The integrator removes what is still unused at the end of the wave
+unused_dependencies = "allow"
+
 [dependencies]
+sb-contract.workspace = true
+ed-fx.workspace = true
 ed-map.workspace = true
 ed-material.workspace = true
 ed-model.workspace = true
-ed-param.workspace = true
 ed-preview.workspace = true
-ed-texture.workspace = true
-sb-contract.workspace = true
+sb-collision = { path = "../sb-collision" }
+sb-hkgeom = { path = "../sb-hkgeom" }
+sb-texture = { path = "../sb-texture" }
 sb-settings.workspace = true
 sb-project.workspace = true
 sb-edit.workspace = true
 sb-core.workspace = true
+sb-render.workspace = true
+sb-resources.workspace = true
+sb-viewport = { path = "../sb-viewport" }
 sb-maps.workspace = true
-sb-mapfiles.workspace = true
 sb-assets.workspace = true
 sb-containers.workspace = true
-sb-io.workspace = true
-sb-havok.workspace = true
-sb-hkgeom = { path = "../sb-hkgeom" }
-sb-collision = { path = "../sb-collision" }
-sb-params.workspace = true
-sb-render = { path = "../sb-render" }
-sb-resources = { path = "../sb-resources" }
-sb-texture = { path = "../sb-texture" }
-sb-viewport = { path = "../sb-viewport" }
 sb-fields.workspace = true
+sb-io.workspace = true
+sb-msb.workspace = true
+sb-mapfiles.workspace = true
+sb-params.workspace = true
+sb-havok.workspace = true
+sb-nav.workspace = true
+sb-navmesh.workspace = true
+ed-param.workspace = true
+ed-texture.workspace = true
+base64.workspace = true
+chrono.workspace = true
+half = "2.7"
+sha2 = "0.11"
 fancy-regex.workspace = true
+indexmap.workspace = true
 parking_lot.workspace = true
+rayon = "1.10"
 roxmltree.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
 uuid.workspace = true
-rayon = "1.10"
-
-[dev-dependencies]
-base64.workspace = true
-sha2 = "0.11"
-sb-msb.workspace = true

@@ -120,6 +120,7 @@ impl ModelLoader {
 
     /// Makes a model of a FLVER without compression. This is a loader for [`Loaders::with`](crate::resources::Loaders::with).
     pub fn load(&self, data: &[u8], context: &LoadContext) -> Result<ModelResource, ModelError> {
+        context.pool.loaded_model(&context.source.entry, data.len());
         let game = context.pool.project().profile.project_type;
         let profile = RenderProfile::of(game);
         let (options, geometry_options) = {
@@ -161,13 +162,41 @@ impl ModelLoader {
             return self.upload(context, materials, geometry, users);
         }
         let model = Flver2::read_from(&mut Reader::new(false, data))?;
+        let resource = self.flver2(&model, context, options, geometry_options)?;
+        Ok(resource.with(context, || ModelData::Flver2(model)))
+    }
+
+    /// The geometry currently being edited. It can be shown even while its FLVER is incomplete and can't be saved.
+    pub fn edited(&self, model: &Flver2, context: &LoadContext) -> Result<ModelResource, ModelError> {
+        let game = context.pool.project().profile.project_type;
+        let settings = self.settings.lock();
+        let geometry_options = GeometryOptions {
+            has_speed_tree_vertices: RenderProfile::of(game).has_speed_tree_vertices,
+            all_face_sets: settings.Viewport_Enable_LOD_Facesets,
+        };
+        let options = MaterialOptions::new(game, &settings);
+        let options = MaterialOptions {
+            has_textures: options.has_textures && !context.pool.is_models_only(),
+            is_character: is_character_model(&context.source.name, [context.source.container.path().as_str()]),
+            ..options
+        };
+        drop(settings);
+        self.flver2(model, context, options, geometry_options)
+    }
+
+    fn flver2(
+        &self,
+        model: &Flver2,
+        context: &LoadContext,
+        options: MaterialOptions,
+        geometry_options: GeometryOptions,
+    ) -> Result<ModelResource, ModelError> {
         let sources = sources_of_flver2(&model.materials, &model.gx_lists);
         let options = MaterialOptions { uv_scale: uv_scale(model.header.version), ..options };
-        let materials = self.materials(&sources, options, &fading_materials(&model));
-        let geometry = from_flver2(&model, &needs_of(&materials), geometry_options)?;
+        let materials = self.materials(&sources, options, &fading_materials(model));
+        let geometry = from_flver2(model, &needs_of(&materials), geometry_options)?;
         let users = model.meshes.iter().map(|mesh| mesh.material_index as usize).collect();
-        let resource = self.upload(context, materials, geometry, users)?;
-        Ok(resource.with(context, || ModelData::Flver2(model)))
+        self.upload(context, materials, geometry, users)
     }
 
     fn materials(&self, sources: &[MaterialSource], options: MaterialOptions, fading: &[bool]) -> Vec<FlverMaterial> {

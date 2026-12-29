@@ -3,23 +3,22 @@
 use std::collections::HashSet;
 
 use ed_material::containers::Containers;
-use ed_model::model_core::{ModelBank, ModelList};
 use ed_preview::composition::model_choices::map_piece_model;
-use sb_contract::{ErrorCode, Project, Result, TaskContext};
+use sb_contract::{AppError, ErrorCode, Project, ProjectType, Result, TaskContext};
 use sb_core::app_host::text;
 use sb_edit::PendingFile;
 use sb_io::encoding::to_lower_invariant;
 use sb_project::locators::asset_map_id;
 use sb_project::locators::models::map_piece;
 use sb_project::project_model::{FileData, FileEntry, FileKind, ProjectModel};
-use sb_project::vfs::VfsPath;
+use sb_project::vfs::{NewProjectFile, ProjectFiles, Text, VfsPath};
 use sb_settings::{Localization, Settings};
 
-use super::names::{split, target_stem, PieceName};
+use super::names::{can_port, split, target_stem, PieceName};
 use super::rename::{rename, NewNames};
 
 /// What a map piece is copied from and to. The number can still be changed.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Plan {
     /// The map whose folder it is in.
     pub source_folder: String,
@@ -60,6 +59,16 @@ pub fn source_path(model: &ProjectModel, folder: &str, stem: &str) -> Option<Vfs
     found.map(|file| file.path.clone()).or(expected)
 }
 
+// In DS2 the model locator resolves every piece to the map's shared BXF header.
+// It remains a valid scan input, but must never be copied as an individual model.
+fn port_game(model: &ProjectModel, words: &Localization) -> Told<ProjectType> {
+    let game = model.descriptor.project_type;
+    if !can_port(game) {
+        return Err(words.get("MAP_PartTransfer_No_Map_Pieces").to_owned());
+    }
+    Ok(game)
+}
+
 /// Gives a map piece the first number from its own that is free in the target map. `reserved` has the names, in lower case, that
 /// others get at the same time.
 pub fn plan(
@@ -69,7 +78,7 @@ pub fn plan(
     target_map: &str,
     reserved: &mut HashSet<String>,
 ) -> Told<Plan> {
-    let game = model.descriptor.project_type;
+    let game = port_game(model, words)?;
     let no_path = || words.format("MAP_MapPiecePort_Error_Path", &[&stem]);
     let name = split(game, stem).ok_or_else(|| words.format("MAP_MapPiecePort_Unknown_Name", &[&stem]))?;
     let target_folder = asset_map_id(model, target_map).ok_or_else(no_path)?;
@@ -115,6 +124,7 @@ impl Plan {
 
     /// Where the new file goes: beside those that the viewport shows, with the extensions of the source.
     pub fn prepare(self, model: &ProjectModel, words: &Localization) -> Told<NewPiece> {
+        port_game(model, words)?;
         let stem = self.stem(model);
         let no_path = || words.format("MAP_MapPiecePort_Error_Path", &[&stem]);
         let shown = map_piece(model, &self.target_folder, &stem).container(model).ok_or_else(no_path)?;
@@ -133,9 +143,10 @@ pub fn write(cx: &TaskContext, pieces: &[NewPiece]) -> Result<Vec<Option<String>
         return Ok(Vec::new());
     }
     let words = cx.shared().get::<Localization>();
+    let game =
+        cx.read(|project| port_game(project.parts.get::<ProjectModel>()?, &words).map_err(AppError::unsupported))?;
     let files = pieces.to_vec();
     let report = sb_edit::save(cx, move |project| {
-        let game = project.parts.get::<ProjectModel>()?.descriptor.project_type;
         let containers = Containers::new(game, &project.shared.get::<Settings>())?;
         Ok(files.into_iter().map(|piece| pending(project, piece, containers)).collect())
     });
@@ -152,29 +163,45 @@ pub fn write(cx: &TaskContext, pieces: &[NewPiece]) -> Result<Vec<Option<String>
     Ok(pieces.iter().map(error_of).collect())
 }
 
+impl NewPiece {
+    fn bytes(&self, files: &ProjectFiles, containers: &Containers, text: &Text) -> Result<Vec<u8>> {
+        let source = &self.plan.source;
+        let data = files.fs().try_read(source)?.ok_or_else(|| files.fs().missing(source))?;
+        let names = NewNames {
+            stem: (&self.plan.source_stem, &self.stem),
+            map: (&self.plan.source_folder, &self.plan.target_folder),
+        };
+        rename(&data, &names, containers, text)
+    }
+
+    /// Stage outside the project lock. The part transfer will publish the files
+    /// only after both maps and the chosen model numbers have been rechecked.
+    pub(super) fn stage(
+        &self,
+        cx: &TaskContext,
+        files: &ProjectFiles,
+        containers: &Containers,
+    ) -> Result<(NewProjectFile, FileEntry)> {
+        let bytes = self.bytes(files, containers, &text(cx.shared()))?;
+        cx.check()?;
+        Ok((files.stage_new(&self.path, &bytes)?, entry(&self.path, &self.stem)))
+    }
+}
+
 fn pending(project: &Project, piece: NewPiece, containers: Containers) -> PendingFile {
-    let NewPiece { plan, path, stem, .. } = piece;
     let words = project.shared.get::<Localization>();
     let text = text(&project.shared);
-    let paths = vec![path.clone(), plan.source.clone()];
-    let entry = entry(&path, &stem);
-    let log = words.format("MAP_MapPiecePort_Log_Written", &[&plan.source.as_str(), &path.as_str()]);
+    let paths = vec![piece.path.clone(), piece.plan.source.clone()];
+    let entry = entry(&piece.path, &piece.stem);
+    let log = words.format("MAP_MapPiecePort_Log_Written", &[&piece.plan.source.as_str(), &piece.path.as_str()]);
     let write = move |files: &sb_edit::SaveFiles| {
-        let source = &plan.source;
-        let data = files.files().fs().try_read(source)?.ok_or_else(|| files.files().fs().missing(source))?;
-        let names = NewNames { stem: (&plan.source_stem, &stem), map: (&plan.source_folder, &plan.target_folder) };
-        files.write(&path, &rename(&data, &names, &containers, &text)?)
+        files.write_new(&piece.path, &piece.bytes(files.files(), &containers, &text)?)
     };
     PendingFile::new(paths[0].to_string(), Vec::new(), paths, write).on_saved(move |project| {
-        let Ok(model) = project.parts.get_mut::<ProjectModel>() else { return };
-        model.locator.add(vec![entry.clone()]);
-        let game = model.descriptor.project_type;
-        // The Model Editor has a list of its own
-        if let Some(mut bank) = project.parts.remove::<ModelBank>() {
-            bank.add_file(project, ModelList::MapPieces, &entry, game);
-            project.parts.insert(bank);
+        match crate::transfer::register_piece(project, entry) {
+            Ok(()) => tracing::info!("{log}"),
+            Err(error) => tracing::warn!("{error}"),
         }
-        tracing::info!("{log}");
     })
 }
 

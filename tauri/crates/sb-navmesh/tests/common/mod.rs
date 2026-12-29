@@ -11,8 +11,8 @@ use sb_havok::{profile, HavokDocument, HavokProfile, ObjectId};
 use sb_hkgeom::nav::DirectedGraph;
 use sb_io::{Matrix4x4, Vector3, Vector4};
 use sb_nav::nva::NavMeshConnection;
-use sb_navmesh::nav_model::{self, NavigationMap, NavmeshSet};
-use sb_navmesh::nav_stitch::plan;
+use sb_navmesh::nav_model::{self, NavIssue, NavigationMap, NavmeshSet};
+use sb_navmesh::nav_stitch;
 use serde_json::{json, Value};
 
 pub fn path(name: &str) -> PathBuf {
@@ -122,7 +122,7 @@ pub fn set(value: &Value) -> NavmeshSet {
     }
 }
 
-/// The spoiled values of MaptoolsNavRules.cs.
+/// The spoiled values of MaptoolsNavRulesScripts.cs.
 pub fn spoil(map: &mut NavigationMap, change: &Value) {
     let int = |name: &str| change[name].as_i64().unwrap() as i32;
     let [i, j, k] = ["I", "J", "K"].map(|name| int(name) as usize);
@@ -202,23 +202,6 @@ pub fn graph_id(document: &HavokDocument) -> Option<ObjectId> {
     document.objects.objects_of("hkaiDirectedGraphExplicitCost").map(|(id, _)| id).next()
 }
 
-/// The maps of [`NavWorld`](common), with their game and NVC files.
-pub const WORLDS: [(&str, &str, &str, &[&str]); 8] = [
-    ("er", "ER", "m10_01_00_00", &[]),
-    ("er_tile", "ER", "m60_44_36_10", &["m60_44_36_10_m60_44_37_00", "m60_43_36_00_m60_44_36_10"]),
-    ("nr", "NR", "m60_44_36_20", &["m60_44_36_20_m60_45_36_00"]),
-    ("db_nt", "DB_NT", "m12_00_00_00", &[]),
-    ("ac6", "AC6", "m01_10_00_00", &[]),
-    ("ds3", "DS3", "m31_00_00_00", &[]),
-    ("bb", "BB", "m24_01_00_00", &[]),
-    ("sdt", "SDT", "m11_02_00_00", &[]),
-];
-
-pub fn read_world(world: &str) -> NavigationMap {
-    let (_, game, map_id, nvcs) = WORLDS.into_iter().find(|(name, ..)| *name == world).unwrap();
-    read_map(world, game, map_id, &nvcs.iter().map(|&name| name.to_owned()).collect::<Vec<_>>())
-}
-
 /// The lines of a script.
 pub fn lines(name: &str) -> Vec<Value> {
     text(name).lines().map(|line| serde_json::from_str(line).unwrap()).collect()
@@ -233,9 +216,9 @@ pub fn state(map: &NavigationMap) -> String {
 }
 
 /// The map as one next to it, whose navmeshes begin where the map's end, or are in the same place.
-pub fn other(world: &str, id: &str, is_over: bool) -> NavigationMap {
-    let mut map = read_world(world);
-    let offset = plan::tile_offset(&map.map_id, id).unwrap_or_default();
+pub fn other(source: &str, id: &str, is_over: bool) -> NavigationMap {
+    let mut map = world(source);
+    let offset = nav_stitch::tile_offset(&map.map_id, id).unwrap_or_default();
     let side = if is_over {
         Vector3::ZERO
     } else if offset.z != 0.0 && offset.x == 0.0 {
@@ -249,4 +232,166 @@ pub fn other(world: &str, id: &str, is_over: bool) -> NavigationMap {
     map.nva.entries11.iter_mut().flat_map(|section| section.entries.first_mut()).for_each(|entry| entry.unk00 += 7);
     let files = map.files.into_iter().map(|(name, file)| (format!("{}{}{}", &name[..1], &id[1..], &name[12..]), file));
     NavigationMap::new(id, map.nva, files.collect(), Vec::new(), map.profile)
+}
+
+pub fn world(name: &str) -> NavigationMap {
+    let header: Value = serde_json::from_str(text(&format!("nav_model/{name}.jsonl")).lines().next().unwrap()).unwrap();
+    let nvcs = serde_json::from_value::<Vec<String>>(header["Nvcs"].clone()).unwrap();
+    read_map(name, header["Game"].as_str().unwrap(), header["MapId"].as_str().unwrap(), &nvcs)
+}
+
+pub fn points(points: impl IntoIterator<Item = Vector3>) -> String {
+    points.into_iter().fold(Hash::new(), Hash::point).to_string()
+}
+
+pub fn read_points(value: &Value) -> Vec<Vector3> {
+    value.as_array().unwrap().iter().map(point).collect()
+}
+
+/// The legacy scripts hash all overlay geometry together, in drawing order.
+pub fn script_batches(overlay: &sb_navmesh::nav_model::overlay::Overlay) -> Value {
+    overlay
+        .batches()
+        .iter()
+        .map(|batch| {
+            let positions = batch.lines.iter().flatten().chain(batch.triangles.iter().flatten());
+            json!({
+                "Layer": format!("{:?}", batch.layer), "Key": batch.key, "FaceCount": batch.face_count,
+                "Lines": batch.lines.len(), "Hash": points(positions.copied()),
+            })
+        })
+        .collect()
+}
+
+/// Diagnostic order, counts and the last three messages from both legacy editors.
+pub fn script_issues(issues: &[NavIssue]) -> Value {
+    let mut codes = std::collections::BTreeMap::<_, usize>::new();
+    let texts = issues.iter().map(|issue| {
+        *codes.entry(format!("{:?}", issue.code)).or_default() += 1;
+        let number = |value: Option<usize>| value.map(|value| value.to_string()).unwrap_or_default();
+        let (severity, map_id) = (issue.severity, issue.map_id.as_deref().unwrap_or_default());
+        let args = issue.args.join("|");
+        let (code, face, room) = (issue.code, number(issue.face), number(issue.room));
+        format!("{severity:?} {code:?} {} {args} {map_id} {face} {room}", issue.file)
+    });
+    let texts: Vec<_> = texts.collect();
+    let some = &texts[texts.len().saturating_sub(3)..];
+    json!({ "Codes": codes, "Some": some, "Hash": Hash::of(texts.join("\n").as_bytes()) })
+}
+
+pub fn issues(issues: &[NavIssue]) -> String {
+    let lines = issues
+        .iter()
+        .map(|issue| {
+            let mut parts = vec![format!("{:?}", issue.severity), format!("{:?}", issue.code), issue.file.clone()];
+            parts.extend(issue.args.clone());
+            if issue.args.is_empty() {
+                parts.push(String::new())
+            }
+            parts.extend([
+                issue.map_id.clone().unwrap_or_default(),
+                issue.name_id.map(|n| n.to_string()).unwrap_or_default(),
+                issue.face.map(|n| n.to_string()).unwrap_or_default(),
+                issue.gate.map(|n| n.to_string()).unwrap_or_default(),
+                issue.room.map(|n| n.to_string()).unwrap_or_default(),
+            ]);
+            parts.join("|")
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    Hash::of(lines.as_bytes())
+}
+
+pub fn batches(overlay: &sb_navmesh::nav_model::overlay::Overlay) -> Value {
+    Value::Array(
+        overlay
+            .batches()
+            .iter()
+            .map(|b| {
+                json!({
+                    "Layer": format!("{:?}", b.layer), "Key": b.key, "FaceCount": b.face_count,
+                    "Lines": points(b.lines.iter().flatten().copied()),
+                    "Triangles": points(b.triangles.iter().flatten().copied())
+                })
+            })
+            .collect(),
+    )
+}
+
+pub fn hash_file(file: &impl sb_io::SoulsFile) -> String {
+    Hash::of(&file.to_bytes().unwrap())
+}
+
+pub fn legacy_mesh(big_endian: bool, padding: f32) -> sb_nav::Nvm {
+    let v = |x: i32, z: i32| Vector3::new(x as f32 * 1.375 - 0.3, z as f32 * 0.17, z as f32 * 1.1 - 0.6);
+    let mut cells = Vec::new();
+    for x in 0..5 {
+        for z in 0..4 {
+            cells.push(vec![v(x, z), v(x + 1, z), v(x + 1, z), v(x + 1, z + 1), v(x, z + 1)]);
+        }
+    }
+    sb_navmesh::nav_nvm::from_polygons(&cells, big_endian, padding).unwrap()
+}
+
+pub fn legacy_map(big: bool) -> sb_navmesh::nav_nvm::NvmMap {
+    use sb_nav::{mcp, Mcg, Mcp};
+    use sb_navmesh::nav_nvm::*;
+
+    let id = "m12_03_00_00";
+    let profile = if big { Profile::Des } else { Profile::Ds1r };
+    let uid = nav_model::packed_map_id(id).unwrap();
+    let (a, b) = (legacy_mesh(big, 0.5), legacy_mesh(big, 0.));
+    let world = Matrix4x4::from_translation(Vector3::new(6.875, 0., 0.));
+    let (lo, hi) = boxes::room_box(&a, &Matrix4x4::IDENTITY, 0.25, 2.);
+    let mut mcp = Mcp { big_endian: big, unk04: 77, ..Default::default() };
+    mcp.rooms.push(mcp::Room {
+        map_id: uid,
+        local_index: 0,
+        bounding_box_min: lo,
+        bounding_box_max: hi,
+        connected_room_indices: vec![2],
+    });
+    let (lo, hi) = boxes::room_box(&b, &world, 1., 1.);
+    mcp.rooms.push(mcp::Room {
+        map_id: uid,
+        local_index: 1,
+        bounding_box_min: lo,
+        bounding_box_max: hi,
+        connected_room_indices: vec![],
+    });
+    mcp.rooms.push(mcp::Room {
+        map_id: uid + 1,
+        local_index: 0,
+        bounding_box_min: lo,
+        bounding_box_max: hi,
+        connected_room_indices: vec![0],
+    });
+    let mut graph = Mcg { big_endian: big, unk04: 123, ..Default::default() };
+    for i in 0..4 {
+        graph = with_node(&graph, Vector3::new(6.56, 0.18 * i as f32, 1.12 * i as f32)).unwrap();
+    }
+    graph = with_node(&graph, Vector3::new(46., 3., -20.)).unwrap();
+    let suffix = if big { "" } else { "A12" };
+    let parts = vec![
+        Part { name: "first".into(), model: "n0001B3".into(), object: None, world: Matrix4x4::IDENTITY },
+        Part { name: "second".into(), model: "N0002b3".into(), object: None, world },
+    ];
+    let mut map = NvmMap::build(
+        id,
+        profile,
+        [(format!("n0001B3{suffix}"), a), (format!("n0002B3{suffix}"), b)],
+        parts,
+        Some(mcp),
+        None,
+    );
+    let (updates, marked) = mark_gates(&map, 0, 0.02).unwrap();
+    assert_eq!(marked, 8);
+    map.files.extend(updates);
+    let first = map.rooms[0].file.clone().unwrap();
+    map.files[&first] = with_entity(&map.files[&first], None, 3914, Some(&[9, 10, 2, 9, 3])).unwrap();
+    graph = with_edge(&map, &graph, 1, 0, 0, 9.).unwrap();
+    graph = with_edge(&map, &graph, 0, 3, 1, 11.).unwrap();
+    graph = with_edge(&map, &graph, 4, 2, 2, 50.).unwrap();
+    map.mcg = Some(graph);
+    map
 }

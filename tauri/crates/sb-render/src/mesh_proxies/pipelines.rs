@@ -21,7 +21,7 @@ use crate::scene_pipeline::{
 pub(super) struct PipelineLook {
     pub selected: bool,
     pub out_of_focus: bool,
-    /// Its opacity is below 1, or it is collision that is seen through
+    /// Its opacity is below 1
     pub fades: bool,
     /// [`MeshOptions::selection_outline`](super::MeshOptions::selection_outline)
     pub outlines: bool,
@@ -63,7 +63,7 @@ impl MeshScene {
 }
 
 impl PipelineLook {
-    /// `fades` only counts for models and collision
+    /// `fades` only counts for models
     pub fn is_transparent(&self, part: &MeshPart) -> bool {
         part.is_transparent || self.fades
     }

@@ -16,3 +16,8 @@ fn the_effect_list_has_the_types_of_its_commands() {
 fn the_effect_tree_has_the_types_of_its_commands() {
     assert_bindings("ed-fx/ui_tree", ed_fx::ui_tree::register);
 }
+
+#[test]
+fn viewport_bindings() {
+    assert_bindings("ed-fx/viewport", ed_fx::viewport::register);
+}

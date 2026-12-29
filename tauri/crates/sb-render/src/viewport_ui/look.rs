@@ -56,7 +56,8 @@ pub struct RainArea {
 }
 
 fn look(app: &App, viewport: ViewportId) -> Result<ViewportLook> {
-    let drawn = find(app, viewport)?.drawn();
+    let viewport = find(app, viewport)?;
+    let drawn = viewport.drawn();
     let FrameLook { is_lit_by_map, tone_map: (tone_map, white_point), shadow_ends, fog, rain, volumes, lights } =
         drawn.look;
     Ok(ViewportLook {
@@ -65,10 +66,10 @@ fn look(app: &App, viewport: ViewportId) -> Result<ViewportLook> {
         white_point,
         shadow_ends,
         effects: fog.into_iter().chain(drawn.effects).collect(),
-        exposure: drawn.exposure.get().map(|state| MeasuredExposure {
-            mean: state.mean,
+        exposure: viewport.exposure().map(|state| MeasuredExposure {
+            mean: state.mean_log,
             now: state.ev,
-            target: state.target,
+            target: state.target_ev,
         }),
         rain: rain.map(|(center, drawn)| RainArea {
             x: center.x,

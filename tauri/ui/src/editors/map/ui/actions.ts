@@ -19,13 +19,10 @@ export async function askToClear({ question }: References): Promise<boolean | un
   return answer && answer === 'clear'
 }
 
-/** Whether they are gone: the user can leave the question about what refers to them. */
-export async function deleteObjects(api: ProjectApi, objects: number[]): Promise<boolean> {
-  if (!objects.length) return true
+export async function deleteObjects(api: ProjectApi, objects: number[]) {
+  if (!objects.length) return
   const clearReferences = await askToClear(await api.call('map/object/broken-references', { objects, map: null }))
-  if (clearReferences === undefined) return false
-  await api.call('map/object/delete', { objects, clearReferences })
-  return true
+  if (clearReferences !== undefined) await api.call('map/object/delete', { objects, clearReferences })
 }
 
 export function actionsOf(api: ProjectApi, view: () => number, toMap: (how: 'duplicate' | 'move') => void) {
@@ -39,11 +36,10 @@ export function actionsOf(api: ProjectApi, view: () => number, toMap: (how: 'dup
       }),
     )
   async function paste(map: number | undefined) {
-    if (map === undefined || !shared.clipboard.count) return
-    await api.call('map/object/paste', { map, at: await shared.placement(api, view()) })
+    if (map !== undefined && shared.clipboard.count) await api.call('map/object/paste', { map, at: null })
   }
   async function pasteBack() {
-    const { warning } = await api.call('map/object/paste-back', { at: await shared.placement(api, view()) })
+    const { warning } = await api.call('map/object/paste-back', { at: null })
     if (warning) report(new ApiError({ code: 'Refused', message: warning, details: null }))
   }
   return {
@@ -56,7 +52,6 @@ export function actionsOf(api: ProjectApi, view: () => number, toMap: (how: 'dup
     toMap: (how: 'duplicate' | 'move') => withSelected(async () => toMap(how)),
     reorder: (direction: MapOrderDirection) =>
       withSelected((objects) => api.call('map/object/reorder', { objects, direction })),
-    frame: () => run(afterSelecting(() => shared.frame(api, view()))),
     jump: () => withSelected(async () => void (shared.wanted[view()] = { object: null })),
     deselect: () => run(afterSelecting(() => api.call('map/select', { view: view(), objects: [], mode: 'Replace' }))),
   }

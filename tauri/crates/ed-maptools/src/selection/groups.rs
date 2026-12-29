@@ -4,7 +4,7 @@ use std::collections::HashSet;
 use std::sync::Arc;
 
 use ed_map::actions::change_groups;
-use ed_map::page::show_objects;
+use ed_map::page::set_objects_visible;
 use ed_map::session::{select, OpenMap, ViewData};
 use sb_contract::list::{ListContent, ListSelection, SelectMode};
 use sb_contract::{AppError, ListRow, ListSource, Project, Registry, Result};
@@ -41,7 +41,7 @@ pub(super) fn register(r: &mut Registry) {
     });
     r.edit("map/groups/show", |project, args: ShowGroup| {
         let objects = objects_of(project, &args.of)?;
-        show_objects(project, args.of.view, &objects, args.visible)
+        set_objects_visible(project, args.of.view, &objects, Some(args.visible))
     });
 }
 

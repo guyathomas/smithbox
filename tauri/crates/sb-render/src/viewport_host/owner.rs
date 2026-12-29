@@ -12,7 +12,7 @@ use super::Stage;
 use crate::presenter::Change;
 use crate::scene_core::{ChangeQueue, RenderScene, SceneResources, SelectableId};
 use crate::scene_pipeline::{
-    CubeTextures, FrameInput, LightTables, MapLighting, MapLuts, NavVolumeSlice, PickFrom, SceneLight, ScenePipeline,
+    CubeTextures, FrameInput, LightTables, MapLighting, NavVolumeSlice, PickFrom, SceneLight, ScenePipeline,
 };
 
 /// The editor that a viewport belongs to: what is selected, what the handles move, which tools take the mouse, and what
@@ -25,14 +25,28 @@ pub trait ViewportOwner: Send + 'static {
     /// What the handles can move, besides the grids
     type Target: Copy + Send;
 
-    /// Adds what is drawn around the scene. The shadows, the map of the rain and the light clusters are there already.
-    /// It is asked again for each [picture that is taken](super::ViewportHandle::capture).
+    /// Adds what is drawn around the scene. The light clusters are there already.
     fn add_passes(&mut self, _stage: &Stage, _pipeline: &mut ScenePipeline) {}
+
+    /// Editor-only readbacks which must not publish the camera or selection of an offscreen capture.
+    fn add_live_passes(&mut self, _stage: &Stage, _pipeline: &mut ScenePipeline) {}
+
+    /// The settings copy belongs to an offscreen frame. Owners can supply a
+    /// capture-only render mode without editing the user's shared settings.
+    fn capture_settings(&self, _settings: &mut ViewportSettings) {}
 
     /// Moves on what moves by itself, such as an animation that plays, and the camera when something else moves it. Asked
     /// before each picture; for the next one after a pause call [`ViewportHandle::changed`](super::ViewportHandle::changed).
     fn advance(&mut self, _now: Instant, _camera: &mut ViewportCamera, _settings: &ViewportSettings) -> Change {
         Change::None
+    }
+
+    /// Apply a pending pose or lighting change even without a connected canvas.
+    /// Each readiness check receives a fresh copy of the requested or live
+    /// camera with the output dimensions. Set a temporary shot here on every
+    /// check. The caller's explicit camera takes precedence in the final draw.
+    fn advance_capture(&mut self, now: Instant, camera: &mut ViewportCamera, settings: &ViewportSettings) -> Change {
+        self.advance(now, camera, settings)
     }
 
     /// Edits are paused, as while maps are loading. Then no handle, tool or click begins, and the camera stands still.
@@ -86,8 +100,9 @@ pub trait ViewportOwner: Send + 'static {
     /// The user has clicked or drawn a box around these. None were there if it is empty, which can clear the selection.
     fn select(&mut self, _mode: SelectMode, _found: &[u32]) {}
 
-    /// What lights the scene, asked for each picture
-    fn surroundings(&self) -> Surroundings<'_> {
+    /// What lights the scene, asked for each picture. The eye belongs to this picture,
+    /// including an offscreen capture with its own camera.
+    fn surroundings(&self, _eye: Vector3, _settings: &ViewportSettings) -> Surroundings<'_> {
         Surroundings::default()
     }
 }
@@ -98,7 +113,6 @@ pub struct Surroundings<'a> {
     pub lighting: Option<&'a MapLighting>,
     pub part_lighting: &'a [MapLighting],
     pub lights: &'a [SceneLight],
-    pub luts: Option<MapLuts<'a>>,
     pub tables: LightTables,
     pub nav_volume_slice: NavVolumeSlice,
     pub env_map: u32,
@@ -111,7 +125,6 @@ impl Default for Surroundings<'_> {
             lighting: None,
             part_lighting: &[],
             lights: &[],
-            luts: None,
             tables: LightTables::default(),
             nav_volume_slice: NavVolumeSlice::default(),
             env_map: 0,
@@ -203,7 +216,6 @@ impl<'a> Surroundings<'a> {
             lighting: self.lighting,
             part_lighting: self.part_lighting,
             lights: self.lights,
-            luts: self.luts,
             tables: self.tables,
             material_time,
             nav_volume_slice: self.nav_volume_slice,

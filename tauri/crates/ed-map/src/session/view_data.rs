@@ -32,3 +32,26 @@ impl ViewData {
         project.parts.get_or_default::<Self>().0.retain(|(of, _), _| *of != view);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use sb_contract::{ErrorCode, ProjectId};
+
+    #[test]
+    fn tool_state_is_private_to_each_view_and_does_not_survive_reuse() {
+        let mut project = Project::new(ProjectId(1), Default::default());
+        project.parts.insert(MapViews::default());
+        let second = MapViews::open(&mut project).unwrap();
+        *ViewData::get_or_default::<u32>(&mut project, 0).unwrap() = 5;
+        *ViewData::get_or_default::<u32>(&mut project, second).unwrap() = 10;
+        *ViewData::get_or_default::<bool>(&mut project, second).unwrap() = true;
+        assert_eq!(ViewData::get::<u32>(&project, second).unwrap(), Some(&10));
+        MapViews::close(&mut project, second).unwrap();
+        assert_eq!(ViewData::get::<u32>(&project, second).unwrap_err().code, ErrorCode::NotFound);
+        assert_eq!(MapViews::open(&mut project).unwrap(), second);
+        assert_eq!(ViewData::get::<u32>(&project, second).unwrap(), None);
+        assert_eq!(ViewData::get::<bool>(&project, second).unwrap(), None);
+        assert_eq!(ViewData::get::<u32>(&project, 0).unwrap(), Some(&5));
+    }
+}

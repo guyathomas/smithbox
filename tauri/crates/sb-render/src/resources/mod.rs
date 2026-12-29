@@ -33,6 +33,7 @@ mod load;
 mod loaders;
 mod manager;
 mod missing;
+mod model_source;
 mod options;
 mod parse;
 mod pool;

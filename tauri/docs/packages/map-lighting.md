@@ -1,42 +1,32 @@
-# map-lighting: what lights the maps in Game mode
+# Map lighting
 
-`ed-map/src/lighting` and `ed-map/src/scene/light.rs`. C#: `GparamLightingBank`, `DrawParamLightingBank`, `IrradianceVolumeBank`, `LightProbeGridBank` and
-`DolLightmapBank`.
+Each Map Editor viewport collects lighting from its open maps, view settings, regulation rows and edited companion files. The project lock protects the snapshot. A worker reads the archives, resolves rows, prepares textures and uploads probes. The viewport reads immutable lighting data and chooses lights for the current camera. A capture can therefore use another position without moving the editor camera.
 
-## Where
+- GPARAM area redirects, weather rows, hour interpolation, sun direction, fog, tone mapping and colour grading follow the active game. FVB boxes use their own fog rows, optional maps and an independent selection outline.
+- BTL lights honour hidden objects, lighting variants, masks and selection priority. Bloodborne placements can contribute point lights. Light markers change between game and editor views.
+- Demon's Souls uses the most common DrawParam rows in the area when a saved choice is unavailable. A part may inherit a collision's row. The renderer shares matching light sets and resolves point events and cube maps.
+- For ER, NR and AC6 the viewport reads irradiance volume descriptors and bakes, applies region overrides and picks the time zones around the current hour. BTPB data is packed into signed coefficient textures. The previous table remains active during a replacement.
+- DS3 and Bloodborne use dominant lightmaps. An edited BTAB supplies atlas and UV choices. Textures without atlas entries use the whole image. The texture resource keeps the HDR scale from the TPF. A viewport reload clears cached missing textures and rescans GPARAM files.
 
-- `lighting/` works the light out, without a graphics card:
-  - `gparams.rs`: the light at a time of day from the GPARAMs of a map: the weather first, then its own, then those of all maps. `mod.rs` has `MapLight::of`
-    and which map lights a view with several (`lighting_map`).
-  - `draw_params.rs`: the same for Demon's Souls, from its draw params. `PartLighting` has the light of the parts that name another row than the view has.
-  - `volumes.rs`: the light volumes of Elden Ring, Nightreign and Armored Core VI: which box has which, and the bakes for a time of day.
-  - `probes.rs` and `lightmaps.rs`: the light probes and the lightmaps of Dark Souls III and Bloodborne.
-- `scene/light.rs` has what a viewport shows of it. `SceneLight` and `LitPlaces` are read with the picture of the project. `LightFiles` (`light_files.rs`) has the files that the
-  viewports of a project share, which are read on other threads. `Light` loads the textures and keeps the tables for the shaders.
+## Sources and scene integration
 
-## For other packages
+The C# references are `GparamLightingBank`, `DrawParamLightingBank`, `IrradianceVolumeBank`, `LightProbeGridBank`
+and `DolLightmapBank`. In `ed-map/src/lighting`, `MapLight::of` accepts a GPARAM lookup so a preview can substitute
+an edited file. Its sources describe where each value came from. `rendered_fields` lists the fields used by each game.
+`DrawParams::chosen`, `PartLighting`, `volume_of` and `BakedVolumes` handle row choices, per-part lighting and volume assignments.
 
-- [renderer-rendering-tool](renderer-rendering-tool.md): `MapLight` has the file and the weather that were used, and where each value is from (`sources`). `rendered_fields(game)` are the
-  fields of a GPARAM that change something. `DrawParams::chosen` has the rows that light the view.
-- script-gparam-viewport: `MapLight::of` takes a function that gives a GPARAM by its name, so an edited one can be put in place of the stored one.
-- maptools: `volume_of` says which volume a region shows and how the game finds it. `BakedVolumes` has those of a map, and `AreaLightmaps::atlas_ids` the shared
-  lightmaps of a model.
-- Nothing is shown of the lights in light files yet (`LightTables::lights`): that is for maptools-live-preview.
+`scene/lighting` and `scene/draw_param` resolve the live environment. `scene/irradiance`, `scene/lightmaps.rs`
+and `scene/lights.rs` supply the textures and lights for that scene. Keeping the tables on the viewport lets
+two views display different maps. Probe textures use half precision for filtering support.
+See [the rendering controls](renderer-rendering-tool.md) for the values reported to the user.
 
-## Different on purpose
+## Checks
 
-- Each viewport has its own tables of volumes and lightmaps, so two viewports can show different maps.
-- The textures of light probes have half the precision of the C# ones, because not every graphics card can blend between more exact ones.
-- With the wrong names in a file (`_GIIV12_`) there is no volume, as in the C#. Files are read again after saving, but the lightmaps of an area aren't.
+- `cargo test -p ed-map --lib light` includes the GPARAM, DrawParam, region, bake and probe cases generated by
+  `parity-app/Generators/MapLighting.cs`. G98 and G116 in [the manual checks](../PROGRESS/to-verify.md) cover real game scenes.
 
-## Tests
+- `cargo test -p ed-map --lib scene::` exercises area redirects, weather, time and fog choices, tone models, light sorting, DrawParam fallbacks, irradiance volumes, probe packing and dominant lightmap paths.
+- `cargo test -p ed-map --test scene` uses a Vulkan adapter for map loading, selection, visibility and overlays.
+- `cargo test -p sb-render --test textures` includes signed probe grids and the TPF scale round trip.
 
-`cargo test -p ed-map --lib light`. The light of made-up GPARAMs of four games at several times of day, that of draw params, the volumes of regions, the bakes and
-the records of probes are compared with the C# (`parity-app/Generators/MapLighting.cs`). With a real device: volumes that follow the time of day and their
-region, lightmaps of single and shared pieces, probes, and the parts of Demon's Souls with their own light. No map of a real game was opened.
-
-## To check with real files
-
-- In Game mode a map of each game is as bright and has the same colours as in the C# program, at noon and at night, and in other weather.
-- Rooms in Elden Ring are lit by their volumes. Moving the time of day changes them without a flash.
-- Map pieces of Bloodborne have their baked shadows.
+The checks use synthetic inputs and a software Vulkan adapter. Final comparisons with installed game scenes and a physical GPU remain outstanding.
