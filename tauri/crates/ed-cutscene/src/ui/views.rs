@@ -49,6 +49,10 @@ pub(super) fn register(r: &mut Registry) {
         CutsceneViews::change(project, args.view, ViewChange::Selection, |view| view.key = args.frame)
     });
     r.edit("cutscene/view/deselect", |project, args: Deselect| {
+        if args.step && super::viewport::cancel_pick(project, args.view) {
+            emit(project, args.view, ViewChange::Active);
+            return Ok(());
+        }
         CutsceneViews::change(project, args.view, ViewChange::Selection, |view| match view.key {
             Some(_) if args.step => view.key = None,
             _ => view.deselect(),
@@ -313,6 +317,7 @@ impl CutsceneViews {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
         project.forget(history(view))?;
+        super::viewport::closed(project, view);
         emit(project, view, ViewChange::Closed);
         Ok(())
     }
@@ -333,6 +338,29 @@ impl CutsceneViews {
         let views = project.parts.get_mut::<Self>()?;
         change(views.views.get_mut(view as usize).and_then(Option::as_mut).ok_or_else(closed)?);
         emit(project, view, what);
+        Ok(())
+    }
+
+    /// Follows a link to a cut of an open file. Keep the current selection when already
+    /// there unless the caller specified an event. The event uses the editor's stable id.
+    pub fn show(project: &mut Project, view: u32, doc: DocId, cut: usize, event: Option<u32>) -> Result<()> {
+        let bank = project.parts.get::<CutsceneBank>()?;
+        let wanted = bank.content(doc)?.cuts.get(cut).ok_or_else(no_cut)?;
+        if event.is_some_and(|id| wanted.event(id).is_none()) {
+            return Err(AppError::not_found("The event is no longer in this cut"));
+        }
+        let same = project
+            .parts
+            .get::<Self>()?
+            .get(view)?
+            .shown(bank)
+            .is_some_and(|shown| shown.cutscene.doc == doc && shown.place == cut);
+        if !same {
+            Self::select_cutscene(project, view, doc, Some(cut))?;
+        }
+        if event.is_some() {
+            Self::select_event(project, view, event)?;
+        }
         Ok(())
     }
 

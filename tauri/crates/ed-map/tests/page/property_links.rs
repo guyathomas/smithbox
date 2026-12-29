@@ -3,7 +3,11 @@
 use super::*;
 use ed_param::bank::{Bank, ParamBanks};
 use ed_text::text_core::TextEditor;
-use sb_containers::{binder::FileFlags, BinderFile, Bnd4};
+use sb_assets::{Btab, BtabEntry};
+use sb_containers::{
+    binder::{Bxf4, FileFlags},
+    BinderFile, Bnd4,
+};
 use sb_core::reference_helpers::{Link, Resolved, Resolver};
 use sb_io::SoulsFile;
 use sb_params::{Param, ParamDef};
@@ -109,6 +113,96 @@ fn decorations(w: &World, ids: &[u32], path: &str) -> Vec<Value> {
         .find(|row| row["path"] == path)
         .unwrap_or_else(|| panic!("missing {path}"));
     row["decorations"].as_array().unwrap().clone()
+}
+
+/// Two bakes name the same material, with only the first having a complete texture pair.
+fn atlas_world() -> World {
+    let world = World::new(ProjectType::BB, &[DUNGEON], "Region");
+    let dir = world.folder.join("project/map");
+    fs::create_dir_all(dir.join(DUNGEON)).unwrap();
+    fs::create_dir_all(dir.join("m10")).unwrap();
+    let entry = BtabEntry {
+        part_name: "o000100_9000".into(),
+        material_name: "stone".into(),
+        atlas_id: 3,
+        ..Default::default()
+    };
+    let atlas = Btab { long_format: true, entries: vec![entry], ..Default::default() }.to_bytes().unwrap();
+    for bake in ["0000", "0001"] {
+        fs::write(dir.join(format!("{DUNGEON}/{DUNGEON}_{bake}.btab.dcx")), &atlas).unwrap();
+    }
+    let files = (0..2)
+        .map(|id| {
+            let name = format!("\\10000000_o000100_gi_0000_00_dol_{id:02}_atlas003.tpf.dcx");
+            BinderFile::new(FileFlags::FLAG1, id, Some(name), vec![0])
+        })
+        .collect();
+    let (header, data) = Bxf4 { files, ..Default::default() }.write().unwrap();
+    fs::write(dir.join("m10/gi_env_m10.tpfbhd"), header).unwrap();
+    fs::write(dir.join("m10/gi_env_m10.tpfbdt"), data).unwrap();
+    let world = world.opened(ProjectType::BB);
+    let meta = sb_maps::meta::MapMeta::load(ProjectType::BB, &sb_project::vfs::english()).0;
+    world.edit(|p| {
+        p.parts.get_mut::<MapData>()?.meta = Arc::new(meta);
+        Ok(())
+    });
+    world.open(&[DUNGEON]);
+    world
+}
+
+#[test]
+fn light_atlas_links_distinguish_bakes_and_watch_each_btab() {
+    let world = atlas_world();
+    let part = world.object(DUNGEON, "o000100_9000");
+    world.call("map/select", json!({"view": 0, "mode": "Replace", "objects": [part]}));
+    let info = world.call("map/properties/info", json!({"view":0}));
+    assert_eq!(info["canAddAtlas"], true);
+    let links = decorations(&world, &[part], "ModelName");
+    let labels: Vec<_> = links.iter().filter_map(|d| d["data"]["label"].as_str()).collect();
+    for bake in ["0000", "0001"] {
+        let suffix = format!("{DUNGEON}_{bake} · stone");
+        assert!(labels.iter().any(|label| label.ends_with(&suffix)), "{links:?}");
+    }
+    let docs = world.read(|p| {
+        let map = p.parts.get::<MapSession>().unwrap().find(DUNGEON).unwrap();
+        map.files().iter().filter(|f| f.kind == FileKind::BTAB).map(|f| json!(f.doc)).collect::<Vec<_>>()
+    });
+    assert_eq!(docs.len(), 2);
+    assert!(docs.iter().all(|doc| info["docs"].as_array().unwrap().contains(doc)));
+}
+
+#[test]
+fn light_atlas_picker_checks_the_reviewed_file_model_texture_and_uvs() {
+    let world = atlas_world();
+    let part = world.object(DUNGEON, "o000100_9001");
+    let files = world.call("map/light-atlas/files", json!({"part":part}));
+    let file = files.as_array().unwrap().iter().find(|f| f["bake"] == "0000").unwrap();
+    let node = &file["node"];
+    let target = json!({"part":part, "file":node});
+    let catalog = world.call("map/light-atlas/textures", target.clone());
+    assert_eq!(catalog, json!({"model":"o000100","ids":[3]}));
+    let regions = world.call("map/light-atlas/regions", with(target, json!({"atlasId":3})));
+    let region = &regions[0];
+    let choice = json!({"part":part, "file":file, "model":"o000100", "atlasId":3, "region":region});
+    let apply = |args| world.try_call("map/light-atlas/apply", args);
+    for stale in [
+        json!({"model":"o000200"}),
+        json!({"file":with(file.clone(),json!({"bake":"0001"}))}),
+        json!({"file":with(file.clone(),json!({"hasEntry":true}))}),
+        json!({"atlasId":4, "region":null}),
+        json!({"region":with(region.clone(),json!({"offset":[0.25,0]}))}),
+        json!({"region":with(region.clone(),json!({"scale":[0.5,1]}))}),
+    ] {
+        assert_eq!(apply(with(choice.clone(), stale)).unwrap_err().code, ErrorCode::Conflict);
+    }
+    world.call("map/contents/fold", of_contents(json!({"row":node,"open":false})));
+    let changes = apply(choice.clone()).unwrap();
+    let added = &changes["reveal"]["objects"][0];
+    assert!(added.is_number());
+    assert_eq!(apply(choice).unwrap_err().code, ErrorCode::Conflict);
+    assert!(!world.contents(json!({})).rows.iter().any(|row| row["id"] == *added));
+    world.call("map/contents/reveal", of_contents(json!({"object":added})));
+    assert!(world.contents(json!({})).rows.iter().any(|row| row["id"] == *added));
 }
 
 #[test]

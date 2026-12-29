@@ -4,6 +4,10 @@ import type { ChangedIds, Changes, DocId, PropertyEdit, Reveal } from '../contra
 
 export type AddAtlasEntry = { part: number, 
 /**
+ * Model whose baked textures the picker showed, if known.
+ */
+model: string | null, 
+/**
  * The node of the light atlas file.
  */
 file: number, 
@@ -23,6 +27,15 @@ export type ApplySaved = { objects: Array<number>,
 value: Saved, };
 
 /**
+ * What the picker displayed. A file or region can change without its node changing.
+ */
+export type AtlasChoice = { part: number, model: string, file: AtlasFile, atlasId: number, 
+/**
+ * Null means the whole texture.
+ */
+region: AtlasRegion | null, };
+
+/**
  * A light atlas file that a part can get an entry in.
  */
 export type AtlasFile = { node: number, name: string, 
@@ -39,6 +52,10 @@ hasEntry: boolean, };
  * The place in a texture that another entry uses. The last of the model is the one to offer first.
  */
 export type AtlasRegion = { entry: number, partName: string, offset: [number, number], scale: [number, number], };
+
+export type AtlasTarget = { part: number, file: number, };
+
+export type AtlasTextures = { model: string, ids: Array<number>, };
 
 export type BrokenBy = { 
 /**
@@ -253,7 +270,9 @@ export const kinds = {
   'map/object/paste': 'edit',
   'map/object/paste-back': 'edit',
   'map/light-atlas/files': 'query',
+  'map/light-atlas/textures': 'task',
   'map/light-atlas/regions': 'query',
+  'map/light-atlas/apply': 'task',
   'map/light-atlas/add-entry': 'edit',
   'map/field/edit': 'edit',
   'map/field/copy-array': 'edit',
@@ -286,5 +305,9 @@ declare module '$lib/api' {
     'map/field/copy-array': { args: CopyArray; result: Changes | null }
     'map/field/set-groups': { args: SetGroups; result: Changes | null }
     'map/field/clear-references': { args: ClearReferences; result: Changes | null }
+  }
+  interface ProjectTasks {
+    'map/light-atlas/textures': { args: AtlasTarget; result: AtlasTextures }
+    'map/light-atlas/apply': { args: AtlasChoice; result: Changes | null }
   }
 }

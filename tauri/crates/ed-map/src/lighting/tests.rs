@@ -591,6 +591,9 @@ fn map_pieces_have_their_lightmaps() {
         "95120000_m000200_gi_0000_00_dol_00_atlas007",
         "95120000_M000200_gi_0000_00_dol_01_atlas007",
         "95120000_m000200_gi_0000_00_dol_00_atlas008",
+        "95120000_m000200_gi_0000_00_dol_01_atlas008_l",
+        "95120000_m000200_gi_0001_00_dol_00_atlas013",
+        "95120000_m000200_gi_0001_00_dol_01_atlas013",
         "95120000_m000100_gi_0000_00_dol_00_l",
     ];
     let texture = |at: i32| {
@@ -610,6 +613,12 @@ fn map_pieces_have_their_lightmaps() {
     let world = World::new(ProjectType::DS3, &files, &[]);
     let read = |project: &sb_contract::Project| Ok(AreaLightmaps::read(project.parts.get()?, "m95"));
     let area = world.host.read_project(world.id, read).unwrap();
+    let catalog =
+        world.host.read_project(world.id, |project| AreaLightmaps::catalog(project.parts.get()?, "m95")).unwrap();
+    let ids = |bake| catalog.atlas_ids("m95_12_00_00", "M000200", bake).into_iter().collect::<Vec<_>>();
+    assert_eq!(ids("0000"), [7]);
+    assert_eq!(ids("0001"), [13]);
+    assert!(ids("0002").is_empty());
     let find = |model: &str, atlas: Option<i32>| {
         let atlas = atlas.map(|id| AtlasPlace { id, scale_offset: Vector4::new(0.5, 0.25, 0.1, 0.2) });
         Lightmap::of(&area, "m95_12_00_00", &Piece { object: 1, model: model.to_owned(), atlas })

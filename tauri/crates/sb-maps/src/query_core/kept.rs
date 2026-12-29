@@ -2,22 +2,22 @@ use std::collections::HashMap;
 use std::ops::ControlFlow;
 use std::sync::Arc;
 
-use sb_fields::Value;
+use sb_fields::{Object, Value};
 
-use super::fields::{EntryFields, FieldInfo, QueryField};
+use super::fields::{EntryFields, FieldInfo, Layouts, QueryField};
 
 /// All fields of a matched entry as they were when it was found (`MsbQueryMatch.Fields`).
 ///
 /// A mass edit can match a hundred thousand entries with a hundred fields each. Most values are the same in all of
 /// them, so entries with the same fields share the values of the first, and only have their own where they differ.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct KeptFields {
     shared: Arc<Shared>,
     /// By the position of the field, in order.
     own: Box<[(u32, Value)]>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 struct Shared {
     fields: Vec<QueryField>,
     by_path: HashMap<Box<str>, usize>,
@@ -46,6 +46,21 @@ impl KeptFields {
         let field = self.shared.fields.get(index)?;
         let own = self.own.binary_search_by_key(&index, |(at, _)| *at as usize).ok();
         Some((&field.info, own.and_then(|own| self.own.get(own)).map_or(&field.value, |(_, value)| value)))
+    }
+
+    /// Walk the same fields as the search, including new or removed array elements.
+    /// Reuse the layouts across entries, without parsing a path for each value.
+    pub(super) fn matches(&self, object: &dyn Object, layouts: &mut Layouts) -> bool {
+        let mut reviewed = self.iter();
+        let result = layouts.visit(object, &mut |field| {
+            let Some((info, old)) = reviewed.next() else { return ControlFlow::Break(()) };
+            if info.path == field.info().path && info.ty == field.info().ty && is_identical(old, &field.value()) {
+                ControlFlow::Continue(())
+            } else {
+                ControlFlow::Break(())
+            }
+        });
+        result.is_continue() && reviewed.next().is_none()
     }
 
     /// Whether the two have the same fields. Many matches of a mass edit do, so that what depends on the fields alone

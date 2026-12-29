@@ -62,7 +62,7 @@ objects: Array<number>,
 /**
  * Editing different kinds together would silently discard fields. DS2 row edits are also single-object.
  */
-mixed: boolean, docs: Array<DocId>, map: DocId | null, mapName: string, mapAlias: string, first: EntityInfo | null, entry: boolean, rename: RenamePreview | null, community: string, shape: string | null, shapes: Array<string>, };
+mixed: boolean, docs: Array<DocId>, map: DocId | null, mapName: string, mapAlias: string, first: EntityInfo | null, entry: boolean, canAddAtlas: boolean, rename: RenamePreview | null, community: string, shape: string | null, shapes: Array<string>, };
 
 export type MaskChange = { values: MaskValues, section: number, mask: number | null, };
 

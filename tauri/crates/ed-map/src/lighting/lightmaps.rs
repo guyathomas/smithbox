@@ -7,7 +7,7 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 
 use rayon::prelude::*;
 use sb_assets::Tpf;
-use sb_containers::{read_file, Bxf4Reader, ReadOptions};
+use sb_containers::{read_file, Bxf4, Bxf4Reader, ReadOptions};
 use sb_contract::Result;
 use sb_io::{Vector3, Vector4};
 use sb_project::project_model::ProjectModel;
@@ -29,29 +29,54 @@ pub struct AreaLightmaps {
     scales: HashMap<String, Vector3>,
 }
 
+fn texture_name(path: Option<&str>) -> Option<String> {
+    let leaf = path?.rsplit(['/', '\\']).next()?.to_ascii_lowercase();
+    let name = leaf.strip_suffix(".tpf.dcx")?;
+    // The lower-resolution copies end in _l.
+    (!name.ends_with("_l")).then(|| name.to_owned())
+}
+
+fn archive(area: &str) -> Result<[VfsPath; 2]> {
+    let path = |end: &str| VfsPath::new(&format!("/map/{area}/gi_env_{area}.{end}"));
+    Ok([path("tpfbhd")?, path("tpfbdt")?])
+}
+
 impl AreaLightmaps {
+    /// The atlas picker only needs names. Keep the large data file and the HDR scales out of this read.
+    pub(crate) fn catalog(project: &ProjectModel, area: &str) -> Result<Self> {
+        let [header, data] = archive(area)?;
+        let fs = project.files.fs();
+        let [index, _] = project.files.read_pair(&header, &data, |path| {
+            if path == &header && fs.exists(&header) && fs.exists(&data) {
+                fs.read(&header).map(Some)
+            } else {
+                Ok(None)
+            }
+        })?;
+        let Some(index) = index else { return Ok(Self::default()) };
+        let binder = Bxf4::read_header(&index, &ReadOptions::default())?;
+        let names = binder.files.iter().filter_map(|file| texture_name(file.name.as_deref())).collect();
+        Ok(Self { names, ..Self::default() })
+    }
+
     /// `area` is such as `m30`. Reads much.
     pub fn read(project: &ProjectModel, area: &str) -> Self {
         let read = || -> Result<Self> {
             let fs = project.files.fs();
-            let paths = ["tpfbhd", "tpfbdt"].map(|end| VfsPath::new(&format!("/map/{area}/gi_env_{area}.{end}")));
-            let [header, data] = paths;
-            let (header, data) = (header?, data?);
+            let [header, data] = archive(area)?;
             if !fs.exists(&header) || !fs.exists(&data) {
                 return Ok(Self::default());
             }
-            let binder = Bxf4Reader::new(&fs.read(&header)?, fs.read(&data)?.to_vec(), &ReadOptions::default())?;
+            let [header, data] = project.files.read_pair(&header, &data, |path| fs.read(path))?;
+            let binder = Bxf4Reader::new(&header, data.to_vec(), &ReadOptions::default())?;
             let mut found = Self::default();
             let mut scaled = Vec::new();
             for file in &binder.files {
-                let path = file.name.as_deref().unwrap_or_default().to_ascii_lowercase();
-                let name = path.rsplit(['/', '\\']).next().and_then(|name| name.strip_suffix(".tpf.dcx"));
-                // Those of less detail end with _l
-                let Some(name) = name.filter(|name| !name.ends_with("_l")) else { continue };
+                let Some(name) = texture_name(file.name.as_deref()) else { continue };
                 if name.contains("_dol_00") && name.contains(&format!("_gi_{BAKE}_")) {
-                    scaled.push((name.to_owned(), file));
+                    scaled.push((name.clone(), file));
                 }
-                found.names.insert(name.to_owned());
+                found.names.insert(name);
             }
             let scale = |(name, file)| {
                 let tpf = read_file::<Tpf>(&binder.read_file(file).ok()?).ok()?.0;

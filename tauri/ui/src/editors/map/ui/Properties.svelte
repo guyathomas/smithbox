@@ -8,6 +8,7 @@
   import { item, propertiesCog } from './menus'
   import { copyText, isOf, run, useMaps, useSettings } from './shared.svelte'
   import PropertyInfo from './PropertyInfo.svelte'
+  import LightAtlas from './properties/LightAtlas.svelte'
   import type { ObjectLink } from './properties/reference'
   import { sendSearch } from '../../maptools/query/shared.svelte'
   import { searchField, searchValue } from '../query/find'
@@ -241,6 +242,11 @@
               {/if}
             {:else if single}
               <span>{first.shownName}</span>
+            {/if}
+            {#if single && info.canAddAtlas}
+              {#key first.id}
+                <LightAtlas part={first.id} map={info.mapName} docs={info.docs} />
+              {/key}
             {/if}
           {/if}
         </Section>

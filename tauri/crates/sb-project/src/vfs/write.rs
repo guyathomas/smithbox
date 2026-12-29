@@ -209,6 +209,7 @@ fn write_journal(disk: &Disk, id: &str, planned: &[Planned]) -> io::Result<Journ
             original: plan.before.and_then(|_| plan.target.version()),
             pending: plan.temporary.version(),
             copy: plan.old.as_ref().and_then(Watched::version),
+            publication: Some(journal::Publication::new(&plan.temporary, plan.new.data)?),
         })
     });
     Journal::write(&disk.root, id, &entries.collect::<io::Result<Vec<_>>>()?)

@@ -296,12 +296,45 @@ duplicate entries excluded by the filter. Open map edits carry that identity thr
 
 ## Editor scenes and map tools
 
-Maps and models now use the same camera, lighting, previews and drawing code. The navigation editor
-works on companion files and geometry. The Map Editor can move and transform selections, edit world map data,
-transfer parts and textures, work with patrols and lists, build maps and export selected geometry.
-The Model Editor can edit collision and inspect materials. Camera clips use the shared preview library.
+The Map, Model, Cutscene and FX Editors now share the updated camera, renderer and resource loading code.
+This includes lighting and weather, collision surfaces, region icons, overlays, model previews and navigation
+editing. The Map Editor can move and transform selections, edit world map data, transfer parts and textures,
+work with patrols and lists, build maps and export selected geometry. The Model Editor can edit collision and
+inspect materials in the viewport.
 
-The [editor checks](PROGRESS/editor-checks.md) cover the corresponding workflows.
+The combined editor targets pass Clippy and the page passes the Svelte check. The reference comparisons include
+depth, fog, lighting and rendered effect fixtures. The [editor checks](PROGRESS/editor-checks.md) cover game
+installations and device-specific behavior. Software Vulkan results do not establish physical GPU performance.
+
+## Light Shell and Break Data
+
+Map pieces can generate geometry for shadow shells and break data. The converter uses the map's own naming and texture rules.
+Compare the converted geometry against the C# fixtures and try the lighting and destruction checks in G118.
+
+## Map prefabs
+
+The Map Editor can export selected objects to a project preset, inspect saved presets and insert a copy as an undoable
+edit. The linked C# generator and browser test cover the file format and editor workflow. Check placement and references
+across two loaded maps in G112.
+
+## Recovery of interrupted saves
+
+A multi-file save records the identities and contents of its staged files. Recovery checks the files that already reached
+their destinations before installing any remaining companions. It keeps recovery material when a file has been replaced,
+even if the replacement has the original length and modification time. A reviewed destination can also be rechecked when
+an editor is ready to write. The Linux substitution regression reproduced the overwrite before this change.
+
+## Changes during a map query
+
+Mass delete rechecks each selected entry, including an entry with a unique name. An edit to the entry after review
+makes the result stale. Closed maps keep the destination review from before reading through the final write.
+G146 covers both live and saved maps.
+
+## Light atlas entries
+
+In DS3 and Bloodborne, Map Properties can add a [light atlas entry](packages/map-lighting.md) from a matching texture
+and reveal it in Map Contents. It checks the selected model, region and texture again before applying. The four picker
+tests passed in Chromium. See G144 for checks with two bakes.
 
 ## Local checks
 

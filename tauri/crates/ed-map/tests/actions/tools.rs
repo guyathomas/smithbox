@@ -622,6 +622,8 @@ fn light_atlas_entries_are_added_by_command() {
         json!([{ "entry": entry, "partName": "m1_0000", "offset": [0.0, 0.0], "scale": [1.0, 1.0] }])
     );
     assert_eq!(regions(4), json!([]));
+    let stale = json!({ "part": other, "model": "m2", "file": nodes[0], "atlasId": 3, "regionOf": entry });
+    assert_eq!(page.call("map/light-atlas/add-entry", stale).unwrap_err().code, ErrorCode::Conflict);
     let add = json!({ "part": other, "file": nodes[0], "atlasId": 3, "regionOf": entry });
     assert_eq!(page.run("map/light-atlas/add-entry", add), "Add (unnamed)");
     assert_eq!(files(other), json!([file(0, "0000", true), file(1, "0001", false)]));

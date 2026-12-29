@@ -1,5 +1,4 @@
-//! What the windows of the editor show and do, except for the viewport. Package `script-cutscene-ui`
-//! (tauri/docs/packages/script-cutscene-ui.md).
+//! The cutscene windows and timeline share a clock with the camera, actors and map backdrop.
 //!
 //! [`CutsceneViews`] is a part of the project, there as long as the editor is loaded. Each view has its own history,
 //! `HistoryId { editor: "cutscene", view }`, as in C#. Something that a view has selected can be gone, by an edit in another
@@ -19,12 +18,14 @@ mod props;
 mod scene;
 mod talk;
 mod timeline;
+pub mod viewport;
 mod views;
 
 use sb_contract::{AppError, Project, Registry};
 use sb_settings::localization::Argument;
 use sb_settings::Localization;
 
+pub use timeline::type_name;
 pub use views::{CutsceneView, CutsceneViews};
 
 pub(crate) const EDITOR: &str = "cutscene";

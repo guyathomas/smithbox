@@ -8,6 +8,7 @@ use std::time::{Duration, UNIX_EPOCH};
 
 use sb_settings::settings::FileIdentity;
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
 
 use super::disk::is_missing;
 use super::guard::{changed, Directory, Watched};
@@ -34,6 +35,46 @@ pub struct Entry {
     pub pending: Option<u64>,
     #[serde(default)]
     pub copy: Option<u64>,
+    /// Earlier journals have no proof that a missing temporary was installed.
+    #[serde(default)]
+    pub publication: Option<Publication>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+pub struct Publication {
+    identity: u64,
+    sha256: [u8; 32],
+}
+
+impl Publication {
+    pub fn new(file: &Watched, bytes: &[u8]) -> io::Result<Self> {
+        let identity = file.regular_identity().ok_or_else(|| changed(&file.path))?;
+        Ok(Self { identity, sha256: Sha256::digest(bytes).into() })
+    }
+
+    /// Only recovery reads the bytes back. A rename may update the file's
+    /// change time and another program can restore the original write time.
+    fn matches(&self, item: &Watched, size: u64) -> io::Result<bool> {
+        if item.regular_identity() != Some(self.identity) {
+            return Ok(false);
+        }
+        let file = File::open(&item.path)?;
+        if !item.belongs_to(&FileIdentity::of(&file)?) {
+            return Ok(false);
+        }
+        let mut input = file.take(size.saturating_add(1));
+        let mut digest = Sha256::new();
+        let mut buffer = [0; 64 * 1024];
+        loop {
+            let n = input.read(&mut buffer)?;
+            if n == 0 {
+                break;
+            }
+            digest.update(&buffer[..n]);
+        }
+        item.check()?;
+        Ok(digest.finalize().as_slice() == self.sha256)
+    }
 }
 
 /// Tells whether a file is still the one that was written.
@@ -262,14 +303,20 @@ fn finish(root: &Path, id: &str, entries: &[Entry]) -> io::Result<Option<Recover
         let target = Watched::at(&file)?;
         let staged = Watched::at(&temporary(&file, id))?;
         let (current, waiting) = (Stamp::of(&file)?, Stamp::of(&staged.path)?);
+        let verified = |item: &Watched| match &entry.publication {
+            Some(proof) => proof.matches(item, entry.after.size),
+            // Older journals can still finish if every temporary is present.
+            None => Ok(waiting.is_some() && item.regular_identity().is_some()),
+        };
         states.push(match waiting {
-            None if current == Some(entry.after) => State::Replaced,
+            None if current == Some(entry.after) && verified(&target)? => State::Replaced,
             None if current == entry.before => State::Old,
             Some(stamp)
                 if stamp == entry.after
                     && current == entry.before
                     && (entry.folder.is_none()
-                        || (entry.pending == staged.version() && entry.original == target.version())) =>
+                        || (entry.pending == staged.version() && entry.original == target.version()))
+                    && verified(&staged)? =>
             {
                 State::Waiting
             }
@@ -282,18 +329,29 @@ fn finish(root: &Path, id: &str, entries: &[Entry]) -> io::Result<Option<Recover
 
     let mut result = None;
     if has(State::Waiting) && states.iter().all(|state| matches!(state, State::Waiting | State::Replaced)) {
+        let mut installed: Vec<_> = paths
+            .iter()
+            .zip(&states)
+            .filter(|(_, state)| **state == State::Replaced)
+            .map(|((target, _), _)| target.clone())
+            .collect();
         for ((target, staged), state) in paths.iter().zip(&states) {
             if *state != State::Waiting {
                 continue;
             }
-            if let Err(error) = staged.install(target) {
-                tracing::error!("Couldn't finish the save of {}: {error}", target.path.display());
-                return Ok(broken());
+            match staged.install_after(target, &installed).and_then(|()| staged.moved_to(target)) {
+                Ok(receipt) => installed.push(receipt),
+                Err(error) => {
+                    tracing::error!("Couldn't finish the save of {}: {error}", target.path.display());
+                    return Ok(broken());
+                }
             }
             operations::sync_folder(target.path.parent().unwrap_or(root));
         }
         result = Some(Recovered::Finished { files: files() });
-    } else if has(State::Replaced) && [State::Waiting, State::Old, State::Overtaken].into_iter().any(has) {
+    } else if has(State::Waiting) || (has(State::Replaced) && states.iter().any(|s| *s != State::Replaced)) {
+        // A pending companion and an unverified original must never be
+        // discarded just because no installed file can be positively identified.
         return Ok(broken());
     }
     for ((target, staged), entry) in paths.into_iter().zip(entries) {

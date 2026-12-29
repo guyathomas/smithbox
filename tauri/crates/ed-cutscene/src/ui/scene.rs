@@ -16,7 +16,7 @@ use crate::core::actors::equip_disp_type;
 use crate::core::bank::{animation_reader, CutsceneBank};
 use crate::core::camera::{Axes, BaseCamera, CameraKeys, CameraPose};
 use crate::core::cast::{self, CastEntry};
-use crate::core::placement::{placements, Placement};
+use crate::core::placement::{placements, root_of, Placement};
 use crate::core::resource_types::{CAMERA, MODEL};
 use crate::core::starter::is_player;
 use crate::core::{paths, Content, Cut, Event, Resource};
@@ -33,7 +33,7 @@ pub(super) fn register(r: &mut Registry) {
     });
 }
 
-type Tracks = Result<Arc<Vec<SceneTrack>>, String>;
+type Tracks = Result<Arc<Vec<Arc<SceneTrack>>>, String>;
 type Cast = Result<HashMap<String, Option<CastEntry>>, String>;
 
 #[derive(Debug, Default)]
@@ -50,7 +50,7 @@ impl Scenes {
         self.files.iter().find(|(data, _)| Arc::ptr_eq(data, file)).map(|(_, tracks)| tracks)
     }
 
-    fn track(&self, file: &Arc<[u8]>, name: &str) -> Option<&SceneTrack> {
+    fn track(&self, file: &Arc<[u8]>, name: &str) -> Option<&Arc<SceneTrack>> {
         let tracks = self.tracks(file)?.as_ref().ok()?;
         tracks.iter().find(|track| track.skeleton.name.eq_ignore_ascii_case(name))
     }
@@ -83,7 +83,7 @@ pub(super) fn is_human(model: &str) -> bool {
 pub(super) struct Actor<'a> {
     pub resource: &'a Arc<Resource>,
     pub model: Option<String>,
-    pub track: Option<&'a SceneTrack>,
+    pub track: Option<&'a Arc<SceneTrack>>,
     /// What it wears, in the games whose files say it.
     pub equip: Option<i32>,
     pub cast: Option<&'a CastEntry>,
@@ -103,9 +103,9 @@ pub(super) struct Camera<'a> {
     pub resource: &'a Arc<Resource>,
     /// The events of the camera in the cut.
     pub events: Vec<&'a Arc<Event>>,
-    pub track: Option<&'a SceneTrack>,
+    pub track: Option<&'a Arc<SceneTrack>>,
     /// As it is without keys.
-    pub base: Option<&'a SceneTrack>,
+    pub base: Option<&'a Arc<SceneTrack>>,
     /// What its keys are kept under. `None` when its animation has no path.
     pub key_id: Option<String>,
     pub keys: Option<&'a Arc<CameraKeys>>,
@@ -340,7 +340,10 @@ pub(super) fn read(cx: &TaskContext, view: u32) -> Result<()> {
     let mut read = Vec::with_capacity(files.len());
     for file in files {
         cx.check()?;
-        let tracks = reader.scene(&file, None).map(Arc::new).map_err(|error| error.to_string());
+        let tracks = reader
+            .scene(&file, None)
+            .map(|tracks| Arc::new(tracks.into_iter().map(Arc::new).collect()))
+            .map_err(|error| error.to_string());
         read.push((file, tracks));
     }
     let key = (name.to_ascii_lowercase(), map.clone());
@@ -384,7 +387,8 @@ pub(super) fn read(cx: &TaskContext, view: u32) -> Result<()> {
 }
 
 /// What the cut that a view shows is made of, for the log.
-fn describe(project: &Project, view: u32) -> Result<String> {
+pub(super) fn describe(project: &Project, view: u32) -> Result<String> {
+    use sb_io::Vector3;
     use std::fmt::Write;
     let (shown, scene) = Scene::of_view(project, view)?.ok_or_else(super::no_cut)?;
     let axes = Axes::from_settings(&project.shared.get());
@@ -402,18 +406,30 @@ fn describe(project: &Project, view: u32) -> Result<String> {
         let name = scene.content.resource(placement.animation).map_or("?", |animation| &animation.data.name);
         let at = placement.at(0.0).translation();
         let _ = write!(text, "\n  placement {name}: moves={} pos@0={at:?}", placement.can_move());
+        for k in &placement.keys {
+            let _ = write!(text, " [f{} pos={:?} rot={:?} scale={:?}]", k.frame, k.translation, k.rotation, k.scale);
+        }
     }
     for camera in &scene.cameras {
         let (name, keys) = (&camera.resource.data.name, camera.keys.map_or(0, |keys| keys.keys().len()));
         let (fov, pose) = (camera.fov(0.0, &axes), camera.pose(0.0, &axes));
         let _ = write!(text, "\n  camera {name}: fov@0={fov:?} near={} far={} keys={keys}", camera.near, camera.far);
-        let _ = write!(text, " frame0={:?}", pose.map(|pose| pose.bone));
+        if let Some(pose) = pose {
+            let root = root_of(&scene.placements, camera.resource.parent.id(), 0.);
+            let world = pose.bone.scale_matrix() * pose.bone.matrix() * root;
+            let [x, y, z] = [Vector3::UNIT_X, Vector3::UNIT_Y, Vector3::UNIT_Z].map(|v| v.transform_normal(&world));
+            let _ = write!(text, " frame0={:?} pos={:?}", pose.bone, world.translation());
+            let _ = write!(text, "\n    frame0 axes: +X={x:?} +Y={y:?} +Z={z:?}");
+        }
     }
     for actor in &scene.actors {
         let model = actor.model.as_deref().unwrap_or("none");
         let bones = actor.track.map_or(0, |track| track.skeleton.bones.len());
         let has_clip = actor.track.is_some_and(|track| track.clip.is_some());
         let _ = write!(text, "\n  actor {}: model={model} bones={bones} clip={has_clip}", actor.resource.data.name);
+        for event in scene.cut.events().filter(|e| e.resource.id() == Some(actor.resource.id)) {
+            let _ = write!(text, " [{}+{}]", event.data.start_frame, event.data.duration);
+        }
         if let Some(cast) = actor.cast {
             let _ =
                 write!(text, " part={}:{} npc={} charaInit={}", cast.map, cast.part, cast.npc_param, cast.chara_init);

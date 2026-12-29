@@ -38,23 +38,7 @@
   // The clock
 
   const clock = cutscenes.clock
-  usePlayer(
-    clock,
-    () => ({
-      loop: settings.values.CutsceneEditor_Loop ?? true,
-      speed: settings.values.CutsceneEditor_Playback_Speed ?? 1,
-      through: settings.values.CutsceneEditor_Continue_To_Next_Cut ?? false,
-    }),
-    () => {
-      const now = panel?.cut
-      const next = now?.next ?? (settings.values.CutsceneEditor_Loop ? now?.first : undefined)
-      if (next == null) return undefined
-      if (next === now?.id) return null
-      const shown = api.call('cutscene/view/select-cut', { ...ofView(), cut: next })
-      run(shown)
-      return shown
-    },
-  )
+  usePlayer(cutscenes, settings)
   const frame = $derived(Math.floor(clock.at))
   const seconds = (frames: number) => frames / framerate
 
@@ -83,14 +67,6 @@
   defineShortcuts([
     { id: 'Duplicate', context, run: () => duplicate(false) },
     { id: 'Delete', context, run: remove },
-    {
-      id: 'CutsceneEditor_Deselect',
-      context,
-      run: () => {
-        if (panel?.event == null && panel?.placement == null) return false
-        run(api.call('cutscene/view/deselect', { ...ofView(), step: true }))
-      },
-    },
   ])
 
   let addButton = $state<HTMLButtonElement>()

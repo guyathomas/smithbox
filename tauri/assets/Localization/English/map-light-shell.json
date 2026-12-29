@@ -1,0 +1,18 @@
+{
+  "Entries": [
+    { "Key": "MAP_BreakData_Header", "Text": "Break Data" },
+    { "Key": "MAP_BreakData_Assets", "Text": "Destructible Assets" },
+    { "Key": "MAP_BreakData_Objects", "Text": "Destructible Objects" },
+    { "Key": "MAP_BreakData_Asset_Description", "Text": "Rebuild break data from the saved maps. Unchanged assets keep their original break data. Each new asset gets a copy from an original instance of the same model." },
+    { "Key": "MAP_BreakData_Object_Description", "Text": "Rebuild break data from the saved maps. Unchanged objects keep their original break data. Each new object gets a copy from an original instance of the same model." },
+    { "Key": "MAP_BreakData_Instance", "Text": "Give each copy of a model a unique instance ID. Copies with the same ID share their break data." },
+    { "Key": "MAP_BreakData_Save", "Text": "Save the maps first. Unsaved changes are excluded." },
+    { "Key": "MAP_BreakData_Loaded", "Text": "Generate for Loaded Maps" },
+    { "Key": "MAP_BreakData_Loaded_TT", "Text": "Rebuild break data for all maps loaded in this view." },
+    { "Key": "MAP_BreakData_All", "Text": "Generate for All Maps" },
+    { "Key": "MAP_BreakData_All_TT", "Text": "Rebuild break data for every map in the project. Only changed files are written." },
+    { "Key": "MAP_BreakData_Running", "Text": "Rebuilding break data…" },
+    { "Key": "MAP_BreakData_Report", "Text": "Checked {0} · Written {1} · Failed {2}" },
+    { "Key": "MAP_BreakData_Written", "Text": "Written maps" }
+  ]
+}

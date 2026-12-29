@@ -4,6 +4,9 @@
   import { Button, ErrorPanel, IconButton, Menu, SearchField, t } from '$lib/kit'
   import { PropertyGrid } from '$lib/props'
   import { navigate, settingsOf } from '$lib/shell'
+  import Actor from '../viewport/Actor.svelte'
+  import Gizmo from '../viewport/Gizmo.svelte'
+  import { useScene } from '../viewport/live.svelte'
   import CameraSection from './CameraSection.svelte'
   import { propertiesCog, settingKeys } from './menus'
   import Overview from './Overview.svelte'
@@ -13,6 +16,13 @@
   const { api, view, answer, ofView } = cutscenes
   const settings = settingsOf(settingKeys)
   const panel = $derived(cutscenes.panel)
+  const live = useScene()
+  const picture = $derived(live.active?.picture)
+  const actor = $derived(
+    picture?.cut === panel?.cut?.id && picture?.doc === panel?.cutscene?.doc
+      ? picture?.actors.find((row) => row.id === picture?.selectedActor)
+      : undefined,
+  )
   const shown = $derived(panel?.cutscene?.isRead ? panel.cutscene : undefined)
   const event = $derived(panel?.event ?? undefined)
   const placement = $derived(panel?.placement ?? undefined)
@@ -50,6 +60,7 @@
         <section aria-label={title}>
           <h3>{title}</h3>
           <p class="muted">{t('CUTSCENE_Properties_Placement_Hint')}</p>
+          <Gizmo />
           <div class="keys">
             <PropertyGrid
               target={{ source: 'cutscene/placement', objects: [placement], view: view.view }}
@@ -76,6 +87,7 @@
               label={t('CUTSCENE_Properties_Event')}
             />
           </div>
+          {#if actor}<Actor {actor} />{/if}
           <CameraSection {cutscenes} cut={panel.cut} isUnsaved={shown.isUnsaved} map={shown.map} />
         </div>
       {:else}

@@ -6,6 +6,11 @@ export default defineTools({
     category: 'EDITOR_ToolCategory_General',
     load: () => import('./Filters.svelte'),
   },
+  'cutscene/character-preview': {
+    title: 'CUTSCENE_ToolWindow_View_Toggle_Character_Preview',
+    category: 'EDITOR_ToolCategory_Viewport',
+    load: () => import('../viewport/Character.svelte'),
+  },
   'cutscene/placement': {
     title: 'CUTSCENE_PlacementTool_Header',
     category: 'EDITOR_ToolCategory_Transform',

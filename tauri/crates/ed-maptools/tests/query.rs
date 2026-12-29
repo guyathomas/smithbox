@@ -288,8 +288,8 @@ fn closing_a_map_while_the_task_writes_another_does_not_expand_the_write_list() 
 }
 
 #[test]
-fn a_rename_during_another_maps_write_invalidates_the_live_target() {
-    for delete in [false, true] {
+fn a_change_during_another_maps_write_invalidates_the_live_target() {
+    for (delete, change_field) in [(false, false), (true, false), (true, true)] {
         let world = world();
         let found = world.find("AllMaps", json!({ "name": "c1000_9001|c1000_9005" })).unwrap()["found"].clone();
         let plan = world.plan(&[step("NPCParamID", "Set", "777")]);
@@ -303,7 +303,16 @@ fn a_rename_during_another_maps_write_invalidates_the_live_target() {
                 let target = map.of_kind(ed_map::session::EntityKind::Part).nth(1).unwrap().0;
                 project.parts.get::<sb_project::vfs::ProjectFiles>()?.before_write(move |_| {
                     host.upgrade().unwrap().edit_project(id, |project| {
-                        let step = ed_map::actions::rename(project, vec![(target, "c1000_9800".into())], false)?;
+                        let step = if change_field {
+                            let value = ed_map::session::NewValue {
+                                object: target,
+                                path: "NPCParamID".parse()?,
+                                value: Field::I32(80),
+                            };
+                            ed_map::actions::set_fields(project, vec![value])?
+                        } else {
+                            ed_map::actions::rename(project, vec![(target, "c1000_9800".into())], false)?
+                        };
                         step.unwrap().run(project)?;
                         Ok(())
                     })
@@ -318,7 +327,8 @@ fn a_rename_during_another_maps_write_invalidates_the_live_target() {
         };
         let applied = result.unwrap()["applied"].clone();
         assert_eq!(applied["written"], 1, "{applied}");
-        assert_eq!(world.enemies(OPEN), ["c1000_9000 10", "c1000_9800 20", "c1000_9002 30"]);
+        let changed = if change_field { "c1000_9001 80" } else { "c1000_9800 20" };
+        assert_eq!(world.enemies(OPEN), ["c1000_9000 10", changed, "c1000_9002 30"]);
         assert_eq!((&applied["count"], &applied["stale"], &applied["unsaved"]), (&json!(1), &json!(1), &json!(false)));
         world.undo();
         assert_eq!(world.enemies(OPEN)[1], "c1000_9001 20");
@@ -331,13 +341,13 @@ fn a_map_is_not_loaded_while_it_is_written() {
     let closed = [CLOSED.to_owned()];
     let held = world.host.edit_project(world.id, |project| MapWriteClaim::acquire(project, &closed)).unwrap();
     let load = |project: &mut Project| load_map(project, 0, CLOSED, LoadOptions::default());
-    assert_eq!(world.host.edit_project(world.id, load).unwrap_err().code, ErrorCode::Refused);
+    assert_eq!(world.host.edit_project(world.id, load).unwrap_err().code, ErrorCode::Conflict);
     drop(held);
     // Nor written while it is loaded
     let refused = world.host.edit_project(world.id, |project| {
         load(project).map(|()| MapWriteClaim::acquire(project, &closed).err().unwrap())
     });
-    assert_eq!(refused.unwrap().code, ErrorCode::Refused);
+    assert_eq!(refused.unwrap().code, ErrorCode::Conflict);
     world.wait();
     assert_eq!(world.enemies(CLOSED), ["c1000_9000 10", "c1000_9005 50"]);
 }

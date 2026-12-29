@@ -46,6 +46,8 @@
              Link="Variant\%(Filename).cs" Condition="'$(Only)' == '' Or '$(Only)' == 'MaptoolsAssetVariant'" />
     <Compile Include="..\..\src\Smithbox.Program\Editors\Map Editor\Enums\WorldMapTileType.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\World Map\WorldMapLayout.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\World Map\Map Info\MapInfoLayer.cs;..\..\src\Smithbox.Program\Editors\Map Editor\Tools\World Map\Map Info\MapInfoTexTile.cs"
              Link="WorldMap\%(Filename).cs" Condition="'$(Only)' == '' Or '$(Only)' == 'MaptoolsWorldMap'" />
+    <Compile Include="..\..\src\Smithbox.Program\Editors\Map Editor\Tools\Light Shell\LightShellFiles.cs"
+             Link="LightShell\%(Filename).cs" Condition="'$(Only)' == '' Or '$(Only)' == 'MaptoolsLightShell'" />
     <Compile Include="..\..\src\Smithbox.Program\Editors\Model Editor\Tools\Grass Builder\GrassBuilder.cs"
              Link="ModelGrass\%(Filename).cs" Condition="'$(Only)' == '' Or '$(Only)' == 'ModelGrass'" />
     <Compile Include="Generators\*.cs" Condition="'$(Only)' == ''" />

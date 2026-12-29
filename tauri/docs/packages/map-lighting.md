@@ -8,6 +8,14 @@ Each Map Editor viewport collects lighting from its open maps, view settings, re
 - For ER, NR and AC6 the viewport reads irradiance volume descriptors and bakes, applies region overrides and picks the time zones around the current hour. BTPB data is packed into signed coefficient textures. The previous table remains active during a replacement.
 - DS3 and Bloodborne use dominant lightmaps. An edited BTAB supplies atlas and UV choices. Textures without atlas entries use the whole image. The texture resource keeps the HDR scale from the TPF. A viewport reload clears cached missing textures and rescans GPARAM files.
 
+## Add a light atlas entry
+
+Select a map piece or object in a Dark Souls III or Bloodborne map. In Properties choose **Add Light Atlas Entry**.
+The picker reads texture IDs for the model from the area's lightmap headers. It offers bake 0000 first and lets you
+copy an existing UV region or use the whole texture. A warning identifies a part that already has an entry in that file.
+Smithbox rechecks the model, file, texture and region before placing the new entry. It reveals the entry in Map Contents
+and records one undo step. Links to entries in different bakes include the BTAB name and material.
+
 ## Sources and scene integration
 
 The C# references are `GparamLightingBank`, `DrawParamLightingBank`, `IrradianceVolumeBank`, `LightProbeGridBank`

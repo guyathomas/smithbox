@@ -189,6 +189,18 @@ impl Watched {
         self.entry.as_ref().is_some_and(|entry| &entry.identity == identity)
     }
 
+    /// Moving a temporary into place can change its status-change timestamp.
+    /// Only an ordinary file with the original identity can be that publication.
+    pub fn regular_identity(&self) -> Option<u64> {
+        let entry = self.entry.as_ref()?;
+        if entry.stamp.is_none() || entry.link.is_some() {
+            return None;
+        }
+        let mut hash = DefaultHasher::new();
+        entry.identity.hash(&mut hash);
+        Some(hash.finish())
+    }
+
     pub fn version(&self) -> Option<u64> {
         let entry = self.entry.as_ref()?;
         let mut hash = DefaultHasher::new();
@@ -210,7 +222,14 @@ impl Watched {
     }
 
     pub fn install(&self, target: &Self) -> io::Result<()> {
+        self.install_after(target, &[])
+    }
+
+    /// Recovery may retry a locked file. Check that the companions it
+    /// would be paired with have stayed as they were when verified.
+    pub fn install_after(&self, target: &Self, companions: &[Self]) -> io::Result<()> {
         super::operations::replace_if(&self.path, &target.path, target.present(), || {
+            companions.iter().try_for_each(Self::check)?;
             self.check()?;
             target.check()
         })

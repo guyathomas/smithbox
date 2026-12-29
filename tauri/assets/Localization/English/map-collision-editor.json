@@ -1,0 +1,40 @@
+{
+  "Entries": [
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Help",
+      "Text": "Find Unused checks every part in the active map, including disabled parts and connections. It uses your current edits, so save the map after removing files.\n\nUntick any files you want to keep. The list remembers those choices when you scan the same map again. Cleanup also keeps files with pending edits, files it cannot identify, and the last template in each binder.\n\nCleanup writes the changed binders into the project immediately. You can undo a cleanup and save the map to restore those files."
+    },
+    {
+      "Key": "MAP_CollisionEditor_Cleanup_Confirm_Files",
+      "Text": "Remove these files from {0}? This writes the binders into the project immediately. If you undo the removal, save the map to restore the files."
+    },
+    {
+      "Key": "MAP_CollisionEditor_Subtract_Shared_File",
+      "Text": "{0} other placements use {1} and will show the same cut."
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Spacing",
+      "Text": "Point spacing (+X)"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Size",
+      "Text": "Point radius"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Resume",
+      "Text": "Resume editing points"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Outline_Header",
+      "Text": "Shape"
+    },
+    {
+      "Key": "MAP_CollisionEditor_User_Placement_Header",
+      "Text": "Placement"
+    },
+    {
+      "Key": "MAP_CollisionEditor_Create_Undo",
+      "Text": "Undo restores the previous files and parts. Save the map after undo to write those changes to disk."
+    }
+  ]
+}

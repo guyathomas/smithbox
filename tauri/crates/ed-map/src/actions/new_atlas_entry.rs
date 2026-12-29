@@ -75,6 +75,8 @@ pub fn add_atlas_entry(project: &Project, new: &NewAtlasEntry) -> Result<Option<
         return Err(AppError::invalid("Only map pieces and objects of a map with light atlases can have an entry"));
     }
     let entries = entries_of(map, new.file)?;
+    // A direct edit may copy coordinates from another texture in this BTAB.
+    // The picker checks that the reviewed model and texture still match.
     if new.region_of.is_some_and(|region| !entries.contains(&region)) {
         return Err(AppError::invalid("The region is in another light atlas file"));
     }

@@ -50,6 +50,7 @@ function setup(exists: boolean, loaded: number | null, collision = false) {
       parent: 90,
     },
     entry: true,
+    canAddAtlas: false,
     rename: null,
     community: '',
     shape: null,
