@@ -123,6 +123,14 @@ impl MeshProxy {
         drawn.peek().is_some() && drawn.all(PlacedPart::is_there)
     }
 
+    /// Static model snapshots must wait for the edge copies on cards without
+    /// barycentrics, then for the wireframe pipelines to reach the scene.
+    pub(crate) fn wireframes_ready(&self, scene: &RenderScene) -> bool {
+        let state = self.shared.state.lock();
+        let mut drawn = state.shown().filter(|placed| !placed.part.indices.is_empty());
+        drawn.all(|placed| placed.mesh.is_some_and(|id| scene.has_wireframe(id)))
+    }
+
     /// Before [`MeshLook::world`]. `None` while nothing is loaded. How a pose moves it and its instances don't count.
     pub fn local_bounds(&self) -> Option<BoundingBox> {
         let state = self.shared.state.lock();

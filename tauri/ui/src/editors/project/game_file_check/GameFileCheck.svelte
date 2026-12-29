@@ -5,7 +5,7 @@
   import { resource, useProject } from '$lib/api'
   import { Button, Checkbox, t, tooltip, VirtualList } from '$lib/kit'
   import { asksAboutHeld, FloatingWindow, report } from '$lib/shell'
-  import type { GameReadSaves } from '../../../bindings/sb-gameread/guard'
+  import type { GameReadDecision, GameReadSaves } from '../../../bindings/sb-gameread/guard'
   import { gameFileCheck, known } from './state.svelte'
 
   const api = useProject()
@@ -14,8 +14,9 @@
   let decided = $state.raw<GameReadSaves>()
   const found = $derived(decided && decided.version >= (saves.value?.version ?? 0) ? decided : saves.value)
   /** The files that are being dropped or written. They are shown until that is done: before, they only seem to be saved. */
-  let deciding = $state.raw<string[]>()
-  const held = $derived(deciding ?? found?.held ?? [])
+  let deciding = $state.raw<GameReadSaves>()
+  const shown = $derived(deciding ?? found)
+  const held = $derived(shown?.held ?? [])
 
   let box = $state<ReturnType<typeof FloatingWindow>>()
   /** The last call for attention that was followed. The answer may still have it when the user has closed the window. */
@@ -50,13 +51,18 @@
   $effect(() => asksAboutHeld(api.id, askAboutHeld))
 
   /** Closes the window, unless there is something new or still to decide. */
-  async function decide(run: (files: string[]) => Promise<GameReadSaves>) {
-    const [files, before, hadFocus] = [held, noticed, box?.hasFocus()]
-    deciding = files
+  async function decide(run: (decision: GameReadDecision) => Promise<GameReadSaves>) {
+    if (!found || deciding) return
+    const [files, review, before, hadFocus] = [held, found.review, noticed, box?.hasFocus()]
+    deciding = found
     try {
-      decided = await run(files)
-      if (!decided.held.length && decided.attention === null && noticed === before) box?.close()
+      decided = await run(review === undefined ? files : { files, review })
+      if (!decided.held.length && !decided.approved?.length && decided.attention === null && noticed === before) {
+        box?.close()
+      }
     } catch (error) {
+      decided = undefined
+      saves.refresh()
       report(error)
     } finally {
       deciding = undefined
@@ -86,10 +92,19 @@
     {@render header('PROJECT_GameRead_Summary_Header')}
     {#if held.length}
       <p class="held warning kit-selectable" role="alert">{t('PROJECT_GameRead_Summary_Held', held.join(', '))}</p>
+      {#if shown?.companions?.length}
+        <p class="kit-selectable">{t('PROJECT_GameRead_Companions', shown.companions.join(', '))}</p>
+      {/if}
+      {#if shown?.retry?.length}
+        <p class="kit-selectable">{t('PROJECT_GameRead_Retry', shown.retry.join(', '))}</p>
+      {/if}
     {:else if found.count}
       <p>{t('PROJECT_GameRead_Summary_Saved', found.count)}</p>
-    {:else}
+    {:else if !shown?.approved?.length}
       <p>{t('PROJECT_GameRead_Summary_None')}</p>
+    {/if}
+    {#if shown?.approved?.length}
+      <p class="warning kit-selectable" role="status">{t('PROJECT_GameRead_Approved', shown.approved.join(', '))}</p>
     {/if}
 
     {@render header('PROJECT_GameRead_Actions_Header')}
@@ -98,9 +113,15 @@
         <Button disabled={!!deciding} tip={t('PROJECT_GameRead_Dont_Save_TT')} onclick={drop}>
           {t('PROJECT_GameRead_Dont_Save')}
         </Button>
-        <Button disabled={!!deciding} tip={t('PROJECT_GameRead_Save_Anyway_TT')} onclick={saveAnyway}>
-          {t('PROJECT_GameRead_Save_Anyway')}
-        </Button>
+        {#if shown?.retry?.length}
+          <Button disabled={!!deciding} tip={t('PROJECT_GameRead_Approve_TT')} onclick={saveAnyway}>
+            {t(shown.retry.length === held.length ? 'PROJECT_GameRead_Approve' : 'PROJECT_GameRead_Approve_Others')}
+          </Button>
+        {:else}
+          <Button disabled={!!deciding} tip={t('PROJECT_GameRead_Save_Anyway_TT')} onclick={saveAnyway}>
+            {t('PROJECT_GameRead_Save_Anyway')}
+          </Button>
+        {/if}
       {:else}
         <Button tip={t('PROJECT_GameRead_Close_TT')} onclick={() => box?.close()}>{t('PROJECT_GameRead_Close')}</Button>
       {/if}

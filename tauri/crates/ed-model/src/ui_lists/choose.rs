@@ -188,10 +188,8 @@ fn select(project: &mut Project, view: u32, target: Target) -> Result<()> {
     let Some(model) = super::shown(project, view)? else { return Err(AppError::not_found("The view shows no model")) };
     let Target::Object { kind, index, id } = target else {
         let root = model.id.0;
-        ModelViews::select(project, view, &[], SelectMode::Replace)?;
         ModelViews::page_mut(project, view)?.clicked = Some(root);
-        ModelViews::emit(project, view, ViewChange::Selection);
-        return Ok(());
+        return ModelViews::select(project, view, &[root], SelectMode::Replace);
     };
     let same = id.filter(|id| model.index(kind, *id).is_some());
     let object = same.or_else(|| model.objects(kind).get(index).copied());

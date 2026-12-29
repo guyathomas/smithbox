@@ -113,6 +113,33 @@ test('a view has a viewport as long as its panel is open', async () => {
   expect(viewports).toEqual({})
 })
 
+test('rendering can start disabled and be enabled again without reopening the document', async () => {
+  settings.Viewport_Enable_Rendering = false
+  const { viewports } = await setup()
+  const enable = quick('VIEWPORT_Menubar_Setting_Enable_Rendering')
+  await expect.element(enable).toBeVisible()
+  expect(sent('model/viewport/open')).toEqual([])
+  expect(FakeSocket.all).toEqual([])
+  await enable.click()
+  await expect.element(quick('MODEL_Framework_Filter_Mesh')).toBeVisible()
+  expect(settings.Viewport_Enable_Rendering).toBe(true)
+  settings.Viewport_Frame_Rate = 30
+  program.mock.emit({ kind: 'settings-changed', keys: ['Viewport_Frame_Rate'] })
+  await quick('VIEWPORT_Menubar_Header_Settings').click()
+  await page.getByRole('menuitem', { name: text('VIEWPORT_Menubar_Header_Rendering'), exact: true }).click()
+  await page.getByRole('menuitem', { name: text('VIEWPORT_Menubar_Header_Rendering_General'), exact: true }).click()
+  await page
+    .getByRole('menuitemcheckbox', { name: text('VIEWPORT_Menubar_Setting_Enable_Rendering'), exact: true })
+    .click()
+  await expect.element(enable).toBeVisible()
+  await vi.waitFor(() => expect(sent('viewport/release')).toEqual([7]))
+  expect(viewports).toEqual({})
+  expect(sent('model/viewport/open')).toHaveLength(1)
+  await enable.click()
+  await expect.element(quick('MODEL_Framework_Filter_Mesh')).toBeVisible()
+  expect(sent('model/viewport/open')).toHaveLength(2)
+})
+
 test('a viewport that comes too late is closed', async () => {
   let answer = (_: number) => {}
   const { screen, viewports } = await setup({

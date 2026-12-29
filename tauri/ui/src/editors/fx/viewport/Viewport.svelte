@@ -1,9 +1,9 @@
 <script lang="ts">
   import { useProject } from '$lib/api'
-  import { EmptyState, ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
+  import { ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
   import { liveSettings } from '$lib/settings'
   import { openTool, useView } from '$lib/shell'
-  import { editorViewport, Viewport } from '$lib/viewport/panels'
+  import { editorViewport, Viewport, ViewportStatus } from '$lib/viewport/panels'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import type { FxPicture } from '../../../bindings/ed-fx/viewport'
   import { l, previewMenu } from './controls'
@@ -15,6 +15,7 @@
   let next = 0
   const scene = editorViewport<FxPicture>({
     api,
+    settings,
     open: () => api.startTask('fx/viewport/open', { view: view.view }).done,
     draw: async (viewport, reload) => {
       // Live edits while a curve key is dragged are coalesced at 15 Hz.
@@ -87,12 +88,15 @@
 </script>
 
 {#if scene.id === undefined}
-  {#if scene.error}<ErrorPanel error={scene.error} onretry={scene.reopen} />{:else}<EmptyState
-      title={t('VIEWPORT_Editor_Loading')}
-    />{/if}
+  <ViewportStatus {scene} />
 {:else}
   {#key scene.id}
-    <Viewport viewport={scene.id} menus={{ first: actions, settings: () => controlMenu('fx') }} onended={scene.reopen}>
+    <Viewport
+      settings={scene.settings}
+      viewport={scene.id}
+      menus={{ first: actions, settings: () => controlMenu('fx') }}
+      onended={scene.reopen}
+    >
       {#snippet quick()}
         <IconButton
           plain

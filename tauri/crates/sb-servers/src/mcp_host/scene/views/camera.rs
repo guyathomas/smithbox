@@ -2,6 +2,7 @@
 //! capture, even if the tool is cancelled before readback finishes.
 use super::*;
 use sb_io::Vector3;
+use sb_render::capture::CaptureOrbit;
 use sb_settings::ViewportSettings;
 use sb_viewport::{ViewportCamera, ViewportRect};
 
@@ -50,6 +51,20 @@ impl Orbit {
             || self.distance.is_some()
     }
 
+    /// An unframed orbit needs the focus from the render thread. A queued
+    /// camera move may be newer than the last published frame.
+    pub(super) fn relative(&self, bounds: Option<BoundingBox>) -> Option<CaptureOrbit> {
+        if bounds.is_some() || self.target.is_some() {
+            return None;
+        }
+        (self.yaw.is_some() || self.pitch.is_some() || self.distance.is_some()).then_some(CaptureOrbit {
+            yaw: self.yaw,
+            pitch: self.pitch,
+            distance: self.distance,
+        })
+    }
+
+    /// True when this request supplies an absolute camera placement.
     pub(super) fn place(
         &self,
         camera: &mut ViewportCamera,
@@ -58,7 +73,7 @@ impl Orbit {
         settings: &ViewportSettings,
         editor: &str,
         detached: bool,
-    ) -> ToolResult<()> {
+    ) -> ToolResult<bool> {
         camera.rect = ViewportRect::new(0, 0, size[0] as i32, size[1] as i32);
         if !self.specified() {
             // A mounted animation player already has the user's chosen
@@ -66,13 +81,14 @@ impl Orbit {
             // replacing its orientation with the orbit defaults.
             let player = matches!(editor, "animation" | "tae" | "lua" | ed_havok::bank::BEHAVIOR);
             if player && !detached {
-                return Ok(());
+                return Ok(false);
             }
             if player || editor == "gparam" {
                 if let Some(bounds) = bounds {
                     camera.fit_box(bounds, settings);
+                    return Ok(true);
                 }
-                return Ok(());
+                return Ok(false);
             }
         }
         if let (Some(position), Some(target)) = (self.position, self.target) {
@@ -102,19 +118,15 @@ impl Orbit {
                 camera.transform.set_euler(angles);
                 camera.transform.position = position;
                 camera.focus_distance = length;
+                return Ok(true);
             }
-            return Ok(());
+            return Ok(false);
         }
-        let framing = bounds.is_some() || self.target.is_some();
-        if !framing && self.yaw.is_none() && self.pitch.is_none() && self.distance.is_none() {
-            return Ok(());
+        if bounds.is_none() && self.target.is_none() {
+            return Ok(false);
         }
-        let current = camera.transform.euler();
-        let yaw = self.yaw.unwrap_or_else(|| if framing { 35. } else { current.y.to_degrees() });
-        let pitch = self.pitch.unwrap_or_else(|| if framing { 20. } else { current.x.to_degrees() });
-        let focus = if camera.focus_distance > 0.01 { camera.focus_distance } else { 10. };
-        let forward = Vector3::UNIT_Z.transform(&camera.transform.rotation_matrix());
-        let pivot = camera.transform.position + forward * focus;
+        let yaw = self.yaw.unwrap_or(35.);
+        let pitch = self.pitch.unwrap_or(20.);
         camera.transform.set_euler(Vector3::new(pitch.to_radians(), yaw.to_radians(), 0.));
         if let Some(target) = self.target {
             camera.frame_position(target, self.distance.unwrap_or(10.), settings);
@@ -124,14 +136,12 @@ impl Orbit {
             } else {
                 camera.fit_box(bounds, settings);
             }
-        } else {
-            camera.frame_position(pivot, self.distance.filter(|v| *v > 0.).unwrap_or(focus), settings);
         }
         let p = camera.transform.position;
         if ![p.x, p.y, p.z, camera.focus_distance].into_iter().all(f32::is_finite) {
             return Err(ToolError::new("The requested camera position is outside the viewport's range."));
         }
-        Ok(())
+        Ok(true)
     }
 }
 
@@ -151,7 +161,7 @@ mod tests {
                 yaw: Some(89.),
                 ..Default::default()
             };
-            orbit.place(&mut camera, [640, 480], None, &settings, "map", false).unwrap();
+            assert!(orbit.place(&mut camera, [640, 480], None, &settings, "map", false).unwrap());
             let forward = Vector3::UNIT_Z.transform(&camera.transform.rotation_matrix());
             assert_eq!(camera.transform.position, position);
             assert!(forward.dot((target - position).normalize()) > 0.9999);
@@ -165,14 +175,15 @@ mod tests {
         camera.transform.position = Vector3::new(3., 6., 9.);
         let before = camera.transform;
         let bounds = Some(BoundingBox::around(Vector3::new(50., 5., 3.), Vector3::splat(2.)));
+        assert!(!Orbit::default().place(&mut camera, [640, 480], None, &settings, "map", false).unwrap());
         for editor in ["animation", "tae", "lua", ed_havok::bank::BEHAVIOR] {
-            Orbit::default().place(&mut camera, [640, 480], bounds, &settings, editor, false).unwrap();
+            assert!(!Orbit::default().place(&mut camera, [640, 480], bounds, &settings, editor, false).unwrap());
             assert_eq!(camera.transform.position, before.position);
             assert_eq!(camera.transform.euler(), before.euler());
         }
         for (editor, detached) in [("tae", true), ("gparam", false)] {
             camera.transform = before;
-            Orbit::default().place(&mut camera, [640, 480], bounds, &settings, editor, detached).unwrap();
+            assert!(Orbit::default().place(&mut camera, [640, 480], bounds, &settings, editor, detached).unwrap());
             assert_ne!(camera.transform.position, before.position);
             assert_eq!(camera.transform.euler(), before.euler());
         }
@@ -186,7 +197,9 @@ mod tests {
         let target = Vector3::new(7., 0., -3.);
         camera.frame_position(target, 10., &settings);
         let orbit = Orbit { pitch: Some(30.), yaw: Some(45.), distance: Some(8.), ..Default::default() };
-        orbit.place(&mut camera, [512, 512], None, &settings, "model", false).unwrap();
+        assert!(!orbit.place(&mut camera, [512, 512], None, &settings, "map", false).unwrap());
+        assert!(orbit.relative(Some(BoundingBox::around(target, Vector3::UNIT_X))).is_none());
+        orbit.relative(None).unwrap().place(&mut camera, &settings).unwrap();
         let forward = Vector3::UNIT_Z.transform(&camera.transform.rotation_matrix());
         assert!(forward.y < 0.);
         assert!((camera.transform.position + forward * 8.).distance(target) < 0.0001);

@@ -79,10 +79,7 @@ fn shown(project: &Project, view: u32) -> Result<Option<&ModelDoc>> {
 
 /// Whether the root of the contents is selected, and nothing else.
 pub(crate) fn is_root_selected(project: &Project, view: u32) -> Result<bool> {
-    let view = project.parts.get::<ModelViews>()?.get(view)?;
-    Ok(view.selection().is_empty()
-        && view.page.clicked.is_some()
-        && view.page.clicked == view.model().map(|model| model.0))
+    Ok(project.parts.get::<ModelViews>()?.get(view)?.root_selected())
 }
 
 fn flag(is_it: bool) -> String {

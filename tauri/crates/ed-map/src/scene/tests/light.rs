@@ -38,6 +38,8 @@ use crate::common::dds;
 use crate::lighting::tests::with_draw_params;
 
 // These tests share the card lock and project setup.
+#[path = "generators.rs"]
+mod generators;
 #[path = "viewport.rs"]
 mod viewport;
 

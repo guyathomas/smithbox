@@ -47,7 +47,7 @@ pub struct ViewportHost<O: ViewportOwner> {
     selection_box: SelectionBox,
 
     camera: ViewportCamera,
-    captured_camera: Option<ViewportCamera>,
+    captured_camera: Option<sb_contract::Result<ViewportCamera>>,
     reader: InputReader,
     input: Input,
     /// What came since the last frame
@@ -419,12 +419,15 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         // owner's pending pose, lighting and visibility before draining the
         // scene queue, but leave live input and gizmo gestures untouched.
         if let Some(request) = picture {
-            let mut camera = request.camera.as_ref().unwrap_or(&self.camera).clone();
-            let [width, height] = request.size;
-            camera.rect = ViewportRect::new(0, 0, width as i32, height as i32);
-            self.changed |=
-                self.owner.advance_capture(Instant::now(), &mut camera, &self.settings.viewport) != Change::None;
-            self.captured_camera = Some(camera);
+            let requested = request.camera_at(&self.camera, &self.settings.viewport);
+            self.captured_camera = Some(requested.map(|mut camera| {
+                // The owner may supply a cutscene pose for an unplaced shot.
+                // Explicit placements still win, as they do in the live view.
+                let placed = (request.camera.is_some() || request.orbit.is_some()).then(|| camera.clone());
+                self.changed |=
+                    self.owner.advance_capture(Instant::now(), &mut camera, &self.settings.viewport) != Change::None;
+                placed.unwrap_or(camera)
+            }));
         }
         self.renew_scene();
         if self.is_loading {
@@ -464,6 +467,10 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
 
     fn capture(&mut self, gpu: &crate::gpu_core::Gpu, request: &CaptureRequest) -> sb_contract::Result<Captured> {
         use sb_settings::RenderFilter as Filter;
+        let mut camera = match self.captured_camera.take() {
+            Some(camera) => camera?,
+            None => request.camera_at(&self.camera, &self.settings.viewport)?,
+        };
         let output = capture::output(gpu, request.size)?;
         // An override can have a completely different view of the light. A new meter goes straight to
         // the requested view's target EV. Its history, targets and temporal frames stay out of the live view.
@@ -474,7 +481,6 @@ impl<O: ViewportOwner> Scene for ViewportHost<O> {
         pipeline.add_pass(Box::new(LightClusters::new(resources).map_err(error)?));
         self.owner.add_passes(&self.stage, &mut pipeline);
         let [width, height] = request.size;
-        let mut camera = request.camera.clone().or(self.captured_camera.take()).unwrap_or_else(|| self.camera.clone());
         camera.rect = ViewportRect::new(0, 0, width as i32, height as i32);
         let mut settings = self.settings.viewport.clone();
         self.owner.capture_settings(&mut settings);

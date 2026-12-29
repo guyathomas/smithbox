@@ -8,7 +8,7 @@ MSB. The rows of these are objects of the map, and every step of the Map Editor 
 
 - `generators/bank`: `GeneratorBank`, a bank of the map that goes with the MSB. It loads the objects and writes the params.
 - `generators/loading`: makes the objects. A row of `generatorparam` and the one of `generatorlocation` with the same ID are one object.
-- `generators/create`: `generator_model`, the character of a generator (`c5010`), and `create_rows`, a new object.
+- `generators::generator_model` resolves the character of a generator (`c5010`). `generators/create` builds new rows.
 - `actions/rows`: rows as values that steps set, insert and remove, and free IDs. `Loose::Rows` is a copy that belongs to no param.
 - `ed_param::bank::map_param_files`: the unsaved params of a map as files, to be written with others.
 
@@ -18,7 +18,9 @@ MSB. The rows of these are objects of the map, and every step of the Map Editor 
   step of the Map Editor has the param documents in `Changes.docs`.
 - The params have to be loaded first (`ParamEditor.load`). Without them, or when a map lacks one of the six, the map has no rows and the log says why.
 - `map/object/classes` has the kinds of Dark Souls II in `rows`. `map/object/create` takes them as `kind`, without a class.
-- `generator_model` looks up the enemy each time, so a page asks again when a generator or its `GeneratorRegistParam` changes.
+- `scene/snapshot` requests the character model and textures through the same path as other enemies. Missing links and duplicate generators
+  keep their markers. Edits and undo in the Param Editor refresh the affected map's generator models and generator and event positions.
+  The enemy definitions come from the bank's separate copy of `EnemyParam`, loaded when the bank opens.
 
 ## Different on purpose
 

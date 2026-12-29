@@ -142,6 +142,8 @@ const state: ModelViewState = {
   loading: null,
   selection: [],
   selectedName: null,
+  rootSelected: false,
+  canPull: false,
   parked: [{ steps: 4, model: 8, file: 2, name: 'c1010', unsaved: true }],
   version: 1,
   docs: [9],

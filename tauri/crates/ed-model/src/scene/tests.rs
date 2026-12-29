@@ -345,6 +345,45 @@ fn a_page_clicks_a_mesh_then_hides_it_in_this_viewport_only() {
 }
 
 #[test]
+fn frame_selection_handles_a_model_root_and_an_empty_selection_separately() {
+    let Some(mut b) = Bench::new() else { return };
+    let bounds = |b: &Bench, selection| b.world.read(|p| super::frame_bounds(p, &b.scene, selection).unwrap());
+    let whole = bounds(&b, false).unwrap();
+    assert_eq!(bounds(&b, true), None);
+    let hand = b.objects(ObjectKind::Node)[3];
+    b.select(&[hand]);
+    assert_ne!(bounds(&b, true).unwrap(), whole);
+    b.world.click("model/contents", json!({"view":0}), json!({"kind":"One","id":b.model.0}), "Replace").unwrap();
+    assert_eq!(bounds(&b, true), Some(whole));
+}
+
+#[test]
+fn adding_a_dummy_uses_its_views_camera_unless_a_point_or_bone_was_selected() {
+    let Some(mut b) = Bench::new() else { return };
+    b.world.host.shared.update(|s: &mut Settings| s.map_editor.Toolbar_Move_to_Camera_Offset = 8.0);
+    b.world.call::<()>("model/viewport/rotate", json!({"view":0,"angles":[0,90,0]})).unwrap();
+    b.select(&[]);
+    let camera = b.scene.stage.viewport.camera().transform;
+    let target = camera.position + Vector3::UNIT_Z.rotate(camera.rotation) * 8.0;
+    assert!(target.length() > 0.1);
+    let before = b.objects(ObjectKind::Dummy);
+    let check = |b: &Bench, point: Value, expected: Vector3| {
+        b.world.call::<Value>("model/object/add-dummy", json!({"view":0,"point":point})).unwrap();
+        b.sync(false);
+        let dummies = b.objects(ObjectKind::Dummy);
+        assert_eq!(dummies.len(), before.len() + 1);
+        close_to(b.marker(*dummies.last().unwrap()), expected);
+        b.world.edit(|project| project.undo(history(0))).unwrap();
+        assert_eq!(b.objects(ObjectKind::Dummy), before);
+    };
+    check(&b, Value::Null, target);
+    check(&b, json!([1, 2, 3]), Vector3::new(1., 2., 3.));
+    let hand = b.objects(ObjectKind::Node)[3];
+    b.select(&[hand]);
+    check(&b, Value::Null, b.marker(hand));
+}
+
+#[test]
 fn pull_keeps_the_mesh_and_dummy_together_while_preview_is_paused() {
     let Some(mut b) = Bench::new() else { return };
     let (dummy, mesh) = (b.objects(ObjectKind::Dummy)[0], b.objects(ObjectKind::Mesh)[1]);

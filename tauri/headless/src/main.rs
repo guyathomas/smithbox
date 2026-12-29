@@ -20,6 +20,9 @@ fn main() -> ExitCode {
     if let Some(code) = mcp_host::capture(env::args_os().skip(1), env!("CARGO_PKG_VERSION"), headless::host) {
         return ExitCode::from(code);
     }
+    if let Some(code) = headless::capture_models(env::args_os().skip(1), headless::host) {
+        return ExitCode::from(code);
+    }
     match run() {
         Ok(()) => ExitCode::SUCCESS,
         Err(message) => {

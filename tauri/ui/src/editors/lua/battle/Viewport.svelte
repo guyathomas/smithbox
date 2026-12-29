@@ -1,8 +1,8 @@
 <script lang="ts">
   import { useProject } from '$lib/api'
-  import { EmptyState, ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
+  import { IconButton, t, type MenuItem } from '$lib/kit'
   import { keyText, openTool } from '$lib/shell'
-  import { editorViewport, Viewport } from '$lib/viewport/panels'
+  import { editorViewport, Viewport, ViewportStatus } from '$lib/viewport/panels'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import { affected } from './options'
   import { Session, fp, l, release } from './session.svelte'
@@ -65,12 +65,11 @@
 </script>
 
 {#if scene.id === undefined}
-  {#if scene.error}<ErrorPanel error={scene.error} onretry={scene.reopen} />{:else}<EmptyState
-      title={t('VIEWPORT_Editor_Loading')}
-    />{/if}
+  <ViewportStatus {scene} />
 {:else}
   {#key scene.id}
     <Viewport
+      settings={scene.settings}
       viewport={scene.id}
       look={session.look}
       menus={{ first, filters: menu, settings: () => controlMenu('lua') }}

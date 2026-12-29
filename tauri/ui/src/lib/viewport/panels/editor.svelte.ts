@@ -1,10 +1,12 @@
 import { ApiError, onAnyEvent, onMissedEvents, type Event, type ProjectApi } from '$lib/api'
+import { liveSettings, type LiveSettings } from '$lib/settings'
 import type { ViewportId } from '../../../bindings/sb-render/presenter'
 import type { PictureInfo } from '../canvas'
 import { useViewport } from './active.svelte'
 
 interface Editor<T> {
   api: ProjectApi
+  settings?: LiveSettings
   /** Reads the view now. Called once for every view the panel is assigned to. */
   open: () => Promise<ViewportId>
   draw: (viewport: ViewportId, reload: boolean) => Promise<T>
@@ -17,7 +19,18 @@ interface Editor<T> {
 
 /** A mounted panel owns a viewport. There can be just one rebuild at a time. Changes that arrive during
  * a load are combined into a single follow-up, and late answers of an old panel cannot replace the new one. */
-export function editorViewport<T>({ api, open, draw, outdated, beforeRelease, active }: Editor<T>) {
+export function editorViewport<T>({
+  api,
+  settings = liveSettings(),
+  open,
+  draw,
+  outdated,
+  beforeRelease,
+  active,
+}: Editor<T>) {
+  // Wait for the saved switch before opening a GPU device. A settings refresh
+  // that leaves it unchanged must not replace the viewport or move its camera.
+  const enabled = $derived(settings.value ? settings.value.Viewport_Enable_Rendering !== false : !!settings.error)
   let id = $state<ViewportId>()
   useViewport().bind(() => (active && !active() ? undefined : id))
   let picture = $state.raw<T>()
@@ -35,6 +48,7 @@ export function editorViewport<T>({ api, open, draw, outdated, beforeRelease, ac
     id = undefined
     error = undefined
     picture = undefined
+    if (!enabled) return
 
     const release = (value: ViewportId) =>
       void api.call('viewport/release', value).catch(() => {
@@ -101,6 +115,7 @@ export function editorViewport<T>({ api, open, draw, outdated, beforeRelease, ac
   })
 
   return {
+    settings,
     get id() {
       return id
     },

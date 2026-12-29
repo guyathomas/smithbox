@@ -15,7 +15,7 @@ use crate::editor::Assets;
 use crate::flver_model::ModelResource;
 use crate::gizmos_grids::GridProxies;
 use crate::lighting::LightClusters;
-use crate::mesh_proxies::{MeshLook, MeshPart, MeshProxy, MeshSource};
+use crate::mesh_proxies::{MeshLook, MeshOptions, MeshPart, MeshProxy, MeshSource};
 use crate::scene_core::{ChangeQueue, RenderScene};
 use crate::scene_pipeline::{Frame, ScenePass, ScenePipeline, ViewTextures};
 use crate::viewport_host::{Stage, Surroundings, ViewportOptions};
@@ -84,6 +84,8 @@ impl ReferenceScene {
         let card = &stage.card;
         let gpu = &card.gpu;
         let resources = &card.resources;
+        let wireframe = settings.Viewport_Wireframe_Enable;
+        stage.scene.set_options(MeshOptions { selection_outline: false, wireframe });
         let proxy = MeshProxy::new(&stage.scene, [MeshSource::parts(parts)], MeshLook::default());
         let bounds = proxy.bounds().ok_or_else(|| AppError::refused("No mesh bounds."))?;
         let mut camera = ViewportCamera::new(ViewportRect::new(0, 0, size[0] as i32, size[1] as i32), &settings);
@@ -106,11 +108,14 @@ impl ReferenceScene {
             cx.check()?;
             resources.textures.update();
             self.queue.run(&mut self.scene, resources);
+            if wireframe {
+                self.scene.request_wireframes(&resources.pipelines, &stage.changes);
+            }
             if stage.changes.waiting() == 0 && !resources.geometry.has_waiting() && !resources.pipelines.is_building() {
                 if !proxy.has_triangles() {
                     return Err(AppError::refused("The model has no drawable triangles."));
                 }
-                if proxy.is_complete() {
+                if proxy.is_complete() && (!wireframe || proxy.wireframes_ready(&self.scene)) {
                     break;
                 }
             }

@@ -6,7 +6,7 @@ and `Editors/Viewport/Framework/ViewportCapture.cs`.
 ## Model previews
 
 Use `sb_render::preview::model` from a project task or `viewport/model-thumbnail` from the page.
-The thumbnail task returns a PNG, or an empty result for an unavailable model. After model files change,
+The thumbnail task returns a PNG or reports `NotFound` for an unavailable model. After model files change,
 invalidate the project cache with `viewport/clear-thumbnails`. `preview::mesh` draws generated indexed geometry
 without a model file. See [shared browsers](core-preview-tools.md) for request ordering and cancellation.
 

@@ -170,6 +170,41 @@ test('placement and framing follow the last canvas used, and closing it returns 
   expect(shared.activeViewport[0]).toBeUndefined()
 })
 
+test('the map overlay follows the active transform increments and toggles each hint independently', async () => {
+  settings.Toolbar_Rotate_IncrementType = 2
+  settings.Toolbar_Rotate_Increment_2 = 12.5
+  settings.MapEditor_Selection_Position_IncrementType = 4
+  settings.MapEditor_Selection_Position_Increment_4 = 0.75
+  await setup()
+  const rotation = text('VIEWPORT_Menubar_Toggle_Rotation_Increment')
+  const translation = text('VIEWPORT_Menubar_Toggle_Translation_Increment')
+  const hint = (value: string) => page.getByText(value, { exact: true })
+  await expect.element(hint(rotation + ' 12.5°')).toBeVisible()
+  await expect.element(hint(translation + ' 0.75')).toBeVisible()
+  // A shortcut changes the active index. Editing a step changes its value in place.
+  settings.Toolbar_Rotate_IncrementType = 1
+  settings.MapEditor_Selection_Position_Increment_4 = 1.25
+  program.mock.emit({
+    kind: 'settings-changed',
+    keys: ['Toolbar_Rotate_IncrementType', 'MapEditor_Selection_Position_Increment_4'],
+  })
+  const degree = hint(rotation + ' 45°')
+  const distance = hint(translation + ' 1.25')
+  await expect.element(degree).toBeVisible()
+  await expect.element(distance).toBeVisible()
+  await page.getByRole('button', { name: text('VIEWPORT_Menubar_Header_Settings'), exact: true }).click()
+  await page.getByRole('menuitem', { name: text('VIEWPORT_Menubar_Header_Overlay'), exact: true }).click()
+  const toggle = (name: string) => page.getByRole('menuitemcheckbox', { name, exact: true }).click()
+  await toggle(rotation)
+  await expect.element(degree).not.toBeInTheDocument()
+  await expect.element(distance).toBeVisible()
+  await toggle(translation)
+  await expect.element(distance).not.toBeInTheDocument()
+  await toggle(rotation)
+  await expect.element(degree).toBeVisible()
+  await expect.element(distance).not.toBeInTheDocument()
+})
+
 test('regions are shown by their types', async () => {
   await setup()
   await expect.element(pieces()).toBeVisible()

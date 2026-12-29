@@ -7,6 +7,7 @@ pub mod server;
 
 use std::sync::Arc;
 
+pub use ed_model::snapshots::capture as capture_models;
 use sb_contract::{Host, Registry, Shared};
 
 /// Registers all crates. A new one gets a line here.

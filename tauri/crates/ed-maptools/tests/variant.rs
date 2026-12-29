@@ -135,9 +135,12 @@ fn create(w: &World) -> Value {
 fn host() -> Value {
     json!({"editor":"map","view":0})
 }
-fn shift(w: &World, hue: i32) -> Value {
+fn shift_args(w: &World, hue: i32) -> Value {
     let set = w.call("map/variant/sets", json!("aeg999_045"))[0].clone();
-    w.call("map/variant/shift",json!({"variant":"aeg999_045","host":host(),"set":set,"shift":{"Hue":hue,"Saturation":1.0,"Value":1.0,"Suffixes":["_a"]}}))
+    json!({"variant":"aeg999_045","host":host(),"set":set,"shift":{"Hue":hue,"Saturation":1.0,"Value":1.0,"Suffixes":["_a"]}})
+}
+fn shift(w: &World, hue: i32) -> Value {
+    w.call("map/variant/shift", shift_args(w, hue))
 }
 
 #[test]
@@ -196,6 +199,56 @@ fn colour_shift_rebuilds_twins_from_the_source_and_refuses_stale_undo() {
     assert_eq!(read(), original);
     assert_eq!(fs::read(&low).unwrap(), b"outside save");
     assert_eq!(fs::read(root.join(TPF)).unwrap(), BEFORE);
+}
+
+#[test]
+fn colour_shift_reserves_the_list_and_both_textures_and_preserves_an_outside_save() {
+    use sb_project::vfs::{ProjectFiles, VfsPath};
+
+    let w = with_material();
+    create(&w);
+    let cx = TaskContext::detached(&w.host, Some(w.id));
+    let files = cx.read(|p| Ok(p.parts.get::<ProjectFiles>()?.clone())).unwrap();
+    let root = w.folder.join("project");
+    let list = VfsPath::new(FILE).unwrap();
+    let high = root.join("asset/aet/aet999/aet999_000.tpf.dcx");
+    let low = root.join("asset/aet/aet999/aet999_000_l.tpf.dcx");
+    let textures = || [fs::read(&high).unwrap(), fs::read(&low).unwrap()];
+    let before = textures();
+    let mixed = root.join(".smithbox/Project/Asset Variants.JSON");
+    fs::rename(root.join(FILE), &mixed).unwrap();
+    let mut external: Value = serde_json::from_slice(&fs::read(&mixed).unwrap()).unwrap();
+    external["Other"] = json!("a different writer");
+    let bytes = serde_json::to_vec(&external).unwrap();
+    let target = mixed.clone();
+    let checking = files.clone();
+    files.before_write(move |written| {
+        assert_eq!(written.len(), 3);
+        assert!(written.iter().any(|(path, _)| path.as_str() == format!("/{FILE}")));
+        for &(path, _) in written {
+            assert!(checking.try_reserve(std::slice::from_ref(path)).is_none());
+        }
+        fs::write(&target, &bytes)?;
+        Ok(())
+    });
+    assert!(w.try_call("map/variant/shift", shift_args(&w, 60)).is_err());
+    files.before_write(|_| Ok(()));
+    assert_eq!(textures(), before);
+    let records = || serde_json::from_slice::<Value>(&fs::read(&mixed).unwrap()).unwrap();
+    assert_eq!(records(), external);
+
+    shift(&w, 60);
+    let shifted = textures();
+    assert_ne!(shifted, before);
+    assert_eq!(records()["Other"], external["Other"]);
+    let held = files.try_reserve(&[list]).unwrap();
+    assert!(w.try_call("edit/undo", host()).is_err());
+    assert_eq!(textures(), shifted);
+    assert_eq!(records()["Variants"][0]["Shifts"]["aet999_000"]["Hue"], 60.);
+    drop(held);
+    w.call("edit/undo", host());
+    assert_eq!(textures(), before);
+    assert_eq!(records(), external);
 }
 
 #[test]

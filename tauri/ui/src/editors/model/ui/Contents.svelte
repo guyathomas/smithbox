@@ -19,6 +19,8 @@
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, navigate, openTool, saveCurrent } from '$lib/shell'
   import { checkNow } from '../check-diff/save-check.svelte'
+  import type { CharacterScaleModel } from '../../../bindings/ed-model/character_scale'
+  import Scale from '../character-scale/Scale.svelte'
   import Header from './Header.svelte'
   import { addMenu, contentsCog, editItems, item, places, saveSettings, type Actions } from './menus'
   import { formsOf } from '../transfer-export/state.svelte'
@@ -55,6 +57,15 @@
   const variants = resource(async () => (variantBinder ? api.call('map/variant/supported') : false))
   const variantName = $derived(variants.value ? variantBinder : undefined)
   const model = $derived(state_?.model)
+  const character = resource(
+    async () =>
+      /^\/chr\/c\d{4}\.chrbnd(?:\.dcx)?$/i.test(info?.path ?? '')
+        ? api.call('model/character-scale/current', view.view)
+        : null,
+    { outdated: (e) => isOf(e, api.id, view.view) },
+  )
+  let scaling = $state(false)
+  let scale = $state.raw<{ source: CharacterScaleModel; view: number }>()
   const selected = $derived(state_?.selection.length ?? 0)
   $effect(() => view.describe(model?.name ?? ''))
 
@@ -94,10 +105,11 @@
   const show = (visible: boolean, object: number | null = null, sameKind = false) =>
     run(api.call('model/contents/set-visible', { view: view.view, object, sameKind, visible }))
   const viewport = $derived(shared.viewports[view.view])
-  const frame = () => {
+  const frameViewport = (selection: boolean) => {
     const id = viewport?.id
-    if (id !== undefined) edit(() => api.call('model/viewport/frame', { viewport: id, selection: true }))
+    if (id !== undefined) edit(() => api.call('model/viewport/frame', { viewport: id, selection }))
   }
+  const frame = () => frameViewport(true)
   const pull = () => {
     const id = viewport?.id
     if (id === undefined || !model) return
@@ -109,18 +121,23 @@
       }
     })
   }
-  const inViewport = (context: boolean): MenuItem[] => {
-    const disabled = !viewport || (!context && !selected)
+  const inViewport = (row?: ListRow): MenuItem[] => {
+    // A right click on an unselected row replaces the selection. Its view state can still be in flight.
+    const canPull =
+      row && (!row.selected || !state_?.selection.includes(objectOf(row)))
+        ? ['Node', 'Dummy', 'Mesh'].includes(row.cells[1] ?? '')
+        : state_?.canPull
     return [
-      item(context ? 'MODEL_Tools_Action_Frame_Context_Title' : 'MODEL_Tools_Action_Frame_Menu_Title', frame, {
+      item(row ? 'MODEL_Tools_Action_Frame_Context_Title' : 'MODEL_Tools_Action_Frame_Menu_Title', frame, {
         tip: t('MODEL_Tools_Action_Frame_Menu_TT'),
         shortcut: 'Frame',
-        disabled,
+        // A selected model root can be framed even with no selected objects.
+        disabled: !viewport || (!row && !selected && !state_?.rootSelected),
       }),
       item('MODEL_Tools_Action_Pull_Title', pull, {
         tip: t('MODEL_Tools_Action_Pull_Menu_TT'),
         shortcut: 'Pull',
-        disabled,
+        disabled: !viewport || !canPull,
       }),
     ]
   }
@@ -130,7 +147,7 @@
     { id: 'Delete', context: 'model', run: actions.remove },
     { id: 'Jump', context: 'model', run: actions.jump },
     { id: 'Frame', context: 'model', run: frame },
-    { id: 'Pull', context: 'model', run: pull },
+    { id: 'Pull', context: 'model', run: () => (state_?.canPull ? pull() : false) },
     ...places.map(({ to, key }) => ({ id: key, context: 'model', repeat: true, run: () => actions.move(to) })),
   ])
   defineMenus({
@@ -145,7 +162,7 @@
         shortcut: 'Jump',
       }),
       '-',
-      ...inViewport(false),
+      ...inViewport(),
     ],
   })
 
@@ -173,6 +190,20 @@
     item('MODEL_Root_Unload', () => run(api.call('model/view/unload', { view: view.view })), {
       tip: t('MODEL_Root_Unload_TT'),
     }),
+    ...(character.value && character.value.doc === model?.model
+      ? [
+          item(
+            'CHRSCALE_Context',
+            () => {
+              if (character.value && character.value.doc === model?.model) {
+                scale = { source: character.value, view: view.view }
+                scaling = true
+              }
+            },
+            { tip: t('CHRSCALE_Context_TT', character.value.character) },
+          ),
+        ]
+      : []),
     ...(variantName
       ? [
           item(
@@ -218,7 +249,7 @@
       '-' as const,
       ...editItems(actions, row.selected ? Math.max(selected, 1) : 1),
       '-' as const,
-      ...inViewport(true),
+      ...inViewport(row),
     ]
     return row.cells[1] === 'Dummy' ? [...edits, '-', ...dummyMenu(row)] : edits
   }
@@ -351,6 +382,7 @@
       row={entry}
       outdated={models.outdated(true)}
       ontoggle={(row, open) => run(api.call('model/contents/fold', { view: view.view, row: row.id, open }))}
+      onactivate={(row) => frameViewport(!isModel(row))}
       {menu}
       {drag}
       {over}
@@ -368,6 +400,10 @@
   <Popup open {anchor} onclose={() => (dropped = undefined)}>
     <MenuList {items} label={title} onclose={() => (dropped = undefined)} />
   </Popup>
+{/if}
+
+{#if scaling && scale}
+  <Scale bind:open={scaling} source={scale.source} view={scale.view} />
 {/if}
 
 <style>

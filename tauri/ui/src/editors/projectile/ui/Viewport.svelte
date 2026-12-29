@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { EmptyState, ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
+  import { ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
   import { liveSettings } from '$lib/settings'
   import { defineShortcuts, keyText, openTool } from '$lib/shell'
-  import { editorViewport, Viewport } from '$lib/viewport/panels'
+  import { editorViewport, Viewport, ViewportStatus } from '$lib/viewport/panels'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import type { ProjectilePicture } from '../../../bindings/ed-projectile/viewport'
   import { disabled, effectFilters, overlays, playFlags, pref, reroll, type Flag } from './controls'
@@ -15,6 +15,7 @@
   const pause = () => api.call('projectile/play', { kind: 'Pause' }).then(() => {})
   const scene = editorViewport<ProjectilePicture>({
     api,
+    settings,
     open: () => api.startTask('projectile/viewport/open', null).done,
     draw: (viewport, reload) => api.startTask('projectile/viewport/sync', { viewport, reload }).done,
     beforeRelease: pause,
@@ -109,12 +110,11 @@
   }}
 />
 {#if scene.id === undefined}
-  {#if scene.error}<ErrorPanel error={scene.error} onretry={scene.reopen} />{:else}<EmptyState
-      title={t('VIEWPORT_Editor_Loading')}
-    />{/if}
+  <ViewportStatus {scene} />
 {:else}
   {#key scene.id}
     <Viewport
+      settings={scene.settings}
       viewport={scene.id}
       menus={{ first, filters, settings: () => controlMenu('projectile') }}
       onended={scene.reopen}

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { useProject } from '$lib/api'
-  import { EmptyState, ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
+  import { ErrorPanel, IconButton, t, type MenuItem } from '$lib/kit'
   import { openTool, useView } from '$lib/shell'
-  import { editorViewport, Labels, Viewport } from '$lib/viewport/panels'
+  import { editorViewport, Labels, Viewport, ViewportStatus } from '$lib/viewport/panels'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import type { TaePicture } from '../../../bindings/ed-tae/viewport'
   import { filters } from './filters'
@@ -57,12 +57,11 @@
 </script>
 
 {#if scene.id === undefined}
-  {#if scene.error}<ErrorPanel error={scene.error} onretry={scene.reopen} />{:else}<EmptyState
-      title={t('VIEWPORT_Editor_Loading')}
-    />{/if}
+  <ViewportStatus {scene} />
 {:else}
   {#key scene.id}
     <Viewport
+      settings={scene.settings}
       viewport={scene.id}
       menus={{ first, filters: show, settings: () => controlMenu('tae') }}
       onended={scene.reopen}

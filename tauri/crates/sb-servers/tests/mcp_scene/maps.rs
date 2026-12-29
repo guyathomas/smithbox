@@ -221,6 +221,7 @@ fn create_convert_copy_and_restore_keep_references_consistent() {
 #[test]
 fn capture_keeps_the_existing_map_camera_and_lease() {
     use sb_contract::TaskContext;
+    use sb_io::Vector3;
     use sb_render::viewport_host::ViewportHandles;
     let w = world_for(true);
     if !editor::with_card(&w.host) {
@@ -239,6 +240,30 @@ fn capture_keeps_the_existing_map_camera_and_lease() {
     assert_eq!(content[0]["mimeType"], "image/png", "{}", content[0]["text"]);
     let meta: Value = serde_json::from_str(content[1]["text"].as_str().unwrap()).unwrap();
     assert_eq!(meta["info"]["target"]["map"], MAP);
+    assert_eq!(handle.camera(), user);
+
+    // No connected canvas can publish a new frame here. The queued move
+    // still applies before capture. Use the grid so no game asset is needed.
+    w.host.shared.update::<sb_settings::Settings, _>(|s| s.map_editor.MapEditor_Grids.Primary.Display = true);
+    let point = |pitch, orbit| {
+        handle.move_camera(move |order| {
+            order.camera.transform.position = Vector3::new(0., 12., 0.);
+            order.camera.transform.set_euler(Vector3::new(pitch, 0., 0.));
+        });
+        let mut args = json!({"map":MAP,"width":160,"height":96,"hideHelpers":false});
+        if orbit {
+            args["yaw"] = 90.into();
+        }
+        let reply = s.request("tools/call", json!({"name":"render_map","arguments":args}));
+        let image = &reply["result"]["content"][0];
+        assert_eq!(image["mimeType"], "image/png", "{}", image["text"]);
+        image["data"].as_str().unwrap().to_owned()
+    };
+    for orbit in [false, true] {
+        let grid = point(1.1, orbit);
+        let sky = point(-1.1, orbit);
+        assert!(grid != sky, "render_map must use the queued camera even without a live frame (orbit={orbit})");
+    }
     assert_eq!(handle.camera(), user);
     cx.edit(|p| {
         assert_eq!(sb_render::editor::lookup(p, "map", 0)?, id);

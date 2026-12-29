@@ -19,7 +19,7 @@ use sb_contract::{
 };
 use sb_edit::{is_automatic_save, is_recovering};
 use sb_project::project_model::{containers_game, read_options, ProjectModel};
-use sb_project::vfs::{ProjectFiles, VfsPath};
+use sb_project::vfs::{ProjectFiles, VfsPath, WriteCheck, WriteReview};
 use sb_settings::{Localization, Settings};
 
 use crate::{GameReadIssue, GameReadProfile, GameReadReport, GameReadResult, GameReadSeverity, ReadError};
@@ -61,7 +61,10 @@ impl ProjectExtension for Extension {
             is_telling: AtomicBool::new(false),
         });
         let hook = guard.clone();
-        project.parts.get::<ProjectFiles>()?.before_write(move |files| hook.before_write(files));
+        project
+            .parts
+            .get::<ProjectFiles>()?
+            .before_checked_write(move |files, review| hook.before_write(files, review));
         project.parts.insert(GuardPart(guard));
         Ok(())
     }
@@ -71,8 +74,38 @@ impl ProjectExtension for Extension {
 struct GuardPart(Arc<Guard>);
 impl Part for GuardPart {}
 
-/// What a save writes at once: one file, or the header and the data of a split binder.
-type Written = Vec<(VfsPath, Arc<[u8]>)>;
+/// A whole independent save, or just the checked input for an operation that must
+/// be repeated in its editor. The latter may have rolled back unsaved changes.
+struct Held {
+    files: Vec<(VfsPath, Arc<[u8]>)>,
+    review: Option<WriteReview>,
+    create: bool,
+    problems: Vec<Problem>,
+}
+
+impl Held {
+    fn checked<'a>(files: &'a [(&'a VfsPath, &'a [u8])], independent: bool) -> &'a [(&'a VfsPath, &'a [u8])] {
+        // A new tool run can have different reports or timestamped metadata.
+        // Only a split binder uses a second member as input to the checker.
+        let split = files.get(1).is_some_and(|(path, _)| path.key().ends_with("bdt"));
+        if independent {
+            files
+        } else {
+            &files[..files.len().min(1 + usize::from(split))]
+        }
+    }
+
+    fn matches(&self, files: &[(&VfsPath, &[u8])], independent: bool, create: bool, findings: &[Finding]) -> bool {
+        self.create == create
+            && self.review.is_some() == independent
+            && self.problems.iter().cloned().eq(findings.iter().map(Finding::problem))
+            && self
+                .files
+                .iter()
+                .map(|(path, data)| (path, data.as_ref()))
+                .eq(Self::checked(files, independent).iter().copied())
+    }
+}
 
 struct Finding {
     /// Its name inside the saved file. Empty for the saved file itself.
@@ -100,15 +133,15 @@ struct Save {
     path: VfsPath,
     /// The most severe first.
     findings: Vec<Finding>,
-    /// What the save was about to write, if the check stopped it. Empty if the file was written.
-    held: Written,
+    /// What the save was about to write, if the check stopped it.
+    held: Option<Arc<Held>>,
     /// The id of the first finding in the page's list. The others follow. `None` until the list was made.
     first_id: Option<u32>,
 }
 
 impl Save {
     fn is_held(&self) -> bool {
-        !self.held.is_empty()
+        self.held.is_some()
     }
 }
 
@@ -117,6 +150,11 @@ struct State {
     /// Of the document, which is what the page is told of when this changes.
     version: u32,
     saves: HashMap<VfsPath, Save>,
+    /// Changes synchronously when the held set changes, even before the document event.
+    revision: u32,
+    /// A single approved recheck of the same input. Conditional writes stay in
+    /// their originating tool, which alone can repeat the entire operation.
+    retry: HashMap<VfsPath, Arc<Held>>,
     /// The files the user chose to save anyway, for as long as the project is loaded.
     allowed: HashSet<VfsPath>,
     /// The problems each file had at its last check, so that an automatic save that repeats them every few minutes opens
@@ -129,6 +167,17 @@ struct State {
 }
 
 impl State {
+    fn check_revision(&self, revision: Option<u32>) -> Result<()> {
+        if revision.is_some_and(|revision| self.revision != revision) {
+            return Err(review_again());
+        }
+        Ok(())
+    }
+
+    fn advance(&mut self) {
+        self.revision = self.revision.wrapping_add(1);
+    }
+
     /// Those that are held come first.
     fn sorted(&self) -> Vec<&Save> {
         let mut saves: Vec<_> = self.saves.values().collect();
@@ -137,6 +186,10 @@ impl State {
         saves.sort_by_cached_key(|save| (!save.is_held(), name(save)));
         saves
     }
+}
+
+fn review_again() -> AppError {
+    AppError::conflict("The held files changed. Review the current Game File Check results and try again.")
 }
 
 /// Belongs to one open project. The files of the project have it too, and saves on other threads use those, so it must
@@ -156,7 +209,7 @@ struct Guard {
 impl Guard {
     /// Runs on the thread that saves, which has the files reserved. A command may hold the project's lock while it waits for
     /// one of them, so nothing here may take that lock.
-    fn before_write(self: &Arc<Self>, files: &[(&VfsPath, &[u8])]) -> Result<()> {
+    fn before_write(self: &Arc<Self>, files: &[(&VfsPath, &[u8])], check: WriteCheck<'_>) -> Result<()> {
         let Some(&(path, data)) = files.first() else { return Ok(()) };
         let settings = self.shared.get::<Settings>();
         // After a crash whatever there is is saved
@@ -187,8 +240,47 @@ impl Guard {
         let error = localization.format("PROJECT_GameRead_Held", &[&path.relative(), &worst.issue.message]);
         let is_fatal = worst.issue.severity == GameReadSeverity::Fatal;
         let summary = Summary::new(path, &findings);
-        let is_held = is_fatal && !self.state.lock().allowed.contains(path);
-        let held = files.iter().filter(|_| is_held).map(|(path, data)| ((*path).clone(), Arc::from(*data))).collect();
+        let (review, creation) = match check {
+            WriteCheck::Save(review) => (Some(review), None),
+            WriteCheck::Edit => (None, None),
+            WriteCheck::Create(check) => (None, Some(check)),
+        };
+        let independent = review.is_some();
+        let create = creation.is_some();
+        let (retry, allowed) = {
+            let mut state = self.state.lock();
+            (state.retry.remove(path), independent && state.allowed.contains(path))
+        };
+        let approved = retry.as_ref().is_some_and(|held| held.matches(files, independent, create, &findings));
+        if let (true, Some(check), Some(retry)) = (approved, creation, retry) {
+            // The next member may also be held. Keep this approval until all
+            // companions commit, or the next attempt would start over at file one.
+            let guard = self.clone();
+            let path = path.clone();
+            self.state.lock().retry.insert(path.clone(), retry.clone());
+            check.after_commit(move || {
+                let mut state = guard.state.lock();
+                if state.retry.get(&path).is_some_and(|current| Arc::ptr_eq(current, &retry)) {
+                    state.retry.remove(&path);
+                    state.saves.insert(path.clone(), Save { path, findings, held: None, first_id: None });
+                    drop(state);
+                    guard.tell_page();
+                }
+            });
+            return Ok(());
+        }
+        let is_held = is_fatal && !allowed && !approved;
+        let held = is_held.then(|| {
+            Arc::new(Held {
+                files: Held::checked(files, independent)
+                    .iter()
+                    .map(|(path, data)| ((*path).clone(), Arc::from(*data)))
+                    .collect(),
+                review: review.cloned(),
+                create,
+                problems: findings.iter().map(Finding::problem).collect(),
+            })
+        });
         let is_new = {
             let mut state = self.state.lock();
             // Only what the file has now: a problem that was fixed and comes back is new again
@@ -196,7 +288,10 @@ impl Guard {
             let is_known = |finding: &Finding| seen.as_ref().is_some_and(|seen| seen.contains(&finding.problem()));
             let is_new = is_held && !is_automatic_save()
                 || findings.iter().any(|finding| !finding.is_note() && !is_known(finding));
-            state.saves.insert(path.clone(), Save { path: path.clone(), findings, held, first_id: None });
+            let old = state.saves.insert(path.clone(), Save { path: path.clone(), findings, held, first_id: None });
+            if is_held || old.is_some_and(|save| save.is_held()) {
+                state.advance();
+            }
             state.attention += u32::from(is_new);
             is_new
         };
@@ -234,7 +329,14 @@ impl Guard {
 
     /// The file is about to be written without findings, so what was found or held before is over.
     fn forget(self: &Arc<Self>, path: &VfsPath) {
-        if self.state.lock().saves.remove(path).is_some() {
+        let mut state = self.state.lock();
+        let retry = state.retry.remove(path);
+        let old = state.saves.remove(path);
+        if old.as_ref().is_some_and(Save::is_held) {
+            state.advance();
+        }
+        drop(state);
+        if old.is_some() || retry.is_some() {
             self.tell_page();
         }
     }
@@ -279,30 +381,62 @@ impl Guard {
         }));
     }
 
-    /// Those of these files that are held are never held again. Gives what the saves were about to write.
-    fn allow_held(&self, files: &HashSet<VfsPath>) -> Vec<Written> {
+    /// Capture what the page approved before waiting for the save turn.
+    fn selected(&self, files: &HashSet<VfsPath>, revision: Option<u32>) -> Result<Vec<(VfsPath, Arc<Held>)>> {
+        let state = self.state.lock();
+        state.check_revision(revision)?;
+        Ok(state
+            .sorted()
+            .into_iter()
+            .filter(|save| files.contains(&save.path))
+            .filter_map(|save| Some((save.path.clone(), save.held.clone()?)))
+            .collect())
+    }
+
+    /// Runs under the write reservation. A competing save or rejection while
+    /// waiting must never approve a replacement at the same path.
+    fn approve(&self, path: &VfsPath, held: &Arc<Held>) -> bool {
         let mut state = self.state.lock();
-        let held = state.sorted().into_iter().filter(|save| save.is_held() && files.contains(&save.path));
-        let (paths, held): (Vec<_>, Vec<_>) = held.map(|save| (save.path.clone(), save.held.clone())).unzip();
-        state.allowed.extend(paths);
-        held
+        if !state.saves.get(path).and_then(|save| save.held.as_ref()).is_some_and(|now| Arc::ptr_eq(now, held)) {
+            return false;
+        }
+        if held.review.is_some() {
+            if let Some(save) = state.saves.get_mut(path) {
+                save.held = None;
+            }
+        } else {
+            state.saves.remove(path);
+        }
+        state.retry.insert(path.clone(), held.clone());
+        state.advance();
+        true
     }
 
     /// The check lists a file as written just before it is. This one couldn't be, so the user decides again.
-    fn hold_again(&self, files: &Written) {
-        let Some((path, _)) = files.first() else { return };
+    fn hold_again(&self, path: &VfsPath, held: &Arc<Held>) {
         let mut state = self.state.lock();
-        state.allowed.remove(path);
+        state.retry.remove(path);
+        if state.saves.get(path).is_some_and(Save::is_held) {
+            return;
+        }
         // The window may be closed by now
         state.attention += 1;
         // The check may have found nothing this time, or not have run
-        let nothing = || Save { path: path.clone(), findings: Vec::new(), held: Vec::new(), first_id: None };
-        state.saves.entry(path.clone()).or_insert_with(nothing).held.clone_from(files);
+        let nothing = || Save { path: path.clone(), findings: Vec::new(), held: None, first_id: None };
+        state.saves.entry(path.clone()).or_insert_with(nothing).held = Some(held.clone());
+        state.advance();
     }
 
     /// What was being saved is still unsaved in its editor.
-    fn drop_held(&self, files: &HashSet<VfsPath>) {
-        self.state.lock().saves.retain(|path, save| !save.is_held() || !files.contains(path));
+    fn drop_held(&self, files: &HashSet<VfsPath>, revision: Option<u32>) -> Result<()> {
+        let mut state = self.state.lock();
+        state.check_revision(revision)?;
+        let before = state.saves.len();
+        state.saves.retain(|path, save| !save.is_held() || !files.contains(path));
+        if before != state.saves.len() {
+            state.advance();
+        }
+        Ok(())
     }
 }
 

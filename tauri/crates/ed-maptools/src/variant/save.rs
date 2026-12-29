@@ -259,8 +259,16 @@ pub(super) fn create(cx: TaskContext, args: Create) -> Result<Report> {
         if !forks.materials.is_empty() || args.copy_rows || args.swap_parts {
             p.trial(|p| args.apply(p, &forks))?;
         }
-        lineage.check()?;
-        NewProjectFile::commit_group(files, || lineage.commit())?;
+        let held = data
+            .model
+            .files
+            .try_reserve(&[Lineage::file()?])
+            .ok_or_else(|| AppError::conflict("The variant list is being saved"))?;
+        held.run(|| {
+            lineage.check()?;
+            NewProjectFile::commit_group(files, || lineage.commit())
+        })?;
+        drop(held);
         if let Some(mut bank) = p.parts.remove::<ed_model::model_core::ModelBank>() {
             let path = plan.layout.model(&plan.target);
             if let Some(model) = entries.iter().find(|e| e.path.as_str() == path) {

@@ -16,6 +16,12 @@ export const discrete = 'MapEditor_Selection_Position_Increment_DiscreteApplicat
 export const positionIndex = 'MapEditor_Selection_Position_IncrementType'
 export const rotationIndex = 'Toolbar_Rotate_IncrementType'
 
+/** As in change::increment, an invalid index uses the first configured step. */
+export function increment(settings: Settings, prefix: typeof position | typeof rotation) {
+  const index = settings[prefix === rotation ? rotationIndex : positionIndex]
+  return settings[`${prefix}_${steps[index] ?? 0}`]
+}
+
 export function next(index: number, backwards = false) {
   return (index + (backwards ? 4 : 1)) % 5
 }

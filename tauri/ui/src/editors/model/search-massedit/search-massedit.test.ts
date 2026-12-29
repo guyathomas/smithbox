@@ -37,6 +37,8 @@ const shown: ModelViewState = {
   loading: null,
   selection: [],
   selectedName: null,
+  rootSelected: false,
+  canPull: false,
   parked: [],
   version: 1,
   docs: [9],

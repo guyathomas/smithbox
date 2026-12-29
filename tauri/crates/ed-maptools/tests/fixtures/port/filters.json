@@ -1,0 +1,89 @@
+{
+  "roles": [
+    {
+      "Type": "g_Diffuse",
+      "Role": "A",
+      "Rank": 0
+    },
+    {
+      "Type": "g_SpecularTexture2",
+      "Role": "M",
+      "Rank": 0
+    },
+    {
+      "Type": "g_Bumpmap3",
+      "Role": "N",
+      "Rank": 1
+    },
+    {
+      "Type": "g_Diffuse_2",
+      "Role": "A",
+      "Rank": 1
+    },
+    {
+      "Type": "g_DetailNormal",
+      "Role": "O",
+      "Rank": 0
+    },
+    {
+      "Type": "mask01",
+      "Role": "B",
+      "Rank": 0
+    },
+    {
+      "Type": "blend2",
+      "Role": "B",
+      "Rank": 1
+    },
+    {
+      "Type": "Lightmap",
+      "Role": "L",
+      "Rank": 0
+    },
+    {
+      "Type": "normal_2",
+      "Role": "N",
+      "Rank": 1
+    },
+    {
+      "Type": "shininess",
+      "Role": "S",
+      "Rank": 0
+    }
+  ],
+  "mapped": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    8,
+    11,
+    8,
+    13,
+    8,
+    15,
+    16,
+    17,
+    8,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    8,
+    8,
+    8,
+    8,
+    29,
+    8,
+    8
+  ],
+  "summary": "hit filters kept: 8 x1, 9 x1, 11 x1, 13 x1, 15 x1, 16 x1, 17 x1, 19 x1, 20 x1, 21 x1, 22 x1, 23 x1, 24 x1, 29 x1; set to 8 (no ER collision uses them): 0 x1, 1 x1, 2 x1, 3 x1, 4 x1, 5 x1, 6 x1, 7 x1, 10 x1, 12 x1, 14 x1, 18 x1, 25 x1, 26 x1, 27 x1, 28 x1, 30 x1, 31 x1"
+}

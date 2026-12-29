@@ -100,6 +100,7 @@ struct Entry {
     identity: FileIdentity,
     stamp: Option<FileStamp>,
     link: Option<PathBuf>,
+    directory: bool,
 }
 
 fn entry(path: &Path) -> io::Result<Option<Entry>> {
@@ -125,7 +126,7 @@ fn entry(path: &Path) -> io::Result<Option<Entry>> {
     } else {
         meta.is_file().then(|| FileStamp::at(path, &meta)).transpose()?
     };
-    Ok(Some(Entry { identity, stamp, link }))
+    Ok(Some(Entry { identity, stamp, link, directory: meta.is_dir() }))
 }
 
 #[derive(Debug, Clone)]
@@ -171,6 +172,16 @@ impl Watched {
             return Err(changed(&self.path));
         }
         Ok(())
+    }
+
+    /// An ordinary held save can be retried after a directory blocking its
+    /// destination was removed. The same parent and absent file are still required.
+    pub fn allow_removed_obstruction(&mut self) {
+        if self.entry.as_ref().is_some_and(|entry| entry.directory)
+            && self.path.symlink_metadata().is_err_and(|e| e.kind() == io::ErrorKind::NotFound)
+        {
+            self.entry = None;
+        }
     }
 
     pub fn present(&self) -> bool {

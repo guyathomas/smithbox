@@ -225,18 +225,37 @@ fn labels(project: &Project, id: ViewportId) -> Result<Vec<ModelLabel>> {
     Ok(labels)
 }
 
-fn frame(project: &Project, args: FrameModel) -> Result<()> {
-    let scene = editor::state::<Scene>(project, args.viewport)?;
+fn frame_bounds(project: &Project, scene: &Scene, selection: bool) -> Result<Option<sb_viewport::BoundingBox>> {
     let view = project.parts.get::<ModelViews>()?.get(scene.view)?;
     let drawn = scene.drawn.read();
     if view.model() != drawn.doc {
-        return Ok(());
+        return Ok(None);
     }
+    // The selected model root has no object ID. FrameAction uses its whole bounds.
+    let only_objects = selection && !view.root_selected();
     let visibility = scene.filters.lock().shown;
-    if let Some(bounds) = drawn.bounds(args.selection.then_some(view), visibility) {
+    Ok(drawn.bounds(only_objects.then_some(view), visibility))
+}
+
+fn frame(project: &Project, args: FrameModel) -> Result<()> {
+    let scene = editor::state::<Scene>(project, args.viewport)?;
+    if let Some(bounds) = frame_bounds(project, &scene, args.selection)? {
         editor::frame(&scene.stage.viewport, bounds);
     }
     Ok(())
+}
+
+fn camera_point(scene: &Scene, settings: &Settings) -> Vector3 {
+    let camera = scene.stage.viewport.camera().transform;
+    camera.position + Vector3::UNIT_Z.rotate(camera.rotation) * settings.map_editor.Toolbar_Move_to_Camera_Offset
+}
+
+/// AddAction places an unattached dummy in front of this view's camera.
+/// A closed viewport leaves the model origin as the fallback.
+pub(crate) fn dummy_point(project: &Project, view: u32) -> Vector3 {
+    editor::lookup(project, EDITOR, view)
+        .and_then(|id| editor::state::<Scene>(project, id))
+        .map_or(Vector3::ZERO, |scene| camera_point(&scene, &project.shared.get::<Settings>()))
 }
 
 /// Pull the selection together in the space of the displayed model. Only marker bounds can override
@@ -244,9 +263,7 @@ fn frame(project: &Project, args: FrameModel) -> Result<()> {
 fn pull(project: &mut Project, viewport: ViewportId) -> Result<Option<Changes>> {
     let scene = editor::state::<Scene>(project, viewport)?;
     let settings = project.shared.get::<Settings>();
-    let camera = scene.stage.viewport.camera().transform;
-    let point =
-        camera.position + Vector3::UNIT_Z.rotate(camera.rotation) * settings.map_editor.Toolbar_Move_to_Camera_Offset;
+    let point = camera_point(&scene, &settings);
     let by_box = settings.viewport.Viewport_Gizmo_Origin == GizmosOrigin::BoundingBox;
     let changes = with_model(project, scene.view, |project, doc, objects| {
         let model = project.parts.get::<ModelBank>()?.open(doc)?;

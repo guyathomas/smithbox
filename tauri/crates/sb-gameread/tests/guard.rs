@@ -20,7 +20,7 @@ use sb_edit::{automatic_save, save, DocKey, Edit, PendingFile, SaveFiles, Unsave
 use sb_gameread::guard::Checker;
 use sb_gameread::GameReadSeverity::{self, Fatal, Notice, Wrong};
 use sb_gameread::{GameReadProfile, GameReadReport, GameReadResult, ReadError};
-use sb_project::vfs::{ProjectFiles, VfsPath, WriteOptions};
+use sb_project::vfs::{NewProjectFile, ProjectFiles, VfsPath, WriteOptions};
 use sb_settings::Settings;
 use serde_json::{json, Value};
 
@@ -192,6 +192,15 @@ impl World {
 
     fn held(&self) -> Value {
         self.saves()["held"].take()
+    }
+
+    fn decision(&self) -> Value {
+        let saves = self.saves();
+        json!({ "files": saves["held"], "review": saves["review"] })
+    }
+
+    fn files(&self) -> ProjectFiles {
+        self.host.read_project(self.id, |p| Ok(p.parts.get::<ProjectFiles>()?.clone())).unwrap()
     }
 
     /// Whether the window opens now, as `TakeAttention`.
@@ -563,6 +572,152 @@ fn a_file_that_could_not_be_written_is_not_allowed_yet() {
     fs::remove_dir(&blocked).unwrap();
     assert_eq!(automatic_save(|| world.save("blocked", b"new")).failed.len(), 1);
     assert_eq!(world.text("blocked"), None, "the last thing the user said was Don't Save");
+}
+
+#[test]
+fn a_held_group_is_retried_as_one_checked_transaction() {
+    let world = World::scripted();
+    let files = world.files();
+    let blocked = world.block("third");
+    let paths = ["first", "second", "third"].map(at);
+    for name in ["first", "second"] {
+        fs::write(world.folder.join("mod").join(name), b"old").unwrap();
+    }
+    world.find("first", &[FATAL]);
+    let group = paths.each_ref().map(|path| (path, b"new".as_slice()));
+    assert_eq!(files.write_all(&group, &WriteOptions::default()).unwrap_err().code, ErrorCode::Held);
+    assert_eq!(world.saves()["companions"], json!(["second", "third"]));
+    assert_eq!(world.save_these(world.decision()).unwrap()["held"], json!(["first"]));
+    for name in ["first", "second"] {
+        assert_eq!(world.text(name).as_deref(), Some("old"));
+        assert_eq!(world.text(&format!("{name}.prev")), None);
+    }
+    fs::remove_dir(blocked).unwrap();
+    assert_eq!(world.save_these(world.decision()).unwrap()["held"], json!([]));
+    for path in &paths {
+        assert_eq!(world.text(path.relative()).as_deref(), Some("new"));
+    }
+    // Once per attempt, with the full group passed to the VFS.
+    assert_eq!(world.checks.lock().len(), 3);
+}
+
+#[test]
+fn a_competing_write_during_the_check_invalidates_the_entire_held_pair() {
+    let world = World::scripted();
+    let data = world.folder.join("mod/a.bdt");
+    fs::write(&data, b"old").unwrap();
+    world.find("a.bhd", &[FATAL]);
+    world.host.shared.update(|checker: &mut Checker| {
+        let check = checker.0.clone();
+        checker.0 = Arc::new(move |game, path, bytes, split, options| {
+            fs::write(&data, b"other writer").unwrap();
+            check(game, path, bytes, split, options)
+        });
+    });
+    let failed = world.save_pair(("a.bhd", b"header"), ("a.bdt", b"payload")).failed;
+    assert_eq!(failed[0].error.code, ErrorCode::Held);
+    let conflict = world.save_these(world.decision()).unwrap_err();
+    assert_eq!(conflict.code, ErrorCode::Conflict);
+    assert!(conflict.message.contains("save again from the editor"));
+    assert_eq!(world.held(), json!(["a.bhd"]));
+    assert_eq!(world.text("a.bdt").as_deref(), Some("other writer"));
+    assert_eq!((world.text("a.bhd"), world.text("a.bdt.prev")), (None, None));
+    world.drop_held();
+    assert_eq!(world.save("a.bhd", b"new").failed[0].error.code, ErrorCode::Held);
+}
+
+#[test]
+fn approving_or_dropping_a_replaced_hold_requires_reviewing_the_new_save() {
+    let world = World::scripted();
+    world.find("a", &[FATAL]);
+    world.save("a", b"old");
+    let old = world.decision();
+    world.save("a", b"replacement");
+    assert_eq!(world.save_these(old.clone()).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(world.call("game-read/drop-held", old).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(world.text("a"), None);
+    assert_eq!(world.held(), json!(["a"]));
+
+    // The same bytes with a new fatal finding also need review.
+    world.find("a", &[("", "S", Fatal, "a different problem")]);
+    assert_eq!(world.save_these(world.decision()).unwrap()["held"], json!(["a"]));
+    assert_eq!(world.text("a"), None);
+    assert_eq!(world.problems(true), ["a: a different problem"]);
+    assert!(world.save_held());
+    assert_eq!(world.text("a").as_deref(), Some("replacement"));
+}
+
+#[test]
+fn a_checked_tool_operation_must_rerun_with_matching_input_and_fresh_guards() {
+    let world = World::scripted();
+    let files = world.files();
+    let paths = ["map", "model", "history.json"].map(at);
+    world.find("map", &[FATAL]);
+    let write = |map: &[u8], timestamp: &[u8]| {
+        let review = files.review_write(&paths)?;
+        let group = [(&paths[0], map), (&paths[1], b"model".as_slice()), (&paths[2], timestamp)];
+        files.write_reviewed(review, &group, &WriteOptions::default())
+    };
+    assert_eq!(write(b"one", b"1").unwrap_err().code, ErrorCode::Held);
+    assert_eq!(world.saves()["retry"], json!(["map"]));
+    let approved = world.save_these(world.decision()).unwrap();
+    assert_eq!(approved["approved"], json!(["map"]));
+    assert_eq!(approved["held"], json!([]));
+    assert_eq!((world.text("map"), world.text("model"), world.text("history.json")), (None, None, None));
+    assert_eq!(write(b"two", b"2").unwrap_err().code, ErrorCode::Held);
+    assert!(world.save_held());
+    write(b"two", b"3").unwrap();
+    assert_eq!(world.text("map").as_deref(), Some("two"));
+    assert_eq!(world.text("history.json").as_deref(), Some("3"));
+    assert_eq!(world.saves()["approved"], Value::Null);
+    assert_eq!(write(b"two", b"4").unwrap_err().code, ErrorCode::Held);
+    world.call("game-read/drop-held", world.decision()).unwrap();
+    assert_eq!(write(b"two", b"5").unwrap_err().code, ErrorCode::Held);
+}
+
+#[test]
+fn create_approvals_survive_another_held_companion_and_are_consumed_on_commit() {
+    let world = World::scripted();
+    let files = world.files();
+    for path in ["first", "second"] {
+        world.find(path, &[FATAL]);
+    }
+    let run = || {
+        let first = files.stage_new(&at("first"), b"one")?;
+        let second = files.stage_new(&at("second"), b"two")?;
+        NewProjectFile::commit_group(vec![first, second], || Ok(()))
+    };
+    for path in ["first", "second"] {
+        assert_eq!(run().unwrap_err().code, ErrorCode::Held);
+        assert_eq!(world.held(), json!([path]));
+        assert!(world.save_held());
+        assert_eq!((world.text("first"), world.text("second")), (None, None));
+    }
+    assert_eq!(world.saves()["approved"], json!(["first", "second"]));
+    run().unwrap();
+    assert_eq!(world.saves()["approved"], Value::Null);
+    assert_eq!(world.text("first").as_deref(), Some("one"));
+    assert_eq!(world.text("second").as_deref(), Some("two"));
+}
+
+#[test]
+fn approving_a_create_only_save_never_overwrites_a_competing_file() {
+    let world = World::scripted();
+    let files = world.files();
+    world.find("copy", &[FATAL]);
+    assert_eq!(files.write_new(&at("copy"), b"ours").unwrap_err().code, ErrorCode::Held);
+    fs::write(world.folder.join("mod/copy"), b"theirs").unwrap();
+    assert!(world.save_held());
+    assert_eq!(world.text("copy").as_deref(), Some("theirs"));
+    assert!(files.write_new(&at("copy"), b"ours").is_err());
+    assert_eq!(world.text("copy").as_deref(), Some("theirs"));
+    assert_eq!(world.text("copy.prev"), None);
+    let path = at("copy");
+    let review = files.review_write(std::slice::from_ref(&path)).unwrap();
+    let write = files.write_reviewed(review, &[(&path, b"ours")], &WriteOptions::default());
+    assert_eq!(write.unwrap_err().code, ErrorCode::Held);
+    assert_eq!(world.text("copy").as_deref(), Some("theirs"));
+    assert_eq!(world.save("copy", b"ours").failed[0].error.code, ErrorCode::Held);
 }
 
 /// Another save may have been running when the user pressed the button.

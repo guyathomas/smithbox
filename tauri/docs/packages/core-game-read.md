@@ -67,6 +67,10 @@ The guard and the window:
 - **Save Anyway and Don't Save are only for the files that the window showed.** What was held since then stays held.
 - **A held file that can't be written on Save Anyway stays held and the window asks again.** C# lists it as written, and the bytes are lost.
 - **Save Anyway never replaces a newer file.** When the file was saved unchecked meanwhile, what was held is dropped. C# could write it later.
+- **Approval applies to the revision shown in the window.** If another check holds the same path, review it again.
+  For a normal save, Smithbox checks the original destinations again and saves any companion files together.
+- **Approve Retry leaves the tool's files unsaved.** Repeat the action in its editor to apply the files and any edits
+  to its documents together. Approval applies once to the same input and findings. A changed input needs a new review.
 - **After an undo, a document with a held file still counts as unsaved until it is saved**, also after Don't Save.
 - **Save Anyway also makes the timestamped backups**, if they are turned on.
 - **The place and the size of the window last until the program ends.** It is resized at the right edge, the lower edge and the corner between them.

@@ -20,6 +20,7 @@ use sb_viewport::{DrawGroups, ObjectKind, Transform};
 
 use super::groups::{draw_groups, field};
 use crate::entities::{Places, Role};
+use crate::generators;
 use crate::havok_banks::{self, HavokFiles, Layer};
 use crate::page::is_hidden;
 use crate::session::{Entity, EntityData, EntityKind, FileKind, MapSession, MapViews, OpenMap};
@@ -45,6 +46,7 @@ pub(super) struct MapObjects {
     pub assets: String,
     pub items: BTreeMap<u32, Arc<Object>>,
     pub params: Dependencies,
+    generator_params: Vec<(DocId, u64)>,
     pub fog_ids: BTreeSet<i32>,
     pub draw: Option<Arc<super::draw_param::Parts>>,
     pub irradiance: Option<Arc<super::irradiance::Sources>>,
@@ -123,14 +125,21 @@ impl Snapshot {
         result.docs.extend(params.docs());
         for map in session.maps().iter().filter(|map| map.view() == view) {
             // OpenMap invalidates this cache when the map changes. A parameter edit can also
-            // affect masks or equipment without touching the MSB.
+            // affect masks, equipment or DS2 generator rows without touching the MSB.
+            let generator_params = generators::scene_versions(project, map);
+            result.docs.extend(generator_params.iter().map(|(doc, _)| *doc));
             let cache = map.derived(|_| Mutex::<Option<Arc<MapObjects>>>::default());
             let objects = {
                 let mut state = cache.lock();
-                if state.as_ref().is_some_and(|held| held.params != params) {
+                if state.as_ref().is_some_and(|held| held.params != params || held.generator_params != generator_params)
+                {
                     *state = None;
                 }
-                state.get_or_insert_with(|| Arc::new(MapObjects::of(project, model, map, params.clone()))).clone()
+                state
+                    .get_or_insert_with(|| {
+                        Arc::new(MapObjects::of(project, model, map, params.clone(), generator_params))
+                    })
+                    .clone()
             };
             if current.map() == Some(map.name()) {
                 result.active = Some(map.id());
@@ -158,7 +167,13 @@ impl Snapshot {
 }
 
 impl MapObjects {
-    fn of(project: &Project, model: &ProjectModel, map: &OpenMap, params: Dependencies) -> Self {
+    fn of(
+        project: &Project,
+        model: &ProjectModel,
+        map: &OpenMap,
+        params: Dependencies,
+        generator_params: Vec<(DocId, u64)>,
+    ) -> Self {
         let places = Places::of(project, map);
         let names: HashMap<_, _> =
             havok_banks::nav_mesh_files(project, map.id()).unwrap_or_default().into_iter().collect();
@@ -192,6 +207,9 @@ impl MapObjects {
                         }
                     }
                 } else if item.kind == ObjectKind::Enemy {
+                    if entity.kind() == EntityKind::DS2Generator {
+                        item.model = generators::generator_model(project, id);
+                    }
                     item.masks = places.model_masks(game, id);
                 }
                 if item.model.as_deref().is_some_and(ed_preview::composition::is_composite) {
@@ -219,6 +237,7 @@ impl MapObjects {
             assets,
             items,
             params,
+            generator_params,
             fog_ids,
             draw,
             irradiance,

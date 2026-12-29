@@ -13,6 +13,7 @@
 
   interface Props {
     viewport: ViewportId
+    frameRate?: number
     onpicture?: (picture: PictureInfo) => void
     /** Stop media while another dock or browser tab covers the viewport. */
     onvisibility?: (visible: boolean) => void
@@ -25,7 +26,7 @@
     children?: Snippet
   }
 
-  const { viewport: given, onpicture, onvisibility, onended, lock, look, children }: Props = $props()
+  const { viewport: given, frameRate, onpicture, onvisibility, onended, lock, look, children }: Props = $props()
   /** Whatever else changes in the object that the parent takes it from, the canvas stays. */
   const viewport = $derived(given)
 
@@ -44,6 +45,7 @@
 
     const client = new ViewportClient({
       viewport,
+      frameRate: () => frameRate,
       paint(picture) {
         last = picture
         paint()

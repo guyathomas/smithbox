@@ -3,6 +3,7 @@
 use super::{colour::Shift, fork::Names, names::Layout};
 use sb_contract::{AppError, InFile, Project, Result};
 use sb_project::project_model::ProjectModel;
+use sb_project::vfs::{ProjectFiles, Source, VfsPath, WriteOptions};
 use sb_settings::settings::{stage_file, StagedFile};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -43,6 +44,8 @@ pub(super) struct Lineage {
     records: Records,
 }
 
+const PATH: &str = ".smithbox/Project/Asset Variants.json";
+
 fn read(path: &PathBuf) -> Result<Option<Vec<u8>>> {
     match fs::read(path) {
         Ok(bytes) => Ok(Some(bytes)),
@@ -52,8 +55,25 @@ fn read(path: &PathBuf) -> Result<Option<Vec<u8>>> {
 }
 
 impl Lineage {
+    pub fn file() -> Result<VfsPath> {
+        VfsPath::new(PATH)
+    }
+
     pub fn load(model: &ProjectModel) -> Result<Self> {
-        let path = model.files.root().join(".smithbox").join("Project").join("Asset Variants.json");
+        let file = Self::file()?;
+        let held = model
+            .files
+            .try_reserve(std::slice::from_ref(&file))
+            .ok_or_else(|| AppError::conflict("The variant list is being saved"))?;
+        held.run(|| Self::load_reserved(&model.files, &file))
+    }
+
+    /// Keep an existing file's spelling on disk. A new list uses the .NET path.
+    fn load_reserved(files: &ProjectFiles, file: &VfsPath) -> Result<Self> {
+        let path = match files.project().source(file) {
+            Some(Source::Project(actual)) => actual,
+            _ => files.root().join(PATH),
+        };
         let bytes = read(&path)?;
         let records = if let Some(bytes) = &bytes {
             let text = bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(bytes);
@@ -86,8 +106,43 @@ impl Lineage {
             .find(|v| v.variant.eq_ignore_ascii_case(name))
             .ok_or_else(|| AppError::not_found("Variant record not found"))
     }
+    fn encoded(&self) -> Result<Vec<u8>> {
+        serde_json::to_vec_pretty(&self.records).map_err(|e| AppError::invalid(e.to_string()))
+    }
+
+    /// Check the bytes from undo history under the same reservation as the
+    /// list. The journal then covers both textures and the updated record.
+    pub fn write_shift(
+        files: &ProjectFiles,
+        changes: &[(&VfsPath, &[u8], &[u8])],
+        options: &WriteOptions,
+        update: impl FnOnce(&mut Self) -> Result<()>,
+    ) -> Result<()> {
+        let list = Self::file()?;
+        let paths: Vec<_> = changes.iter().map(|&(path, _, _)| path.clone()).chain([list.clone()]).collect();
+        let held = files.try_reserve(&paths).ok_or_else(|| AppError::conflict("The variant files are being saved"))?;
+        held.run(|| {
+            let review = files.review_write(&paths)?;
+            if files.writes_redirected() {
+                return Err(AppError::conflict("Cannot change variant files during project recovery"));
+            }
+            let mut lineage = Self::load_reserved(files, &list)?;
+            update(&mut lineage)?;
+            let mut written = Vec::with_capacity(paths.len());
+            for &(path, previous, next) in changes {
+                if files.project().read(path)?.as_ref() != previous {
+                    return Err(AppError::conflict(format!("File changed: {path}")));
+                }
+                written.push((path, next));
+            }
+            let bytes = lineage.encoded()?;
+            written.push((&list, &bytes));
+            files.write_reviewed(review, &written, options)
+        })
+    }
+
     pub fn prepare(self) -> Result<Prepared> {
-        let bytes = serde_json::to_vec_pretty(&self.records).map_err(|e| AppError::invalid(e.to_string()))?;
+        let bytes = self.encoded()?;
         let staged = stage_file(&self.path, &bytes)?;
         Ok(Prepared { path: self.path, old: self.bytes, staged })
     }
