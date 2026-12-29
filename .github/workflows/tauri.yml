@@ -58,7 +58,7 @@ jobs:
       - name: Test
         env:
           SMITHBOX_REQUIRE_GPU: ${{ runner.os == 'Linux' && '1' || '' }}
-        run: cargo test --workspace --exclude app --locked
+        run: cargo test --workspace --exclude app --locked --no-fail-fast
 
       # Type-checks the macOS code without a Mac. It doesn't link or run anything, so it can't find problems that
       # only show on a real one. `app` is left out: its Objective-C needs Apple's headers.

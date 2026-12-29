@@ -19,6 +19,7 @@ use sb_io::SoulsFile;
 use sb_params::{Param, ParamDef, Value};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::english;
+use sb_settings::json::NEWLINE;
 use sb_settings::localization::Argument;
 use sb_settings::{Assets, Localization, ParamEditorSettings, Settings};
 use serde::Deserialize;
@@ -399,7 +400,8 @@ fn edits_as_in_the_csharp() {
         match fs::read_to_string(&file) {
             Ok(written) => {
                 fs::remove_file(&file).unwrap();
-                assert_eq!(Some(written), case.file, "{case:?}");
+                let expected = case.file.as_ref().map(|text| text.replace('\n', NEWLINE));
+                assert_eq!(Some(written), expected, "{case:?}");
             }
             Err(_) => assert_eq!(names(&case.rows), names(&before), "{case:?}: the names aren't saved"),
         }

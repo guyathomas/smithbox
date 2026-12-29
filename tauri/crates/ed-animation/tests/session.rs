@@ -18,6 +18,7 @@ use sb_containers::{BinderFile, Bnd3, Bnd4, DcxType};
 use sb_contract::ProjectType;
 use sb_edit::Edit;
 use sb_io::SoulsFile;
+use sb_settings::json::NEWLINE;
 use serde::Deserialize;
 use serde_json::{json, Value as Json};
 
@@ -180,7 +181,7 @@ fn assert_work(world: &World, theirs: &BTreeMap<String, String>, what: &str) {
     let ours = work_files(world);
     assert_eq!(ours.keys().collect::<Vec<_>>(), theirs.keys().collect::<Vec<_>>(), "{what}");
     for (name, text) in theirs {
-        let text = if name.ends_with(".bin") { hash(&from_base64(text)) } else { text.clone() };
+        let text = if name.ends_with(".bin") { hash(&from_base64(text)) } else { text.replace('\n', NEWLINE) };
         assert_eq!(ours[name], text, "{what}: {name}");
     }
 }
@@ -350,7 +351,7 @@ fn presets() {
     let file = format!("project{}", path.as_str());
     for (preset, text) in [(&empty, &theirs.empty), (&full, &theirs.full)] {
         world.get("animation/retarget/preset/save", json!({ "of": of, "preset": preset }));
-        assert_eq!(String::from_utf8(world.disk(&file)).unwrap(), *text);
+        assert_eq!(String::from_utf8(world.disk(&file)).unwrap(), text.replace('\n', NEWLINE));
         assert_eq!(world.get("animation/retarget/preset", of.clone()), *preset);
     }
     // Whatever is wrong with the file, the page gets one to begin with

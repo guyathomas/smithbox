@@ -301,7 +301,9 @@ fn poses_are_kept_and_put_on_a_clip() {
     assert_eq!(bow, expected);
     assert_eq!(find("")["count"], 2);
     let file = String::from_utf8(world.disk("project/.smithbox/Animations/c2050/Poses.json")).unwrap();
-    assert!(file.starts_with("{\n  \"Version\": 1,\n  \"Poses\": [\n    {\n      \"Name\": \"Bow\""), "{file}");
+    let prefix = "{\n  \"Version\": 1,\n  \"Poses\": [\n    {\n      \"Name\": \"Bow\""
+        .replace('\n', sb_settings::json::NEWLINE);
+    assert!(file.starts_with(&prefix), "{file}");
 
     // Half of it on another frame, for one bone
     select(&world, 1, false);

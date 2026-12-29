@@ -1,5 +1,7 @@
 //! Templates, filled and made, as in C# (parity-app/Generators/ScriptEmevdTemplates.cs), and what the page asks for.
 
+#[path = "../../sb-settings/tests/common/fixture_json.rs"]
+mod fixture_json;
 mod world;
 
 use std::path::Path;
@@ -121,7 +123,7 @@ fn templates_are_filled_and_made_as_in_csharp() {
             let lines: Vec<_> = theirs.made.lines.split(',').map(|line| line.parse().unwrap()).collect();
             let made = from_lines(&script, &lines, "made");
             let made = files_json::to_string(&made, files_json::Encoder::Default).unwrap();
-            assert_text(&made, &theirs.made.template, &at);
+            assert_text(&fixture_json::with_lf(&made), &theirs.made.template, &at);
 
             for case in theirs.cases {
                 let at = format!("{at}: {:?}", case.fills);

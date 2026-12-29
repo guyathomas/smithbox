@@ -126,7 +126,7 @@ fn files() {
     let faces: Vec<_> =
         fixture.files.iter().map(|text| FaceFile::from_json(text.as_bytes(), &words).unwrap()).collect();
     for (face, text) in faces.iter().zip(&fixture.files) {
-        assert_eq!(&face.to_json().unwrap(), text);
+        assert_eq!(face.to_json().unwrap(), text.replace('\n', sb_settings::json::NEWLINE));
     }
     every_game(|case, params| {
         let mut count = 0;

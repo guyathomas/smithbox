@@ -93,6 +93,7 @@ The tree merged at `702693584` passed 5,415 Rust tests, 2,160 Chromium component
 Local tests used glibc 2.36's math library. All 69 FBX, cutscene, map entity, projectile and clip checks also
 passed with Ubuntu 24.04's glibc 2.39 math library. The Linux Rust job uses that runner for exact C# comparisons.
 The script search tests cover browsers that support `\A` and `\z` and those that reject them.
+JSON tests check native line breaks before comparing C# hashes ([W67](PROGRESS/to-verify.md)).
 
 A map port switches between a source and a destination. Smithbox keeps their two most recent game dictionaries
 and the last two bundled versions of each alias list. Reuse requires identical contents. The file dictionary must

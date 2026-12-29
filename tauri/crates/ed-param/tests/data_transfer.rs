@@ -22,6 +22,7 @@ use sb_io::SoulsFile;
 use sb_params::{FormatFlags1, FormatFlags2, Param, ParamDef};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::english;
+use sb_settings::json::NEWLINE;
 use sb_settings::{Assets, Settings};
 use serde::de::DeserializeOwned;
 use serde::Deserialize;
@@ -426,7 +427,9 @@ fn name_files_are_those_of_csharp() {
         assert_eq!(world.files("Row Name Export"), files.keys().cloned().collect::<Vec<_>>());
         for (file, data) in files {
             let written = fs::read(world.out("Row Name Export").join(&file)).unwrap();
-            assert_eq!(String::from_utf8(written).unwrap(), String::from_utf8(from_base64(&data)).unwrap(), "{file}");
+            let expected = String::from_utf8(from_base64(&data)).unwrap();
+            let expected = if format == "Json" { expected.replace('\n', NEWLINE) } else { expected };
+            assert_eq!(String::from_utf8(written).unwrap(), expected, "{file}");
         }
         fs::remove_dir_all(world.out("Row Name Export")).unwrap();
     }

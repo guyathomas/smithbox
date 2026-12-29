@@ -22,6 +22,7 @@ use sb_params::{FormatFlags1, FormatFlags2, Param, ParamDef, Value};
 use sb_project::project_model::ProjectModel;
 use sb_project::vfs::english;
 use sb_scripts::fmg::{Entry, Fmg, FmgVersion};
+use sb_settings::json::NEWLINE;
 use sb_settings::{Assets, Localization, Settings};
 use serde::Deserialize;
 use serde_json::{json, Value as Json};
@@ -155,7 +156,7 @@ fn learns_as_csharp_does() {
             for (at, (own, other)) in written.lines().zip(case.after.lines()).enumerate() {
                 assert_eq!(own, other, "{name}, line {at}");
             }
-            assert_eq!(written, case.after, "{name}");
+            assert_eq!(written, case.after.replace('\n', NEWLINE), "{name}");
             let stats = match_fields(&param, &settings.stat_fields);
             let stat = |(column, family): &(&sb_params::Column, usize)| {
                 format!("{} {family}", param.field(column).unwrap().internal_name)
@@ -211,7 +212,8 @@ fn makes_the_rows_of_csharp() {
 #[test]
 fn settings_as_csharp_writes_them() {
     for file in fixture().files {
-        assert_eq!(Generator::from_json(&file.text).unwrap().to_json().unwrap(), file.written, "{}", file.name);
+        let expected = file.written.replace('\n', NEWLINE);
+        assert_eq!(Generator::from_json(&file.text).unwrap().to_json().unwrap(), expected, "{}", file.name);
     }
     // What a newer version knows stays
     let text = r#"{ "New": [1], "Infusions": [ { "Other": { "a": null }, "Rules": [ { "More": 2, "Groups": [ { "Last": "x" } ] } ] } ] }"#;

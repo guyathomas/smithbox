@@ -452,7 +452,12 @@ fn projects_are_changed_and_saved_as_in_c_sharp() {
             let written: BTreeMap<_, _> = written.map(|(path, data)| (c_sharp_name(path), data)).collect();
             assert!(written.keys().eq(step.written.keys()), "{label}: {:?}", written.keys());
             for ((path, data), expected) in written.iter().zip(step.written.values()) {
-                assert!(unpacked(data) == unpacked(&from_base64(expected)), "{label}: {path}");
+                let mut expected = from_base64(expected);
+                if path.starts_with("project/.smithbox/Project/ESD/Comments/") && path.ends_with(".json") {
+                    expected =
+                        String::from_utf8(expected).unwrap().replace('\n', sb_settings::json::NEWLINE).into_bytes();
+                }
+                assert!(unpacked(data) == unpacked(&expected), "{label}: {path}");
             }
             let gone = before.keys().filter(|path| !after.contains_key(*path));
             assert!(gone.eq(&step.gone), "{label}");
