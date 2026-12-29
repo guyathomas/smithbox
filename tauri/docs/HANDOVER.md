@@ -36,7 +36,7 @@ for test coverage, [remaining work](plan-remaining.md) for what still needs atte
 
 ## What comes next
 
-1. Finish the integrated checks on the current revision. Keep the [progress record](PROGRESS.md) separate from what has landed upstream.
+1. Start with the [native test results](PROGRESS/native-checkpoint.md). Recheck Windows saves and the remaining renderer and fixture failures before distributing a build.
 2. Investigate failures against real data or Oodle as results arrive, especially G1 to G4 and O1 to O2.
 3. Use W13 to decide whether a native surface is required. Software Vulkan can verify rendering logic and cannot measure a user's GPU.
 4. Follow [the remaining work](plan-remaining.md) through native verification. Keep unavailable game actions disabled.
