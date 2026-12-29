@@ -26,16 +26,18 @@ use sb_project::vfs::Text;
 use sb_settings::localization::Argument;
 use sb_settings::Localization;
 
+pub use actions::set_text;
 pub use containers::{
     BinderKind, Container, Contents, Goals, LuaBank, LuaText, Origin, Script, ScriptContent, Template,
 };
 pub use files::Unfold;
 pub use hover::HoverLua;
+pub(crate) use library::read_library;
 pub use library::{Library, LibraryFunction};
 pub use loading::{load, open, read_text, unload, LuaEditor};
 pub use outline::{Outline, OutlineDefinition, OutlineReference, OutlineUse};
 pub use saving::pending_files;
-pub use script::{Applied, AppliedState, ApplyScript, Problem, ScriptText};
+pub use script::{syntax_message, Applied, AppliedState, ApplyScript, Problem, ScriptText};
 pub use search::{RunSearch, SearchState};
 pub use structs::{DeleteScript, DeleteState, NewKind, NewOf, NewScript, PlanState};
 pub use suggest::{LuaSuggestion, SuggestionKind};

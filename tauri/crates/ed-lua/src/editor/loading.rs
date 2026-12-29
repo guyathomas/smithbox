@@ -76,6 +76,7 @@ pub fn load(cx: &TaskContext) -> Result<()> {
         let many: Vec<_> = many.map(|container| container.doc).collect();
         project.parts.insert(bank);
         project.parts.insert(LuaView::default());
+        crate::battle::viewport::prepare(project);
         super::search::prepare(project);
         announce_read(project, Vec::new());
         Ok(many)
@@ -108,6 +109,7 @@ pub fn unload(project: &mut Project) -> Result<()> {
     }
     project.parts.remove::<LuaBank>();
     project.parts.remove::<LuaView>();
+    crate::battle::viewport::unload(project);
     super::search::forget(project);
     Ok(())
 }

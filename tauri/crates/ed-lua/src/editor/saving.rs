@@ -19,7 +19,6 @@ use sb_settings::{Localization, Settings};
 
 use super::containers::{is_same_name, unsaved};
 use super::loading::{entry_name, has_extension, AnyBinder};
-use super::script::{first_problem, problem_text};
 use super::{explained, text_of, Container, Contents, Goals, LuaBank, LuaText, Origin, Script, Template};
 
 /// What all binders of a save are written with.
@@ -184,10 +183,7 @@ impl Save {
         let edited = || binder.scripts.iter().filter_map(|script| Some((script, script.edited.as_ref()?)));
         // First all of them, as nothing is written when one has a problem
         for (script, text) in edited() {
-            let why = match script.is_incomplete {
-                true => Some(self.words.get("LUA_Data_Decompile_Incomplete").to_owned()),
-                false => first_problem(text).map(|problem| problem_text(&self.words, problem)),
-            };
+            let why = text.save_problem(&self.words, script.is_incomplete);
             if let Some(why) = why {
                 return Err(self.refused(binder, &script.entry_name, &why));
             }

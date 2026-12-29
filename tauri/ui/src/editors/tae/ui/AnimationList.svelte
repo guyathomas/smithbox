@@ -43,6 +43,7 @@
     onAnimation(({ animation }) => api.call(`tae/animation/${what}`, { view: view.view, animation }))
 
   const actions: AnimationActions = {
+    combo: onAnimation(({ animation }) => api.call('tae/combo/add', { view: view.view, animation })),
     copy: edit('copy'),
     duplicate: edit('duplicate'),
     changeId: onAnimation(async ({ animation, name }) => {

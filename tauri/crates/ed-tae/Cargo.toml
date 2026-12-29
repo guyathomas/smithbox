@@ -15,15 +15,23 @@ sb-edit.workspace = true
 sb-containers.workspace = true
 sb-io.workspace = true
 sb-scripts.workspace = true
+sb-assets.workspace = true
+sb-resources.workspace = true
+sb-params.workspace = true
+sb-clip = { path = "../sb-clip" }
+sb-anim = { path = "../sb-anim" }
 sb-havok.workspace = true
 sb-fields.workspace = true
+ed-map.workspace = true
+ed-preview.workspace = true
+sb-render.workspace = true
+sb-viewport = { path = "../sb-viewport" }
 ed-param.workspace = true
+ed-projectile.workspace = true
+ed-sound.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
-
-[dev-dependencies]
-sb-params.workspace = true

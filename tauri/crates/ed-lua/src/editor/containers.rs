@@ -167,7 +167,7 @@ pub enum Contents {
 #[derive(Debug)]
 pub struct LuaText {
     text: String,
-    parse: OnceLock<LuaParseResult>,
+    parse: OnceLock<Arc<LuaParseResult>>,
     unencodable: OnceLock<Option<LuaUnencodable>>,
 }
 
@@ -181,7 +181,12 @@ impl LuaText {
     }
 
     pub fn parse(&self) -> &LuaParseResult {
-        self.parse.get_or_init(|| parse(self.text.as_str()))
+        self.parsed()
+    }
+
+    /// A simulation can retain this exact revision while the editor changes.
+    pub(crate) fn parsed(&self) -> &Arc<LuaParseResult> {
+        self.parse.get_or_init(|| Arc::new(parse(self.text.as_str())))
     }
 
     /// The first character that Shift-JIS doesn't have.

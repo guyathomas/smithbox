@@ -8,11 +8,11 @@ use sb_settings::Settings;
 use serde::Deserialize;
 use ts_rs::TS;
 
-use super::layout::{frames, shown, Shown};
+use super::layout::{shown, Shown};
 use super::TrackChange;
 use crate::tae_data::{Event, TimeActAssets};
 use crate::tae_edit::actions::{AddEvents, EditEvents, NewEvent};
-use crate::tae_edit::numbers::FRAME_DURATION;
+
 use crate::tae_edit::{run, TimeActViews};
 
 /// How many frames a new event lasts.
@@ -86,8 +86,8 @@ pub(super) fn pick(project: &mut Project, args: PickEvents) -> Result<()> {
         Picked::Box { rows, span, add } => {
             let (_, placed) = shown.layout();
             let is_in = |event: &tae::Event| {
-                let end = (!event.is_infinite_end()).then(|| frames(event.end_time));
-                span.takes_bar(frames(event.start_time), end)
+                let end = (!event.is_infinite_end()).then(|| shown.frames(event.end_time));
+                span.takes_bar(shown.frames(event.start_time), end)
             };
             let taken = placed.iter().filter(|placed| (rows.0..=rows.1).contains(&placed.row));
             let taken = taken.filter(|placed| is_in(&placed.event.data)).map(|placed| placed.event.uid).collect();
@@ -116,16 +116,16 @@ pub(super) fn drag(project: &mut Project, args: DragEvents) -> Result<Option<Cha
         if shown.animation.uid != args.animation || !is_dragged(args.drag.id()) {
             return Ok(None);
         }
-        let first = shown.extent(&project.shared.get::<Settings>()).0 as f32 * FRAME_DURATION;
+        let first = shown.extent(&project.shared.get::<Settings>()).0 as f32 * shown.frame;
         let events: Vec<_> = selected(&shown).collect();
-        let times = dragged(&events, &args.drag, first)?;
+        let times = dragged(&events, &args.drag, first, shown.frame)?;
         EditEvents::times(project, args.view, &times)
     })
 }
 
 /// The times that events get. None is dragged to before `first`, where the graph begins.
-fn dragged(events: &[&Event], drag: &Drag, first: f32) -> Result<Vec<(u32, f32, f32)>> {
-    let time = |by: f64| by as f32 * FRAME_DURATION;
+fn dragged(events: &[&Event], drag: &Drag, first: f32, frame: f32) -> Result<Vec<(u32, f32, f32)>> {
+    let time = |by: f64| by as f32 * frame;
     let events = events.iter().map(|event| (event.uid, &event.data));
     // One can be there already, when those frames are hidden
     let least = |event: &tae::Event| first.min(event.start_time);
@@ -138,15 +138,13 @@ fn dragged(events: &[&Event], drag: &Drag, first: f32) -> Result<Vec<(u32, f32, 
         Drag::Start { by, .. } => events
             .map(|(uid, event)| {
                 let least = least(event);
-                let most = (event.end_time - FRAME_DURATION).max(least);
+                let most = (event.end_time - frame).max(least);
                 (uid, (event.start_time + time(*by)).max(least).min(most), event.end_time)
             })
             .collect(),
         Drag::End { by, .. } => events
             .filter(|(_, event)| !event.is_infinite_end())
-            .map(|(uid, event)| {
-                (uid, event.start_time, (event.end_time + time(*by)).max(event.start_time + FRAME_DURATION))
-            })
+            .map(|(uid, event)| (uid, event.start_time, (event.end_time + time(*by)).max(event.start_time + frame)))
             .collect(),
         Drag::Scale { .. } => return Err(AppError::unsupported("Events can't be scaled")),
     })
@@ -164,12 +162,12 @@ pub(super) fn create(project: &mut Project, args: CreateEvent) -> Result<Option<
         let def = project.parts.get::<TimeActAssets>()?.def(&shown.source.name);
         let layout = def.and_then(|def| def.event(args.event_type));
         let layout = layout.ok_or_else(|| AppError::not_found(format!("Unknown event {}", args.event_type)))?;
-        let start = args.frame as f32 * FRAME_DURATION;
+        let start = args.frame as f32 * shown.frame;
         // What this field means isn't known. The type may have a value elsewhere in the animation
         let same = shown.animation.events.iter().find(|event| event.data.event_type == args.event_type);
         let unk04 = same.map_or(0, |event| event.data.unk04);
         let bytes = layout.default_bytes(shown.entry.big_endian())?;
-        let end = start + NEW_EVENT_FRAMES * FRAME_DURATION;
+        let end = start + NEW_EVENT_FRAMES * shown.frame;
         let event = tae::Event::new(start, end, args.event_type, unk04, bytes);
         AddEvents::new(project, args.view, vec![NewEvent { animation: shown.animation.uid, event }])
     })
@@ -207,7 +205,7 @@ pub(super) fn paste(project: &mut Project, args: PasteEvents) -> Result<Option<C
         let copied = CopiedEvents::get(project);
         let Some(shown) = own(project, args.view)?.filter(|_| !copied.is_empty()) else { return Ok(None) };
         let first = copied.iter().map(|event| event.start_time).fold(f32::INFINITY, f32::min);
-        let by = args.frame as f32 * FRAME_DURATION - first;
+        let by = args.frame as f32 * shown.frame - first;
         AddEvents::new(project, args.view, copies(shown.animation.uid, copied, by))
     })
 }
@@ -233,14 +231,23 @@ pub(super) fn change_tracks(project: &mut Project, args: ChangeTracks) -> Result
 mod tests {
     use super::*;
 
-    const FRAME: f32 = FRAME_DURATION;
+    const FRAME: f32 = crate::tae_edit::numbers::FRAME_DURATION;
 
     fn event(uid: u32, start: f32, end: f32) -> Event {
         Event::new(uid, None, tae::Event::new(start * FRAME, end, 1, 0, Vec::new()))
     }
 
+    #[test]
+    fn dragging_uses_the_clip_frame_duration() {
+        let event = event(9, 0., 1.);
+        let frame = 1. / 60.;
+        let moved = dragged(&[&event], &Drag::Move { id: ItemId::Number(9), by: 15., copy: false }, 0., frame).unwrap();
+        assert_eq!(moved, [(9, 0.25, 1.25)]);
+    }
+
     fn times(events: &[Event], drag: &Drag, first: f32) -> Vec<(i32, i32)> {
-        let times = dragged(&events.iter().collect::<Vec<_>>(), drag, first * FRAME).unwrap();
+        let times = dragged(&events.iter().collect::<Vec<_>>(), drag, first * FRAME, FRAME).unwrap();
+        let frames = |time| super::super::layout::frames(time, FRAME);
         times.iter().map(|(_, start, end)| (frames(*start).round() as i32, frames(*end).round() as i32)).collect()
     }
 

@@ -50,8 +50,8 @@ pub use compare::{
 pub use copied::{replace_ignoring_case, CopiedAnimation};
 pub use duplicate::{prepare_files, DuplicatedFiles, MovedFiles};
 pub use links::{identical_events, importers, ImportLink};
-pub use loading::{add_character_source, load, open_source, release_source, unload, TimeActEditor};
-pub(crate) use loading::{read_copy, register_character_source, EDITOR};
+pub use loading::{add_character_source, load, open_source, read_copy, release_source, unload, TimeActEditor};
+pub(crate) use loading::{register_character_source, EDITOR};
 pub use model::{Animation, Event, EventGroup, Ids, Import, TimeAct, TimeActEntry, TimeActFile};
 pub use objects::{AnimationEdit, TimeActEdit};
 pub use reading::{read_time_acts, ParsedTimeAct, Reading};

@@ -1,0 +1,1910 @@
+[
+  {
+    "game": "ER",
+    "blend": 0.325,
+    "events": [
+      {
+        "id": 0,
+        "start": 0.25,
+        "end": 0.75,
+        "bytes": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          15,
+          0
+        ]
+      },
+      {
+        "id": 16,
+        "start": 0,
+        "end": 0.325,
+        "bytes": []
+      },
+      {
+        "id": 32,
+        "start": 0.1,
+        "end": 0.4,
+        "bytes": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 193,
+        "start": 0.125,
+        "end": 100,
+        "bytes": [
+          51,
+          51,
+          115,
+          63,
+          205,
+          204,
+          204,
+          190,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 224,
+        "start": 0,
+        "end": 100,
+        "bytes": [
+          0,
+          0,
+          32,
+          66,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 224,
+        "start": 0.2,
+        "end": 0.65,
+        "bytes": [
+          0,
+          0,
+          240,
+          66,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 224,
+        "start": 0.35,
+        "end": 0.5,
+        "bytes": [
+          0,
+          0,
+          112,
+          193,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 233,
+        "start": 0.125,
+        "end": 0.22,
+        "bytes": [
+          1,
+          0,
+          255,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 601,
+        "start": 0.05,
+        "end": 0.8,
+        "bytes": [
+          1,
+          0,
+          0,
+          0,
+          154,
+          153,
+          153,
+          62,
+          102,
+          102,
+          102,
+          63,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 602,
+        "start": 0.25,
+        "end": 0.6,
+        "bytes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          128,
+          190,
+          0,
+          0,
+          64,
+          63,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 609,
+        "start": 0.3,
+        "end": 100,
+        "bytes": [
+          2,
+          0,
+          3,
+          0,
+          205,
+          204,
+          76,
+          62,
+          205,
+          204,
+          140,
+          63,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 608,
+        "start": 0.2,
+        "end": 100,
+        "bytes": [
+          0,
+          0,
+          0,
+          64,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 608,
+        "start": 0.6,
+        "end": 0.9,
+        "bytes": [
+          205,
+          204,
+          76,
+          62,
+          102,
+          102,
+          38,
+          63,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 710,
+        "start": 0.1,
+        "end": 0.7,
+        "bytes": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 711,
+        "start": 0.2,
+        "end": 0.8,
+        "bytes": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 712,
+        "start": 0.375,
+        "end": 0.875,
+        "bytes": [
+          0,
+          2,
+          0,
+          255,
+          0,
+          255,
+          0,
+          255,
+          0,
+          255,
+          0,
+          255,
+          0,
+          255,
+          0,
+          255,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 713,
+        "start": 0.3,
+        "end": 0.6,
+        "bytes": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "time": 0,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": true,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.1,
+        "assume": false,
+        "target": 80,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 2,
+        "locations": [],
+        "hidden": [
+          true,
+          true
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 4,
+        "hasTurns": true,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.2,
+        "assume": true,
+        "target": -72,
+        "speed": 2,
+        "speedEvent": 11,
+        "masks": "00-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [],
+        "hidden": [
+          true,
+          true
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": -8,
+        "hasTurns": true,
+        "opacity": 0.8342857,
+        "layers": [
+          {
+            "id": 40001,
+            "time": 0.15,
+            "weight": 0.42000002,
+            "oneShot": false
+          }
+        ]
+      },
+      {
+        "time": 0.45,
+        "assume": false,
+        "target": -72,
+        "speed": 1.375,
+        "speedEvent": 11,
+        "masks": "01-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [
+          15
+        ],
+        "hidden": [
+          true,
+          true
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": -25.999998,
+        "hasTurns": true,
+        "opacity": 0.44857144,
+        "layers": [
+          {
+            "id": 40001,
+            "time": 0.19999999,
+            "weight": 0.32142848,
+            "oneShot": false
+          },
+          {
+            "id": 40002,
+            "time": 0.14999998,
+            "weight": 0.39285713,
+            "oneShot": false
+          },
+          {
+            "id": 40003,
+            "time": 0.14999998,
+            "weight": 0.39285713,
+            "oneShot": false
+          }
+        ]
+      },
+      {
+        "time": 0.6,
+        "assume": true,
+        "target": 80,
+        "speed": 0.2,
+        "speedEvent": 12,
+        "masks": "00-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [
+          15
+        ],
+        "hidden": [
+          true,
+          true
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 38,
+        "hasTurns": true,
+        "opacity": 0.21714282,
+        "layers": [
+          {
+            "id": 40001,
+            "time": 0.55,
+            "weight": 0.74,
+            "oneShot": false
+          },
+          {
+            "id": 40002,
+            "time": 0.3,
+            "weight": 0.58571434,
+            "oneShot": false
+          },
+          {
+            "id": 40003,
+            "time": 0.3,
+            "weight": 0.58571434,
+            "oneShot": false
+          }
+        ]
+      },
+      {
+        "time": 0.75,
+        "assume": false,
+        "target": -72,
+        "speed": 0.425,
+        "speedEvent": 12,
+        "masks": "00-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [
+          15
+        ],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": -47.999992,
+        "hasTurns": true,
+        "opacity": 0,
+        "layers": [
+          {
+            "id": 40002,
+            "time": 0.45,
+            "weight": 0.7785714,
+            "oneShot": false
+          },
+          {
+            "id": 40003,
+            "time": 0.45,
+            "weight": 0.7785714,
+            "oneShot": false
+          }
+        ]
+      },
+      {
+        "time": 1,
+        "assume": true,
+        "target": -72,
+        "speed": 0.01,
+        "speedEvent": 11,
+        "masks": "10-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": -57.999992,
+        "hasTurns": true,
+        "opacity": 0,
+        "layers": [
+          {
+            "id": 40002,
+            "time": 0.7,
+            "weight": 1.1,
+            "oneShot": false
+          },
+          {
+            "id": 40003,
+            "time": 0.7,
+            "weight": 1.1,
+            "oneShot": false
+          }
+        ]
+      },
+      {
+        "time": 0.3,
+        "assume": false,
+        "target": 80,
+        "speed": 1.75,
+        "speedEvent": 11,
+        "masks": "01-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [],
+        "hidden": [
+          true,
+          true
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 20,
+        "hasTurns": true,
+        "opacity": 0.67999995,
+        "layers": [
+          {
+            "id": 40001,
+            "time": 0.050000012,
+            "weight": -0.107142836,
+            "oneShot": false
+          },
+          {
+            "id": 40002,
+            "time": 0,
+            "weight": 0.2,
+            "oneShot": false
+          },
+          {
+            "id": 40003,
+            "time": 0,
+            "weight": 0.2,
+            "oneShot": false
+          }
+        ]
+      },
+      {
+        "time": 0.125,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "10-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [],
+        "hidden": [
+          true,
+          true
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": -5,
+        "hasTurns": true,
+        "opacity": 0.95,
+        "layers": [
+          {
+            "id": 40001,
+            "time": 0.075,
+            "weight": 0.36,
+            "oneShot": false
+          }
+        ]
+      },
+      {
+        "time": 0.66,
+        "assume": false,
+        "target": -72,
+        "speed": 0.29000002,
+        "speedEvent": 12,
+        "masks": "00-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [
+          15
+        ],
+        "hidden": [
+          true,
+          true
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": -44.399994,
+        "hasTurns": true,
+        "opacity": 0.12457132,
+        "layers": [
+          {
+            "id": 40002,
+            "time": 0.36,
+            "weight": 0.6628572,
+            "oneShot": false
+          },
+          {
+            "id": 40003,
+            "time": 0.36,
+            "weight": 0.6628572,
+            "oneShot": false
+          }
+        ]
+      },
+      {
+        "time": 0.875,
+        "assume": true,
+        "target": 80,
+        "speed": 0.6125,
+        "speedEvent": 12,
+        "masks": "10-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 52.999992,
+        "hasTurns": true,
+        "opacity": 0,
+        "layers": [
+          {
+            "id": 40002,
+            "time": 0.575,
+            "weight": 0.93928576,
+            "oneShot": false
+          },
+          {
+            "id": 40003,
+            "time": 0.575,
+            "weight": 0.93928576,
+            "oneShot": false
+          }
+        ]
+      },
+      {
+        "time": 0.25,
+        "assume": false,
+        "target": -72,
+        "speed": 1.875,
+        "speedEvent": 11,
+        "masks": "00-00000000000000000000000000000--------------------------------------------------------------------",
+        "style": 2,
+        "locations": [],
+        "hidden": [
+          true,
+          true
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": -14,
+        "hasTurns": true,
+        "opacity": 0.75714284,
+        "layers": [
+          {
+            "id": 40001,
+            "time": 0,
+            "weight": -0.25,
+            "oneShot": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": "DS3",
+    "blend": 0,
+    "events": [
+      {
+        "id": 603,
+        "start": 0.1,
+        "end": 0.95,
+        "bytes": [
+          22,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 603,
+        "start": 0.2,
+        "end": 0.4,
+        "bytes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 603,
+        "start": 0.5,
+        "end": 100,
+        "bytes": [
+          12,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "time": 0,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.1,
+        "assume": false,
+        "target": 80,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.2,
+        "assume": true,
+        "target": -72,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.45,
+        "assume": false,
+        "target": -72,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.6,
+        "assume": true,
+        "target": 80,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.75,
+        "assume": false,
+        "target": -72,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 1,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.3,
+        "assume": false,
+        "target": 80,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.125,
+        "assume": true,
+        "target": -72,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.66,
+        "assume": false,
+        "target": -72,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.875,
+        "assume": true,
+        "target": 80,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.25,
+        "assume": false,
+        "target": -72,
+        "speed": 1.1590909,
+        "speedEvent": 0,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      }
+    ]
+  },
+  {
+    "game": "SDT",
+    "blend": 0,
+    "events": [
+      {
+        "id": 715,
+        "start": 0.15,
+        "end": 0.8,
+        "bytes": [
+          0,
+          0,
+          0,
+          0,
+          101,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 715,
+        "start": 0.3,
+        "end": 0.7,
+        "bytes": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "time": 0,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.1,
+        "assume": false,
+        "target": 80,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.2,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          101,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.45,
+        "assume": false,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          101,
+          1
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.6,
+        "assume": true,
+        "target": 80,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          101,
+          1
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.75,
+        "assume": false,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          101,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 1,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.3,
+        "assume": false,
+        "target": 80,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          101,
+          1
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.125,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.66,
+        "assume": false,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          101,
+          1
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.875,
+        "assume": true,
+        "target": 80,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.25,
+        "assume": false,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          101,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      }
+    ]
+  },
+  {
+    "game": "DS1",
+    "blend": 0,
+    "events": [
+      {
+        "id": 303,
+        "start": 0.1,
+        "end": 0.2,
+        "bytes": [
+          67,
+          156,
+          0,
+          0
+        ]
+      },
+      {
+        "id": 303,
+        "start": 0.5,
+        "end": 0.55,
+        "bytes": [
+          67,
+          156,
+          0,
+          0
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "time": 0,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": []
+      },
+      {
+        "time": 0.1,
+        "assume": false,
+        "target": 80,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 0.2,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.1,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 0.45,
+        "assume": false,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.35,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 0.6,
+        "assume": true,
+        "target": 80,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.5,
+            "weight": 1,
+            "oneShot": true
+          },
+          {
+            "id": 40003,
+            "time": 0.100000024,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 0.75,
+        "assume": false,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.65,
+            "weight": 1,
+            "oneShot": true
+          },
+          {
+            "id": 40003,
+            "time": 0.25,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 1,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.9,
+            "weight": 1,
+            "oneShot": true
+          },
+          {
+            "id": 40003,
+            "time": 0.5,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 0.3,
+        "assume": false,
+        "target": 80,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.20000002,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 0.125,
+        "assume": true,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.024999999,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 0.66,
+        "assume": false,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.56,
+            "weight": 1,
+            "oneShot": true
+          },
+          {
+            "id": 40003,
+            "time": 0.16000003,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 0.875,
+        "assume": true,
+        "target": 80,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.775,
+            "weight": 1,
+            "oneShot": true
+          },
+          {
+            "id": 40003,
+            "time": 0.375,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      },
+      {
+        "time": 0.25,
+        "assume": false,
+        "target": -72,
+        "speed": 1,
+        "speedEvent": -1,
+        "masks": "----------------------------------------------------------------------------------------------------",
+        "style": 1,
+        "locations": [],
+        "hidden": [
+          false,
+          false
+        ],
+        "dummies": [
+          null,
+          null
+        ],
+        "turn": 0,
+        "hasTurns": false,
+        "opacity": 1,
+        "layers": [
+          {
+            "id": 40003,
+            "time": 0.15,
+            "weight": 1,
+            "oneShot": true
+          }
+        ]
+      }
+    ]
+  }
+]

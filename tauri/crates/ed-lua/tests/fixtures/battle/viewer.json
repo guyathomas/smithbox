@@ -1,0 +1,227 @@
+{
+  "Poses": [
+    {
+      "Name": "empty",
+      "Point": {
+        "X": 4.349349,
+        "Y": 0,
+        "Z": 4.8304415
+      },
+      "Front": null,
+      "TargetDistance": 6.5,
+      "TargetBearing": 42,
+      "Distance": 6.5,
+      "TargetAngleFromSelf": 42,
+      "SelfAngleFromTarget": 0,
+      "PlayerAngle": 0
+    },
+    {
+      "Name": "without target",
+      "Point": {
+        "X": -4.349349,
+        "Y": 0,
+        "Z": -4.8304415
+      },
+      "Front": null,
+      "TargetDistance": 6.5,
+      "TargetBearing": 42,
+      "Distance": 6.5,
+      "TargetAngleFromSelf": 42.00000762939453,
+      "SelfAngleFromTarget": 0,
+      "PlayerAngle": 42.000008
+    },
+    {
+      "Name": "placed",
+      "Point": {
+        "X": -4.349349,
+        "Y": 0,
+        "Z": -4.8304415
+      },
+      "Front": {
+        "X": 0.66913056,
+        "Y": 0,
+        "Z": 0.74314487
+      },
+      "TargetDistance": 6.5,
+      "TargetBearing": 42,
+      "Distance": 6.5,
+      "TargetAngleFromSelf": 42.00000762939453,
+      "SelfAngleFromTarget": 3.415094397496432E-06,
+      "PlayerAngle": 42.000008
+    },
+    {
+      "Name": "moved",
+      "Point": {
+        "X": -4.349349,
+        "Y": 0,
+        "Z": -4.8304415
+      },
+      "Front": {
+        "X": 0.66913056,
+        "Y": 0,
+        "Z": 0.74314487
+      },
+      "TargetDistance": 6.5,
+      "TargetBearing": 42,
+      "Distance": 7.6628923416137695,
+      "TargetAngleFromSelf": -51.75178146362305,
+      "SelfAngleFromTarget": 64.44682312011719,
+      "PlayerAngle": -51.75178
+    },
+    {
+      "Name": "dragged",
+      "Point": {
+        "X": -2,
+        "Y": 0,
+        "Z": -10
+      },
+      "Front": {
+        "X": 0.85749286,
+        "Y": 0,
+        "Z": 0.51449585
+      },
+      "TargetDistance": 5.8309517,
+      "TargetBearing": -99.16235,
+      "Distance": 5.830951690673828,
+      "TargetAngleFromSelf": -99.162353515625,
+      "SelfAngleFromTarget": 6.830188794992864E-06,
+      "PlayerAngle": -99.16235
+    },
+    {
+      "Name": "walking",
+      "Point": {
+        "X": 3,
+        "Y": 1.3,
+        "Z": -8
+      },
+      "Front": {
+        "X": 1,
+        "Y": 0,
+        "Z": 0
+      },
+      "TargetDistance": 1,
+      "TargetBearing": -158.1986,
+      "Distance": 1,
+      "TargetAngleFromSelf": -158.19859313964844,
+      "SelfAngleFromTarget": -90,
+      "PlayerAngle": -158.1986
+    },
+    {
+      "Name": "coincident",
+      "Point": {
+        "X": 3,
+        "Y": 2,
+        "Z": -7
+      },
+      "Front": {
+        "X": -4.371139E-08,
+        "Y": 0,
+        "Z": 1
+      },
+      "TargetDistance": 0,
+      "TargetBearing": 0,
+      "Distance": 0,
+      "TargetAngleFromSelf": 0,
+      "SelfAngleFromTarget": 0,
+      "PlayerAngle": 0
+    },
+    {
+      "Name": "unseen",
+      "Point": {
+        "X": -1,
+        "Y": 0,
+        "Z": 3
+      },
+      "Front": null,
+      "TargetDistance": 3.1622777,
+      "TargetBearing": 161.56505,
+      "Distance": 3.1622776985168457,
+      "TargetAngleFromSelf": -1.0245283192489296E-05,
+      "SelfAngleFromTarget": 0,
+      "PlayerAngle": -1.0245283E-05
+    }
+  ],
+  "Turns": [
+    {
+      "Time": -0.01,
+      "Speed": null
+    },
+    {
+      "Time": 0,
+      "Speed": 30
+    },
+    {
+      "Time": 0.249,
+      "Speed": 30
+    },
+    {
+      "Time": 0.25,
+      "Speed": -1
+    },
+    {
+      "Time": 0.4,
+      "Speed": -1
+    },
+    {
+      "Time": 0.5,
+      "Speed": 30
+    },
+    {
+      "Time": 0.75,
+      "Speed": 0
+    },
+    {
+      "Time": 1,
+      "Speed": 0
+    },
+    {
+      "Time": 1.5,
+      "Speed": null
+    }
+  ],
+  "Ids": [
+    {
+      "Text": "",
+      "Values": []
+    },
+    {
+      "Text": ", 12; 8 12 -2 +5;0; 8,1,42 ",
+      "Values": [
+        12,
+        8,
+        5,
+        1,
+        42
+      ]
+    },
+    {
+      "Text": "cat;6;7x; 0001 2147483648",
+      "Values": [
+        6,
+        1
+      ]
+    }
+  ],
+  "Animations": [
+    {
+      "Id": 0,
+      "Name": "a000_000000"
+    },
+    {
+      "Id": 15,
+      "Name": "a000_000015"
+    },
+    {
+      "Id": 3000,
+      "Name": "a000_003000"
+    },
+    {
+      "Id": 1000012,
+      "Name": "a001_000012"
+    },
+    {
+      "Id": 888888888,
+      "Name": "a888_888888"
+    }
+  ]
+}

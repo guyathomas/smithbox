@@ -10,7 +10,7 @@ use ts_rs::TS;
 use crate::tae_data::{
     identical_events, importers, preview_forced, text_of, why_no_layout, TimeActAssets, TimeActBanks,
 };
-use crate::tae_edit::numbers::{end_text, frame_text};
+use crate::tae_edit::numbers::{end_text_at, frame_text_at, FRAME_DURATION};
 use crate::tae_edit::{words, TimeActViews};
 
 /// More changes than these are only counted.
@@ -222,7 +222,9 @@ pub(super) fn imported_by(project: &Project, args: ImportersOf) -> Result<Proper
 /// The events of the source that are like this one.
 pub(super) fn identical(project: &Project, args: IdenticalTo) -> Result<PropertyLinks> {
     let banks = project.parts.get::<TimeActBanks>()?;
-    let (source, ..) = banks.find_event(args.event)?;
+    let (source, _, owner, _) = banks.find_event(args.event)?;
+    let active = project.parts.get::<TimeActViews>()?.active();
+    let frame = crate::viewport::timing(project, active, owner.uid).map_or(FRAME_DURATION, |t| t.0);
     let same: HashSet<_> = identical_events(source, args.event, args.same_times).into_iter().collect();
     if same.is_empty() {
         let text = words(project, "TAE_PropertiesWindow_Identical_Events_None", &[]);
@@ -234,7 +236,8 @@ pub(super) fn identical(project: &Project, args: IdenticalTo) -> Result<Property
         for animation in &time_act.animations {
             let before = links.len();
             for event in animation.events.iter().filter(|event| same.contains(&event.uid)) {
-                let (start, end) = (frame_text(event.data.start_time), end_text(&event.data, &to_end));
+                let (start, end) =
+                    (frame_text_at(event.data.start_time, frame), end_text_at(&event.data, &to_end, frame));
                 links.push(PropertyLink {
                     label: format!("{}  {start} - {end}", source.animation_name(entry, animation)),
                     time_act_name: entry.file.name.clone(),

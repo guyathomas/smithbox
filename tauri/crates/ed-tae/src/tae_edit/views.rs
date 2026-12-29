@@ -35,6 +35,7 @@ impl Default for TimeActViews {
 /// What one view has selected (`TimeActSelection.cs`).
 #[derive(Debug, Clone, Default)]
 pub struct TimeActView {
+    pub(crate) combos: crate::viewport::combo::Plans,
     source: Option<u32>,
     entry: Option<u32>,
     animation: Option<u32>,
@@ -153,7 +154,7 @@ impl TimeActViews {
         self.open_views().find(|(_, view)| view.source == Some(source)).map(|(number, _)| number)
     }
 
-    fn view_mut(project: &mut Project, view: u32) -> Result<&mut TimeActView> {
+    pub(crate) fn view_mut(project: &mut Project, view: u32) -> Result<&mut TimeActView> {
         let views = &mut project.parts.get_mut::<Self>()?.views;
         views.get_mut(view as usize).and_then(Option::as_mut).ok_or_else(closed)
     }
@@ -435,6 +436,12 @@ impl TimeActViews {
     pub(crate) fn is_waiting(&self, view: u32, banks: &TimeActBanks) -> bool {
         let source = self.get(view).ok().and_then(|view| banks.source(view.source?).ok());
         source.is_some_and(|source| source.open().is_none()) || self.waiting.iter().any(|link| link.view == view)
+    }
+
+    /// Frame rate, graph extent or weapon-dependent links changed after
+    /// the playback worker accepted a freshly loaded model and clip.
+    pub(crate) fn playback_changed(project: &Project, view: u32) {
+        emit(project, view, ViewChange::Selection);
     }
 
     /// Something that every view shows changed.

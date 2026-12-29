@@ -1,6 +1,26 @@
 import { defineTools } from '$lib/shell'
 
 export default defineTools({
+  'tae/simulation': {
+    title: 'TAE_SimulationTool_Header',
+    category: 'EDITOR_ToolCategory_Preview',
+    load: () => import('../viewport/Simulation.svelte'),
+  },
+  'tae/combo': {
+    title: 'TAE_ComboBuilder_Header',
+    category: 'EDITOR_ToolCategory_Preview',
+    load: () => import('../viewport/ComboBuilder.svelte'),
+  },
+  'tae/character-preview': {
+    title: 'TAE_ToolWindow_View_Toggle_Character_Preview',
+    category: 'EDITOR_ToolCategory_Preview',
+    load: () => import('../viewport/Character.svelte'),
+  },
+  'tae/masks': {
+    title: 'TAE_ToolWindow_View_Toggle_Mask_Toggler',
+    category: 'EDITOR_ToolCategory_Preview',
+    load: () => import('../viewport/Masks.svelte'),
+  },
   'tae/filters': {
     title: 'TAE_FiltersTool_Header',
     category: 'EDITOR_ToolCategory_General',

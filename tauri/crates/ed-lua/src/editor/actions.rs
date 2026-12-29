@@ -14,7 +14,7 @@ fn reveal(script: u32) -> Option<Reveal> {
 }
 
 /// Gives a script another text, as a step of the undo. `false` when it has that text already.
-pub(super) fn set_text(project: &mut Project, script: u32, new: String) -> Result<bool> {
+pub fn set_text(project: &mut Project, script: u32, new: String) -> Result<bool> {
     let of_script = project.parts.get::<LuaBank>()?.script(script)?;
     let old = of_script.text().ok_or_else(no_script)?;
     if old.as_str() == new {
@@ -44,6 +44,10 @@ impl SetText {
 }
 
 impl Action for SetText {
+    fn independent_object(&self) -> Option<u32> {
+        Some(self.script)
+    }
+
     fn apply(&mut self, project: &mut Project, redo: bool) -> Result<Changes> {
         let changes = self.swap(project)?;
         Ok(Changes { reveal: reveal(self.script).filter(|_| redo), ..changes })

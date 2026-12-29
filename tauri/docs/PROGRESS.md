@@ -362,6 +362,17 @@ trajectory, trail and impact. G121 covers live changes to effects and Param rows
 Each [FaceGen view](packages/visual-facegen-viewport.md) keeps its own character resources for sculpting, coloring,
 outfits and turntable controls. G123 checks that other views stay unchanged.
 
+## Time Act playback and Combo Builder
+
+[Time Act playback](packages/script-tae-playback.md) follows the linked pose and event windows during playback and
+scrubbing. [Combo Builder](packages/script-tae-effects-combo.md) plays transitions with effects, sound and projectiles.
+Compare an individual clip and a chained attack using G125 and G128.
+
+## Lua battle simulation
+
+The [battle simulator](packages/script-lua-viewport.md) reads an edited goal and displays character, target, movement
+and attack state. G130 covers changes to the active goal and scene.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

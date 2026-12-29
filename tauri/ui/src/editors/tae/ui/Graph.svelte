@@ -21,6 +21,7 @@
   import { eventMenu, graphCog, importedMenu, isFiltering, trackMenu, type GraphActions } from './graph-menus'
   import { settingKeys } from './menus'
   import { usePlayer } from './player.svelte'
+  import { useTransport } from '../viewport/transport.svelte'
   import { panelOutdated, run, useTimeActs } from './shared.svelte'
 
   const { api, view } = useTimeActs()
@@ -39,10 +40,17 @@
   let addButton = $state<HTMLButtonElement>()
   let adding = $state.raw<{ anchor: HTMLElement | Anchor; frame: number }>()
 
-  const player = usePlayer(() => length)
+  const transport = useTransport()
+  const player = usePlayer(
+    () => length,
+    () => {
+      const active = transport.active
+      return active?.status?.animation === animation ? active : undefined
+    },
+  )
   $effect(() => {
     void animation
-    player.start()
+    player.reset()
     adding = undefined
   })
 

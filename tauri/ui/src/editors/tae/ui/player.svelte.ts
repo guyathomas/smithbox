@@ -1,15 +1,19 @@
-/** The clock of the graph, in frames. The viewport gets one of its own in Rust with script-tae-playback, which this follows then. */
+import type { Transport } from '../viewport/transport.svelte'
+
+/** A graph can also run when its viewport is closed or no GPU is available. */
 const FPS = 30
 
 /** `length`: how many frames are played. */
-export function usePlayer(length: () => number) {
+export function usePlayer(length: () => number, current: () => Transport | undefined = () => undefined) {
   let at = $state(0)
   let playing = $state(false)
   let loop = $state(true)
   let speed = $state(1)
+  const transport = $derived(current())
+  const status = $derived(transport?.status)
 
   $effect(() => {
-    if (!playing) return
+    if (!playing || transport) return
     let last = performance.now()
     let request = requestAnimationFrame(run)
     function run(now: number) {
@@ -26,33 +30,47 @@ export function usePlayer(length: () => number) {
 
   /** Pauses, as in the C# program. */
   const seek = (to: number) => {
+    if (transport && status) {
+      transport.send({ kind: 'Seek', seconds: to * status.frameDuration })
+      return
+    }
     playing = false
     at = Math.min(Math.max(to, 0), length())
   }
   return {
     get at() {
-      return at
+      return status ? status.time / status.frameDuration : at
     },
     get playing() {
-      return playing
+      return status?.playing ?? playing
     },
     get loop() {
-      return loop
+      return status?.looping ?? loop
     },
     set loop(on) {
-      loop = on
+      if (transport) transport.send({ kind: 'Loop', enabled: on })
+      else loop = on
     },
     get speed() {
-      return speed
+      return status?.speed ?? speed
     },
     set speed(to) {
-      speed = to
+      if (transport) transport.send({ kind: 'Speed', value: to })
+      else speed = to
     },
     seek,
-    step: (by: number) => seek(Math.round(at) + by),
-    start: () => seek(0),
-    end: () => seek(length()),
+    step: (by: number) => (transport ? transport.send({ kind: 'Step', frames: by }) : seek(Math.round(at) + by)),
+    start: () => (transport ? transport.send({ kind: 'Stop' }) : seek(0)),
+    end: () => (transport && status ? transport.send({ kind: 'Seek', seconds: status.duration }) : seek(length())),
+    reset() {
+      playing = false
+      at = 0
+    },
     toggle() {
+      if (transport && status) {
+        transport.send({ kind: 'Play', playing: !status.playing })
+        return
+      }
       if (!playing && at >= length()) at = 0
       playing = !playing
     },

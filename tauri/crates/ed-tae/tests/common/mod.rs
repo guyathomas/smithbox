@@ -107,6 +107,7 @@ impl World {
         sb_contract::register(&mut registry);
         sb_edit::register(&mut registry);
         sb_core::register(&mut registry);
+        sb_render::register(&mut registry);
         ed_tae::register(&mut registry);
         let host = Host::new(Shared::default(), registry);
         sb_settings::load_from(&host.shared, &folder.join("settings"));
@@ -124,6 +125,7 @@ impl World {
             let settings = project.shared.get::<Settings>();
             let (model, _) = ProjectModel::open(&descriptor, &settings, &english(), |_| Ok(()))?;
             project.parts.insert(model.files.clone());
+            project.parts.insert(ed_preview::composition::CharacterFiles::default());
             project.parts.insert(model);
             Ok(())
         };
