@@ -1154,6 +1154,9 @@ fn a_bank_that_cannot_save_leaves_its_file_unsaved() {
 
 // ---- Saving ----
 
+#[path = "session/msb_save.rs"]
+mod msb_save;
+
 #[test]
 fn recovery_copies_only_the_modified_map_even_when_a_normal_save_forces_every_file() {
     let world = World::small();
@@ -1358,6 +1361,9 @@ fn everything_open_is_unsaved_after_a_fault() {
 }
 
 // ---- Lights ----
+
+#[path = "session/lights_save.rs"]
+mod lights_save;
 
 #[derive(Deserialize)]
 #[serde(rename_all = "PascalCase")]

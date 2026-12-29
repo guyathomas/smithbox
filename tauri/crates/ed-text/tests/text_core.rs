@@ -29,6 +29,7 @@ use serde_json::json;
 
 const HISTORY: HistoryId = HistoryId { editor: "text", view: 3 };
 const ITEM: &str = "/msg/engus/item_dlc02.msgbnd.dcx";
+const LOOSE_ITEM: &str = "/menu/text/english/itemname.fmg";
 
 fn fixture<T: DeserializeOwned>(name: &str) -> T {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/text_core").join(format!("{name}.json"));
@@ -2026,6 +2027,213 @@ fn a_binder_changed_during_publication_stays_unsaved() {
     assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{report:?}");
     assert_eq!(world.file(&format!("project{ITEM}")), external);
     assert_eq!(world.unsaved(), [format!("{ITEM}|10")]);
+}
+
+#[test]
+fn clean_loose_fmgs_require_the_loaded_file() {
+    for name in ["ds2", "ds2s"] {
+        let mut case = fixture::<Case>(name);
+        let project = format!("project{LOOSE_ITEM}");
+        // A missing project file must be noticed even when the game has the same bytes.
+        case.files.insert(format!("game{LOOSE_ITEM}"), case.files[&project].clone());
+        let world = World::of(&case);
+        let path = world.folder.join(project);
+        let original = fs::read(&path).unwrap();
+        let mut other = Fmg::from_bytes(&original).unwrap();
+        other.set_text(100, Some("outside".into()));
+        let external = other.to_bytes().unwrap();
+        fs::write(&path, &external).unwrap();
+        let report = world.save(&[LOOSE_ITEM]);
+        assert!(report.saved.is_empty() && report.failed.is_empty(), "{name}: {report:?}");
+        world.set(|all| all.TextEditor_Allow_Unmodified_Save = true);
+        let report = TextEditor.save(&world.cx(), SaveScope::All).unwrap();
+        assert!(report.saved.is_empty() && report.failed.is_empty(), "{name}: {report:?}");
+        let conflict = || {
+            let report = world.save(&[LOOSE_ITEM]);
+            assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{name}: {report:?}");
+            assert!(report.saved.is_empty() && world.unsaved().is_empty());
+        };
+        conflict();
+        assert_eq!(fs::read(&path).unwrap(), external);
+        fs::remove_file(&path).unwrap();
+        conflict();
+        assert!(!path.exists());
+        fs::write(&path, &original).unwrap();
+        assert_eq!(world.save(&[LOOSE_ITEM]).saved.len(), 1);
+        assert!(world.unsaved().is_empty());
+    }
+}
+
+#[test]
+fn loose_fmg_first_save_edits_and_undo_refresh_the_file() {
+    let mut case = fixture::<Case>("ds2s");
+    let project = format!("project{LOOSE_ITEM}");
+    case.files.remove(&project);
+    let world = World::of(&case);
+    world.set(|all| all.TextEditor_Allow_Unmodified_Save = true);
+    let game = world.folder.join(format!("game{LOOSE_ITEM}"));
+    let path = world.folder.join(project);
+    let original = fs::read(&game).unwrap();
+    fs::write(&game, b"changed").unwrap();
+    assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Conflict);
+    assert!(!path.exists());
+    fs::remove_file(&game).unwrap();
+    assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Conflict);
+    assert!(!path.exists());
+    fs::write(&game, &original).unwrap();
+    let save = || {
+        let report = world.save(&[LOOSE_ITEM]);
+        assert_eq!(report.saved.len(), 1, "{report:?}");
+        assert!(world.unsaved().is_empty());
+        Fmg::from_bytes(&fs::read(&path).unwrap()).unwrap()
+    };
+    let first = save();
+    assert_eq!(first, Fmg::from_bytes(&original).unwrap());
+    fs::remove_file(&path).unwrap();
+    assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Conflict);
+    // An explicit edit of the singleton still wins over the current file.
+    fs::write(&path, b"external").unwrap();
+    set(&world, LOOSE_ITEM, -1, 0, "local");
+    assert_eq!(save().text(100), Some("local"));
+    assert_eq!(save().text(100), Some("local"));
+    // Another writer restores the exact bytes from load. These are no longer ours.
+    fs::write(&path, &original).unwrap();
+    assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&path).unwrap(), original);
+    assert!(world.unsaved().is_empty());
+    world.edit(|project| project.undo(HISTORY));
+    assert_eq!(world.unsaved(), [format!("{LOOSE_ITEM}|-1")]);
+    assert_eq!(save(), first);
+    assert_eq!(save(), first);
+}
+
+#[test]
+fn held_clean_loose_fmgs_require_an_editor_retry_and_remember_what_was_written() {
+    for in_project in [false, true] {
+        let project = format!("project{LOOSE_ITEM}");
+        let mut inputs = fixture::<Case>("ds2").files();
+        if in_project {
+            // An unmodified save can still change the file's representation.
+            inputs.get_mut(&project).unwrap().extend_from_slice(b"padding");
+        } else {
+            inputs.remove(&project);
+        }
+        let world = World::new(ProjectType::DS2, &inputs, |all| all.TextEditor_Allow_Unmodified_Save = true);
+        load(&world.cx()).unwrap();
+        let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+        let target = world.folder.join(&project);
+        let source = if in_project { target.clone() } else { world.folder.join(format!("game{LOOSE_ITEM}")) };
+        let original = fs::read(&source).unwrap();
+        files.before_checked_write(|_, check| {
+            assert!(matches!(check, sb_project::vfs::WriteCheck::Edit));
+            Err(AppError::new(ErrorCode::Held, "review"))
+        });
+        assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Held);
+        assert_eq!(target.exists(), in_project);
+        assert_eq!(fs::read(&source).unwrap(), original);
+        assert!(world.unsaved().is_empty());
+
+        // Approval permits this operation to be attempted again in the editor.
+        files.before_checked_write(|_, check| {
+            assert!(matches!(check, sb_project::vfs::WriteCheck::Edit));
+            Ok(())
+        });
+        fs::write(&source, b"changed while held").unwrap();
+        assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(fs::read(&source).unwrap(), b"changed while held");
+        assert_eq!(target.exists(), in_project);
+        fs::write(&source, &original).unwrap();
+        assert_eq!(world.save(&[LOOSE_ITEM]).saved.len(), 1);
+        assert_eq!(fs::read(&target).unwrap(), Fmg::from_bytes(&original).unwrap().to_bytes().unwrap());
+
+        // Immediately restore the pre-approval state. The old bytes are no longer current.
+        if in_project {
+            assert_ne!(fs::read(&target).unwrap(), original);
+            fs::write(&target, &original).unwrap();
+        } else {
+            fs::remove_file(&target).unwrap();
+        }
+        assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Conflict);
+        assert_eq!(target.exists(), in_project);
+        assert_eq!(fs::read(&source).unwrap(), original);
+        assert!(world.unsaved().is_empty());
+    }
+}
+
+#[test]
+fn held_dirty_loose_fmgs_recheck_the_destination_and_keep_new_edits_dirty() {
+    let project = format!("project{LOOSE_ITEM}");
+    let world = World::of(&fixture("ds2"));
+    world.set(|all| all.TextEditor_Allow_Unmodified_Save = true);
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    let hold = || {
+        let (send, receive) = std::sync::mpsc::channel();
+        files.before_checked_write(move |given, check| {
+            let sb_project::vfs::WriteCheck::Save(review) = check else { panic!("expected an independent save") };
+            let (path, data) = given[0];
+            send.send((review.clone(), path.clone(), data.to_vec())).unwrap();
+            Err(AppError::new(ErrorCode::Held, "review"))
+        });
+        assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Held);
+        hook(&world, |_| Ok(()));
+        receive.try_recv().unwrap()
+    };
+    let original = world.file(&project);
+    set(&world, LOOSE_ITEM, -1, 0, "held");
+    let (review, path, data) = hold();
+    assert_eq!(world.file(&project), original);
+    assert_eq!(world.unsaved(), [format!("{LOOSE_ITEM}|-1")]);
+    let target = world.folder.join(&project);
+    fs::write(&target, b"changed while held").unwrap();
+    let retry = files.write_reviewed(review, &[(&path, &data)], &Default::default()).unwrap_err();
+    assert_eq!(retry.code, ErrorCode::Conflict);
+    assert_eq!(world.file(&project), b"changed while held");
+    assert_eq!(world.unsaved(), [format!("{LOOSE_ITEM}|-1")]);
+
+    let (review, path, data) = hold();
+    set(&world, LOOSE_ITEM, -1, 0, "newer");
+    files.write_reviewed(review, &[(&path, &data)], &Default::default()).unwrap();
+    assert_eq!(Fmg::from_bytes(&world.file(&project)).unwrap().text(100), Some("held"));
+    assert_eq!(world.unsaved(), [format!("{LOOSE_ITEM}|-1")]);
+    assert_eq!(world.save(&[LOOSE_ITEM]).saved.len(), 1);
+    assert_eq!(Fmg::from_bytes(&world.file(&project)).unwrap().text(100), Some("newer"));
+    assert!(world.unsaved().is_empty());
+    assert_eq!(world.save(&[LOOSE_ITEM]).saved.len(), 1);
+}
+
+#[test]
+fn a_clean_loose_fmg_changed_during_publication_is_preserved() {
+    let world = World::of(&fixture("ds2s"));
+    world.set(|all| all.TextEditor_Allow_Unmodified_Save = true);
+    let project = format!("project{LOOSE_ITEM}");
+    let target = world.folder.join(&project);
+    hook(&world, move |_| Ok(fs::write(&target, b"outside")?));
+    let report = world.save(&[LOOSE_ITEM]);
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict, "{report:?}");
+    assert_eq!(world.file(&project), b"outside");
+    assert!(world.unsaved().is_empty());
+}
+
+#[test]
+fn loose_fmg_recovery_only_writes_local_edits_to_a_vacant_target() {
+    let world = World::of(&fixture("ds2s"));
+    world.set(|all| all.TextEditor_Allow_Unmodified_Save = true);
+    let project = format!("project{LOOSE_ITEM}");
+    fs::write(world.folder.join(&project), b"external").unwrap();
+    let files = world.read(|project, _| project.parts.get::<ProjectFiles>().unwrap().clone());
+    files.redirect_writes(&world.folder.join("recovery")).unwrap();
+    let target = world.folder.join(format!("recovery{LOOSE_ITEM}"));
+    assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Conflict);
+    assert!(!target.exists());
+    set(&world, LOOSE_ITEM, -1, 0, "local");
+    assert_eq!(TextEditor.save(&world.cx(), SaveScope::All).unwrap().saved.len(), 1);
+    let recovered = fs::read(&target).unwrap();
+    assert_eq!(Fmg::from_bytes(&recovered).unwrap().text(100), Some("local"));
+    set(&world, LOOSE_ITEM, -1, 0, "later");
+    assert_eq!(world.save(&[LOOSE_ITEM]).failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(fs::read(&target).unwrap(), recovered);
+    assert_eq!(world.file(&project), b"external");
+    assert_eq!(world.unsaved(), [format!("{LOOSE_ITEM}|-1")]);
 }
 
 /// `FMG.Write` sorts the list that the C# editor shows, so that a save moves the entries there. Here only the file is sorted.

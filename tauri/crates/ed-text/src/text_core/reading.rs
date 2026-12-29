@@ -17,6 +17,7 @@ use sb_project::vfs::Text;
 use sb_scripts::fmg::Fmg;
 use sb_settings::{Localization, Settings};
 
+use super::doc::{LooseFile, SavedLoose};
 use super::loading::{compare_ahead, log_failure, EDITOR};
 use super::names::Naming;
 use super::{text_of, FmgDoc, Origin, TextBanks, Which};
@@ -26,6 +27,7 @@ use super::{text_of, FmgDoc, Origin, TextBanks, Which};
 pub(super) struct ReadFile {
     pub compression: DcxType,
     pub fmgs: Vec<ReadFmg>,
+    loose: Option<SavedLoose>,
 }
 
 #[derive(Clone)]
@@ -53,7 +55,7 @@ impl Reader {
         if is_loose(file) {
             let (fmg, compression) = sb_containers::read_file_with::<Fmg>(bytes, &self.options)?;
             let fmg = ReadFmg { id: -1, member_path: file.name.clone(), repeated: None, fmg: Arc::new(fmg) };
-            return Ok(ReadFile { compression, fmgs: vec![fmg] });
+            return Ok(ReadFile { compression, fmgs: vec![fmg], loose: None });
         }
         let (binder, compression) = AnyBinder::read(self.game, bytes, &self.options)?;
         let mut counts = BTreeMap::new();
@@ -77,7 +79,7 @@ impl Reader {
                 }
             }
         });
-        Ok(ReadFile { compression, fmgs: fmgs.into_iter().collect::<Result<_>>()? })
+        Ok(ReadFile { compression, fmgs: fmgs.into_iter().collect::<Result<_>>()?, loose: None })
     }
 
     /// Reads a file of a bank, and the game's copy of it when `vanilla` is given. When both are the same, they share the texts.
@@ -87,8 +89,17 @@ impl Reader {
         ours: &Origin,
         vanilla: Option<&Origin>,
     ) -> (Result<ReadFile>, Option<Result<ReadFile>>) {
-        let bytes = ours.fs().read(&file.path);
-        let read = bytes.as_ref().map_err(Clone::clone).and_then(|bytes| self.read(file, bytes));
+        let loose = is_loose(file) && !ours.is_vanilla;
+        let in_project = loose && ours.files.project().exists(&file.path);
+        let source = if in_project { ours.files.project() } else { ours.fs() };
+        let bytes = source.read(&file.path);
+        let read = bytes.as_ref().map_err(Clone::clone).and_then(|bytes| {
+            let mut read = self.read(file, bytes)?;
+            if loose {
+                read.loose = Some(Arc::new(Mutex::new(LooseFile { in_project, bytes: bytes.clone() })));
+            }
+            Ok(read)
+        });
         let vanilla = vanilla.filter(|vanilla| vanilla.fs().exists(&file.path)).map(|vanilla| {
             let source = vanilla.fs().source(&file.path);
             if source.is_some() && source == ours.fs().source(&file.path) {
@@ -184,6 +195,7 @@ pub(super) fn to_docs(
         let mut fmg = FmgDoc::new(id, member_path, naming, fmg);
         if is_open {
             fmg.occurrence = repeated.map(|bytes| Arc::new(Mutex::new(bytes)));
+            fmg.loose = read.loose.clone();
         }
         fmg.set_ids(doc, project.ids(count));
         docs.push(fmg);

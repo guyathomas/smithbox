@@ -217,10 +217,14 @@ impl AnyBinder {
     }
 
     pub fn version(&self) -> u64 {
-        parse_version(match self {
+        parse_version(self.version_text())
+    }
+
+    pub fn version_text(&self) -> &str {
+        match self {
             Self::Bnd3(binder) => &binder.version,
             Self::Bnd4(binder) => &binder.version,
-        })
+        }
     }
 
     pub fn files(&self) -> &[sb_containers::BinderFile] {

@@ -16,10 +16,12 @@ use ts_rs::TS;
 
 use super::banks::{banks, guarded, WithMsb};
 use super::loading::{log_duplicate_ids, MapLoads};
+use super::open_map::SavedMap;
 use super::snapshot::{references_to, Contents};
 use super::views::emit;
 use super::{FileKind, MapSession, OpenMap};
 use crate::actions::{ChangedLists, UnsavedLists};
+use crate::companion::Fingerprint;
 
 /// Why the last save of a map failed (`MapContainer.SaveError`). It is kept until one works.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
@@ -228,12 +230,29 @@ fn msb_file(project: &Project, map: &OpenMap, lists: Option<UnsavedLists>, outco
         }
     };
     let (path, contents) = (map.info().path.clone(), Contents::new(map));
+    let saved = map.saved.clone();
+    let text = sb_core::app_host::text(&project.shared);
     let docs = [doc].into_iter().chain(others.iter().flat_map(|other| other.docs.clone())).collect();
     let paths = [path.clone()].into_iter().chain(others.iter().flat_map(|other| other.paths.clone())).collect();
     let file = PendingFile::new(map.name(), docs, paths, move |files| {
         let msb = contents.to_file();
         let data = msb.as_ref().map_err(Clone::clone).and_then(MapFile::to_compressed_bytes);
-        let written = data.in_file(path.as_str()).and_then(|data| files.write(&path, &data));
+        let written = data.in_file(path.as_str()).and_then(|data| {
+            // A recovery copy has a separate destination. It must not replace someone
+            // else's map, and it must still be possible after the live MSB changed.
+            if files.files().writes_redirected() {
+                return files.write_new(&path, &data);
+            }
+            let review = files.files().review_write(std::slice::from_ref(&path))?;
+            let before = *saved.lock();
+            let source = if before.in_project { files.files().project() } else { files.files().fs() };
+            let current = source.try_read(&path)?;
+            before.bytes.check(current.as_deref(), &text, path.as_str())?;
+            files.write_reviewed(review, &[(&path, &data)])?;
+            // A generator or a list can still fail below. A retry must accept our own MSB.
+            *saved.lock() = SavedMap { bytes: Fingerprint::of(&data), in_project: true };
+            Ok(())
+        });
         let written = written.and_then(|()| others.into_iter().try_for_each(|other| (other.write)(files)));
         written.inspect_err(|error| {
             let missing = msb.ok().and_then(|msb| missing_name(&contents, &msb));

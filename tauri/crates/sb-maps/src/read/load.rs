@@ -44,7 +44,15 @@ impl MapReader {
 
     /// The map as it is saved, from the project if it has the file and else from the game.
     pub fn read(&self, map: &MapInfo) -> Result<MapFile> {
-        self.explained(map, read(&self.project, self.project.files.fs(), map, &self.options))
+        self.read_with_source(map).map(|(file, _)| file)
+    }
+
+    /// Returns the exact bytes that were parsed, including any DCX wrapper. A second read
+    /// at the end of a long load could pick up another program's changes instead.
+    pub fn read_with_source(&self, map: &MapInfo) -> Result<(MapFile, Arc<[u8]>)> {
+        let data = self.explained(map, source(self.project.files.fs(), map))?;
+        let file = self.explained(map, parse(&self.project, map, &data, &self.options))?;
+        Ok((file, data))
     }
 
     /// The map of the game, without the changes of the project.
@@ -60,7 +68,7 @@ impl MapReader {
         }
     }
 
-    fn explained(&self, map: &MapInfo, result: Result<MapFile, Failure>) -> Result<MapFile> {
+    fn explained<T>(&self, map: &MapInfo, result: Result<T, Failure>) -> Result<T> {
         result.map_err(|Failure { key, error }| {
             let message = (self.text)(key, &[map.path.as_str()]);
             let reason = error.message.clone();
@@ -82,9 +90,13 @@ fn read(
     map: &MapInfo,
     options: &ReadOptions,
 ) -> Result<MapFile, Failure> {
+    parse(project, map, &source(files, map)?, options)
+}
+
+fn source(files: &dyn FileSystem, map: &MapInfo) -> Result<Arc<[u8]>, Failure> {
     let data = files.try_read(&map.path).map_err(|error| Failure { key: "MAP_Data_Failed_Read_VPS", error })?;
     let missing = || Failure { key: "MAP_Data_Failed_Find_VPS", error: files.missing(&map.path) };
-    parse(project, map, &data.ok_or_else(missing)?, options)
+    data.ok_or_else(missing)
 }
 
 fn parse(project: &ProjectModel, map: &MapInfo, data: &[u8], options: &ReadOptions) -> Result<MapFile, Failure> {

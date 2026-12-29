@@ -10,11 +10,11 @@ use sb_contract::{AppError, DocId, Project, ProjectType, Result, SaveReport, Tas
 use sb_edit::{Edit, PendingFile, SaveFiles};
 use sb_io::SoulsFile;
 use sb_project::project_model::{compress_for_save, FileEntry, ProjectModel};
-use sb_project::vfs::{Text, VfsPath};
+use sb_project::vfs::{ProjectFiles, Text, VfsPath};
 use sb_scripts::fmg::Fmg;
 use sb_settings::{Localization, Settings};
 
-use super::doc::SavedOccurrence;
+use super::doc::{LooseFile, SavedLoose, SavedOccurrence};
 use super::reading::{fmg_path, in_parallel, AnyBinder, Reader};
 use super::{text_of, Container, FmgDoc, TextBanks};
 
@@ -58,6 +58,7 @@ struct Doc {
     name: String,
     member_path: String,
     occurrence: Option<SavedOccurrence>,
+    loose: Option<SavedLoose>,
     fmg: Arc<Fmg>,
     is_unsaved: bool,
 }
@@ -70,6 +71,7 @@ impl Doc {
             name: fmg.name.clone(),
             member_path: fmg.member_path.clone(),
             occurrence: fmg.occurrence.clone(),
+            loose: fmg.loose.clone(),
             fmg: fmg.fmg().clone(),
             is_unsaved,
         }
@@ -107,39 +109,66 @@ impl Save {
 
     fn write(&self, files: &SaveFiles) -> Result<()> {
         let path = &self.file.path;
-        let review = if self.is_loose {
-            None
-        } else if self.docs.iter().any(|doc| doc.occurrence.is_some()) {
-            // Repeated members are identified by their last written bytes.
-            // Retry here so that approval cannot bypass the update below.
-            Some(files.files().review_write(std::slice::from_ref(path))?)
+        let loose = if self.is_loose {
+            Some(self.docs.first().ok_or_else(|| self.missing("EDITOR_Data_Failed_Locate_External_File"))?)
         } else {
-            Some(files.files().review_save(path)?)
+            None
+        };
+        // Retrying a forced loose save or a repeated member must recheck the
+        // original bytes and record the new ones in the editor on success.
+        let conditional =
+            loose.is_some_and(|doc| !doc.is_unsaved) || self.docs.iter().any(|doc| doc.occurrence.is_some());
+        let review = if conditional {
+            files.files().review_write(std::slice::from_ref(path))?
+        } else {
+            files.files().review_save(path)?
         };
         let mut written = Vec::new();
-        let plain = if self.is_loose { self.loose()? } else { self.binder(files, &mut written)? };
+        let plain = match loose {
+            Some(doc) => doc.bytes()?,
+            None => self.binder(files, &mut written)?,
+        };
         // That of the file. In C#, too, the setting for another one isn't for texts
         let data = compress_for_save(plain, self.compression, &self.text)?;
-        if let Some(review) = review {
-            files.write_reviewed(review, &[(path, &data)])?;
-            // Only a successful write to the project changes the known order of repeated names.
-            if !files.files().writes_redirected() {
-                for (occurrence, bytes) in written {
-                    *occurrence.lock() = bytes;
-                }
+        let redirected = files.files().writes_redirected();
+        if let Some(doc) = loose {
+            if redirected && !review.is_vacant() {
+                return Err(self.loose_changed());
             }
-        } else {
-            files.write(path, &data)?;
+            if !doc.is_unsaved {
+                self.check_loose(files.files(), doc)?;
+            }
+        }
+        files.write_reviewed(review, &[(path, &data)])?;
+        // Failed and recovery saves leave the project's last known contents alone.
+        if !redirected {
+            if let Some(saved) = loose.and_then(|doc| doc.loose.as_ref()) {
+                *saved.lock() = LooseFile { in_project: true, bytes: data.into() };
+            }
+            for (occurrence, bytes) in written {
+                *occurrence.lock() = bytes;
+            }
         }
         tracing::info!("{}", (self.text)("EDITOR_Data_Save_File", &[&self.file.name]));
         Ok(())
     }
 
-    fn loose(&self) -> Result<Vec<u8>> {
-        match self.docs.first() {
-            Some(doc) => doc.bytes(),
-            None => Err(self.missing("EDITOR_Data_Failed_Locate_External_File")),
+    fn loose_changed(&self) -> AppError {
+        AppError::conflict((self.text)("TEXT_Save_Loose_Changed", &[self.file.path.as_str()]))
+    }
+
+    /// A forced save can still sort an unchanged file or create its first project copy.
+    fn check_loose(&self, files: &ProjectFiles, doc: &Doc) -> Result<()> {
+        let saved = doc.loose.as_ref().ok_or_else(|| self.loose_changed())?.lock().clone();
+        let path = &self.file.path;
+        let unchanged = match files.project().try_read(path)? {
+            Some(current) => saved.in_project && current == saved.bytes,
+            None => !saved.in_project && files.fs().try_read(path)?.as_deref() == Some(saved.bytes.as_ref()),
+        };
+        if !unchanged {
+            return Err(self.loose_changed());
         }
+        Ok(())
     }
 
     fn missing(&self, key: &str) -> AppError {

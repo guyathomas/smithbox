@@ -291,6 +291,26 @@ Apple’s `lipo` reads all arguments after `-verify_arch` as CPU names. The deco
 the path first. LLVM’s `lipo` accepted arm64 and universal Mach-O samples and rejected x86_64
 alone. W56 still needs the packaged Mac build.
 
+Three Param Editor tests change a field, then add, copy, remove and reorder rows. They check
+undo, redo, raw data and stay params. C# separately reopened the six synthetic DS2, DS3 and ER
+saves and matched all 113 rows. G2 and G3 still need real installations.
+
+An open MSB now checks the bytes it read or last wrote. A changed or removed project map
+blocks the next save. Eight tests cover edits during loading, approval, retries after a generator
+failure, undo and recovery.
+
+Loose lights and DS2 lighting pairs check the original light data and keep other archive
+members. Eleven tests passed, including a sibling edit, occupied recovery destinations and
+reopening the map.
+
+The Text Editor checks loose DS2 and Scholar FMGs against the files it opened or saved.
+Six tests cover external changes, approved retries, undo and recovery. Forced saves of
+unchanged FMGs now return to the editor after approval.
+
+The Param Editor keeps duplicate and skipped entries separate across edits, extraction,
+undo and retry. A DS3 switch to loose files fills missing params on first use and respects
+later deletions. C# reopened all six row samples again and matched all 113 records.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It
