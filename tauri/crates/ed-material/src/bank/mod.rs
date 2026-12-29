@@ -14,10 +14,11 @@ mod vanilla;
 use std::collections::HashMap;
 use std::sync::{Arc, OnceLock};
 
+use parking_lot::Mutex;
 use sb_contract::{AppError, DocId, Part, ProjectType, Registry, Result};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::vfs::Text;
-use sb_resources::material_definitions::{shader_table, MaterialDefinition, ShaderTable};
+use sb_resources::material_definitions::{shader_table, MaterialDefinition, MaterialPreview, ShaderTable};
 use sb_settings::localization::Argument;
 use sb_settings::Localization;
 
@@ -47,6 +48,9 @@ pub struct MaterialBank {
     /// Files that were removed, with their binder: steps of other views can still change them before they come back.
     gone: HashMap<u32, (DocId, MaterialFile)>,
     lookup: OnceLock<Lookup>,
+    /// Keep the last published source while the user edits a newer one.
+    /// Only material names that the renderer has requested have an entry.
+    preview: Mutex<HashMap<String, (u64, Arc<Material>)>>,
 }
 
 impl Part for MaterialBank {}
@@ -69,7 +73,7 @@ struct Named {
 
 impl MaterialBank {
     fn new(game: ProjectType, binders: Vec<Binder>) -> Self {
-        Self { game, binders, gone: HashMap::new(), lookup: OnceLock::new() }
+        Self { game, binders, gone: HashMap::new(), lookup: OnceLock::new(), preview: Mutex::default() }
     }
 
     pub fn binders(&self) -> &[Binder] {
@@ -129,9 +133,12 @@ impl MaterialBank {
         file(MaterialSource::Matbin).or_else(|| file(MaterialSource::Mtd))
     }
 
-    /// What the renderer does with the material of a short name, `None` without one (`MaterialBank.GetDefinition`). It is
-    /// made anew each time, which takes a few microseconds, so that it always fits what is edited.
+    /// The current edits, even before a preview refresh.
     pub fn definition(&self, name: &str) -> Option<MaterialDefinition> {
+        Some(self.definition_of(name, self.current(name)?))
+    }
+
+    fn current(&self, name: &str) -> Option<&Arc<Material>> {
         let material = |source| {
             let files = self.named(source, name)?.files.iter().rev().filter_map(|file| self.material(*file).ok());
             // C# tells upper and lower case apart here, though not where it looks for the file of a material
@@ -140,9 +147,13 @@ impl MaterialBank {
             files.sort_by_key(|(is_exact, _)| !is_exact);
             files.first().map(|(_, material)| *material)
         };
-        match &**material(MaterialSource::Matbin).or_else(|| material(MaterialSource::Mtd))? {
-            Material::Matbin(matbin) => Some(MaterialDefinition::from_matbin(name, matbin, self.shaders())),
-            Material::Mtd(mtd) => Some(MaterialDefinition::from_mtd(name, mtd, self.shaders(), self.game)),
+        material(MaterialSource::Matbin).or_else(|| material(MaterialSource::Mtd))
+    }
+
+    fn definition_of(&self, name: &str, material: &Material) -> MaterialDefinition {
+        match material {
+            Material::Matbin(matbin) => MaterialDefinition::from_matbin(name, matbin, self.shaders()),
+            Material::Mtd(mtd) => MaterialDefinition::from_mtd(name, mtd, self.shaders(), self.game),
         }
     }
 
@@ -228,7 +239,20 @@ fn load_order(path: &str) -> (bool, Vec<u16>) {
 
 impl sb_resources::material_definitions::Definitions for MaterialEditor {
     fn find(&self, project: &sb_contract::Project, name: &str) -> Option<MaterialDefinition> {
-        project.parts.get::<MaterialBank>().ok()?.definition(name)
+        let bank = project.parts.get::<MaterialBank>().ok()?;
+        let version = project.parts.get::<MaterialPreview>().map_or(0, |preview| preview.version(name));
+        let mut preview = bank.preview.lock();
+        let source = match preview.get(name) {
+            Some((published, source)) if *published == version => source.clone(),
+            _ => {
+                preview.remove(name);
+                let source = bank.current(name)?.clone();
+                preview.insert(name.to_owned(), (version, source.clone()));
+                source
+            }
+        };
+        drop(preview);
+        Some(bank.definition_of(name, &source))
     }
 
     fn available(&self, project: &sb_contract::Project) -> bool {

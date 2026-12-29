@@ -6,10 +6,6 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 
-[lints.cargo]
-# Until its packages are written. The integrator removes what is still unused at the end of the wave
-unused_dependencies = "allow"
-
 [features]
 # Plays through the system's audio device. Only the program with a window has it: on Linux it needs libasound2-dev to build,
 # and nobody hears `headless`

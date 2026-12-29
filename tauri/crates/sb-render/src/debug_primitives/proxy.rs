@@ -134,6 +134,20 @@ impl PrimitiveProxy {
         self.shared.request_refresh();
     }
 
+    /// Copy only a marker's colors, keeping the current pose, selection and draw groups.
+    pub fn recolor(&self, colors: &PrimitiveLook) {
+        {
+            let mut state = self.shared.state.lock();
+            let look = &mut state.look;
+            if look.material.color == colors.material.color && look.highlight == colors.highlight {
+                return;
+            }
+            look.material.color = colors.material.color;
+            look.highlight = colors.highlight;
+        }
+        self.shared.request_refresh();
+    }
+
     /// Whether it is in the scene, so that it is drawn if it is visible
     pub fn is_there(&self) -> bool {
         self.shared.state.lock().placed.is_some()

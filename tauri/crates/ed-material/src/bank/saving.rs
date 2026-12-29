@@ -12,6 +12,7 @@ use sb_contract::{AppError, Project, Result, SaveScope};
 use sb_edit::{is_automatic_save, Edit, PendingFile, SaveFiles};
 use sb_project::project_model::{compress_for_save, ProjectModel};
 use sb_project::vfs::Text;
+use sb_resources::material_definitions::MaterialPreview;
 use sb_settings::{Localization, Settings};
 
 use super::binder::{Binder, Content, MaterialFile, Place, Places};
@@ -72,6 +73,11 @@ pub fn pending_files(project: &Project, scope: SaveScope) -> Result<Vec<PendingF
             if let Some(binder) = bank.binders.iter_mut().find(|binder| binder.doc == doc) {
                 let gone = bank.gone.values_mut().filter(|(of, _)| *of == doc).map(|(_, file)| file);
                 binder.saved(&saved, gone);
+                // A concurrent edit is still pending, even when the older
+                // snapshot was successfully written to disk.
+                if !project.documents().is_unsaved(doc) {
+                    MaterialPreview::saved(project, doc);
+                }
             }
         })
     };

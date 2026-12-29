@@ -60,8 +60,15 @@ struct File {
     path: VfsPath,
     kind: ListKind,
     content: Arc<Content>,
-    saved: Option<Arc<Content>>,
+    saved: Option<Saved>,
     compression: DcxType,
+}
+
+/// The editor snapshot for Revert and the exact encoded list it came from.
+/// Re-encoding the snapshot can change padding, compression and unknown fields.
+struct Saved {
+    content: Arc<Content>,
+    bytes: Arc<[u8]>,
 }
 
 fn bank(project: &Project) -> Option<&Bank> {

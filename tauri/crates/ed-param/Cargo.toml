@@ -6,10 +6,6 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 
-[lints.cargo]
-# Until its packages are written. The integrator removes what is still unused at the end of the wave
-unused_dependencies = "allow"
-
 [dependencies]
 base64.workspace = true
 sb-contract.workspace = true
@@ -23,17 +19,14 @@ sb-io.workspace = true
 sb-params.workspace = true
 sb-process.workspace = true
 ed-text.workspace = true
-chrono.workspace = true
 fancy-regex.workspace = true
 flate2.workspace = true
-icu_collator.workspace = true
 indexmap.workspace = true
 parking_lot.workspace = true
 roxmltree.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.11"
-thiserror.workspace = true
 tracing.workspace = true
 ts-rs.workspace = true
 

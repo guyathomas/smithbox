@@ -47,6 +47,7 @@ fn both_tiles_share_a_document_and_the_same_edited_value_across_reload() {
     assert_eq!(report.saved.iter().filter(|s| s.contains(".nvc")).count(), 1, "{report:?}");
     assert_eq!(read_file::<Nvc>(&world.bytes(&path)).unwrap().0, changed.nvc);
     world.undo();
+    world.outside_change_conflicts(&path);
     let report = save_maps(&world.cx(), Some(&[B.to_owned()])).unwrap();
     assert!(report.failed.is_empty());
     assert_eq!(world.bytes(&path), original);

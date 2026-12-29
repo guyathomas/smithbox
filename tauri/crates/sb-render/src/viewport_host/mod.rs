@@ -26,7 +26,7 @@ mod owner;
 mod selection_box;
 
 use std::collections::HashMap;
-use std::sync::Arc;
+use std::sync::{Arc, Weak};
 
 use parking_lot::Mutex;
 use sb_contract::event::{SettingsChanged, ViewportChange};
@@ -41,6 +41,7 @@ pub use host::ViewportHost;
 pub use input::{InputReader, Step};
 pub use owner::{Eye, Hit, Surroundings, ToolFrame, ViewportOwner, Walk};
 
+use crate::gpu_core::Gpu;
 use crate::mesh_proxies::MeshScene;
 use crate::presenter::{OpenError, ViewportId, Viewports};
 use crate::resources::Resources;
@@ -134,7 +135,7 @@ impl GridTools {
 #[derive(Default)]
 pub struct ViewportHandles {
     open: Mutex<HashMap<ViewportId, ViewportHandle>>,
-    watches_settings: Mutex<bool>,
+    watches_settings: Mutex<Option<Weak<Gpu>>>,
 }
 
 impl ViewportHandles {
@@ -172,6 +173,19 @@ impl From<ViewportError> for AppError {
     }
 }
 
+/// A project can start loading textures before the first viewport opens.
+/// Watch the shared device from the first renderer use, including those uploads.
+pub(crate) fn drawing_card(host: &Arc<Host>) -> Result<Arc<Card>, CardError> {
+    let shared = &host.shared;
+    let card = shared.get::<Graphics>().card(shared)?;
+    let handles = shared.get::<ViewportHandles>();
+    if handles.watches_settings.lock().replace(Arc::downgrade(&card.gpu)).is_none() {
+        host.subscribe(Arc::new(SettingsWatch(Arc::downgrade(host))));
+    }
+    card.gpu.set_wait_after_submit(shared.get::<Settings>().viewport.Viewport_GPU_Wait_After_Submit);
+    Ok(card)
+}
+
 /// Opens a viewport for an editor. Call it from a task, because the first one also opens the graphics card, and without the
 /// project locked if `owner` locks it.
 pub fn open<O: ViewportOwner>(
@@ -180,7 +194,7 @@ pub fn open<O: ViewportOwner>(
     owner: impl FnOnce(&Stage) -> O,
 ) -> Result<(ViewportId, Stage), ViewportError> {
     let shared = &host.shared;
-    let card = shared.get::<Graphics>().card(shared)?;
+    let card = drawing_card(host)?;
     let (stage, queue) = Stage::new(host, &card, options);
     let scene = ViewportHost::new(&stage, queue, owner(&stage))?;
     let viewports = shared.get::<Viewports>();
@@ -191,9 +205,6 @@ pub fn open<O: ViewportOwner>(
 
     let handles = shared.get::<ViewportHandles>();
     handles.open.lock().insert(viewport.id, stage.viewport.clone());
-    if !std::mem::replace(&mut *handles.watches_settings.lock(), true) {
-        host.subscribe(Arc::new(SettingsWatch(Arc::downgrade(&viewports))));
-    }
     Ok((viewport.id, stage))
 }
 
@@ -217,12 +228,18 @@ pub fn close(host: &Host, id: ViewportId) {
 }
 
 /// Viewports show many of the settings
-struct SettingsWatch(std::sync::Weak<Viewports>);
+struct SettingsWatch(Weak<Host>);
 
 impl EventSink for SettingsWatch {
     fn send(&self, event: &Event) {
-        if let (Event::SettingsChanged(_), Some(viewports)) = (event, self.0.upgrade()) {
-            viewports.all_changed();
+        if let (Event::SettingsChanged(_), Some(host)) = (event, self.0.upgrade()) {
+            // Do not open a device to apply a preference or wait for one being created.
+            let handles = host.shared.get::<ViewportHandles>();
+            let gpu = handles.watches_settings.lock().as_ref().and_then(Weak::upgrade);
+            if let Some(gpu) = gpu {
+                gpu.set_wait_after_submit(host.shared.get::<Settings>().viewport.Viewport_GPU_Wait_After_Submit);
+            }
+            host.shared.get::<Viewports>().all_changed();
         }
     }
 }

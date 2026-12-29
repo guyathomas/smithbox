@@ -5,6 +5,8 @@
   import {
     afterSelecting,
     Alias,
+    aliasMode,
+    look,
     EmptyState,
     ErrorPanel,
     HelpButton,
@@ -17,7 +19,8 @@
     type MenuItem,
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, openPanel, openTool } from '$lib/shell'
-  import type { CreatableType } from '../../../bindings/ed-map/page'
+  import { linkedView } from '$lib/shell/linked-view'
+  import type { CreatableType, MapJump } from '../../../bindings/ed-map/page'
   import { actionsOf, deleteObjects } from './actions'
   import { install as selectionMenu } from '../../maptools/selection/actions.svelte'
   import { install as displayKeys } from '../../maptools/display/actions'
@@ -91,6 +94,33 @@
     const row = await api.call('map/contents/reveal', { ...args, object })
     if (row !== null) await list?.reveal(row)
   }
+
+  // The selection arrives when the map finishes loading.
+  const showLink = linkedView(
+    api.id,
+    () => view.view,
+    'map/contents',
+    ['map/maps', 'map/properties', 'map/viewport'],
+    shared,
+  )
+  let opened = $state<number>()
+  const jump = $derived(selection.value?.jump)
+  const active = $derived(jump && jump.request === opened ? jump.object : undefined)
+  async function follow({ request, object }: MapJump) {
+    const shown = await showLink(request, async () => {
+      const row = await api.call('map/contents/reveal', { ...args, text: '', request, object })
+      return row !== null && jump?.request === request
+    })
+    if (!shown) return
+    if (search.text) search = { ...search, text: '' }
+    // Tree retries the active row when the unfolded list arrives.
+    opened = request
+  }
+  $effect(() => {
+    const target = jump
+    if (target && !selection.loading) run(follow(target))
+  })
+
   $effect(() => {
     const wanted = shared.wanted[view.view]
     if (!wanted) return
@@ -286,7 +316,10 @@
   })
 
   const helpTexts = $derived(searchHelp())
-  const cut = $derived(settings.values.MapEditor_Map_Contents_Truncate_Aliases ? 'cut' : 'full')
+  const mapAliases = $derived(
+    aliasMode(settings.values.MapEditor_Map_Contents_Truncate_Aliases, look.Interface_Alias_Wordwrap_Map_Editor),
+  )
+  const objectAliases = $derived(aliasMode(settings.values.MapEditor_Map_Contents_Truncate_Aliases))
 </script>
 
 {#snippet entry(row: ListRow)}
@@ -295,7 +328,7 @@
   <span class={['label', { hidden, none: row.heading && row.open === null }]}>
     <VanillaMark status={row.vanilla}>{label}{unsaved ? '*' : ''}</VanillaMark>
   </span>
-  <Alias text={alias ?? ''} mode={cut} />
+  <Alias text={alias ?? ''} mode={what === 'map' ? mapAliases : objectAliases} />
   {#if what === 'object' && settings.values.MapEditor_MapContentList_DisplayVisibilityIcon}
     <span class="eye">
       <IconButton
@@ -346,8 +379,10 @@
       <p {@attach tooltip(problemText(problem))}>{problemText(problem)}</p>
     {/each}
     <Tree
+      wrap={mapAliases === 'wrap' || objectAliases === 'wrap'}
       bind:this={list}
       source="map/contents"
+      {active}
       {args}
       label={title}
       row={entry}

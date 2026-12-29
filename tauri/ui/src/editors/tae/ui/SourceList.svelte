@@ -2,9 +2,21 @@
 <script lang="ts">
   import { tick } from 'svelte'
   import type { ListRow } from '$lib/api'
-  import { Alias, confirm, EmptyState, ErrorPanel, IconButton, t, Tabs, tooltip, VirtualList } from '$lib/kit'
+  import {
+    Alias,
+    aliasMode,
+    confirm,
+    EmptyState,
+    ErrorPanel,
+    IconButton,
+    t,
+    Tabs,
+    tooltip,
+    VirtualList,
+  } from '$lib/kit'
   import { mergeFromFile } from '$lib/merge/from-file'
   import { defineMenus, openTool, settingsOf } from '$lib/shell'
+  import { linkedView } from '$lib/shell/linked-view'
   import type { SourceKind } from '../../../bindings/ed-tae/ui'
   import Header from './Header.svelte'
   import { saveSettings, settingKeys, sourceCog } from './menus'
@@ -20,6 +32,25 @@
   $effect(() => view.describe(panel?.sourceName ?? ''))
   const source = $derived(panel?.source ?? undefined)
   const kind = $derived(panel?.kind)
+  // SelectSource can activate the owner of an already open source behind a different set of tabs.
+  // Verify the current owner again in case another selection was made while this panel refreshed.
+  const showLink = linkedView(api.id, () => view.view, 'tae/animations', [
+    'tae/sources',
+    'tae/time-acts',
+    'tae/graph',
+    'tae/viewport',
+    'tae/properties',
+  ])
+  const focusOwner = (request: number, name: string) =>
+    showLink(request, async (owner) => {
+      const current = (await api.call('tae/views')).find(({ active }) => active)
+      return panel?.focusRequest === request && current?.view === owner && current.shown === name
+    })
+  $effect(() => {
+    const request = panel?.focusRequest
+    const name = panel?.sourceName
+    if (request && name && !answer.loading) run(focusOwner(request, name))
+  })
   // A link or a search can show one of another tab
   $effect(() => {
     if (source !== undefined && kind) tab = kind
@@ -71,6 +102,12 @@
       },
     ],
   })
+  const aliasStyle = $derived(
+    aliasMode(
+      settings.values.TimeActEditor_Source_List_Truncate_Aliases,
+      settings.values.Interface_Alias_Wordwrap_Model_Editor ?? true,
+    ),
+  )
 </script>
 
 {#snippet line(row: ListRow)}
@@ -79,7 +116,7 @@
     {name}{star}{other && ` [${other}]`}
   </span>
   {#if settings.values.TimeActEditor_Source_List_Display_Aliases}
-    <Alias text={alias} mode={settings.values.TimeActEditor_Source_List_Truncate_Aliases ? 'cut' : 'full'} />
+    <Alias text={alias} mode={aliasStyle} />
   {/if}
 {/snippet}
 
@@ -110,6 +147,7 @@
     >
       {#snippet children(kind)}
         <VirtualList
+          wrap={aliasStyle === 'wrap'}
           bind:this={list}
           source="tae/sources"
           args={{ view: view.view, kind, filter: filter.text, exact: filter.exact }}

@@ -2,7 +2,17 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import type { ListRow } from '$lib/api'
-  import { afterSelecting, Alias, EmptyState, ErrorPanel, IconButton, t, tooltip, VirtualList } from '$lib/kit'
+  import {
+    afterSelecting,
+    Alias,
+    aliasMode,
+    EmptyState,
+    ErrorPanel,
+    IconButton,
+    t,
+    tooltip,
+    VirtualList,
+  } from '$lib/kit'
   import { defineMenus, defineShortcuts, navigate, report } from '$lib/shell'
   import type { AnimationExportWarning, SelectedAnimationClip } from '../../../bindings/ed-animation/page'
   import Header from '../../hkx/ui/Header.svelte'
@@ -105,6 +115,7 @@
       },
     ],
   })
+  const aliasStyle = $derived(aliasMode(settings.values.Interface_AnimationEditor_Clips_Truncate_Aliases))
 </script>
 
 {#snippet line(row: ListRow)}
@@ -116,7 +127,7 @@
       {name}{isNew ? ` ${t('ANIM_Clips_New_Marker')}` : ''}{mark ? ` ${mark}` : ''}
     </span>
     {#if settings.values.Interface_AnimationEditor_Clips_Display_Aliases ?? true}
-      <Alias text={alias} mode={settings.values.Interface_AnimationEditor_Clips_Truncate_Aliases ? 'cut' : 'full'} />
+      <Alias text={alias} mode={aliasStyle} />
     {/if}
   {/if}
 {/snippet}
@@ -191,6 +202,7 @@
       </p>
     {/if}
     <VirtualList
+      wrap={aliasStyle === 'wrap'}
       bind:this={list}
       bind:count={shown}
       source="animation/clip-list"

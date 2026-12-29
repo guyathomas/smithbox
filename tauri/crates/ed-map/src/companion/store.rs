@@ -65,8 +65,13 @@ impl Created {
     }
 
     pub fn write(&mut self, files: &SaveFiles, path: &VfsPath, bytes: Vec<u8>) -> Result<()> {
-        self.check(files, path, true)?;
-        files.write(path, &bytes)?;
+        if self.contains(path) {
+            let review = files.files().review_write(std::slice::from_ref(path))?;
+            self.check(files, path, false)?;
+            files.write_reviewed(review, &[(path, &bytes)])?;
+        } else {
+            files.write_new(path, &bytes)?;
+        }
         self.remember(path, bytes);
         Ok(())
     }
@@ -79,8 +84,9 @@ impl Created {
     }
 
     pub fn remove(&mut self, files: &SaveFiles, path: &VfsPath) -> Result<()> {
+        let review = files.files().review_write(std::slice::from_ref(path))?;
         self.can_remove(files, path)?;
-        if files.files().remove(path)?.is_some() {
+        if files.remove_reviewed(review, path)?.is_some() {
             self.0.remove(path);
         }
         Ok(())

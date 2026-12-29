@@ -5,12 +5,14 @@ use sb_contract::props::{Choice, Options};
 use sb_contract::{Decoration, Project, PropertyRow, Result, Target, Widget};
 use sb_core::props::{rows_of, short_name, FieldOfRow, RowOptions};
 use sb_core::reference_helpers::convert_to_i64;
+use sb_edit::Edit;
 use sb_fields::{FieldDesc, FieldType, Object};
 use sb_settings::settings::ModelEditorSettings;
 use sb_settings::{Localization, Settings};
 use serde_json::json;
 
 use super::references::References;
+use crate::edge::FrameEntry;
 use crate::model_core::{ModelDoc, ModelMeta, ModelViews, ObjectKind};
 use sb_core::props::PropertySearch as Search;
 
@@ -49,6 +51,10 @@ pub(super) fn rows(
         found: RefCell::default(),
     };
     let is_searched = decorator.search.is_some();
+    let edge = target
+        .view
+        .filter(|_| target.objects.len() == 1 && decorator.kind == "EDGE")
+        .zip(project.documents().version(doc.id));
     let rows = rows_of(
         objects[0],
         &RowOptions {
@@ -56,7 +62,13 @@ pub(super) fn rows(
             read_only: doc.is_edge_of_map() && doc.index(ObjectKind::Edge, first).is_some(),
             others: &objects[1..],
             hidden: Some(&|owner, field| decorator.is_hidden(owner, field)),
-            each: Some(&|of, row| decorator.decorate(of, row)),
+            each: Some(&|of, row| {
+                decorator.decorate(of, row);
+                if let (Some((view, revision)), Some(index), "Edges") = (edge, of.index, &*of.field.name) {
+                    let entry = FrameEntry { view, id: doc.id, revision, object: first, index };
+                    row.decorations.push(Decoration::Custom { name: "model/frame-edge".into(), data: json!(entry) });
+                }
+            }),
             ..RowOptions::new(&words, open)
         },
     );

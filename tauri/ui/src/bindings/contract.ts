@@ -102,7 +102,7 @@ export type ErrorCode = "Invalid" | "NotFound" | "NotLoaded" | "Refused" | "Held
 /**
  * Tells the page, the viewport and the servers that something changed. Events are small: whoever needs more asks.
  */
-export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "textures-saved" } & TexturesSaved | { "kind": "previews-changed" } & PreviewsChanged | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "viewport-changed" } & ViewportChanged | { "kind": "locale-changed" } | { "kind": "close-requested" };
+export type Event = { "kind": "doc-changed" } & DocChanged | { "kind": "view-changed" } & ViewChanged | { "kind": "files-changed" } & FilesChanged | { "kind": "task" } & TaskInfo | { "kind": "navigate" } & Navigate | { "kind": "projects-changed" } & ProjectsChanged | { "kind": "textures-saved" } & TexturesSaved | { "kind": "materials-changed" } & MaterialsChanged | { "kind": "previews-changed" } & PreviewsChanged | { "kind": "log" } & LogLine | { "kind": "settings-changed" } & SettingsChanged | { "kind": "viewport-changed" } & ViewportChanged | { "kind": "locale-changed" } | { "kind": "close-requested" };
 
 export type FailedFile = { name: string, error: AppError, };
 
@@ -169,6 +169,11 @@ time: string, level: LogLevel, priority: LogPriority,
 source: string, text: string, details: string | null, };
 
 export type LogPriority = "Low" | "Normal" | "High";
+
+/**
+ * A material edit can settle before the viewports refresh. A save is ready immediately.
+ */
+export type MaterialsChanged = { project: ProjectId, saved: boolean, };
 
 export type Navigate = { project: ProjectId, 
 /**

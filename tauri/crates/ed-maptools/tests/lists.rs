@@ -75,6 +75,84 @@ fn locator_paths_and_load_list_history_are_shared_with_the_editor() {
     assert!(!show(&w, &doc)["dirty"].as_bool().unwrap());
 }
 
+#[test]
+fn an_existing_list_keeps_external_edits_and_stays_dirty_until_retried() {
+    use sb_project::vfs::{ProjectFiles, WriteCheck};
+
+    let path = "/other/default.loadlist";
+    let original = b"#map:/alpha\r\n";
+    let external = b"#map:/bravo\r\n";
+    let w = World::with_project(ProjectType::ER, |root| write(root, path, original));
+    let doc = open(&w, "Load", path);
+    edit(&w, &doc, json!({"Enable":{"row":0,"enabled":true}}));
+    let disk = w.folder.join(format!("project{path}"));
+    let check = || {
+        let report = w.call("map/lists/save", stamp(&w, &doc));
+        assert_eq!(report["failed"][0]["error"]["code"], "Conflict", "{report}");
+        assert_eq!(fs::read(&disk).unwrap(), external);
+        assert!(!disk.with_extension("loadlist.prev").exists());
+        assert_eq!(show(&w, &doc)["dirty"], true);
+    };
+    // Changed since loading, even though the encoded length is unchanged.
+    fs::write(&disk, external).unwrap();
+    check();
+
+    // Changed after comparing the original, while the file checker is running.
+    fs::write(&disk, original).unwrap();
+    let outside = disk.clone();
+    let cx = TaskContext::detached(&w.host, Some(w.id));
+    let files = cx.read(|p| Ok(p.parts.get::<ProjectFiles>()?.clone())).unwrap();
+    files.before_checked_write(move |_, check| {
+        assert!(matches!(check, WriteCheck::Edit));
+        fs::write(&outside, external)?;
+        Ok(())
+    });
+    check();
+    files.before_write(|_| Ok(()));
+    fs::write(&disk, original).unwrap();
+    assert_eq!(w.call("map/lists/save", stamp(&w, &doc))["failed"], json!([]));
+    assert_eq!(fs::read(disk).unwrap(), b"map:/alpha\r\n");
+    assert_eq!(show(&w, &doc)["dirty"], false);
+}
+
+#[test]
+fn a_list_save_records_the_exact_written_revision_while_a_new_edit_remains_open() {
+    use sb_project::vfs::ProjectFiles;
+    use std::sync::{mpsc::channel, Mutex};
+    use std::time::Duration;
+
+    let path = "/other/default.loadlist";
+    let w = World::with_project(ProjectType::ER, |root| write(root, path, b"#map:/alpha\r\n#map:/beta\r\n"));
+    let doc = open(&w, "Load", path);
+    edit(&w, &doc, json!({"Enable":{"row":0,"enabled":true}}));
+    let cx = TaskContext::detached(&w.host, Some(w.id));
+    let files = cx.read(|p| Ok(p.parts.get::<ProjectFiles>()?.clone())).unwrap();
+    let (entered, pending) = channel();
+    let (resume, wait) = channel();
+    let wait = Mutex::new(wait);
+    let timeout = Duration::from_secs(60);
+    files.before_write(move |_| {
+        entered.send(()).unwrap();
+        wait.lock().unwrap().recv_timeout(timeout).unwrap();
+        Ok(())
+    });
+    std::thread::scope(|scope| {
+        let saving = scope.spawn(|| w.call("map/lists/save", stamp(&w, &doc)));
+        pending.recv_timeout(timeout).unwrap();
+        edit(&w, &doc, json!({"Enable":{"row":1,"enabled":true}}));
+        resume.send(()).unwrap();
+        assert_eq!(saving.join().unwrap()["failed"], json!([]));
+    });
+    files.before_write(|_| Ok(()));
+    let disk = w.folder.join(format!("project{path}"));
+    assert_eq!(fs::read(&disk).unwrap(), b"map:/alpha\r\n#map:/beta\r\n");
+    assert_eq!(show(&w, &doc)["dirty"], true);
+    let group = json!({"kind":"Load","revisions":[stamp(&w,&doc)]});
+    assert_eq!(w.call("map/lists/save-kind", group)["failed"], json!([]));
+    assert_eq!(fs::read(disk).unwrap(), b"map:/alpha\r\nmap:/beta\r\n");
+    assert_eq!(show(&w, &doc)["dirty"], false);
+}
+
 fn enfl(path: &str, value: i64) -> Vec<u8> {
     Enfl { strings: vec![path.into()], struct2s: vec![EnflEntry { unk1: value }], ..Default::default() }
         .to_bytes()

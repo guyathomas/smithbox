@@ -60,6 +60,8 @@ export type PinRows = { view: number, change: RowPinChange, };
 
 export type RowInfo = { row: number, id: number, name: string, };
 
+export type RowJump = { label: string, command: string, };
+
 export type RowNamePrompt = { language: string, label: string, };
 
 /**
@@ -119,7 +121,7 @@ group: number | null,
 /**
  * Whether the list has a column for how likely a row is rolled in its group.
  */
-hasChances: boolean, };
+hasChances: boolean, hasEditorLinks: boolean, };
 
 export type SearchParams = { view: number, text: string, };
 
@@ -137,6 +139,7 @@ export const kinds = {
   'param/params/names-answered': 'edit',
   'param/params/export': 'task',
   'param/rows/panel': 'query',
+  'param/rows/jumps': 'query',
   'param/rows/text': 'query',
   'param/rows/selected': 'query',
   'param/rows/pin': 'edit',
@@ -153,6 +156,7 @@ declare module '$lib/api' {
     'param/params/pin': { args: PinParam; result: null }
     'param/params/names-answered': { args: null; result: null }
     'param/rows/panel': { args: RowsOf; result: RowsPanel }
+    'param/rows/jumps': { args: number; result: Array<RowJump> }
     'param/rows/text': { args: TextOfRows; result: string }
     'param/rows/selected': { args: RowsOf; result: Array<number> }
     'param/rows/pin': { args: PinRows; result: null }

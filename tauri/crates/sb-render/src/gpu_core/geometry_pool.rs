@@ -173,10 +173,13 @@ impl GeometryPool {
 
         let state = match (vertices, indices) {
             (Some(vertices), Some(indices)) => {
-                self.gpu.queue.submit([encoder.finish()]);
-                self.footprint.vertices.fetch_add(vertices.size(), Relaxed);
-                self.footprint.indices.fetch_add(indices.size(), Relaxed);
-                BatchState::Resident(GeometryBuffers { vertices, indices })
+                if self.gpu.submit("uploading mesh geometry", encoder.finish()).is_some() {
+                    self.footprint.vertices.fetch_add(vertices.size(), Relaxed);
+                    self.footprint.indices.fetch_add(indices.size(), Relaxed);
+                    BatchState::Resident(GeometryBuffers { vertices, indices })
+                } else {
+                    BatchState::Failed
+                }
             }
             _ => {
                 let size = full.vertices + full.indices;

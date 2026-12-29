@@ -2,6 +2,7 @@ import { untrack } from 'svelte'
 import { SvelteMap } from 'svelte/reactivity'
 import { ApiError, useProject, type Event, type ProjectApi } from '$lib/api'
 import { useViewport } from '$lib/viewport/panels/active.svelte'
+import { rigColor } from '$lib/viewport/panels/colors'
 import type {
   TaeAction as Action,
   TaeChoice as Choice,
@@ -19,7 +20,7 @@ export function invalidation(project: number, view: () => number) {
         !event.keys.length ||
         event.keys.some(
           (key) =>
-            key.startsWith('GFX_') ||
+            (key.startsWith('GFX_') && !rigColor(key)) ||
             key.startsWith('ModelEditor_ModelLoad_') ||
             key === 'Viewport_Enable_Texturing' ||
             key === 'Viewport_Enable_Model_Masks',
@@ -28,6 +29,9 @@ export function invalidation(project: number, view: () => number) {
         return 'reload' as const
       return event.keys.some(
         (key) =>
+          rigColor(key) ||
+          key === 'NodeMeshSize' ||
+          key === 'DummyMeshSize' ||
           key.startsWith('TimeActEditor_') ||
           key.startsWith('Viewport_') ||
           key.startsWith('ProjectileEditor_') ||

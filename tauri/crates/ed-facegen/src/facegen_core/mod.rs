@@ -34,5 +34,6 @@ pub use view::{CopiedGroup, FaceView, FieldSearch, ShownFace};
 
 pub fn register(r: &mut Registry) {
     r.editor(Arc::new(FaceGenEditor));
+    r.service::<dyn ed_param::ui_shell_lists::RowLink>(Arc::new(FaceGenEditor));
     commands::register(r);
 }

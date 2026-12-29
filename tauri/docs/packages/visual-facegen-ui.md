@@ -25,7 +25,12 @@ are in [visual-facegen-core](visual-facegen-core.md).
 - The problems are asked for again after each edit, once they were looked for.
 - "Create Face" is a button at the end of a missing face's line, not only in its menu.
 
-## Left to others
+## Navigation and preview
+
+- In the Param Editor, **Jump → Open in FaceGen Editor** opens a face row directly or follows a
+  character's `npcPlayerFaceGenId`. A direct jump keeps the selected row when two faces share an ID.
+  The editor checks the source again before following a character's reference. A negative ID means no face. The menu is hidden when the editor
+  is disabled. Returning to the Param Editor through References keeps the character row selected.
 
 - The viewport with its menus and filters, the choice of the body, the Animation Browser, the Character Preview and "Dress":
   visual-facegen-viewport.

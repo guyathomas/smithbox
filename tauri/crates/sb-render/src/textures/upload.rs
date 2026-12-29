@@ -57,11 +57,11 @@ pub fn upload(gpu: &Gpu, label: &str, data: &TextureData) -> Result<wgpu::Textur
         view_formats: &[],
         texture_binding_view_dimension: None,
     });
-    if let Some(texture) = &texture {
-        copy(gpu, &staging, &parts, texture, data);
-    }
+    let submitted = texture.as_ref().is_some_and(|texture| copy(gpu, &staging, &parts, texture, data));
     match pollster::block_on(refused.pop()) {
         Some(error) => Err(UploadError::Refused(error.to_string())),
+        None if gpu.lost().is_some() => Err(UploadError::Lost),
+        None if texture.is_some() && !submitted => Err(UploadError::Refused("texture upload failed".to_owned())),
         None => texture.ok_or(UploadError::NoMemory(size.width, size.height)),
     }
 }
@@ -127,7 +127,7 @@ fn stage(gpu: &Gpu, data: &TextureData, parts: &[Part], size: u64) -> Result<wgp
     Ok(buffer)
 }
 
-fn copy(gpu: &Gpu, staging: &wgpu::Buffer, parts: &[Part], texture: &wgpu::Texture, data: &TextureData) {
+fn copy(gpu: &Gpu, staging: &wgpu::Buffer, parts: &[Part], texture: &wgpu::Texture, data: &TextureData) -> bool {
     let mut encoder = gpu.device.create_command_encoder(&Default::default());
     for part in parts {
         let level = data.level_layout(part.level);
@@ -144,7 +144,7 @@ fn copy(gpu: &Gpu, staging: &wgpu::Buffer, parts: &[Part], texture: &wgpu::Textu
         };
         encoder.copy_buffer_to_texture(wgpu::TexelCopyBufferInfo { buffer: staging, layout }, to, level.size);
     }
-    gpu.queue.submit([encoder.finish()]);
+    gpu.submit("uploading a texture", encoder.finish()).is_some()
 }
 
 #[cfg(test)]

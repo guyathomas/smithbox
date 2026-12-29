@@ -5,7 +5,7 @@ use std::fmt::Write;
 use std::sync::Arc;
 
 use sb_contract::list::{ListContent, ListSelection, SelectMode};
-use sb_contract::{Changes, DocId, ListRow, ListSource, Project, Registry, Result};
+use sb_contract::{AppError, Availability, Changes, DocId, Editor, ListRow, ListSource, Project, Registry, Result};
 use sb_core::app_host;
 use sb_edit::Edit;
 use sb_settings::{Localization, Settings};
@@ -15,7 +15,7 @@ use ts_rs::TS;
 
 use super::{parsed, pins_changed};
 use crate::assets::ParamAssets;
-use crate::bank::{ParamBanks, ParamDoc};
+use crate::bank::{Bank, ParamBanks, ParamDoc};
 use crate::edit_core::{format_field, InputRules, ParamView, ParamViews, ReorderRows, HISTORY};
 use crate::references::RowTexts;
 use crate::search_engine::RowSearch;
@@ -25,6 +25,7 @@ use crate::ui_tables::{self, Chances};
 pub fn register(r: &mut Registry) {
     r.list("param/rows", Arc::new(RowList));
     r.query("param/rows/panel", panel);
+    r.query("param/rows/jumps", jumps);
     r.query("param/rows/text", text);
     r.query("param/rows/selected", |project, args: Of| {
         Ok(project.parts.get::<ParamViews>()?.get(args.view)?.rows().to_vec())
@@ -80,6 +81,75 @@ pub struct RowsPanel {
     pub group: Option<i32>,
     /// Whether the list has a column for how likely a row is rolled in its group.
     pub has_chances: bool,
+    pub has_editor_links: bool,
+}
+
+/// Another editor can offer a destination for a row without making the Param Editor depend on it.
+pub trait RowLink: Editor {
+    fn accepts(&self, doc: &ParamDoc) -> bool;
+    fn target(&self, bank: &Bank, doc: &ParamDoc, index: usize) -> Option<RowJump>;
+}
+
+#[derive(Serialize, TS)]
+pub struct RowJump {
+    pub label: String,
+    pub command: String,
+}
+
+fn links(project: &Project, bank: &Bank, doc: &ParamDoc) -> Result<Vec<Arc<dyn RowLink>>> {
+    // A comparison bank can have the same param and row IDs as the project.
+    if bank.get(&doc.name).is_none_or(|own| own.id != doc.id) {
+        return Ok(Vec::new());
+    }
+    let descriptor = app_host::descriptor(project)?;
+    let mut links = project.shared.services::<dyn RowLink>();
+    links.retain(|editor| editor.accepts(doc) && editor.available(&descriptor) == Availability::Available);
+    Ok(links)
+}
+
+fn jumps(project: &Project, row: u32) -> Result<Vec<RowJump>> {
+    let banks = project.parts.get::<ParamBanks>()?;
+    let Some((doc, index)) = banks.find(row) else { return Ok(Vec::new()) };
+    Ok(links(project, &banks.primary, doc)?
+        .iter()
+        .filter_map(|editor| editor.target(&banks.primary, doc, index))
+        .map(|mut jump| {
+            write!(jump.command, "/from-param/{row}").unwrap();
+            jump
+        })
+        .collect())
+}
+
+impl RowJump {
+    /// Resolve a selection while the project is locked for navigation. A menu link
+    /// may already be stale when the last field edit reaches the backend. A direct
+    /// link from another editor can still use just the param name and numeric ID.
+    pub fn resolve(
+        project: &Project,
+        editor: &dyn RowLink,
+        command: &[&str],
+        doc: Option<&ParamDoc>,
+    ) -> Result<Option<u32>> {
+        let ["select", _, id, rest @ ..] = command else { return Ok(None) };
+        if let ["from-param", ..] = rest {
+            let stale = || AppError::conflict(project.shared.get::<Localization>().get("PROPS_Gone"));
+            let [_, uid] = rest else { return Err(stale()) };
+            let source = uid.parse().map_err(|_| stale())?;
+            let current = format!("{}/{}", editor.id(), command.join("/"));
+            if !jumps(project, source)?.iter().any(|jump| jump.command == current) {
+                return Err(stale());
+            }
+            // Duplicate numeric IDs are legal. Only references to another param,
+            // such as a character's face, should look up the first matching ID.
+            if doc.is_some_and(|doc| doc.index(source).is_some()) {
+                return Ok(Some(source));
+            }
+        }
+        Ok(doc.and_then(|doc| {
+            let index = doc.rows_with_id(sb_params::parse_integer(id).ok()?).next()?;
+            Some(doc.row_uid(index))
+        }))
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
@@ -110,6 +180,7 @@ fn panel(project: &Project, args: Of) -> Result<RowsPanel> {
     let (found, error) = found(project, args.view, doc, view.row_search())?;
     panel.docs.extend(searched(project, doc, view.row_search()));
     panel.param = Some(doc.id);
+    panel.has_editor_links = !links(project, &banks.primary, doc)?.is_empty();
     panel.param_name = doc.name.clone();
     panel.search = view.row_search().to_owned();
     panel.search_error = error;

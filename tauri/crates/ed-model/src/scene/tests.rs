@@ -81,7 +81,7 @@ impl Bench {
     }
 
     fn marker(&self, object: u32) -> Vector3 {
-        self.scene.drawn.read().objects[&object].marker_position()
+        self.scene.drawn.read().objects[&object].marker_look().world.translation()
     }
 
     fn target(&mut self) -> Transform {
@@ -104,6 +104,49 @@ impl Bench {
 #[track_caller]
 fn close_to(a: Vector3, b: Vector3) {
     assert!(a.distance(b) < 1e-4, "{a:?} is not {b:?}");
+}
+
+#[test]
+fn mounted_capture_refreshes_matching_materials_without_replacing_unsaved_models() {
+    use sb_resources::material_definitions::MaterialPreview;
+    use std::collections::BTreeSet;
+
+    let Some(b) = Bench::new() else { return };
+    let file = DocId(12345);
+    let mesh = b.objects(ObjectKind::Mesh)[0];
+    let shown = || b.scene.drawn.read().objects[&mesh].mesh_proxy();
+    let capture = |name: &str| {
+        b.world.edit(|p| {
+            MaterialPreview::queue(p, BTreeSet::from([(file, name.to_owned())]));
+            Ok(())
+        });
+        super::synchronize(&b.world.cx(), 0).unwrap().unwrap();
+    };
+    let initial = shown();
+    capture("Unrelated");
+    assert!(Arc::ptr_eq(&initial, &shown()));
+    capture("sKiN");
+    let refreshed = shown();
+    assert!(!Arc::ptr_eq(&initial, &refreshed));
+    b.world.host.shared.update::<Settings, _>(|s| s.material_editor.MaterialEditor_Live_Preview = false);
+    capture("Skin");
+    assert!(Arc::ptr_eq(&refreshed, &shown()));
+    b.world.edit(|p| {
+        MaterialPreview::saved(p, file);
+        Ok(())
+    });
+    b.sync(false);
+    let saved = shown();
+    assert!(!Arc::ptr_eq(&refreshed, &saved));
+
+    b.world.host.shared.update::<Settings, _>(|s| s.material_editor.MaterialEditor_Live_Preview = true);
+    b.world.edit(|p| {
+        p.mark_unsaved(b.model);
+        Ok(())
+    });
+    capture("Skin");
+    assert!(Arc::ptr_eq(&saved, &shown()));
+    assert!(b.world.is_unsaved(b.model));
 }
 
 #[test]
@@ -206,6 +249,34 @@ fn meshes_are_moved_and_drawn_anew() {
 }
 
 #[test]
+fn recoloring_the_rig_preserves_the_selected_marker_and_the_uploaded_model() {
+    let Some(mut bench) = Bench::new() else { return };
+    let bone = bench.objects(ObjectKind::Node)[2];
+    let dummy = bench.objects(ObjectKind::Dummy)[1];
+    let mesh = bench.objects(ObjectKind::Mesh)[0];
+    bench.select(&[bone]);
+    let before = bench.scene.drawn.read().objects[&mesh].mesh_proxy();
+    let positions = [bone, dummy].map(|id| bench.marker(id));
+    bench.world.host.shared.update(|settings: &mut Settings| {
+        settings.graphics.GFX_Renderable_Default_Wireframe_Alpha = 100.;
+        let view = &mut settings.viewport;
+        view.Viewport_Bone_Marker_Base_Color = sb_settings::Vector3::new(1., 0., 1.);
+        view.Viewport_Bone_Marker_Highlight_Color = sb_settings::Vector3::new(0., 1., 0.);
+        view.Viewport_Dummy_Polygon_Base_Color = sb_settings::Vector3::new(0., 0., 1.);
+    });
+    bench.sync(false);
+    let drawn = bench.scene.drawn.read();
+    assert!(Arc::ptr_eq(&before, &drawn.objects[&mesh].mesh_proxy()));
+    let [node, point] = [bone, dummy].map(|id| drawn.objects[&id].marker_look());
+    assert_eq!([node.world.translation(), point.world.translation()], positions);
+    assert!(node.selected);
+    assert!(!point.selected);
+    assert_eq!(node.material.color, [255, 0, 255, 255]);
+    assert_eq!(node.highlight, [0, 255, 0, 255]);
+    assert_eq!(point.material.color, [0, 0, 255, 255]);
+}
+
+#[test]
 fn bones_carry_descendants_once_and_the_labels_move_with_them() {
     let Some(mut bench) = Bench::new() else { return };
     let (nodes, dummies) = (bench.objects(ObjectKind::Node), bench.objects(ObjectKind::Dummy));
@@ -244,6 +315,8 @@ fn bones_carry_descendants_once_and_the_labels_move_with_them() {
     assert_eq!(labels.len(), 10);
     assert_eq!(labels[0]["text"], "Spine");
     assert_eq!(labels[0]["selected"], true);
+    assert_eq!(labels[0]["dummy"], false);
+    assert_eq!(labels.iter().filter(|label| label["dummy"] == true).count(), dummies.len());
     let label = labels.iter().find(|label| label["text"] == "Hand").unwrap();
     let [x, y, z] = serde_json::from_value(label["position"].clone()).unwrap();
     close_to(Vector3::new(x, y, z), bench.marker(hand));

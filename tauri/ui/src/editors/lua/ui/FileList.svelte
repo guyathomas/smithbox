@@ -4,6 +4,8 @@
   import {
     afterSelecting,
     Alias,
+    aliasMode,
+    look,
     EmptyState,
     ErrorPanel,
     Icon,
@@ -74,6 +76,9 @@
     // The list says why it can't be read
     if (open && !row.heading) void api.startTask('lua/open', { container: row.id }).done.catch(() => {})
   }
+  const aliasStyle = $derived(
+    aliasMode(settings.values.LuaEditor_File_List_Truncate_Aliases, look.Interface_Alias_Wordwrap_Model_Editor),
+  )
 </script>
 
 {#snippet file(row: ListRow)}
@@ -88,7 +93,7 @@
     {#if character}
       <span class="muted" {@attach tooltip(t('LUA_FileList_Character_TT', character))}>{character}</span>
       {#if alias}
-        <Alias text={alias} mode={settings.values.LuaEditor_File_List_Truncate_Aliases ? 'cut' : 'full'} />
+        <Alias text={alias} mode={aliasStyle} />
       {/if}
     {/if}
     {#if users && withUsers}
@@ -124,6 +129,7 @@
       <IconButton icon="Crosshairs" label={t('LUA_FileList_Go_To_Selection_TT')} disabled={!jump} onclick={jump} />
     </div>
     <Tree
+      wrap={aliasStyle === 'wrap'}
       bind:this={list}
       source="lua/files"
       label={t('LUA_FileList_Header')}

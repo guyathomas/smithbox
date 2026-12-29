@@ -72,9 +72,9 @@ fn read(
     };
     let mut encoder = gpu.device.create_command_encoder(&Default::default());
     copy(&mut encoder, &buffer);
-    gpu.queue.submit([encoder.finish()]);
+    let submitted = gpu.submit("reading back GPU data", encoder.finish()).ok_or(ReadError::Lost)?;
     buffer.map_async(wgpu::MapMode::Read, .., |_| {});
-    if !gpu.wait() {
+    if !gpu.wait_for(submitted) {
         return Err(ReadError::Lost);
     }
     let mut bytes = buffer.get_mapped_range(..).map_err(|_| ReadError::Lost)?.to_vec();

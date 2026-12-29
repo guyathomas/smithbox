@@ -1,6 +1,7 @@
 <!-- Measures by itself, saves the numbers, and then lets the user try how it feels. -->
 <script lang="ts">
   import { callApp } from '$lib/api'
+  import { inWebview } from '$lib/api/transport'
   import type { Opened } from '../../../../bindings/app/frame-speed'
   import type { PictureInfo } from '../picture'
   import ViewportCanvas from '../ViewportCanvas.svelte'
@@ -31,11 +32,16 @@
       results: [],
       tables: [],
       strict: null,
+      webview: inWebview(),
       wasHidden: document.hidden,
+      lostFocus: !document.hasFocus(),
     }
     const hide = () => (found.wasHidden ||= document.hidden)
+    const blur = () => (found.lostFocus = true)
     const save = async () => (place = await callApp('frame-speed/save', write(found)))
-    document.addEventListener('visibilitychange', hide)
+    const watching = new AbortController()
+    document.addEventListener('visibilitychange', hide, { signal: watching.signal })
+    window.addEventListener('blur', blur, { signal: watching.signal })
     try {
       doing = 'Opening the graphics card'
       opened = found.opened = await callApp('frame-speed/open')
@@ -61,6 +67,7 @@
       found.strict = await callApp('frame-speed/strict')
       found.wrongPixels = await callApp('frame-speed/mixed')
       found.tables = await callApp('frame-speed/tables')
+      watching.abort()
       found.complete = true
       await save()
       report = found
@@ -70,7 +77,7 @@
       failure = found.failure = String(error)
       await save().catch(() => {})
     } finally {
-      document.removeEventListener('visibilitychange', hide)
+      watching.abort()
     }
   }
 
@@ -100,7 +107,10 @@
       This takes about a minute and a half. A scene of stones turns by itself in {setups.length} ways, some of them larger
       than the window.
     </p>
-    <p>Close games and videos first, and leave the window in front until it says that it's done.</p>
+    <p>Close games and videos first. Keep this window visible and focused until the results appear.</p>
+    {#if !inWebview()}
+      <p>This browser run is for diagnostics. Run the Frame Speed desktop program to check viewport delivery.</p>
+    {/if}
     <form
       onsubmit={(event) => {
         event.preventDefault()

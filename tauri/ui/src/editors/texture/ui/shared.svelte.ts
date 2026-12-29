@@ -28,6 +28,7 @@ export const settingKeys = [
   'TextureViewer_File_List_Display_Character_Aliases',
   'TextureViewer_File_List_Display_Asset_Aliases',
   'TextureViewer_File_List_Display_Part_Aliases',
+  'TextureViewer_File_List_Truncate_Aliases',
   'TextureViewerImport_Format',
   'TextureViewerImport_MipMode',
   'TextureViewerImport_MatchSize',

@@ -33,6 +33,13 @@ decides that by editor in the constructor of `VulkanViewport`, here each editor 
 gives another card. Then the page opens its viewport again. What an editor has loaded for the old card is dead: compare the `Card` with
 `Arc::ptr_eq`.
 
+**GPU Crash Diagnostics** in the viewport rendering preferences applies to the current card and its replacement. It is off
+by default. With it on, each renderer thread waits for its submission before another can submit work to that card. A failure
+in `Smithbox.log` names the step, such as uploading geometry, drawing the scene or reading back the picture. A step covers
+one command buffer and may include several shader passes. Turn the switch off after reproducing a problem because waiting
+slows rendering. Closing a viewport or project interrupts the waits on its own workers, including snapshot readback and
+frame delivery. Other views using the same card continue to render.
+
 ## When a picture is drawn
 
 The C# draws all the time. Here only if the page can take a picture and something is new: the camera, the box, a change of the scene, a
@@ -40,6 +47,12 @@ texture that arrived, a setting (by the event `settings-changed`), or what the o
 wait for the graphics card, it goes on without a pause.
 
 A viewport that isn't shown does nothing at all. Changes that were sent to its scene, and loads, wait until it is shown.
+
+## Camera controls
+
+While the right mouse button is held to look around, keys go to the camera. Ctrl slows movement, so Ctrl+S moves backward
+and Ctrl+D moves right without saving or duplicating an object. Editor shortcuts work again when the button is released.
+This also applies when the webview denies pointer lock and the camera uses a captured drag.
 
 ## Different from the C#
 

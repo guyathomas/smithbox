@@ -6,8 +6,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use common::*;
+use ed_tae::tae_data::TimeActEditor;
 use ed_tae::tae_edit::{history, TimeActViews};
-use sb_contract::{assert_bindings, ProjectType, SaveScope};
+use sb_contract::{assert_bindings, Editor, ProjectType, SaveScope};
 use sb_edit::Edit;
 use sb_scripts::tae::AnimMiniHeader;
 use serde_json::{json, Value};
@@ -111,6 +112,35 @@ impl World {
 const SOURCES: &str = "tae/sources";
 const TIME_ACTS: &str = "tae/time-acts";
 const ANIMATIONS: &str = "tae/animations";
+
+#[test]
+fn a_time_act_link_focuses_the_existing_owner_without_replacing_the_other_source() {
+    let world = elden_ring();
+    world.show("c3000", "a000");
+    let animation = world.id(ANIMATIONS, "a000_003000");
+    world.select(world.id(TIME_ACTS, "a001"));
+    let other = world.edit(TimeActViews::open);
+    let player = world.source("c0000");
+    world.edit(|p| TimeActViews::select_source(p, other, player));
+    let second = || world.call("tae/view/panels", json!({ "view": other })).unwrap();
+    assert_eq!(world.panels()["focusRequest"], Value::Null);
+    world.edit(|p| TimeActEditor.navigate(p, &["select", "c3000", "3000"]));
+    let selected = world.panels();
+    let request = selected["focusRequest"].as_u64().unwrap();
+    assert_eq!(world.call("tae/view/restore", Value::Null).unwrap(), 2);
+    assert_eq!(world.call("tae/views", Value::Null).unwrap()[0]["active"], true);
+    assert_eq!(world.panels()["focusRequest"], request);
+    assert_eq!(selected["animation"], animation);
+    assert_eq!(second()["source"], player);
+    assert_eq!(second()["focusRequest"], Value::Null);
+    // Clicking a different tab does not replay the old link. Picking the source from that tab focuses it again.
+    world.edit(|p| TimeActViews::activate(p, other));
+    assert_eq!(world.panels()["focusRequest"], Value::Null);
+    let enemy = world.source("c3000");
+    assert_eq!(world.edit(|p| TimeActViews::select_source(p, other, enemy)), 0);
+    assert_ne!(world.panels()["focusRequest"].as_u64().unwrap(), request);
+    assert_eq!(second()["source"], player);
+}
 
 #[test]
 fn the_lists_follow_the_view() {

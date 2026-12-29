@@ -1,7 +1,10 @@
 //! AIP lists share a BND4. On DS2 the two kinds of light data share the GI binder
 //! with the lights. Always patch the latest bytes, including another job's changes.
 
-use crate::{companion::Writing, session::FileKind};
+use crate::{
+    companion::{Fingerprint, SavedBytes, Writing},
+    session::FileKind,
+};
 use sb_containers::{read_file_with, BinderFile, Bnd4, Bnd4Reader, Bxf4, Bxf4Reader, ReadOptions};
 use sb_contract::{AppError, Result};
 use sb_edit::SaveFiles;
@@ -63,38 +66,50 @@ impl Storage {
         Ok(Some(bytes))
     }
 
-    fn entry<'a>(&self, files: &'a mut [BinderFile]) -> Result<&'a mut BinderFile> {
-        files
-            .iter_mut()
-            .find(|f| self.matches(f.name.as_deref()))
-            .ok_or_else(|| AppError::conflict(format!("The entry in {} is missing", self.path)))
+    fn entry<'a>(&self, files: &'a mut [BinderFile], writing: &Writing) -> Result<&'a mut BinderFile> {
+        let mut matches = files.iter_mut().filter(|f| self.matches(f.name.as_deref()));
+        let file = matches.next().filter(|_| matches.next().is_none());
+        file.ok_or_else(|| Fingerprint::changed(&writing.text, self.path.as_str()))
     }
 
     pub fn write(
         &self,
         files: &SaveFiles,
         writing: &Writing,
+        saved: &SavedBytes,
         update: impl FnOnce(&[u8]) -> Result<Option<Vec<u8>>>,
     ) -> Result<()> {
+        let review = files.files().review_write(&self.paths())?;
+        let mut published = None;
+        let update = |data: &[u8]| {
+            saved.lock().check(Some(data), &writing.text, self.member.as_deref().unwrap_or(self.path.as_str()))?;
+            let new = update(data)?;
+            published = new.as_deref().map(Fingerprint::of);
+            Ok::<_, AppError>(new)
+        };
         let fs = files.files().fs();
         let bytes = fs.read(&self.path)?;
         if let Some(path) = &self.data {
             let mut binder = Bxf4::read_with(&bytes, &fs.read(path)?, &writing.options)?;
-            let file = self.entry(&mut binder.files)?;
+            let file = self.entry(&mut binder.files, writing)?;
             if let Some(new) = update(&file.bytes)? {
                 file.bytes = new;
                 let (header, data) = binder.write()?;
-                files.write_pair((&self.path, &header), (path, &data))?;
+                files.write_reviewed(review, &[(&self.path, &header), (path, &data)])?;
             }
         } else if self.aip {
             let (mut binder, compression) = read_file_with::<Bnd4>(&bytes, &writing.options)?;
-            let file = self.entry(&mut binder.files)?;
+            let file = self.entry(&mut binder.files, writing)?;
             if let Some(new) = update(&file.bytes)? {
                 file.bytes = new;
-                files.write(&self.path, &writing.pack(binder.to_bytes()?, compression)?)?;
+                let packed = writing.pack(binder.to_bytes()?, compression)?;
+                files.write_reviewed(review, &[(&self.path, &packed)])?;
             }
         } else if let Some(new) = update(&bytes)? {
-            files.write(&self.path, &new)?;
+            files.write_reviewed(review, &[(&self.path, &new)])?;
+        }
+        if let Some(fingerprint) = published {
+            *saved.lock() = fingerprint;
         }
         Ok(())
     }

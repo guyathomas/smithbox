@@ -1,9 +1,10 @@
-use ed_param::bank::ParamEditor;
+use ed_param::bank::{Bank, ParamDoc, ParamEditor};
+use ed_param::ui_shell_lists::{RowJump, RowLink};
 use sb_contract::{AppError, Availability, Descriptor, Editor, Project, Result, SaveReport, SaveScope, TaskContext};
 use sb_project::project_model;
 use sb_settings::Localization;
 
-use super::params::ProjectileParams;
+use super::params::{is_bullet_param, is_spell_param, ProjectileParams};
 use super::simulator::Simulator;
 
 /// The editor's id.
@@ -12,6 +13,20 @@ pub(super) const EDITOR: &str = "projectile";
 /// The Projectile Editor as the host knows it. Its rows are those of the Param Editor, with their history and their saving.
 #[derive(Debug)]
 pub struct ProjectileEditor;
+
+impl RowLink for ProjectileEditor {
+    fn accepts(&self, doc: &ParamDoc) -> bool {
+        is_bullet_param(doc) || is_spell_param(doc)
+    }
+
+    fn target(&self, _bank: &Bank, doc: &ParamDoc, index: usize) -> Option<RowJump> {
+        let id = doc.param().rows().get(index)?.id;
+        Some(RowJump {
+            label: "PARAM_RowWindow_Context_Action_Open_In_Projectile_Editor".into(),
+            command: format!("{EDITOR}/select/{}/{id}", doc.name),
+        })
+    }
+}
 
 impl Editor for ProjectileEditor {
     fn id(&self) -> &'static str {
@@ -49,10 +64,8 @@ impl Editor for ProjectileEditor {
             return Err(AppError::unsupported(format!("There is no \"{EDITOR}/{}\"", command.join("/"))));
         };
         let params = ProjectileParams::of(project)?;
-        let row = params.shown().into_iter().find(|doc| doc.name.eq_ignore_ascii_case(param)).and_then(|doc| {
-            let index = doc.rows_with_id(sb_params::parse_integer(id).ok()?).next()?;
-            Some(doc.row_uid(index))
-        });
+        let doc = params.shown().into_iter().find(|doc| doc.name.eq_ignore_ascii_case(param));
+        let row = RowJump::resolve(project, self, command, doc)?;
         let Some(row) = row else {
             let words = project.shared.get::<Localization>();
             return Err(AppError::not_found(words.format("PROJECTILE_Select_Missing_Row", &[param, id])));

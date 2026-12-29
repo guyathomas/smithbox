@@ -7,6 +7,7 @@ import { chooseExportFolder } from './files'
 import { run } from './shared.svelte'
 
 export const settingKeys = [
+  'Interface_Alias_Wordwrap_Model_Editor',
   'TimeActEditor_Source_List_Display_Aliases',
   'TimeActEditor_Source_List_Truncate_Aliases',
   'TimeActEditor_TimeAct_List_Display_Aliases',
@@ -55,10 +56,14 @@ const jumpItem = (kind: 'Source' | 'Selection' | 'Animation', jump: (() => void)
 
 const aliasItems = (list: 'Source' | 'TimeAct', settings: Switches): MenuItem[] => {
   const aliases = `TimeActEditor_${list}_List_Display_Aliases` as const
+  const truncate = `TimeActEditor_${list}_List_Truncate_Aliases` as const
   return [
     onOff(settings, aliases, 'EDITOR_Alias_Display'),
-    onOff(settings, `TimeActEditor_${list}_List_Truncate_Aliases`, 'EDITOR_Alias_Truncate', {
+    onOff(settings, truncate, 'EDITOR_Alias_Truncate', {
       disabled: !settings.values[aliases],
+    }),
+    onOff(settings, 'Interface_Alias_Wordwrap_Model_Editor', 'TAE_SourceWindow_Wrap_Aliases', {
+      disabled: !settings.values[aliases] || !!settings.values[truncate],
     }),
   ]
 }

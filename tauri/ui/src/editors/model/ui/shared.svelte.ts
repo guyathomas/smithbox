@@ -56,6 +56,8 @@ export class Shared {
 
   /** The views whose contents are to show what is selected, once. */
   readonly wanted = $state<Record<number, boolean>>({})
+  /** Explicit model links also bring another view's tabs forward, once per request. */
+  lastJump = 0
   /** The model root opened Make Variant in this view. */
   readonly makeVariant = $state<Record<number, string | undefined>>({})
   /** Selects an object as a click in the contents does. */

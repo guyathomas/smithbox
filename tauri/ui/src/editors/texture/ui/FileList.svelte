@@ -1,7 +1,18 @@
 <!-- The containers with textures, by category (`TexContainerList.cs`). A click opens one in this view. -->
 <script lang="ts">
   import { resource, type ListRow } from '$lib/api'
-  import { Alias, EmptyState, ErrorPanel, IconButton, Select, t, tooltip, VanillaMark, VirtualList } from '$lib/kit'
+  import {
+    Alias,
+    aliasMode,
+    EmptyState,
+    ErrorPanel,
+    IconButton,
+    Select,
+    t,
+    tooltip,
+    VanillaMark,
+    VirtualList,
+  } from '$lib/kit'
   import { defineMenus, defineShortcuts } from '$lib/shell'
   import type { TextureCategory } from '../../../bindings/ed-texture/lists'
   import type { ExportWhat } from '../../../bindings/ed-texture/transfer'
@@ -24,6 +35,7 @@
   const { api, view, answer, shared } = textures
   const panel = $derived(textures.panel)
   const settings = useSettings()
+  const aliasStyle = $derived(aliasMode(settings.values.TextureViewer_File_List_Truncate_Aliases))
   const title = $derived(t('TEXVIEW_ContainerList_Header_Containers'))
   let list = $state<ReturnType<typeof VirtualList>>()
   let search = $state.raw(everything)
@@ -128,7 +140,7 @@
           {row.cells[0]}
         </VanillaMark>{/if}
     </span>
-    <Alias text={row.cells[1] ?? ''} mode="cut" />
+    <Alias text={row.cells[1] ?? ''} mode={aliasStyle} />
   </span>
 {/snippet}
 
@@ -172,6 +184,7 @@
       args={{ view: view.view, category, ...search }}
       label={title}
       row={container}
+      wrap={aliasStyle === 'wrap'}
       multiple={false}
       outdated={textures.filesOutdated}
       menu={(row) => (row ? containerMenu(rowOf(row), settings, actions) : [])}
@@ -214,7 +227,8 @@
   }
 
   .path {
-    flex: 0 1 auto;
+    flex: 0 0 auto;
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

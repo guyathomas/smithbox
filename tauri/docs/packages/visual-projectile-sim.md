@@ -73,20 +73,20 @@ As in C#, the first row with an ID is the one that flies, also when a later one 
 - Sekiro and Armored Core VI mark lobbed bullets with `isHowitzer`, which is never read. They fly straight, also here, and without a note.
   Their limits are in other fields (`elevationMinAngle`, `initMinVellocity`), and whether the same arithmetic holds isn't known.
 
-## Left to the others
+## Connections with the other packages
 
 - visual-projectile-ui: the row list with its filters, the properties, the viewport (lines, effects, sounds of hits), the settings tool. The
   viewport calls `advance` once a frame. The page asks for `projectile/shown` again on `view-changed` of `projectile`
   and of `param` (the params were read again, with other ids), on a change of its `docs`, on a change of the settings group and on
   `locale-changed`. When the editor is hidden it calls `play` with `Pause` (C#: `Suspend`). "Open in Param Editor" of a track is
-  `param/select/-1/<bullets.name>/<track.id>`. The Param Editor's row menu needs "Open in Projectile Editor" for the params of
-  `projectile/params` (C#: `ParamRowWindow.cs` 1529): nothing sends that link yet. `ProjectileEditor::reveal` and per-view saving belong
-  into `editor.rs`, as an editor is registered once.
+  `param/select/-1/<bullets.name>/<track.id>`. The Param Editor's row menu offers "Open in Projectile Editor" for the params of
+  `projectile/params` (C# `ParamRowWindow.cs` 1529). The [UI](visual-projectile-ui.md) and `ProjectileEditor`
+  provide the link and share the Param Editor's save operation.
 - script-tae-effects-combo and the Lua Editor's time acts: `cast_bullets` and `run`, with `SimulationSettings::of` changed as they need.
 - script-tae-playback: `spells` and `cast_bullets` for the status of a cast (`TimeActEventResolver.GetMagicStatus`). `packages.tsv` doesn't
   have that dependency yet.
 - core-mcp-tools-data: `ProjectileParams` and `run` give what its tools show. The names of `SpellSlot`, `Warnings` and `Ignored`, which C#
-  writes with `ToString`, and the JSON of a `BulletDefinition` are still to be written.
+  writes with `ToString`, and the JSON of a `BulletDefinition` are in `sb-servers/src/mcp_host/data/projectiles`.
 
 ## For the maintainer to check
 

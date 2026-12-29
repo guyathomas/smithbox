@@ -2,8 +2,8 @@
 
 use std::collections::HashSet;
 
-use ed_map::session::{navigate, select, HeldMaps, MapSession, MapViews};
-use sb_contract::list::{ListContent, ListSelection, SelectMode};
+use ed_map::session::{navigate, HeldMaps, MapSession, MapView, MapViews};
+use sb_contract::list::{ListContent, ListSelection};
 use sb_contract::{ListRow, Project, Result};
 use sb_core::filter::{Candidate, Filter};
 use sb_maps::query_core::{Category, EditorMaps, EntryKey, QueryMatch, Resolver};
@@ -40,8 +40,12 @@ pub(super) fn labelled(found: &QueryMatch, label: &str, with_map: bool) -> Strin
     }
 }
 
-/// What is selected in a view, to mark the rows about it. By name, as a map that was read and then loaded has other objects.
-pub(super) struct Marked<'a>(HashSet<(&'a str, Category, String)>);
+/// A live result has an exact ID. A map read from disk or since reopened needs a name lookup instead.
+pub(super) struct Marked<'a> {
+    selected: &'a MapView,
+    session: &'a MapSession,
+    names: HashSet<(&'a str, Category, String)>,
+}
 
 impl<'a> Marked<'a> {
     pub fn new(project: &'a Project, view: u32) -> Result<Self> {
@@ -54,11 +58,20 @@ impl<'a> Marked<'a> {
             };
             Some((map.name(), category, map.name_of(object).into_owned()))
         };
-        Ok(Self(entries.into_iter().filter_map(entry).collect()))
+        Ok(Self {
+            selected: project.parts.get::<MapViews>()?.get(view)?,
+            session: project.parts.get::<MapSession>()?,
+            names: entries.into_iter().filter_map(entry).collect(),
+        })
     }
 
     fn has(&self, found: &QueryMatch) -> bool {
-        !self.0.is_empty() && self.0.contains(&(&*found.map.name, found.entry.category, found.entry.name.clone()))
+        if found.entry.id.is_some_and(|id| self.selected.is_selected(id)) {
+            return true;
+        }
+        !self.names.is_empty()
+            && self.names.contains(&(&*found.map.name, found.entry.category, found.entry.name.clone()))
+            && found.entry.id.is_none_or(|id| self.session.map_of(id).is_err())
     }
 }
 
@@ -80,10 +93,7 @@ pub(super) fn jump(project: &mut Project, view: u32, map: &str, entry: &EntryKey
         object = Resolver::of_open(entries).resolve(entry).and_then(|found| found.id);
     });
     match object {
-        Some(object) => {
-            MapViews::update(project, view, |view| view.show_map(Some(map)))?;
-            select(project, view, &[object], SelectMode::Replace)
-        }
+        Some(object) => MapViews::go_to(project, object),
         None => navigate(project, &["select", map, &entry.name, &format!("{:?}", entry.category)]),
     }
 }

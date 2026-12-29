@@ -5,12 +5,14 @@ use ed_preview::composition::Appearance;
 use ed_preview::wardrobe::Dependencies;
 use sb_assets::flver::flver2::Flver2;
 use sb_contract::{AppError, DocId, Project, Result, TaskContext};
+use sb_edit::Edit;
 use sb_io::{Matrix4x4, Quaternion};
 use sb_render::collision::{collision_color, transparent, CollisionResource};
 use sb_render::debug_primitives::{Marker, PrimitiveProxy};
 use sb_render::mesh_proxies::{HasMeshes, MeshLook, MeshProxy, MeshSource};
 use sb_render::resources::{AccessLevel, Container, LoadContext, Source};
 use sb_render::scene_core::{RenderSet, SelectableId};
+use sb_resources::material_definitions::MaterialPreview;
 use sb_settings::{ModelEditorSettings, RenderFilter, Settings};
 use sb_viewport::{BoundingBox, Transform};
 use std::collections::{HashMap, HashSet};
@@ -49,6 +51,8 @@ pub(super) struct Snapshot {
     loading: Loading,
     name: String,
     flver: Arc<Flver2>,
+    unsaved: bool,
+    material_revision: u64,
     appearance: Option<Appearance>,
     params: Dependencies,
     display: Quaternion,
@@ -88,6 +92,11 @@ impl Snapshot {
             loading,
             name: model.name.clone(),
             flver: model.flver().clone(),
+            unsaved: project.documents().is_unsaved(doc),
+            material_revision: MaterialPreview::revision(
+                project,
+                model.flver().materials.iter().map(|m| m.mtd.as_str()),
+            ),
             appearance: view.preview.appearance(project, model)?,
             params: view.preview.dependencies(project, model),
             display: view.display_rotation(),
@@ -148,9 +157,15 @@ pub(super) struct DrawnObject {
 
 impl DrawnObject {
     #[cfg(test)]
-    pub fn marker_position(&self) -> sb_io::Vector3 {
+    pub fn mesh_proxy(&self) -> Arc<MeshProxy> {
+        let Proxy::Mesh(proxy) = &self.proxy else { panic!("expected a mesh") };
+        proxy.clone()
+    }
+
+    #[cfg(test)]
+    pub fn marker_look(&self) -> sb_render::debug_primitives::PrimitiveLook {
         let Proxy::Marker(proxy) = &self.proxy else { panic!("expected a marker") };
-        proxy.look().world.translation()
+        proxy.look()
     }
 
     fn collision(
@@ -190,6 +205,7 @@ impl DrawnObject {
 #[derive(Default)]
 pub(super) struct Drawn {
     pub doc: Option<DocId>,
+    colors: Weak<Settings>,
     loading: Loading,
     pub editor: Option<Arc<crate::collision::Session>>,
     pub show_collision: bool,
@@ -210,10 +226,15 @@ pub(super) struct Drawn {
     node_ids: Vec<u32>,
     dummy_ids: Vec<u32>,
     flver: Weak<Flver2>,
+    material_revision: u64,
     /// Geometry drawn by a temporary mesh transform until the edited FLVER is uploaded.
     moved: Option<Weak<Flver2>>,
     collision: Option<Weak<sb_havok::HavokDocument>>,
     triangles: u32,
+}
+
+fn layer_color(settings: &Settings, collision: &Collision) -> [u8; 4] {
+    collision_color(&settings.viewport, &collision.name, collision.binder.as_deref().unwrap_or(""), false)
 }
 
 fn failed(error: impl std::fmt::Display) -> AppError {
@@ -236,6 +257,7 @@ impl Drawn {
             && self.moved.as_ref().is_none_or(|last| last.ptr_eq(&now));
         let collision = snapshot.collision.as_ref().and_then(|(_, c)| c.document.as_ref());
         self.doc == Some(snapshot.doc)
+            && (snapshot.unsaved || self.material_revision == snapshot.material_revision)
             && self.loading == snapshot.loading
             && self.appearance == snapshot.appearance
             && self.params.costume == snapshot.params.costume
@@ -260,6 +282,7 @@ impl Drawn {
             node_ids: snapshot.nodes.clone(),
             dummy_ids: snapshot.dummies.clone(),
             flver: Arc::downgrade(&snapshot.flver),
+            material_revision: snapshot.material_revision,
             appearance: snapshot.appearance.clone(),
             params: snapshot.params.clone(),
             ..Default::default()
@@ -305,12 +328,7 @@ impl Drawn {
         }
         if let Some((id, collision)) = &snapshot.collision {
             if let Some(document) = &collision.document {
-                let color = collision_color(
-                    &settings.viewport,
-                    &collision.name,
-                    collision.binder.as_deref().unwrap_or(""),
-                    false,
-                );
+                let color = layer_color(settings, collision);
                 let translucent = transparent(&settings.viewport, scene.stage.options.game);
                 let resource = CollisionResource::from_document(
                     &scene.assets.card.resources,
@@ -426,7 +444,13 @@ impl Drawn {
             .reduce(BoundingBox::combine)
     }
 
-    pub fn apply(&mut self, snapshot: &Snapshot, settings: &Settings, visibility: ViewportState) -> ModelPicture {
+    pub fn apply(&mut self, snapshot: &Snapshot, settings: &Arc<Settings>, visibility: ViewportState) -> ModelPicture {
+        let colors = Arc::downgrade(settings);
+        let recolor = !self.colors.ptr_eq(&colors);
+        self.colors = colors;
+        let markers = recolor.then(|| {
+            [Marker::Bone, Marker::Dummy].map(|marker| marker.look(&settings.viewport, &settings.graphics).look)
+        });
         self.editor.clone_from(&snapshot.editor);
         self.edge.clone_from(&snapshot.edge);
         self.show_collision = snapshot.loading.collisions
@@ -482,6 +506,11 @@ impl Drawn {
             object.selected = chosen;
             match &object.proxy {
                 Proxy::Mesh(proxy) => {
+                    if recolor && object.kind == ObjectKind::Collision {
+                        if let Some((_, collision)) = &snapshot.collision {
+                            proxy.recolor_collision(0, layer_color(display_settings, collision));
+                        }
+                    }
                     if changed {
                         proxy.change(|look| {
                             look.visible = visible;
@@ -493,6 +522,9 @@ impl Drawn {
                     }
                 }
                 Proxy::Marker(proxy) => {
+                    if let Some([bone, dummy]) = &markers {
+                        proxy.recolor(if object.kind == ObjectKind::Dummy { dummy } else { bone });
+                    }
                     if changed {
                         proxy.change(|look| {
                             look.visible = visible;
@@ -567,7 +599,12 @@ impl Drawn {
                 let p = proxy.look().world.translation();
                 labels.push((
                     id,
-                    ModelLabel { text: object.label.clone(), position: [p.x, p.y, p.z], selected: object.selected },
+                    ModelLabel {
+                        text: object.label.clone(),
+                        position: [p.x, p.y, p.z],
+                        selected: object.selected,
+                        dummy: object.kind == ObjectKind::Dummy,
+                    },
                 ));
             }
         }

@@ -6,13 +6,14 @@
   import { liveSettings } from '$lib/settings'
   import { openTool, shell, useView } from '$lib/shell'
   import { editorViewport, Labels, Viewport, ViewportStatus } from '$lib/viewport/panels'
+  import { mapColor } from '$lib/viewport/panels/colors'
   import { controlMenu } from '$lib/viewport/panels/tools'
   import type { FrameScope, MapPicture, PresetView } from '../../../bindings/ed-map/scene'
   import { mountRecorder, releaseRecorder } from '../recording/recorder.svelte'
   import RegionIcons from './RegionIcons.svelte'
   import Dressing from './Dressing.svelte'
   import { isOf, run, sharedOf } from './shared.svelte'
-  import { filtersOf, presetFilters, regionName } from './viewport-filters'
+  import { collisionChoices, filtersOf, presetFilters, regionName, supportedLayers } from './viewport-filters'
   import WalkOverlay from '../../maptools/first-person/WalkOverlay.svelte'
   import { navigationFilter } from '../../maptools/nav/filter'
   import Compass from '../../maptools/overlays/Compass.svelte'
@@ -56,6 +57,7 @@
   const scene = editorViewport<MapPicture>({
     api,
     settings,
+    materials: true,
     active: () => active,
     beforeRelease: (id) => releaseRecorder(api, id),
     open: () => api.startTask('map/viewport/open', { view: view.view }).done,
@@ -85,8 +87,7 @@
         if (
           event.keys.some(
             (key) =>
-              key.startsWith('GFX_') ||
-              key.startsWith('Viewport_Collision_') ||
+              ((key.startsWith('GFX_') || key.startsWith('Viewport_Collision_')) && !mapColor(key)) ||
               key.startsWith('Viewport_Navmesh_') ||
               key === 'Viewport_Enable_Texturing' ||
               key === 'Viewport_Enable_Model_Masks' ||
@@ -100,6 +101,7 @@
           return 'reload'
         return event.keys.some(
           (key) =>
+            mapColor(key) ||
             key.startsWith('MapEditor_') ||
             key.startsWith('Viewport_Map_') ||
             key.startsWith('Viewport_GI_') ||
@@ -194,11 +196,6 @@
   const recorder = $derived(transport.current)
   const game = $derived(shell.gameOf(api.id))
   const types = $derived(filtersOf(game))
-  const layers = [
-    ['Low', 'MapEditor_Display_Low_Collision'],
-    ['High', 'MapEditor_Display_High_Collision'],
-    ['Fall', 'MapEditor_Display_FallProtection_Collision'],
-  ] as const
 
   function region(name: string | null, shown: boolean) {
     if (scene.id !== undefined) run(api.call('map/viewport/region', { viewport: scene.id, name, shown }))
@@ -242,17 +239,13 @@
       const preset = config[`Viewport_Filter_Preset_${index}`]
       return { label: preset.Name, onselect: () => run(settings.change(presetFilters(preset.Filters))) }
     })
-    const layersShown = layers.filter(([, key]) => config[key]).length
-    const collision = layers.map(([text, key]) => {
-      const disabled = layersShown === 1 && config[key]
-      return {
-        label: t(`VIEWPORT_Editor_Map_${text}`),
-        checked: config[key],
-        disabled,
-        tip: disabled ? t('VIEWPORT_Editor_Map_Layer_Tip') : undefined,
-        onselect: () => run(settings.change({ [key]: !config[key] })),
-      }
-    })
+    const collision = collisionChoices(supportedLayers(game), config).map(({ layer, checked, change }) => ({
+      label: t(`VIEWPORT_Editor_Map_${layer === 'FallProtection' ? 'Fall' : layer}`),
+      checked,
+      disabled: !change,
+      tip: change ? undefined : t('VIEWPORT_Editor_Map_Layer_Tip'),
+      onselect: () => change && run(settings.change(change)),
+    }))
     const regions =
       shown?.regions.map(({ name, count, shown }) => {
         const label = regionName(game, name)
@@ -266,7 +259,7 @@
     return [
       { label: t('VIEWPORT_Editor_Map_Filters'), items: buttons },
       { label: t('VIEWPORT_Editor_Map_Presets'), items: presets },
-      { label: t('VIEWPORT_Editor_Map_Layers'), items: collision },
+      ...(collision.length ? [{ label: t('VIEWPORT_Editor_Map_Layers'), items: collision }] : []),
       { label: t('MAP_ToolWindow_Viewport_Filters'), onselect: () => openTool('map/overlays') },
       ...(guide.value?.patrol == null
         ? []
@@ -374,7 +367,9 @@
         {/each}
       {/snippet}
       {#snippet lines()}
-        {#if shown?.active && settings.value?.Viewport_DisplayActiveMap}<p>{shown.active}</p>{/if}
+        {#if shown?.active && settings.value?.Viewport_DisplayActiveMap}
+          <p>{t('VIEWPORT_Overlay_Active_Map', shown.alias ? `${shown.active}: ${shown.alias}` : shown.active)}</p>
+        {/if}
         {#if settings.value?.Viewport_DisplayRotationIncrement}
           <p>{t('VIEWPORT_Menubar_Toggle_Rotation_Increment')} {increment(settings.value, rotation)}°</p>
         {/if}

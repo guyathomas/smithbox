@@ -6,6 +6,8 @@ Choose an entry to frame, change its fields, duplicate or remove it. Select an e
 
 Walls uses the triangle keys from low collision. Mark a wall, explicitly mark a non-wall or clear a mark to let the game choose. Blocking a jump changes NOJUMPWALL independently. Releasing a stroke records one map history step across all the touched placements. Undo, redo and save use the same companion banks as the regular map editor.
 
+The wall cursor uses `Viewport_Wall_Hover_Color` and `Viewport_Wall_Alpha`. It sits 0.05 units above the collision face in local space, clear of the wall and no-jump fills.
+
 ## Checks
 
 - `parity-app/Generators/MaptoolsEdge.cs` exercises the C# geometry and editing functions. `cargo test --locked -p sb-mapfiles --lib edge_edit` compares 18 encoded states and 80 ray tests and checks malformed indices.

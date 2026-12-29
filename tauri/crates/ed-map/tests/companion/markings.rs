@@ -48,10 +48,34 @@ fn moves_forbidden_regions_into_their_cells_then_restores_the_exact_original_str
     assert_ne!(previous, file.entries[0].cell);
     assert_eq!(read_file::<Mfr>(&world.bytes(&path)).unwrap(), (file, DcxType::DcxDflt11000_44_9));
     world.undo();
+    world.outside_change_conflicts(&path);
     world.save();
     assert_eq!(world.bytes(&path), bytes);
     assert_eq!(world.bytes(&wall_path), wall_bytes);
     assert!(!world.map(MAP, |p, _| mfr::modified(p, map).unwrap()));
+}
+
+#[test]
+fn a_new_forbidden_region_file_is_create_only_even_after_the_file_check() {
+    let path = format!("map/m10/{MAP}/{MAP}.mfr.dcx");
+    let (world, map) = setup(ProjectType::ER, vec![]);
+    let file = Mfr { entries: vec![Entry::default()], ..Default::default() };
+    world.edit(|p| mfr::replace(p, map, file, Description::new("create")));
+    let target = world.folder.join("project").join(&path);
+    fs::create_dir_all(target.parent().unwrap()).unwrap();
+    world.edit(|p| {
+        p.parts.get::<ProjectModel>()?.files.before_write(move |files| {
+            if files[0].0.has_extension(".mfr.dcx") {
+                fs::write(&target, b"other writer").unwrap();
+            }
+            Ok(())
+        });
+        Ok(())
+    });
+    let report = save_maps(&world.cx(), None).unwrap();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.bytes(&path), b"other writer");
 }
 
 #[test]
@@ -104,6 +128,31 @@ fn both_members_of_a_new_edge_archive_are_checked_before_undo() {
     }
     world.save();
     assert!(read(&world, "edge").files.is_empty());
+}
+
+#[test]
+fn a_new_edge_archive_cannot_replace_a_data_file_that_arrives_during_the_check() {
+    let (world, map) = setup(ProjectType::SDT, vec![]);
+    let edge = Edge { id: 5, edges: vec![EdgeEntry::default()] };
+    world.edit(|p| sekiro::replace_edge(p, map, MODEL, Some(edge), Description::new("create")));
+    let header = format!("map/{MAP}/{MAP}.edgebhd");
+    let data = format!("map/{MAP}/{MAP}.edgebdt");
+    let target = world.folder.join("project").join(&data);
+    fs::create_dir_all(target.parent().unwrap()).unwrap();
+    world.edit(|p| {
+        p.parts.get::<ProjectModel>()?.files.before_write(move |files| {
+            if files.iter().any(|(path, _)| path.has_extension(".edgebdt")) {
+                fs::write(&target, b"external").unwrap();
+            }
+            Ok(())
+        });
+        Ok(())
+    });
+    let report = save_maps(&world.cx(), None).unwrap();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert!(!world.folder.join("project").join(&header).exists());
+    assert_eq!(world.bytes(&data), b"external");
 }
 
 #[test]

@@ -26,7 +26,7 @@ export type LookAsViewport = { viewport: ViewportId, other: ViewportId, view: Pr
 
 export type MapLabel = { text: string, position: [number, number, number], selected: boolean, };
 
-export type MapPicture = { docs: Array<DocId>, active: string | null, maps: number, objects: number, visible: number, meshes: number, labels: Array<MapLabel>, regions: Array<RegionFilter>, };
+export type MapPicture = { docs: Array<DocId>, active: string | null, alias?: string, maps: number, objects: number, visible: number, meshes: number, labels: Array<MapLabel>, regions: Array<RegionFilter>, };
 
 export type Meter = { ev: number, target: number, meanLog: number, settled: boolean, };
 

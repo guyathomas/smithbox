@@ -48,5 +48,6 @@ pub use simulator::{Playback, Selected, Simulator};
 
 pub fn register(r: &mut Registry) {
     r.editor(Arc::new(ProjectileEditor));
+    r.service::<dyn ed_param::ui_shell_lists::RowLink>(Arc::new(ProjectileEditor));
     commands::register(r);
 }

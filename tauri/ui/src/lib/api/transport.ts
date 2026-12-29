@@ -21,8 +21,12 @@ export interface Transport {
 let current: Transport | undefined
 const changed = new Set<() => void>()
 
+export function inWebview(): boolean {
+  return '__TAURI_INTERNALS__' in globalThis
+}
+
 export function transport(): Transport {
-  current ??= '__TAURI_INTERNALS__' in globalThis ? tauriTransport() : httpTransport()
+  current ??= inWebview() ? tauriTransport() : httpTransport()
   return current
 }
 

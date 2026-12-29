@@ -1,7 +1,41 @@
 import { hasText, t, type IconName } from '$lib/kit'
+import type { Layer } from '../../../bindings/ed-maptools/collision'
 import type { Settings } from '../../../bindings/sb-settings/settings'
 
-const [DS2S, DS3, SDT, ER, AC6, DS2, NR, DB_NT, DB] = [4, 5, 7, 8, 9, 10, 15, 16, 17]
+const [DES, DS1, DS1R, DS2S, DS3, BB, SDT, ER, AC6, DS2, NR, DB_NT, DB] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 16, 17]
+
+/** The map's collision format determines the choices even before a map is loaded. */
+export function supportedLayers(game: number | undefined): Layer[] {
+  if (game === undefined) return []
+  if ([ER, AC6, NR, DB_NT, DB].includes(game)) return ['Low', 'High', 'FallProtection']
+  if ([DES, DS1, DS1R, DS2, DS2S, DS3, BB, SDT].includes(game)) return ['Low', 'High']
+  return []
+}
+
+/** HavokCollisionBank.PrimaryCollisionType uses the first visible type in this order. */
+const layers = [
+  { layer: 'Low', key: 'MapEditor_Display_Low_Collision', value: 0 },
+  { layer: 'High', key: 'MapEditor_Display_High_Collision', value: 1 },
+  { layer: 'FallProtection', key: 'MapEditor_Display_FallProtection_Collision', value: 2 },
+] as const
+
+export function collisionChoices(supported: readonly Layer[], settings: Partial<Settings>) {
+  const offered = layers.filter(({ layer }) => supported.includes(layer))
+  // ed-map::havok_banks::visible_layers falls back to Low when a previous game's
+  // settings select nothing here. Keep that visible layer on the next toggle.
+  const fallback = offered.some(({ key }) => settings[key]) ? undefined : offered[0]
+  const visible = (item: (typeof layers)[number]) => item === fallback || !!settings[item.key]
+  return offered.map((item) => {
+    const checked = visible(item)
+    const primary = offered.find((other) => (other === item ? !checked : visible(other)))
+    const change: Partial<Settings> | undefined = primary && {
+      ...(fallback && { [fallback.key]: true }),
+      [item.key]: !checked,
+      CurrentHavokCollisionType: primary.value,
+    }
+    return { layer: item.layer, checked, change }
+  })
+}
 
 const games: Record<number, string> = {
   [DS2S]: 'DS2',

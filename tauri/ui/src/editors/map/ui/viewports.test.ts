@@ -16,7 +16,7 @@ import Panel from '../Panel.test.svelte'
 import { recorderFor } from '../recording/recorder.svelte'
 import Contents from './Contents.svelte'
 import { sharedOf } from './shared.svelte'
-import { filtersOf, presetFilters, regionName } from './viewport-filters'
+import { collisionChoices, filtersOf, presetFilters, regionName, supportedLayers } from './viewport-filters'
 import Viewports from './Viewports.svelte'
 
 const text = (key: string) => texts[key]!
@@ -43,7 +43,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function setup(more: MockHandlers = {}) {
+async function setup(more: MockHandlers = {}, game?: number) {
   program = fakeProgram({
     'settings/get': ({ keys }) =>
       Object.fromEntries((keys ?? Object.keys(settings)).map((key) => [key, settings[key as keyof Settings]])),
@@ -126,10 +126,10 @@ async function setup(more: MockHandlers = {}) {
     'preview/clips/start': nothing,
     ...more,
   } as MockHandlers)
+  const id = game === undefined ? ++project : program.addProject('Layers', ['map'], game).id
   const kit = await startKit()
   setTexts(texts)
   stops = [await startShell(), kit.stop]
-  const id = ++project
   const screen = await render(Panel, { of: Viewports as Component<Record<string, never>>, project: id })
   return { screen, shared: sharedOf(id) }
 }
@@ -170,6 +170,72 @@ test('placement and framing follow the last canvas used, and closing it returns 
   expect(shared.activeViewport[0]).toBeUndefined()
 })
 
+test('map layer and marker colors update the same scene, and pipeline changes still reload it', async () => {
+  await setup()
+  await expect.element(pieces()).toBeVisible()
+  const syncs = () => sent('map/viewport/sync')
+  const change = async (keys: string[], reload = false) => {
+    const before = syncs().length
+    program.mock.emit({ kind: 'settings-changed', keys })
+    await vi.waitFor(() => expect(syncs()).toHaveLength(before + 1))
+    expect(syncs().at(-1)).toEqual({ viewport: 7, reload })
+  }
+  for (const key of [
+    'Viewport_Collision_Color',
+    'Viewport_High_Collision_Color',
+    'Viewport_FallProtection_Collision_Color',
+    'Viewport_Connect_Collision_Color',
+    'Viewport_Sphere_Region_Highlight_Color',
+    'Viewport_Region_Selection_Fill_Alpha',
+    'Viewport_Spot_Light_Highlight_Color',
+    'GFX_Renderable_LightProbeSphere_BaseColor',
+    'GFX_Renderable_Default_Wireframe_Alpha',
+  ])
+    await change([key])
+  await change(['Viewport_Collision_Color', 'Viewport_Collision_Opacity'], true)
+  expect(sent('map/viewport/open')).toEqual([{ view: 0 }])
+  expect(sent('viewport/release')).toEqual([])
+  expect(sent('map/viewport/frame')).toEqual([])
+})
+
+test('the active map overlay names the destination of edits, with its alias when available', async () => {
+  settings.Viewport_DisplayActiveMap = true
+  let active: string | null = 'm10_00_00_00'
+  let alias: string | undefined = 'High Wall'
+  await setup({
+    'map/viewport/sync': () => ({
+      maps: 1,
+      active,
+      alias,
+      visible: 3,
+      objects: 4,
+      meshes: 7,
+      labels: [],
+      docs: [1],
+      regions: [],
+    }),
+  })
+  const title = (name: string) =>
+    page.getByText(text('VIEWPORT_Overlay_Active_Map').replace('{0}', name), { exact: true })
+  const refresh = () => program.mock.emit({ kind: 'view-changed', project, view: 0, editor: 'map', change: 'Active' })
+  await expect.element(title('m10_00_00_00: High Wall')).toBeVisible()
+  active = 'm11_00_00_00'
+  alias = undefined
+  refresh()
+  await expect.element(title(active)).toBeVisible()
+  await expect.element(title('m10_00_00_00: High Wall')).not.toBeInTheDocument()
+  settings.Viewport_DisplayActiveMap = false
+  program.mock.emit({ kind: 'settings-changed', keys: ['Viewport_DisplayActiveMap'] })
+  await expect.element(title(active)).not.toBeInTheDocument()
+  active = null
+  refresh()
+  await vi.waitFor(() => expect(sent('map/viewport/sync')).toHaveLength(3))
+  settings.Viewport_DisplayActiveMap = true
+  program.mock.emit({ kind: 'settings-changed', keys: ['Viewport_DisplayActiveMap'] })
+  await expect.element(title('m11_00_00_00')).not.toBeInTheDocument()
+  expect(sent('map/viewport/open')).toEqual([{ view: 0 }])
+})
+
 test('the map overlay follows the active transform increments and toggles each hint independently', async () => {
   settings.Toolbar_Rotate_IncrementType = 2
   settings.Toolbar_Rotate_Increment_2 = 12.5
@@ -203,6 +269,102 @@ test('the map overlay follows the active transform increments and toggles each h
   await toggle(rotation)
   await expect.element(degree).toBeVisible()
   await expect.element(distance).not.toBeInTheDocument()
+})
+
+const layer = (name: string) =>
+  page.getByRole('menuitemcheckbox', { name: text('VIEWPORT_Editor_Map_' + name), exact: true })
+
+async function openLayers() {
+  await expect.element(pieces()).toBeVisible()
+  await page.getByRole('button', { name: text('VIEWPORT_Menubar_Header_Settings'), exact: true }).click()
+  await page.getByRole('menuitem', { name: text('VIEWPORT_Editor_Map_Layers'), exact: true }).click()
+}
+
+test('a saved fall layer cannot hide the last DS3 layer, and the Model Editor follows the primary layer', async () => {
+  settings.MapEditor_Display_Low_Collision = true
+  settings.MapEditor_Display_High_Collision = false
+  settings.MapEditor_Display_FallProtection_Collision = true
+  await setup({}, 5)
+  await openLayers()
+  await expect.element(layer('Fall')).not.toBeInTheDocument()
+  await expect.element(layer('Low')).toHaveAttribute('aria-disabled', 'true')
+  await layer('High').click()
+  await expect.element(layer('Low')).not.toHaveAttribute('aria-disabled')
+  await layer('Low').click()
+  await expect.element(layer('High')).toHaveAttribute('aria-disabled', 'true')
+  await vi.waitFor(() =>
+    expect(sent('settings/set')).toEqual([
+      { values: { MapEditor_Display_High_Collision: true, CurrentHavokCollisionType: 0 } },
+      { values: { MapEditor_Display_Low_Collision: false, CurrentHavokCollisionType: 1 } },
+    ]),
+  )
+  expect(settings.MapEditor_Display_FallProtection_Collision).toBe(true)
+})
+
+test('ER can prepare collision layer preferences before any map files are loaded', async () => {
+  settings.MapEditor_Display_Low_Collision = false
+  settings.MapEditor_Display_High_Collision = true
+  settings.MapEditor_Display_FallProtection_Collision = false
+  await setup(
+    {
+      'map/viewport/sync': () => ({
+        maps: 0,
+        active: null,
+        visible: 0,
+        objects: 0,
+        meshes: 0,
+        labels: [],
+        docs: [],
+        regions: [],
+      }),
+    },
+    8,
+  )
+  await openLayers()
+  await layer('Fall').click()
+  await expect.element(layer('High')).not.toHaveAttribute('aria-disabled')
+  await layer('High').click()
+  await expect.element(layer('Fall')).toHaveAttribute('aria-disabled', 'true')
+  await vi.waitFor(() => expect(settings.CurrentHavokCollisionType).toBe(2))
+  await layer('Low').click()
+  await vi.waitFor(() => expect(settings.CurrentHavokCollisionType).toBe(0))
+  expect(sent('map/havok/files')).toEqual([])
+})
+
+test('a game without supported map collision files has no collision layers menu', async () => {
+  await setup({}, 0)
+  await expect.element(pieces()).toBeVisible()
+  await page.getByRole('button', { name: text('VIEWPORT_Menubar_Header_Settings'), exact: true }).click()
+  await expect
+    .element(page.getByRole('menuitem', { name: text('VIEWPORT_Editor_Map_Filters'), exact: true }))
+    .toBeVisible()
+  await expect
+    .element(page.getByRole('menuitem', { name: text('VIEWPORT_Editor_Map_Layers'), exact: true }))
+    .not.toBeInTheDocument()
+  expect(sent('settings/set')).toEqual([])
+})
+
+test('unsupported games have no collision choices, and unsupported saved layers use the visible Low fallback', () => {
+  for (const game of [undefined, 0, 11, 14]) expect(collisionChoices(supportedLayers(game), settings)).toEqual([])
+  for (const game of [8, 9, 15, 16, 17]) expect(supportedLayers(game)).toEqual(['Low', 'High', 'FallProtection'])
+  settings.MapEditor_Display_Low_Collision = false
+  settings.MapEditor_Display_High_Collision = false
+  settings.MapEditor_Display_FallProtection_Collision = true
+  for (const game of [1, 2, 3, 4, 5, 6, 7, 10]) {
+    const choices = collisionChoices(supportedLayers(game), settings)
+    expect(choices).toEqual([
+      { layer: 'Low', checked: true, change: undefined },
+      {
+        layer: 'High',
+        checked: false,
+        change: {
+          MapEditor_Display_Low_Collision: true,
+          MapEditor_Display_High_Collision: true,
+          CurrentHavokCollisionType: 0,
+        },
+      },
+    ])
+  }
 })
 
 test('regions are shown by their types', async () => {

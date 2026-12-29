@@ -343,6 +343,54 @@ fn remove_checks_the_plain_twin_before_moving_the_compressed_file() {
 }
 
 #[test]
+fn reviewed_removal_rejects_replaced_members_and_wrong_paths_and_keeps_the_backup_layout() {
+    let folder = project();
+    let files = open(&folder).0;
+    let compressed = path("map/m.bin.dcx");
+    let review = || files.review_write(std::slice::from_ref(&compressed)).unwrap();
+    folder.put("project/map/m.bin.dcx", "packed");
+    let missing_plain = review();
+    folder.put("project/map/m.bin", "plain");
+    assert_eq!(files.remove_reviewed(missing_plain, &compressed).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(files.remove_reviewed(review(), &path("map/a.bhd")).unwrap_err().code, ErrorCode::Conflict);
+    let stale = review();
+    folder.put("project/map/m.bin.dcx", "a new packed file");
+    assert_eq!(files.remove_reviewed(stale, &compressed).unwrap_err().code, ErrorCode::Conflict);
+    assert_eq!(folder.text("project/map/m.bin").as_deref(), Some("plain"));
+    assert_eq!(folder.text("project/map/m.bin.dcx").as_deref(), Some("a new packed file"));
+    assert!(!folder.path("project/.backup").exists());
+
+    let backup = files.remove_reviewed(review(), &compressed).unwrap().unwrap();
+    assert!(backup.ends_with("map/m.bin.dcx"));
+    assert_eq!(fs::read(backup).unwrap(), b"a new packed file");
+    let contents = folder.tree("project/.backup");
+    assert_eq!(contents.len(), 2);
+    assert!(contents.values().any(|bytes| bytes.as_slice() == b"plain"));
+    assert!(!folder.path("project/map/m.bin").exists());
+    assert!(!folder.path("project/map/m.bin.dcx").exists());
+}
+
+#[test]
+fn a_new_twin_during_reviewed_removal_keeps_both_files_in_place() {
+    let folder = project();
+    let files = open(&folder).0;
+    let packed = path("map/m.bin.dcx");
+    folder.put("project/map/m.bin.dcx", "packed");
+    let review = files.review_write(std::slice::from_ref(&packed)).unwrap();
+    let plain = folder.path("project/map/m.bin");
+    on_replace(move |target| {
+        if target.ends_with("m.bin.dcx") {
+            fs::write(&plain, b"another writer").unwrap();
+        }
+    });
+    let result = files.remove_reviewed(review, &packed);
+    set(Fault::None);
+    assert!(result.is_err());
+    assert_eq!(folder.text("project/map/m.bin.dcx").as_deref(), Some("packed"));
+    assert_eq!(folder.text("project/map/m.bin").as_deref(), Some("another writer"));
+}
+
+#[test]
 fn a_failed_removal_keeps_a_new_file_at_the_original_name() {
     let folder = project();
     let (files, _) = open(&folder);

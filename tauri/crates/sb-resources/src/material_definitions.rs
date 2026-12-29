@@ -23,6 +23,7 @@ mod metallic;
 mod metaparam;
 mod names;
 mod paint;
+mod preview;
 mod sampler;
 mod slots;
 mod snow;
@@ -45,6 +46,7 @@ pub use metallic::EmissiveMask;
 pub use metaparam::read_texture_groups;
 pub use names::{file_stem as shader_name, short_param, texture_slot};
 pub use paint::{PaintCamo, PaintLayer, PaintRecipe, PaintWeight, ResolvedPaint};
+pub use preview::MaterialPreview;
 pub use sampler::{Sampler, TextureInput};
 pub use slots::{
     BurnRecipe, Customize, DecalRecipe, MakeupLayerRecipe, MakeupRecipe, ResolvedBurn, ResolvedDecal, ResolvedMakeup,

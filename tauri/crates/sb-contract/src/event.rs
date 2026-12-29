@@ -17,6 +17,7 @@ pub enum Event {
     Navigate(Navigate),
     ProjectsChanged(ProjectsChanged),
     TexturesSaved(TexturesSaved),
+    MaterialsChanged(MaterialsChanged),
     PreviewsChanged(PreviewsChanged),
     Log(LogLine),
     SettingsChanged(SettingsChanged),
@@ -122,6 +123,14 @@ pub struct TexturesSaved {
     pub project: ProjectId,
     /// The paths of the containers in the game. None when any of them can be another one.
     pub files: Vec<String>,
+}
+
+/// A material edit can settle before the viewports refresh. A save is ready immediately.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct MaterialsChanged {
+    pub project: ProjectId,
+    pub saved: bool,
 }
 
 /// The cached model pictures of this project were cleared.

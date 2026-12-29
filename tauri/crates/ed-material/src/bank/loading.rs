@@ -207,6 +207,7 @@ fn close(project: &mut Project) -> Result<Option<MaterialBank>> {
     project.parts.remove::<TextureIndex>();
     project.parts.remove::<TexturePreviews>();
     project.parts.remove::<LastSearches>();
+    project.parts.remove::<sb_resources::material_definitions::MaterialPreview>();
     Ok(project.parts.remove::<MaterialBank>())
 }
 

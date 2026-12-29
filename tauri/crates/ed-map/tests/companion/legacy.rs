@@ -70,6 +70,11 @@ fn ds1r_keeps_compression_preserves_neighbours_and_detects_stale_map_edits() {
         assert!(before.replace(p, changed, Description::new("stale")).is_err());
         Ok(())
     });
+    let original_binder = world.bytes(&path);
+    let original_mcp = world.bytes(&profile.mcp_path(MAP));
+    world.outside_change_conflicts(&profile.mcg_path(MAP));
+    assert_eq!(world.bytes(&path), original_binder);
+    assert_eq!(world.bytes(&profile.mcp_path(MAP)), original_mcp);
     world.save();
     let (new, compression) = read_file::<Bnd3>(&world.bytes(&path)).unwrap();
     assert_eq!(compression, pack);
@@ -89,6 +94,66 @@ fn ds1r_keeps_compression_preserves_neighbours_and_detects_stale_map_edits() {
     let stale = capture(&world);
     world.set(MAP, EntityKind::Part, "Position", Vector3::ZERO);
     assert!(!world.map(MAP, |p, _| stale.matches(p)));
+}
+
+#[test]
+fn a_changed_nvm_member_blocks_only_the_edits_that_touch_it() {
+    let profile = Profile::Ds1;
+    let path = profile.binder_path(MAP);
+    let mut current = binder(profile);
+    let world = World::new(ProjectType::DS1, &[MAP], vec![(path.clone(), current.to_bytes().unwrap())]);
+    let snapshot = capture(&world);
+    let Data::Nvm(mut next) = snapshot.placed() else { panic!() };
+    next.files["n0000B0A10"].vertices.push(Vector3::UNIT_Y);
+    world.edit(|p| snapshot.replace(p, Data::Nvm(next), Description::new("move")));
+    let target = world.folder.join("project").join(path.trim_start_matches('/'));
+    current.files[0].bytes.push(42);
+    current.files[1].bytes = vec![4, 5, 6];
+    let external = current.to_bytes().unwrap();
+    fs::write(&target, &external).unwrap();
+    let report = save_maps(&world.cx(), None).unwrap();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.bytes(&path), external);
+    current.files[0].bytes.pop();
+    fs::write(&target, current.to_bytes().unwrap()).unwrap();
+    world.save();
+    let written = Bnd3::from_bytes(&world.bytes(&path)).unwrap();
+    assert_eq!(Nvm::from_bytes(&written.files[0].bytes).unwrap().vertices, [Vector3::UNIT_X, Vector3::UNIT_Y]);
+    assert_eq!(written.files[1].bytes, [4, 5, 6]);
+}
+
+#[test]
+fn undo_after_a_failed_graph_save_restores_the_binder_and_backs_up_the_new_companion() {
+    let profile = Profile::Ds1;
+    let path = profile.binder_path(MAP);
+    let original = binder(profile).to_bytes().unwrap();
+    let world = World::new(ProjectType::DS1, &[MAP], vec![(path.clone(), original.clone())]);
+    let snapshot = capture(&world);
+    let Data::Nvm(mut next) = snapshot.placed() else { panic!() };
+    next.files["n0000B0A10"].vertices.push(Vector3::UNIT_Y);
+    next.mcp = Some(Mcp::default());
+    next.mcg = Some(Mcg::default());
+    world.edit(|p| {
+        p.parts.get::<ProjectModel>()?.files.before_write(|files| {
+            if files[0].0.has_extension(".mcg") {
+                return Err(AppError::conflict("The second graph changed"));
+            }
+            Ok(())
+        });
+        snapshot.replace(p, Data::Nvm(next), Description::new("create graphs"))
+    });
+    let report = save_maps(&world.cx(), None).unwrap();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    let graph = |name: String| world.folder.join("project").join(name.trim_start_matches('/'));
+    assert_ne!(world.bytes(&path), original);
+    assert!(graph(profile.mcp_path(MAP)).is_file());
+    assert!(!graph(profile.mcg_path(MAP)).exists());
+    world.undo();
+    world.save();
+    assert_eq!(world.bytes(&path), original);
+    assert!(!graph(profile.mcp_path(MAP)).exists());
+    assert!(!graph(profile.mcg_path(MAP)).exists());
 }
 
 #[test]
@@ -136,6 +201,17 @@ fn demons_souls_updates_loose_copies_and_creates_one_for_an_added_file() {
     next.files["n0000B0A10"].vertices.push(Vector3::UNIT_Y);
     next.files.insert(extra.into(), Nvm { big_endian: true, ..Default::default() });
     world.edit(|p| snapshot.replace(p, Data::Nvm(next), Description::new("add and move")));
+    world.outside_change_conflicts(&loose);
+    assert_eq!(world.bytes(&path), binder.to_bytes().unwrap());
+    let extra_path = profile.loose_path(MAP, extra);
+    let target = world.folder.join("project").join(extra_path.trim_start_matches('/'));
+    fs::write(&target, b"other writer").unwrap();
+    let report = save_maps(&world.cx(), None).unwrap();
+    assert_eq!(report.failed.len(), 1, "{report:?}");
+    assert_eq!(report.failed[0].error.code, ErrorCode::Conflict);
+    assert_eq!(world.bytes(&extra_path), b"other writer");
+    assert_eq!(world.bytes(&path), binder.to_bytes().unwrap());
+    fs::rename(&target, target.with_extension("other")).unwrap();
     world.save();
     let written = Bnd3::from_bytes(&world.bytes(&path)).unwrap();
     assert_eq!(written.files[0].bytes, world.bytes(&loose));
@@ -166,6 +242,7 @@ fn ds2_scholar_joins_ngp_to_msb_with_map_offset_and_keeps_vanilla_separate() {
     next.ngp.map_id = 0x02ff_ffff;
     assert_eq!(next.profile, NgpVersion::Scholar);
     world.edit(|p| snapshot.replace(p, Data::Ngp(next), Description::new("NGP ID")));
+    world.outside_change_conflicts(&path);
     world.save();
     let changed = Ngp::from_bytes(&world.bytes(&path)).unwrap();
     assert_eq!(changed.map_id, 0x02ff_ffff);

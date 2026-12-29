@@ -11,6 +11,8 @@ Data Transfer. C#: `Editors/Texture Viewer/{GUI,Tools}`. What opens, changes, im
 - `ui/shared.svelte.ts`: `useTextures`, which every panel and tool calls. What a project keeps while no panel shows it (zoom, category, the
   import or export on its way, and how the last one went) is in `Shared`.
 - `ui/FileList.svelte` opens the container of its view, and has the shortcuts for the export and the zoom.
+  The container list's Aliases menu restores the option to truncate long aliases. Hover over a shortened alias
+  to see its full name. With truncation off, the general word wrap setting decides whether a long name takes several lines or stays on one line.
 - `ui/Picture.svelte`: a scroll area as large as the zoomed texture, with a canvas on the part that is on screen. `ui/zoom.ts` has which part and
   mip level that is. `children` lie over the whole texture and get the zoom: the layouts of icon sheets go there.
 - `ui/transfer.ts`: import and export, for the menus, the buttons and the tool. `ui/Transfers.svelte` below the viewer shows how they go.

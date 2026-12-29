@@ -30,6 +30,13 @@ struct OfView {
     view: u32,
 }
 
+/// The target of an explicit link, including a map root. Following the same link again creates a new request.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+pub struct MapJump {
+    pub request: u32,
+    pub object: u32,
+}
+
 /// The selected objects of a view, without maps and files: those that can be copied, moved and deleted.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -39,12 +46,16 @@ pub struct MapSelection {
     pub has_lights: bool,
     /// Whether some have an order that the user can change.
     pub has_order: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub jump: Option<MapJump>,
 }
 
 fn selection(project: &Project, OfView { view }: OfView) -> Result<MapSelection> {
     let session: &MapSession = project.parts.get()?;
-    let mut found = MapSelection::default();
-    for object in project.parts.get::<MapViews>()?.get(view)?.objects() {
+    let views = project.parts.get::<MapViews>()?;
+    let mut found = MapSelection { jump: views.jump(view), ..Default::default() };
+    for object in views.get(view)?.objects() {
         let entity = session.entity(*object)?;
         if !is_placed(entity) {
             continue;

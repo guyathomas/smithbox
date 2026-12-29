@@ -19,7 +19,7 @@ use super::queue::{Queue, Taken};
 use super::read::{read, ToParse, ToRead};
 use super::texture_source::{read_texture, ReadTextureError};
 use super::{uploads, Handle, Kind, LoadSettings, Loaders, OwnedPool, Pool, Progress};
-use crate::gpu_core::Gpu;
+use crate::gpu_core::{stop_waits_on_close, Gpu};
 use crate::textures::{TextureResource, TextureTables};
 
 const DELIVER: &str = "resources deliver";
@@ -55,7 +55,7 @@ pub(super) struct Shared {
     pub uploads: Queue<Share>,
     pub missing: Mutex<Requests>,
     pools: Mutex<Vec<Arc<PoolInner>>>,
-    is_closing: AtomicBool,
+    is_closing: Arc<AtomicBool>,
 }
 
 /// What the threads that read do
@@ -119,7 +119,7 @@ impl Resources {
             uploads: Queue::default(),
             missing: Mutex::default(),
             pools: Mutex::default(),
-            is_closing: AtomicBool::new(false),
+            is_closing: Arc::default(),
         });
         let default_pool = shared.add_pool("Default", false);
         let connect_collision_pool = shared.add_pool("Connect Collision", false);
@@ -288,6 +288,7 @@ fn start(
 ) -> io::Result<JoinHandle<()>> {
     let shared = shared.clone();
     thread::Builder::new().name(name).spawn(move || {
+        stop_waits_on_close(&shared.is_closing);
         helps_loading();
         run(&shared);
     })

@@ -5,11 +5,15 @@ import { definePanels, defineTools, defineViews } from '$lib/shell'
 defineViews('model', {
   list: async (api) => (await api.call('model/views')).map(({ view }) => view),
   open: (api) => api.call('model/view/open'),
+  restore: (api) => api.call('model/view/restore'),
   close: (api, view) => api.call('model/view/close', { view }),
   onactive: (api, view) => api.call('model/view/activate', { view }),
 })
 
-defineParts({ 'model/type': () => import('./Type.svelte') })
+defineParts({
+  'model/type': () => import('./Type.svelte'),
+  'model/frame-edge': () => import('./FrameEdge.svelte'),
+})
 
 viewportTools('model')
 defineTools({

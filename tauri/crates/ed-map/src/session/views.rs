@@ -5,8 +5,9 @@ use sb_contract::event::{ViewChange, ViewChanged};
 use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Event, HistoryId, Part, Project, Result};
 
-use super::EDITOR;
-use crate::page::Page;
+use super::navigate::PendingLink;
+use super::{MapSession, EDITOR};
+use crate::page::{MapJump, Page};
 
 /// The history of a view. A map is open in one view, so its steps are all there.
 pub const fn history(view: u32) -> HistoryId {
@@ -19,13 +20,16 @@ pub const fn history(view: u32) -> HistoryId {
 pub struct MapViews {
     views: Vec<Option<MapView>>,
     active: u32,
+    pub(super) pending: Option<PendingLink>,
+    jump: Option<MapJump>,
+    framed: bool,
 }
 
 impl Part for MapViews {}
 
 impl Default for MapViews {
     fn default() -> Self {
-        Self { views: vec![Some(MapView::default())], active: 0 }
+        Self { views: vec![Some(MapView::default())], active: 0, pending: None, jump: None, framed: false }
     }
 }
 
@@ -138,12 +142,50 @@ impl MapViews {
         self.active
     }
 
+    /// An explicit link, unlike an ordinary mouse selection, also reveals and frames the object.
+    pub(crate) fn jump(&self, view: u32) -> Option<MapJump> {
+        self.jump.filter(|_| self.active == view)
+    }
+
+    pub(crate) fn needs_frame(&self, view: u32) -> Option<MapJump> {
+        self.jump(view).filter(|_| !self.framed)
+    }
+
+    pub(crate) fn mark_framed(&mut self) {
+        self.framed = true;
+    }
+
+    pub(super) fn cancel_jump(&mut self) {
+        self.pending = None;
+        self.jump = None;
+    }
+
+    /// Reveal and frame an already resolved object in its owning map and view.
+    /// Looking it up again by name could select a different occurrence.
+    pub fn go_to(project: &mut Project, object: u32) -> Result<()> {
+        let owner = project.parts.get::<MapSession>()?.map_of(object)?;
+        let (view, map) = (owner.view(), owner.name().to_owned());
+        Self::update(project, view, |shown| {
+            shown.show_map(Some(&map));
+            shown.select(&[object], SelectMode::Replace);
+        })?;
+        let request = project.new_id();
+        let views = project.parts.get_mut::<Self>()?;
+        views.active = view;
+        views.jump = Some(MapJump { request, object });
+        views.framed = false;
+        Ok(())
+    }
+
     /// Changes a view and tells the page.
     pub fn update<R>(project: &mut Project, view: u32, change: impl FnOnce(&mut MapView) -> R) -> Result<R> {
         let views = project.parts.get_mut::<Self>()?;
         let shown = views.views.get_mut(view as usize).and_then(Option::as_mut).ok_or_else(closed)?;
         let result = change(shown);
         let changed = std::mem::take(&mut shown.changed);
+        if changed.map || changed.selection {
+            views.cancel_jump();
+        }
         for (is_changed, change) in [(changed.map, ViewChange::Active), (changed.selection, ViewChange::Selection)] {
             if is_changed {
                 emit(project, view, change);
@@ -154,13 +196,25 @@ impl MapViews {
 
     /// The new view is the active one.
     pub fn open(project: &mut Project) -> Result<u32> {
+        Self::add_view(project, true)
+    }
+
+    /// A link may have selected a target before the shell restores the remaining tabs.
+    pub(crate) fn restore(project: &mut Project) -> Result<u32> {
+        Self::add_view(project, false)
+    }
+
+    fn add_view(project: &mut Project, activate: bool) -> Result<u32> {
         let views = project.parts.get_mut::<Self>()?;
         let free = views.views.iter().position(Option::is_none).unwrap_or(views.views.len());
         if free == views.views.len() {
             views.views.push(None);
         }
         views.views[free] = Some(MapView::default());
-        views.active = free as u32;
+        if activate {
+            views.cancel_jump();
+            views.active = free as u32;
+        }
         emit(project, free as u32, ViewChange::Opened);
         Ok(free as u32)
     }
@@ -180,6 +234,7 @@ impl MapViews {
         crate::scene::close_view(project, view);
         let views = project.parts.get_mut::<Self>()?;
         views.views[view as usize] = None;
+        views.cancel_jump();
         if views.active == view {
             views.active = views.open_views().last().map_or(0, |(number, _)| number);
         }
@@ -191,6 +246,9 @@ impl MapViews {
     pub fn activate(project: &mut Project, view: u32) -> Result<()> {
         let views = project.parts.get_mut::<Self>()?;
         views.get(view)?;
+        if views.active != view {
+            views.cancel_jump();
+        }
         views.active = view;
         Ok(())
     }
@@ -203,7 +261,11 @@ impl MapViews {
             let is_changed = view.as_mut()?.remove(&objects);
             is_changed.then_some(number)
         });
-        for view in removed.collect::<Vec<u32>>() {
+        let removed: Vec<u32> = removed.collect();
+        if !removed.is_empty() {
+            views.cancel_jump();
+        }
+        for view in removed {
             emit(project, view, ViewChange::Selection);
         }
     }

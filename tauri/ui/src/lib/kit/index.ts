@@ -41,7 +41,18 @@ export { default as Tree } from './Tree.svelte'
 export { default as VanillaMark } from './VanillaMark.svelte'
 export { default as VirtualList, type DropWhere } from './VirtualList.svelte'
 
-export { hasText, look, setLook, setTexts, setTheme, startKit, t, type Colors, type Look } from './backend.svelte'
+export {
+  aliasMode,
+  hasText,
+  look,
+  setLook,
+  setTexts,
+  setTheme,
+  startKit,
+  t,
+  type Colors,
+  type Look,
+} from './backend.svelte'
 export { fromHsv, toHsv, type Color } from './color'
 export { choose, confirm, type Choices, type Question } from './confirm'
 export { drag, drop, type DragData, type DragMove, type DragOptions, type DropOptions, type DropPlace } from './drag'

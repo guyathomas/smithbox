@@ -56,6 +56,14 @@ impl<'a> Panel<'a> {
     fn sync(&self) {
         self.world.call("map/viewport/sync", json!({"viewport":self.id,"reload":false})).unwrap();
     }
+    fn orb(&self) -> Option<Vector3> {
+        let scene = read(self.world, |p| editor::state::<Scene>(p, self.id).unwrap());
+        let held = scene.placement_orb.lock();
+        let look = held.as_ref()?.look();
+        assert!(look.visible && !look.can_be_clicked);
+        assert!(look.filter == RenderFilter::Editor);
+        Some(look.world.translation())
+    }
     fn send(&self, events: Vec<InputEvent>) {
         let count = events.len() as u32;
         let input = self.input.fetch_add(count, Relaxed) + count;
@@ -68,6 +76,37 @@ impl<'a> Panel<'a> {
             (to.normalize() - Vector3::UNIT_Z.rotate(camera.rotation)).length() < 0.02 && to.length() < 60.0
         });
     }
+}
+
+#[test]
+fn an_explicit_map_link_frames_once_and_only_in_the_focused_canvas() {
+    let Some(gpu) = gpu() else { return };
+    let (world, map) = with_card(&gpu);
+    world.host.shared.update(|s: &mut Settings| {
+        s.viewport.Viewport_Frame_Offset = sb_settings::Vector3 { x: 0.0, y: 0.0, z: 0.0 };
+    });
+    let panel = Panel::open(&world);
+    let other = Panel::open(&world);
+    world.call("map/viewport/focus", json!(panel.id)).unwrap();
+    let first = object(&world, map, "o000100_0000");
+    read(&world, |p| crate::scene::frame(p, 0, map, &[first]).unwrap());
+    panel.looking_at(x(20.0) + MIDDLE);
+    let jump = || edit(&world, |p| session::navigate(p, &["select", MAP, "Place", "Region"]));
+    jump();
+    other.sync();
+    assert!(read(&world, |p| p.parts.get::<MapViews>().unwrap().needs_frame(0).is_some()));
+    panel.sync();
+    panel.looking_at(x(50.0));
+    assert!(read(&world, |p| p.parts.get::<MapViews>().unwrap().needs_frame(0).is_none()));
+    read(&world, |p| crate::scene::frame(p, 0, map, &[first]).unwrap());
+    panel.looking_at(x(20.0) + MIDDLE);
+    panel.sync();
+    // A click supersedes another link before the viewport sync gets it.
+    jump();
+    edit(&world, |p| session::select(p, 0, &[first], sb_contract::list::SelectMode::Replace));
+    assert!(read(&world, |p| p.parts.get::<MapViews>().unwrap().needs_frame(0).is_none()));
+    panel.sync();
+    panel.looking_at(x(20.0) + MIDDLE);
 }
 
 #[test]
@@ -121,6 +160,11 @@ fn a_click_in_one_panel_selects_an_object_without_moving_the_other_camera() {
     one.looking_at(x(20.0) + MIDDLE);
     world.call("map/viewport/focus", json!(one.id)).unwrap();
     let original = read(&world, |p| crate::scene::placement(p, 0).unwrap());
+    assert_eq!(one.orb(), None);
+    world.host.shared.update(|s: &mut Settings| s.map_editor.DisplayPlacementOrb = true);
+    world.host.emit(Event::SettingsChanged(SettingsChanged { keys: vec!["DisplayPlacementOrb".to_owned()] }));
+    wait_for_frame("the placement orb", || one.orb().is_some());
+    close_to(one.orb().unwrap(), original);
     let two = Panel::open(&world);
     world.call("map/viewport/look-as", json!({"viewport":two.id,"other":one.id,"view":"Top"})).unwrap();
     wait_for_frame("the top view", || {
@@ -134,11 +178,16 @@ fn a_click_in_one_panel_selects_an_object_without_moving_the_other_camera() {
     close_to(read(&world, |p| crate::scene::placement(p, 0).unwrap()), original);
     world.call("map/viewport/focus", json!(two.id)).unwrap();
     let distance = world.host.shared.get::<Settings>().map_editor.PlacementOrb_Distance;
-    close_to(
-        read(&world, |p| crate::scene::placement(p, 0).unwrap()),
-        camera.transform.position - Vector3::UNIT_Y * distance,
-    );
+    let top = read(&world, |p| crate::scene::placement(p, 0).unwrap());
+    close_to(top, camera.transform.position - Vector3::UNIT_Y * distance);
+    wait_for_frame("the orb in the top view alone", || two.orb().is_some() && one.orb().is_none());
+    close_to(two.orb().unwrap(), top);
+    world.host.shared.update(|s: &mut Settings| s.map_editor.PlacementOrb_Distance = distance + 2.0);
+    world.host.emit(Event::SettingsChanged(SettingsChanged { keys: vec!["PlacementOrb_Distance".to_owned()] }));
+    wait_for_frame("the new orb distance", || two.orb().is_some_and(|at| at.distance(top) > 1.0));
+    close_to(two.orb().unwrap(), top - Vector3::UNIT_Y * 2.0);
     world.call("map/viewport/focus", json!(one.id)).unwrap();
+    wait_for_frame("the orb back on the original camera", || one.orb().is_some() && two.orb().is_none());
     assert!(selection(&world).is_empty());
     wait_for_frame("a click on the first object's mesh", || {
         let settings = world.host.shared.get::<Settings>();
@@ -149,6 +198,9 @@ fn a_click_in_one_panel_selects_an_object_without_moving_the_other_camera() {
         selection(&world) == [first]
     });
     drop(two);
+    world.host.shared.update(|s: &mut Settings| s.map_editor.DisplayPlacementOrb = false);
+    world.host.emit(Event::SettingsChanged(SettingsChanged { keys: vec!["DisplayPlacementOrb".to_owned()] }));
+    wait_for_frame("the hidden placement orb", || one.orb().is_none());
     assert!(one.handle.is_open());
     assert!(world.call("map/viewport/open", json!({"view":5})).is_err());
 }

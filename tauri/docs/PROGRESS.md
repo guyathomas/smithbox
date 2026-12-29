@@ -135,6 +135,178 @@ placements. G149 covers table edits and undo in a real project.
 audio decoder. Help checks for a compatible release, verifies its digest and installs into a new folder beside
 the current one. W56 covers installation, playback and client checks on each host. Publication is a separate step.
 
+## Dependency checks
+
+Eight more crates now report unused dependencies. Their manifests drop the temporary allowances, remove
+the unused entries and keep test-only dependencies with the tests.
+
+## Map creation and visibility settings
+
+Create restores the last Part, Region, Event or Light category. Options that belong to a companion file stay
+local to the map. The Visibility panel restores the tag and saves the chosen direction without changing
+visibility on open. All 17 panel tests passed in Chromium. G150 covers reopening the tools on different maps.
+
+## Texture container aliases
+
+The Texture Editor offers alias truncation in the container list and displays the full name on hover when a
+shortened alias does not fit. All 23 Texture Editor panel tests passed in Chromium. G151 covers a narrow list.
+
+## Material live preview
+
+The [Material Editor](packages/visual-material-ui.md) batches edits and refreshes matching models after the last
+edit settles. With Live Preview off, a successful save publishes the changes. Unsaved models are excluded from
+the disk reload. G152 checks the result in open map and model views.
+
+## EDGE framing in Model Properties
+
+The eye beside an EDGE entry selects the corresponding points and frames them in the current view.
+The command checks that the list and selection still match the displayed row. G153 covers using the shortcut
+from another view. The generated character scale types include the field descriptions from Rust.
+
+## List and world map saves
+
+List files compare the last loaded or saved bytes with the current file before publication. The world map
+editor keeps its reviewed target through the final write. G154 covers concurrent changes in another program.
+
+## Companion files, collision and navigation
+
+Map [companion files](packages/map-companion-banks.md) and [Havok files](packages/map-havok-banks.md)
+check the contents of edited members and keep unrelated changes when updating a binder. Undo checks
+the identity of a newly created file before backing it up. G155 covers loose files and split binders.
+
+## Jump from a param row
+
+Projectiles, spells, faces and a character's referenced face can be opened from the Param Editor's Jump
+menu. Each enabled editor supplies its destinations. The menu checks the row again before navigating.
+All 33 Param list tests passed in Chromium. See G156 for the checks with real files.
+
+## Map placement and wall painting
+
+Each map view draws the optional placement orb at the camera's placement distance. The wall painting
+cursor uses the configured hover color. G157 covers camera movement and captures without helpers.
+
+## GPU Crash Diagnostics
+
+[GPU Crash Diagnostics](formats/renderer-viewport-host.md) waits after each named submission when enabled
+and identifies the failing step in the log. Turning the setting off releases the diagnostic wait. Closing a view
+also signals its workers to stop polling without stopping the other views on the same device.
+
+## Viewport measurements
+
+W13 requires the desktop webview to stay visible and focused for the whole run. External browsers still
+produce a diagnostic report. The 73 focused Chromium tests passed. Hardware measurements are pending.
+
+## Recover after saving only part of a map
+
+A save records each completed write to a loose collision or navigation file. If another program changes
+a later file, undo can back up the new files owned by the edit and restore a changed binder. The other
+program's files stay untouched. See G158 for the project-copy check.
+
+## Map collision layers
+
+The map viewport lists the collision layers supported by the game. Changing layers also updates the
+preferred collision detail level for the Model Editor. All 16 viewport filter checks passed in Chromium.
+See G159 for a check across games.
+
+## Follow a link into a map
+
+Opening a map object from another editor brings the owning view forward. The contents list clears a
+blocking filter, scrolls to the object and frames it in the focused viewport. A newer selection cancels
+a pending link. Chromium covered a filtered, offscreen destination. See G160 for checks across views.
+
+## Camera movement and shortcuts
+
+Holding the camera look button reserves keystrokes for movement. This keeps Ctrl+S and Ctrl+D from
+saving a project or duplicating objects during slow movement. The 29 Chromium input and viewport
+checks include the fallback when pointer lock fails. See G161.
+
+## Time Act markers and labels
+
+The Time Act viewport offers the node and dummy controls. Changing marker sizes applies at the next
+draw while retaining camera position, playback and crossfades. Labels follow the full scale range in
+both Model and Time Act. See G162.
+
+## Return to the active Time Act source
+
+Following an animation link brings the view that owns its source forward and preserves the file in
+the other view. Map and Time Act use the same dock focus helper. A browser check exercises the
+two-view case. See G163.
+
+## Keep the clicked Param row
+
+When multiple rows share a numeric ID, the Jump menu uses the exact row selected in Param. The receiving
+editor rechecks the link under the project lock. A link to the playing projectile returns the dropdown
+to its table without interrupting playback. Older links that only specify a numeric ID still work.
+See G156. The 33 Param and four Projectile browser checks passed.
+
+## Long texture aliases
+
+With truncation off, a long alias follows the general word wrap setting and the container list adjusts
+the positions of the following rows. The 23 Chromium checks include toggling the preference. See G151.
+
+## Map search results
+
+A jump to a live map result keeps the selected object even when a second object has the same name.
+Results from closed maps still support lookup by name. See G164.
+
+## Reveal linked model elements
+
+Model links expand folded parents and reveal the requested node, dummy or material in the contents
+list. See G165 for a check with a long model hierarchy.
+
+## Following an editor link across views
+
+Map, Time Act and Model use one check for the original project, open tabs and current selection.
+If any of them changes while the editor is locating a row, the old link cannot take focus back.
+
+## Create a map object from the keyboard
+
+The creation shortcut uses the current view's active or chosen map. A named button can create the first
+subtype. The shortcut needs a deliberate subtype choice or a previous creation. Light stays selected
+on a map with no light file, and multiple light files require an explicit choice. See G166.
+
+## Light Shell instructions
+
+The help button now hides and reveals the instructions, including when no map is loaded. Reopening
+the tool restores the choice from the map settings. See G168.
+
+## Word wrap in editor lists
+
+Long names follow the corresponding setting for map names, model sources or general aliases.
+In Map Contents, a map name and an object alias can wrap independently. The two Time Act list
+menus share the Model Editor preference. Truncation still takes precedence. See G167.
+
+## Active map
+
+The viewport identifies the destination for new objects with its map ID and localized alias. The existing
+indicator switch hides both. See G169.
+
+## Restoring extra views
+
+Restoring extra slots in a saved layout preserves the active view and any pending navigation when
+entering Map, Model or Time Act. Opening a view by hand still activates it. See G170.
+
+## Bone and dummy label colors
+
+Model and Time Act use each marker's kind to apply the corresponding label color. A numeric bone
+name stays a bone label. See G171.
+
+## Dark Souls II generator fixtures
+
+The viewport tests now load the C# fixture bytes under the game directory with the MSB in the
+project. The helper preserves the original regulation file without adding a second compression wrapper.
+
+## Editor links while tabs load
+
+A link waits for both the requested view and its selection. A later selection,
+project switch or visit to Settings cancels a pending request. See G172 and G173.
+
+## Collision and rig colors during edits
+
+Map collision batches remember which layer supplies their color. The hit filter and
+painted faces retain their own colors. Changes to collision and marker settings apply
+to the current scene and sculpting previews. See G174 and G175.
+
 ## Local checks
 
 The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.

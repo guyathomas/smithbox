@@ -46,6 +46,13 @@ test('build and select a shadow-only map piece from two opposite corners', async
   }
   await tool('Light Shell')
   await expect(tools).toContainText("Built on the game's own light shell")
+  const help = button('How this works: show the list')
+  const steps = tools.getByText(/1\. Click Place Points/)
+  await expect(steps).toHaveCount(0)
+  await help.click()
+  await expect(steps).toBeVisible()
+  await help.click()
+  await expect(steps).toHaveCount(0)
   await expect(tools).toContainText('m10_00_00_00_900000')
   await expect(button('Create Light Shell')).toBeDisabled()
   await tools.getByRole('combobox', { name: /^Placement:/ }).click()

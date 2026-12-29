@@ -49,11 +49,13 @@ export function assess(report: Report): Outcome {
   const { opened, complete, quick, wasHidden, failure, refresh, wrongPixels } = report
   const pending = (reason: string): Outcome => ({ status: 'unverified', reason })
   if (!opened || failure || !complete) return pending('The measurement did not finish.')
+  if (!report.webview) return pending('Repeat in the Frame Speed desktop program to measure the editor webview.')
   if (opened.debugBuild || quick || opened.objects !== 4000)
     return pending('Use the release program with its full run and 4,000 objects.')
   if (!['DiscreteGpu', 'IntegratedGpu'].includes(opened.adapterType))
     return pending('Repeat on a physical graphics card.')
   if (wasHidden) return pending('Keep the window visible for the whole run.')
+  if (report.lostFocus) return pending('Keep the window focused for the whole run.')
   if (!Number.isFinite(refresh) || refresh < minimumFps)
     return pending('The screen refresh sample was below 45 Hz. Repeat on a faster display.')
   if (wrongPixels !== 0) return pending('Check the result of the many-texture draw first.')

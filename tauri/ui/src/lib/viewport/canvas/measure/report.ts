@@ -15,8 +15,12 @@ export interface Report {
   /** Of a picture with many textures in one draw. `null` if it could not be drawn. */
   wrongPixels?: number | null
   strict: string | null
+  /** Only the desktop program measures the webview used by the editor. */
+  webview: boolean
   /** The window was hidden for a time, so the numbers are too low. */
   wasHidden: boolean
+  /** A visible window can still lose focus to another program. */
+  lostFocus: boolean
   /** Why it ended early. */
   failure?: string
 }
@@ -41,7 +45,7 @@ function mixed(wrongPixels: number | null | undefined): string {
 }
 
 export function write(report: Report): string {
-  const { opened, refresh, results, tables, wrongPixels, strict, wasHidden, failure } = report
+  const { opened, refresh, results, tables, wrongPixels, strict, webview, wasHidden, lostFocus, failure } = report
   const gate = assess(report)
   const sample = production(report)
   const delta = addedDelay(report, sample)
@@ -53,6 +57,7 @@ export function write(report: Report): string {
       ? [`Program   ${opened.version}`, `Card      ${opened.card}`, `Features  ${opened.features.join(', ')}`]
       : ['Card      none that can be used']),
     `Browser   ${navigator.userAgent}`,
+    `Window    ${webview ? 'desktop webview' : 'external browser'}`,
     ...(opened
       ? [
           `Adapter   ${opened.adapterType}, ${opened.debugBuild ? 'debug' : 'release'} build, ${report.quick ? 'short' : 'normal'} run`,
@@ -63,6 +68,7 @@ export function write(report: Report): string {
     `Socket with the browser's checks of the local network: ${strict ?? 'no answer'}`,
     `Many textures in one draw: ${mixed(wrongPixels)}`,
     ...(wasHidden ? ['The window was hidden for a time, so the numbers are too low.'] : []),
+    ...(lostFocus ? ['The window was out of focus during the run.'] : []),
     ...(failure ? [`It ended early: ${failure}`] : []),
     '',
     `1080p delivery    ${gate.status}`,

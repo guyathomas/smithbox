@@ -59,7 +59,7 @@ export type NamedPart = { name: string, alias: string, };
 
 export type Open = { view: number, };
 
-export type RigLabel = { position: [number, number, number], text: string, selected: boolean, };
+export type RigLabel = { position: [number, number, number], text: string, selected: boolean, dummy: boolean, };
 
 export type Sync = { viewport: ViewportId, reload: boolean, };
 

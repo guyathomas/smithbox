@@ -177,6 +177,7 @@ export function rowMenu(
   settings: RowSettings,
   targets: DuplicateTarget[],
   act: RowActions,
+  jumps: MenuItem[] = [],
 ): MenuItem[] {
   const paste: MenuItem = {
     label: t('PARAM_RowWindow_Context_Action_Paste'),
@@ -281,6 +282,7 @@ export function rowMenu(
         copyText('IdsAndNames', 'PARAM_RowWindow_Context_Action_Copy_ID_And_Name'),
       ],
     },
+    ...(jumps.length ? [{ label: t('PARAM_RowWindow_Context_Jump_Header'), items: jumps }] : []),
     // The game's text of the row
     ...(gameText(row, panel) === undefined
       ? []

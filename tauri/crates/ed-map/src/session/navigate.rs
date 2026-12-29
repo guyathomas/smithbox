@@ -2,7 +2,6 @@
 
 use std::time::{Duration, Instant};
 
-use sb_contract::list::SelectMode;
 use sb_contract::{AppError, Project, Result};
 use sb_maps::read::entity_id_u32;
 use serde::de::value::{Error, StrDeserializer};
@@ -10,7 +9,6 @@ use serde::de::IntoDeserializer;
 use serde::Deserialize;
 
 use super::loading::{load_map, remove_dead, LoadOptions, MapLoads};
-use super::selection::select;
 use super::{EntityKind, MapSession, MapViews, OpenMap};
 use crate::placement_rules::show_base;
 
@@ -168,18 +166,18 @@ fn kind_named(name: &str) -> Option<EntityKind> {
 /// `false` when the map isn't open.
 fn select_root(project: &mut Project, map: &str) -> Result<bool> {
     let Some(map) = project.parts.get::<MapSession>()?.find(map) else { return Ok(false) };
-    let (view, root) = (map.view(), map.root());
-    select(project, view, &[root], SelectMode::Replace)?;
+    let root = map.root();
+    MapViews::go_to(project, root)?;
     Ok(true)
 }
 
 /// Selects something now, or when nothing is loading any more. Loads the map if nothing else is loading.
 fn select_when_open(project: &mut Project, view: u32, map: &str, target: LinkTarget) -> Result<()> {
+    project.parts.get_mut::<MapViews>()?.cancel_jump();
     remove_dead(project)?;
     let is_open = project.parts.get::<MapSession>()?.find(map).is_some();
     let is_busy = project.parts.get::<MapLoads>()?.is_busy();
     if is_open && !is_busy {
-        project.parts.get_mut::<MapLoads>()?.link = None;
         return select_in(project, map, &target);
     }
     if !is_busy {
@@ -187,7 +185,7 @@ fn select_when_open(project: &mut Project, view: u32, map: &str, target: LinkTar
     }
     let (map, requested) = (map.to_owned(), Instant::now());
     let link = PendingLink { view, map, target, requested, was_loaded: !is_busy };
-    project.parts.get_mut::<MapLoads>()?.link = Some(link);
+    project.parts.get_mut::<MapViews>()?.pending = Some(link);
     Ok(())
 }
 
@@ -196,14 +194,13 @@ fn select_in(project: &mut Project, name: &str, target: &LinkTarget) -> Result<(
     let not_open = || AppError::not_found(format!("Could not select {target}: map {name} is not loaded."));
     let map = session.find(name).ok_or_else(not_open)?;
     let missing = || AppError::not_found(format!("Could not find {target} in {name}."));
-    let (view, object) = (map.view(), target.find(map).ok_or_else(missing)?);
-    MapViews::update(project, view, |view| view.show_map(Some(name)))?;
-    select(project, view, &[object], SelectMode::Replace)
+    let object = target.find(map).ok_or_else(missing)?;
+    MapViews::go_to(project, object)
 }
 
 /// Nothing is loading any more: does what the last link waits for (`UpdatePendingSelection`).
 pub(super) fn follow_link(project: &mut Project) {
-    let Some(link) = project.parts.get_mut::<MapLoads>().ok().and_then(|loads| loads.link.take()) else { return };
+    let Some(link) = project.parts.get_mut::<MapViews>().ok().and_then(|views| views.pending.take()) else { return };
     if link.requested.elapsed() > LONGEST_WAIT {
         let PendingLink { map, target, .. } = link;
         tracing::error!("Gave up selecting {target} in {map}: the map did not finish loading.");
@@ -216,7 +213,7 @@ pub(super) fn follow_link(project: &mut Project) {
         // Another map was loading when the link came
         load_map(project, link.view, &link.map, LoadOptions::default()).and_then(|()| {
             let link = PendingLink { requested: Instant::now(), was_loaded: true, ..link };
-            project.parts.get_mut::<MapLoads>()?.link = Some(link);
+            project.parts.get_mut::<MapViews>()?.pending = Some(link);
             Ok(())
         })
     };
@@ -252,7 +249,7 @@ fn select_first_match(project: &mut Project, view: u32, field: &str, value: &str
     let mut first = None;
     search(&access, &*query.filter(), &open_sources(&editor), 1, &(), &mut |found| first = found.entry.id)?;
     if let Some(id) = first {
-        select(project, view, &[id], SelectMode::Replace)?;
+        MapViews::go_to(project, id)?;
     }
     Ok(())
 }

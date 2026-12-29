@@ -15,6 +15,7 @@ use crate::session::{FileKind, MapSession};
 #[derive(Debug, Default)]
 pub struct HavokFiles {
     pub(super) archives: HashMap<DocId, Archive>,
+    pub(super) nav_data: HashMap<(DocId, FileKind), crate::companion::SavedBytes>,
 }
 
 impl Part for HavokFiles {}

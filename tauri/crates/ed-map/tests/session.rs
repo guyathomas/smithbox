@@ -2000,6 +2000,8 @@ fn a_link_waits_until_nothing_loads() {
     let second = world.edit(MapViews::open);
     go(&format!("select/{A}/first"));
     assert_eq!((world.selected(0), world.selected(second)), (vec![world.object(A, "first")], vec![]));
+    assert_eq!(world.read(|p| p.parts.get::<MapViews>().unwrap().active()), 0);
+    world.edit(|p| MapViews::activate(p, second));
     go(&format!("select/{C}/first"));
     world.finish_loads();
     assert_eq!(world.selected(second), [world.object(C, "first")]);
@@ -2011,6 +2013,65 @@ fn a_link_waits_until_nothing_loads() {
     go(&format!("select/{C}/nobody"));
     world.finish_loads();
     assert_eq!((logged(&missing) - before, world.states(second).contains("m12 Open 1")), (1, true));
+}
+
+#[test]
+fn restoring_a_saved_slot_preserves_an_incoming_map_jump() {
+    let world = World::small();
+    world.gate.hold(&[A, B]);
+    let active = || world.read(|p| p.parts.get::<MapViews>().unwrap().active());
+    world.edit(|p| navigate(p, &["select", A, "first"]));
+    world.gate.wait_for(A);
+    let restored = world.call("map/restore-view", json!(null)).unwrap();
+    world.gate.release(A);
+    world.finish_loads();
+    assert_eq!(restored, 1);
+    assert_eq!(active(), 0);
+    let first = world.object(A, "first");
+    assert_eq!(world.selected(0), [first]);
+    assert!(world.selected(1).is_empty());
+
+    // A view added by hand still takes focus and supersedes the pending jump.
+    world.edit(|p| navigate(p, &["idselect", "region", B, "700"]));
+    world.gate.wait_for(B);
+    let opened = world.call("map/open-view", json!(null)).unwrap();
+    world.gate.release(B);
+    world.finish_loads();
+    assert_eq!(opened, 2);
+    assert_eq!(active(), 2);
+    assert_eq!(world.selected(0), [first]);
+}
+
+#[test]
+fn a_queued_jump_survives_an_automatic_load_but_yields_to_a_new_selection() {
+    let world = World::small();
+    world.gate.hold(&[A, B]);
+    world.request(0, A, true);
+    world.gate.wait_for(A);
+    world.edit(|p| navigate(p, &["select", A, "first"]));
+    world.gate.release(A);
+    world.finish_loads();
+    assert_eq!(world.selected(0), [world.object(A, "first")]);
+
+    world.edit(|p| navigate(p, &["idselect", "region", B, "700"]));
+    world.gate.wait_for(B);
+    let chosen = world.object(A, "second");
+    world.call("map/select", json!({"view":0, "objects":[chosen], "mode":"Replace"})).unwrap();
+    world.gate.release(B);
+    world.finish_loads();
+    assert_eq!(world.selected(0), [chosen]);
+    assert_eq!(world.picked(0).as_deref(), Some(A));
+    assert!(world.states(0).contains("m11 Open 0"));
+
+    let clear = || world.call("map/select", json!({"view":0, "objects":[], "mode":"Replace"})).unwrap();
+    clear();
+    world.gate.hold(&[C]);
+    world.edit(|p| navigate(p, &["select", C, "first"]));
+    world.gate.wait_for(C);
+    clear();
+    world.gate.release(C);
+    world.finish_loads();
+    assert!(world.selected(0).is_empty());
 }
 
 #[test]

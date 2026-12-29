@@ -1,7 +1,7 @@
 //! For each object keep the proxies that own its references to geometry. Selection, masks and movements
 //! only update their appearance. Only a new model, shape or edited HKX needs to replace a proxy.
 use std::collections::{BTreeMap, HashMap, HashSet};
-use std::sync::Arc;
+use std::sync::{Arc, Weak};
 
 use super::lights::Lamp;
 use sb_contract::{DocId, Result, TaskContext};
@@ -49,6 +49,12 @@ struct Appearance {
 }
 
 impl DrawnObject {
+    #[cfg(test)]
+    pub(super) fn mesh_proxy(&self) -> Arc<MeshProxy> {
+        let Body::Mesh(mesh) = &self.body else { panic!("expected a mesh") };
+        mesh.clone()
+    }
+
     #[cfg(test)]
     pub(super) fn loaded_meshes(&self) -> usize {
         let Body::Mesh(mesh) = &self.body else { return 0 };
@@ -167,6 +173,31 @@ impl DrawnObject {
             && *self.sources == *sources
     }
 
+    fn recolor(&self, settings: &Settings) {
+        let viewport = &settings.viewport;
+        match &self.body {
+            Body::Mesh(mesh) => {
+                for (index, asset) in self.sources.assets.iter().enumerate() {
+                    if let Some(color) = asset.collision_color(viewport) {
+                        mesh.recolor_collision(index, color);
+                    }
+                }
+            }
+            Body::Marker { wire, fill, .. } => {
+                let colors = |marker: Marker| marker.look(viewport, &settings.graphics).look;
+                wire.recolor(&colors(self.item.icon.marker));
+                if let (Some(fill), Some(marker)) = (fill, self.item.icon.fill) {
+                    fill.recolor(&colors(marker));
+                }
+            }
+        }
+        if let (Some(mesh), Some(asset)) = (&self.extra, &self.sources.object_collision) {
+            if let Some(color) = asset.collision_color(viewport) {
+                mesh.recolor_collision(0, color);
+            }
+        }
+    }
+
     fn apply(&mut self, next: Appearance) {
         if self.shown.as_ref() == Some(&next) {
             return;
@@ -271,6 +302,7 @@ impl DrawnObject {
 
 #[derive(Default)]
 pub(super) struct Drawn {
+    colors: Weak<Settings>,
     pub objects: BTreeMap<u32, DrawnObject>,
     pub selected: Vec<u32>,
     pub hidden: HashSet<u32>,
@@ -368,7 +400,7 @@ impl Changes {
         scene: &Scene,
         cx: &TaskContext,
         snapshot: Snapshot,
-        settings: &Settings,
+        settings: &Arc<Settings>,
         reload: bool,
         environment: Arc<Environment>,
     ) -> Result<MapPicture> {
@@ -432,6 +464,11 @@ impl Changes {
             scene.stage.changes.send(move |scene, _| scene.filter = filter);
             drawn.filters = Some(filter);
         }
+        // Shared settings are immutable snapshots. Selection and camera updates can skip
+        // the color lookups. A new proxy may use an asset cached with an older palette.
+        let colors = Arc::downgrade(settings);
+        let recolor = !drawn.colors.ptr_eq(&colors);
+        drawn.colors = colors;
         let mut hits = HashMap::new();
         for map in &drawn.maps {
             for (&id, item) in &map.items {
@@ -440,7 +477,11 @@ impl Changes {
                         hits.insert(number, color);
                     }
                 }
-                drawn.objects.get_mut(&id).expect("each object was prepared").item = item.clone();
+                let held = drawn.objects.get_mut(&id).expect("each object was prepared");
+                held.item = item.clone();
+                if recolor || held.shown.is_none() {
+                    held.recolor(settings);
+                }
             }
         }
         drawn.hits = hits;
@@ -462,7 +503,13 @@ impl Changes {
         }
         let mut picture = drawn.picture();
         picture.docs = snapshot.docs;
-        picture.labels.extend(scene.overlays.read().values().flat_map(|layer| layer.labels.iter().cloned()));
+        picture.alias = snapshot.alias;
+        for layer in scene.overlays.read().values() {
+            if recolor {
+                layer.recolor(settings);
+            }
+            picture.labels.extend(layer.labels.iter().cloned());
+        }
         scene.stage.viewport.changed();
         Ok(picture)
     }

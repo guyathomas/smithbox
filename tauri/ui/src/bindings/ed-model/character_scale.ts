@@ -20,7 +20,15 @@ export type Contents = { models: number, clips: number, physics: number, cloth: 
 
 export type Groups = { body: boolean, attacks: boolean, camera: boolean, spacing: boolean, };
 
-export type Stats = { body: number, bodyIds: Array<number>, attacks: number, attackForks: number, variationForks: number, behaviorCopies: number, cameras: number, cameraForks: number, spacing: number, npcCopies: number, thinkCopies: number, notes: Array<string>, };
+export type Stats = { body: number, 
+/**
+ * The first eight NpcParam rows named in the in-place edit summary.
+ */
+bodyIds: Array<number>, attacks: number, attackForks: number, variationForks: number, 
+/**
+ * A shared variation can have several BehaviorParam rows.
+ */
+behaviorCopies: number, cameras: number, cameraForks: number, spacing: number, npcCopies: number, thinkCopies: number, notes: Array<string>, };
 
 /** What `$lib/api` needs to know to keep calls in order. */
 export const kinds = {

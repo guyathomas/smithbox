@@ -13,7 +13,6 @@ use ed_map::{
 use sb_collision::mesh::CHUNK_TRIANGLES;
 use sb_contract::{AppError, Project, Result};
 use sb_io::{Matrix4x4, Vector3};
-use sb_settings::Settings;
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{HashMap, HashSet},
@@ -85,7 +84,7 @@ impl Chunk {
 
 #[derive(Clone, PartialEq)]
 enum Fill {
-    Geometry([u8; 4]),
+    Geometry,
     Material { alpha: u8, hidden: Arc<HashSet<u32>> },
 }
 
@@ -111,16 +110,6 @@ pub fn set(project: &Project, view: u32, key: &str, overlay: Overlay) -> Result<
     Ok(())
 }
 
-pub fn color(settings: &Settings, layer: Layer) -> [u8; 4] {
-    let cfg = &settings.viewport;
-    let v = match layer {
-        Layer::Low => cfg.Viewport_Collision_Color,
-        Layer::High => cfg.Viewport_High_Collision_Color,
-        Layer::FallProtection => cfg.Viewport_FallProtection_Collision_Color,
-    };
-    [v.x as u8, v.y as u8, v.z as u8, 255]
-}
-
 impl Preview {
     pub fn clear(&mut self, project: &Project, view: u32) {
         for (chunk, _) in self.chunks.drain() {
@@ -143,7 +132,6 @@ impl Preview {
         if scene::stage(project, view).is_err() {
             return Ok(());
         }
-        let settings = project.shared.get::<Settings>();
         let hidden = Arc::new(display.hidden.iter().copied().collect());
         let painted = Fill::Material { alpha: (255. * (display.opacity / 100.)) as u8, hidden };
         let visible = |layer| work.stamp.layers.contains(&layer);
@@ -176,8 +164,7 @@ impl Preview {
                         }
                         let id = Chunk { object: p.object, layer: file.layer, body, chunk, material };
                         used.insert(id);
-                        let fill =
-                            if material { painted.clone() } else { Fill::Geometry(color(&settings, file.layer)) };
+                        let fill = if material { painted.clone() } else { Fill::Geometry };
                         let stamp = Stamp {
                             source: Arc::as_ptr(&file.source) as usize,
                             world,
@@ -190,20 +177,23 @@ impl Preview {
                         }
                         let start = chunk * CHUNK_TRIANGLES;
                         let mut drawing = Overlay::default();
-                        for i in start..(start + CHUNK_TRIANGLES).min(b.triangles().len()) {
-                            let color = match &stamp.fill {
-                                Fill::Geometry(c) => *c,
-                                Fill::Material { alpha, hidden } => {
+                        let indices = start..(start + CHUNK_TRIANGLES).min(b.triangles().len());
+                        let points = |i| b.triangle(i).map(|face| face.map(|v| v.transform(&world)));
+                        match &stamp.fill {
+                            Fill::Geometry => {
+                                drawing.collision = Some((file.layer, indices.filter_map(points).collect()));
+                            }
+                            Fill::Material { alpha, hidden } => {
+                                for i in indices {
                                     let m = b.materials()[i];
                                     if hidden.contains(&m) {
                                         continue;
                                     }
                                     let [r, g, b] = material_color(m);
-                                    [r, g, b, *alpha]
+                                    if let Some(face) = points(i) {
+                                        drawing.triangles.push((face, [r, g, b, *alpha]));
+                                    }
                                 }
-                            };
-                            if let Some(points) = b.triangle(i) {
-                                drawing.triangles.push((points.map(|v| v.transform(&world)), color));
                             }
                         }
                         scene::set_overlay(project, view, &id.key(), drawing)?;

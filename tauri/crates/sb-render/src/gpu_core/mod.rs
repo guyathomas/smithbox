@@ -22,6 +22,7 @@ mod preprocess;
 mod readback;
 mod samplers;
 mod shaders;
+mod submission;
 
 use sb_core::app_host::crash::guarded;
 
@@ -37,6 +38,7 @@ pub use samplers::Samplers;
 #[cfg(test)]
 pub(crate) use shaders::layouts_of;
 pub use shaders::{check_shader, Shader, ShaderError, ShaderKey, Shaders};
+pub(crate) use submission::stop_waits_on_close;
 
 /// The shader files of this package, for [`Shaders::new`]
 pub const SHADERS: &[ShaderFile] = &[("FullScreen.wgsl", include_str!("shaders/FullScreen.wgsl"))];

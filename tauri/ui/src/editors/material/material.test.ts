@@ -149,6 +149,22 @@ test('nothing is written when no material was changed', async () => {
   expect(sent('platform/pick-save-path')).toEqual([])
 })
 
+test('View shows and changes the live preview setting', async () => {
+  const { sent } = await setup(FileList, {
+    'settings/get': () => ({ MaterialEditor_Live_Preview: true }),
+    'settings/set': nothing,
+  })
+  const editor = 'material'
+  const item = () =>
+    [...menus.values()]
+      .find((menu) => menu.editor === editor)
+      ?.view?.({ api: undefined, editor, view: 0, history: { editor, view: 0 } })[0]
+  await vi.waitFor(() => expect(item()).toMatchObject({ label: 'MAT_View_Toggle_Live_Preview', checked: true }))
+  const toggle = item()
+  if (toggle && toggle !== '-' && 'onselect' in toggle) toggle.onselect?.()
+  await vi.waitFor(() => expect(sent('settings/set')).toEqual([{ values: { MaterialEditor_Live_Preview: false } }]))
+})
+
 test('Data Transfer opens Merge even before selecting a material', async () => {
   await setup(FileList, { 'material/view/state': () => ({ ...panel, file: null }) })
   const editor = 'material'

@@ -6,6 +6,19 @@ The Map Editor offers three ways to create new objects. Pick the destination map
 - **Mass Create** filters the project's character or asset files. Low-detail asset variants share their original model. Use the preview to check the order of the parts, row length, grid height, spacing and gap. The worker creates a copy for every match and checks the destination before adding them all in one history step.
 - **Create at Point** uses an editable part or region template. Start from defaults or copy a selected object of the same subtype. A template has its own property undo and redo controls. Pick a surface and click the marker again to place a copy. Click elsewhere to move the marker, or set its coordinates in the tool. Escape cancels picking. Height, random rotation on each enabled axis, automatic naming and repeated placement are independent. Changing a template leaves its previously placed copies alone.
 
+The Create panel restores the last Part, Region, Event or Light choice. When old settings select more
+than one category, the editor looks for Light first, then Region, Event and Part, as in `CreateAction.cs`.
+The type stays selected if the map has no suitable destination. A light goes into the map’s only loaded
+BTL file automatically. With more than one, choose a file first. Selecting a file-specific category such
+as a fog volume keeps the preference for the next map.
+
+The **Create Map Object** key binding works from the viewport, map contents or map data without a
+selected object, even with another tool open. It uses this view’s target map and subtype.
+**Active Map** follows the contents tree. Choose a named map
+to keep targeting it. An unloaded target requires a new choice. The named Create button still offers the
+first subtype for one-click creation. The shortcut requires a deliberate subtype choice or a successful
+creation with that button, except for a light with a single BTL file.
+
 ## Prefabs
 
 Choose parts, regions or events and export them to a named project file under `.smithbox/MSB/Prefabs`. Tags are comma-separated. Export keeps references between the selected objects of each map, clears those to objects outside the selection and disambiguates names before combining maps. The entity ID and entity group switches apply to the exported copies.

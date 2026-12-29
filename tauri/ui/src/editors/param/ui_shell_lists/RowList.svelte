@@ -1,7 +1,7 @@
 <!-- The rows of the param that this view shows, and everything that is done with them. -->
 <script lang="ts">
   import { tick } from 'svelte'
-  import { onEvent, platform, resource, useProject, type ListRow } from '$lib/api'
+  import { ApiError, onEvent, platform, resource, useProject, type ListRow } from '$lib/api'
   import {
     afterSelecting,
     confirm,
@@ -233,7 +233,29 @@
   }
 
   const textOf = (row: ListRow) => panel && gameText(row, panel)
-  const menu = (row: ListRow | undefined) => (panel ? rowMenu(row, panel, settings.values, targets, actions) : [])
+  async function follow(row: number, command: string) {
+    // A character's face or the row ID may have changed in another view while the menu was open.
+    const choices = await api.call('param/rows/jumps', row)
+    if (!choices.some((item) => item.command === command)) {
+      throw new ApiError({ code: 'Conflict', message: t('PROPS_Gone'), details: null })
+    }
+    await navigate(command, api.id)
+  }
+
+  function menu(row: ListRow | undefined) {
+    const current = panel
+    if (!current) return []
+    if (!row || !current.hasEditorLinks) return rowMenu(row, current, settings.values, targets, actions)
+    return api.call('param/rows/jumps', row.id).then((links) => {
+      if (!panel || panel.param !== current.param) return []
+      const jumps = links.map(({ label, command }) => ({
+        label: t(label),
+        tip: t(`${label}_TT`),
+        onselect: () => onSelected(() => follow(row.id, command)),
+      }))
+      return rowMenu(row, panel, settings.values, targets, actions, jumps)
+    })
+  }
 
   const pinsApart = $derived(settings.values.ParamEditor_Row_List_Pinned_Stay_Visible !== false)
   const hasBackground = $derived(settings.values.ParamEditor_Row_List_Display_Modified_Row_Bg ?? false)

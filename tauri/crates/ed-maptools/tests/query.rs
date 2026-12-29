@@ -169,6 +169,57 @@ fn a_search_finds_entries_and_fields_of_the_shown_map() {
 }
 
 #[test]
+fn open_map_queries_reveal_and_frame_the_exact_duplicate_name() {
+    let world = world();
+    // File loading makes names unique. Give two live enemies the same name, keeping their different NPC IDs.
+    let second = world
+        .host
+        .edit_project(world.id, |project| {
+            let maps = project.parts.get_mut::<ed_map::session::MapSession>()?;
+            let map = maps.find(OPEN).unwrap();
+            let second = map.objects().iter().copied().find(|id| map.name_of(*id) == "c1000_9001").unwrap();
+            maps.edit_map_of(second)?.set(second, &"Name".parse().unwrap(), text("c1000_9000"))?;
+            Ok(second)
+        })
+        .unwrap();
+    let jump = || {
+        let selected = world.call("map/selection", json!({ "view": 0 })).unwrap();
+        assert_eq!(selected["objects"], json!([second]));
+        assert_eq!(selected["jump"]["object"], second);
+        selected["jump"]["request"].as_u64().unwrap()
+    };
+    let needle = json!({ "field": "NPCParamID", "comparison": "GreaterOrEqual", "value": "10" });
+    let run = world.search("Local", "SelectedMap", needle);
+    let results = || world.results("Local", &run["run"], "");
+    let (list, rows) = results();
+    assert!(texts(&rows)[0].starts_with("c1000_9000"));
+    assert!(texts(&rows)[1].starts_with("c1000_9000"));
+    world.click(&list, &rows[1]);
+    let first = jump();
+    let (_, rows) = results();
+    assert_eq!(rows[0]["selected"], false);
+    assert_eq!(rows[1]["selected"], true);
+
+    let found = world.find("SelectedMap", json!({ "type": "Enemy" })).unwrap();
+    let matches = || world.list("map/mass-edit/matches", json!({ "view": 0, "id": found["found"]["id"] }));
+    let (list, rows) = matches();
+    world.click(&list, &rows[1]);
+    let again = jump();
+    assert_ne!(first, again);
+    let (_, rows) = matches();
+    assert_eq!(rows[0]["selected"], false);
+    assert_eq!(rows[1]["selected"], true);
+
+    world
+        .host
+        .edit_project(world.id, |project| {
+            ed_map::session::navigate(project, &["propsearch", "NPCParamID", "20", "selectFirstResult"])
+        })
+        .unwrap();
+    assert_ne!(jump(), again);
+}
+
+#[test]
 fn a_result_in_a_map_that_is_not_loaded_loads_it() {
     let world = world();
     let found = world.search("Global", "SelectedMap", json!({ "name": "c1000_9005" }));
@@ -178,6 +229,8 @@ fn a_result_in_a_map_that_is_not_loaded_loads_it() {
     world.click(&list, &rows[0]);
     world.wait();
     assert_eq!(world.selected(), ["m10_01_00_00 c1000_9005"]);
+    let selected = world.call("map/selection", json!({ "view": 0 })).unwrap();
+    assert_eq!(selected["jump"]["object"], selected["objects"][0]);
     // The row knows the object that was loaded for it
     assert_eq!(world.results("Global", &found["run"], "").1[0]["selected"], true);
 }

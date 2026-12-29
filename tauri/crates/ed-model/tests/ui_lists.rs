@@ -218,6 +218,7 @@ fn models_say_where_they_are_open() {
 fn links_name_a_file_and_a_model() {
     let world = two_files();
     let follow = |link: &[&str]| world.try_edit(|project| ModelEditor.navigate(project, link));
+    let jump = || world.call::<Json>("model/contents/info", json!({ "view": 0 })).unwrap()["jump"].clone();
     let asked = || viewed(&world)["asked"].clone();
     let ask = |file: &str, name: &str, or_first: bool| {
         let load = json!({ "kind": "named", "name": name, "orFirst": or_first });
@@ -229,14 +230,25 @@ fn links_name_a_file_and_a_model() {
     assert_eq!(asked(), ask("c1010", "c1010", false));
     // It waits for the model
     follow(&["select", "mesh", "1"]).unwrap();
+    // Recreating the rest of a saved layout leaves the linked model as the active view.
+    assert_eq!(world.call::<u32>("model/view/restore", Json::Null).unwrap(), 1);
+    assert_eq!(world.call::<Json>("model/views", Json::Null).unwrap()[0]["active"], true);
     let model = world.task::<Option<DocId>>("model/view/choose", asked()).unwrap().unwrap();
     assert_eq!(asked(), Json::Null);
     let meshes = world.objects(model, ObjectKind::Mesh);
     assert_eq!(world.view(0, |view| view.selection().to_vec()), [meshes[1]]);
+    assert_eq!(jump()["object"], meshes[1], "a deferred link reveals its object after the model loads");
 
     follow(&["select", "node", "3"]).unwrap();
     let nodes = world.objects(model, ObjectKind::Node);
     assert_eq!(world.view(0, |view| view.selection().to_vec()), [nodes[3]]);
+    assert_eq!(jump()["object"], nodes[3]);
+    let request = jump()["request"].as_u64().unwrap();
+    follow(&["select", "node", "3"]).unwrap();
+    assert_ne!(jump()["request"].as_u64().unwrap(), request);
+    let select = json!({ "view": 0, "objects": [nodes[3]], "mode": "Replace" });
+    world.call::<()>("model/view/select", select).unwrap();
+    assert_eq!(jump(), Json::Null, "a normal click on even the same object cancels a pending scroll");
 
     let message = |link: &[&str]| follow(link).unwrap_err().message;
     assert_eq!(message(&["select", "mesh", "2"]), world.text("MODEL_Link_No_Object", &[&2]));

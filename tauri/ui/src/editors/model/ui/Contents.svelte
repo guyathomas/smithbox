@@ -18,6 +18,8 @@
     type MenuItem,
   } from '$lib/kit'
   import { defineMenus, defineShortcuts, navigate, openTool, saveCurrent } from '$lib/shell'
+  import { linkedView } from '$lib/shell/linked-view'
+  import type { ModelJump } from '../../../bindings/ed-model/ui_lists'
   import { checkNow } from '../check-diff/save-check.svelte'
   import type { CharacterScaleModel } from '../../../bindings/ed-model/character_scale'
   import Scale from '../character-scale/Scale.svelte'
@@ -79,6 +81,30 @@
     const row = await api.call('model/contents/reveal', { view: view.view })
     if (row !== null) await list?.reveal(row)
   }
+  // The backend has already opened the linked object's ancestors. The rebuilt list may still be on its way.
+  const jump = $derived(info?.jump)
+  let opened = $state<number>()
+  const active = $derived(jump && jump.request === opened ? jump.object : undefined)
+  const showLink = linkedView(
+    api.id,
+    () => view.view,
+    'model/contents',
+    ['model/files', 'model/models', 'model/viewport', 'model/properties'],
+    shared,
+  )
+  async function follow({ request }: ModelJump) {
+    const shown = await showLink(request, async (view) => {
+      const current = await api.call('model/contents/info', { view })
+      return current?.jump?.request === request && jump?.request === request
+    })
+    if (!shown) return
+    if (search.text) search = { ...search, text: '' }
+    opened = request
+  }
+  $effect(() => {
+    const target = jump
+    if (target && !answer.loading) run(follow(target))
+  })
   $effect(() => {
     if (!shared.wanted[view.view]) return
     shared.wanted[view.view] = false
@@ -376,6 +402,7 @@
     <Tree
       bind:this={list}
       source="model/contents"
+      {active}
       args={{ view: view.view, ...search }}
       label={title}
       typing={false}

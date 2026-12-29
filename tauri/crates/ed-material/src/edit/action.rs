@@ -2,10 +2,11 @@ use std::collections::BTreeSet;
 use std::sync::Arc;
 
 use sb_contract::{Action, ChangedIds, Changes, Description, DocId, Project, Result, Reveal};
+use sb_resources::material_definitions::MaterialPreview;
 
 use super::MaterialViews;
 use crate::bank::{gone, MaterialBank, MaterialFile, Touched, EDITOR};
-use crate::material::Change;
+use crate::material::{short_name, Change};
 
 /// One step of the Material Editor. Each of its changes takes the place of what it replaces, so that the action always
 /// holds the way back.
@@ -94,6 +95,16 @@ impl EditMaterials {
         let last = self.changes.len();
         let index = |step: usize| if backwards { last - 1 - step } else { step };
         let mut docs = BTreeSet::new();
+        let files: BTreeSet<_> = self.changes.iter().map(FileChange::file).collect();
+        let mut names = BTreeSet::new();
+        let mut remember = |bank: &MaterialBank| {
+            for &id in &files {
+                if let Some((binder, _, file)) = bank.find(id) {
+                    names.insert((binder.doc, short_name(&file.key).to_owned()));
+                }
+            }
+        };
+        remember(bank);
         for step in 0..last {
             match self.flip(index(step), bank) {
                 Ok(doc) => {
@@ -109,10 +120,11 @@ impl EditMaterials {
                 }
             }
         }
+        remember(bank);
+        MaterialPreview::queue(project, names);
         if self.changes.iter().any(FileChange::is_structure) {
             MaterialViews::revalidate(project);
         }
-        let files: BTreeSet<_> = self.changes.iter().map(FileChange::file).collect();
         let reveal = self.reveal.clone().filter(|_| !backwards);
         Ok(Changes {
             docs: docs.into_iter().collect(),

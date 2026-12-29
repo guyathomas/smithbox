@@ -6,6 +6,7 @@ import { ApiError, projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
+import { openPanel, shell } from '$lib/shell'
 import type { Changes } from '../../../bindings/contract'
 import type { FoundState } from '../../../bindings/ed-tae/tae_edit'
 import type { TimeActPanels } from '../../../bindings/ed-tae/ui'
@@ -17,6 +18,11 @@ import { checkBeforeSave } from './save-check'
 import { listOutdated, sourcesOutdated } from './shared.svelte'
 import SourceList from './SourceList.svelte'
 import TimeActList from './TimeActList.svelte'
+
+vi.mock('$lib/shell', async (original) => ({
+  ...(await original<typeof import('$lib/shell')>()),
+  openPanel: vi.fn(),
+}))
 
 setTexts({
   TAE_AnimationWindow_Change_ID_Becomes: 'Becomes {0}',
@@ -110,6 +116,38 @@ test('what makes a list outdated', () => {
   expect(sourcesOutdated(1)({ ...change, project: 2 })).toBeUndefined()
 })
 
+test('source aliases share the model wrap setting and truncation takes priority', async () => {
+  const settings = {
+    TimeActEditor_Source_List_Display_Aliases: true,
+    TimeActEditor_Source_List_Truncate_Aliases: false,
+    Interface_Alias_Wordwrap_Model_Editor: true,
+  }
+  const { page, mock, sent } = await setup(
+    SourceList,
+    {},
+    {
+      'settings/get': () => ({ ...settings }),
+      'settings/set': ({ values }) => {
+        Object.assign(settings, values)
+        mock.emit({ kind: 'settings-changed', keys: Object.keys(values) })
+        return null
+      },
+    },
+  )
+  const name = page.getByText('Player', { exact: true })
+  const cog = page.getByRole('button', { name: 'EDITOR_CogMenu_TT' })
+  const wrap = screen.getByRole('menuitemcheckbox', { name: 'TAE_SourceWindow_Wrap_Aliases' })
+  await expect.element(name).toHaveClass('wrap')
+  await cog.click()
+  await expect.element(wrap).toBeChecked()
+  await wrap.click()
+  await expect.element(name).toHaveClass('full')
+  expect(sent('settings/set')).toEqual([{ values: { Interface_Alias_Wordwrap_Model_Editor: false } }])
+  await screen.getByRole('menuitemcheckbox', { name: 'EDITOR_Alias_Truncate' }).click()
+  await expect.element(name).toHaveClass('cut')
+  await expect.element(wrap).toHaveAttribute('aria-disabled', 'true')
+})
+
 test('the sources by tab, while they are still being found', async () => {
   const { page, sent, row } = await setup(SourceList, { scanned: 2 })
   await expect.element(page.getByText('2 of 5')).toBeVisible()
@@ -122,6 +160,72 @@ test('the sources by tab, while they are still being found', async () => {
       args: { view, kind: 'Asset', filter: '', exact: false },
     }),
   )
+})
+
+test('a link to an already open source shows its owning tabs once', async () => {
+  const previous = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('tae')
+  const tabs = vi.mocked(openPanel).mockClear()
+  shell.selected = 1
+  try {
+    const { mock, sent } = await setup(
+      SourceList,
+      { focusRequest: 12 },
+      {
+        'tae/views': () => [
+          { view: view - 1, active: false, shown: 'c3000' },
+          { view, active: true, shown: 'c0000' },
+        ],
+      },
+    )
+    await vi.waitFor(() => expect(tabs).toHaveBeenCalledTimes(6))
+    expect(tabs.mock.calls).toEqual([
+      ['tae/sources', { view, focus: false }],
+      ['tae/time-acts', { view, focus: false }],
+      ['tae/graph', { view, focus: false }],
+      ['tae/viewport', { view, focus: false }],
+      ['tae/properties', { view, focus: false }],
+      ['tae/animations', { view }],
+    ])
+    mock.emit({ kind: 'view-changed', project: 1, editor: 'tae', view, change: 'Selection' })
+    await vi.waitFor(() => expect(sent('tae/view/panels').length).toBeGreaterThan(1))
+    expect(sent('tae/views')).toHaveLength(1)
+    expect(tabs).toHaveBeenCalledTimes(6)
+  } finally {
+    shell.selected = previous
+    editor.mockRestore()
+  }
+})
+
+test.each(['owner', 'project', 'editor'])('a later %s prevents an old source from taking focus', async (what) => {
+  const previous = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('tae')
+  const tabs = vi.mocked(openPanel).mockClear()
+  shell.selected = 1
+  let release!: () => void
+  const pending = new Promise<void>((finish) => (release = finish))
+  try {
+    const { sent } = await setup(
+      SourceList,
+      { focusRequest: 12 },
+      {
+        'tae/views': async () => {
+          await pending
+          return [{ view: what === 'owner' ? view + 1 : view, active: true, shown: 'c0000' }]
+        },
+      },
+    )
+    await vi.waitFor(() => expect(sent('tae/views')).toHaveLength(1))
+    if (what === 'project') shell.selected = 2
+    if (what === 'editor') editor.mockReturnValue('model')
+    release()
+    await userEvent.tab()
+    expect(tabs).not.toHaveBeenCalled()
+  } finally {
+    release()
+    shell.selected = previous
+    editor.mockRestore()
+  }
 })
 
 test('a source is read once, and not again when that fails', async () => {

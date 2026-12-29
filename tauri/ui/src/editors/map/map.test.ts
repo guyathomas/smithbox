@@ -6,10 +6,15 @@ import type { Clipboard } from '../../bindings/ed-map/actions'
 import type { Problem } from '../../bindings/ed-map/check-search'
 import type { ChosenMaps, MapContentsInfo, MapListFilter, MapListInfo } from '../../bindings/ed-map/page'
 import type { MapItem, SaveError, Unloaded } from '../../bindings/ed-map/session'
+import { openPanel, shell } from '$lib/shell'
+import { EditorDock } from '$lib/shell/dock.svelte'
 import { projectApi } from '$lib/api'
 import { mockBackend, type MockHandlers } from '$lib/api/mock'
-import { setTexts } from '$lib/kit'
+import { look, setLook, setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
+import Create from '../maptools/creation/Create.svelte'
+import LightShell from '../maptools/light-shell/LightShell.svelte'
+import Visibility from '../maptools/visibility/Visibility.svelte'
 import Panel from './Panel.test.svelte'
 import Contents from './ui/Contents.svelte'
 import History from './ui/History.svelte'
@@ -19,6 +24,11 @@ import SaveCheck from './ui/SaveCheck.svelte'
 import './ui/panels'
 
 setTexts({
+  MAP_Creation_Type: 'Kind',
+  MAP_Creation_Add: 'Add {0}',
+  MAP_Visibility_Tag: 'Alias tag',
+  MAP_Visibility_ShowTag: 'Show tagged',
+  MAP_Visibility_HideTag: 'Hide tagged',
   MAP_Clipboard_Paste_Count: 'Paste ({0})',
   MAP_Clipboard_Paste_Here: 'Paste {0} Here',
   MAP_Contents_Search_No_Property: 'No property {0}',
@@ -83,8 +93,13 @@ const maps = (saveError: SaveError | null = null): MapItem[] => [
 const changes = { docs: [], ids: 'All' as const, reveal: null, version: 1 }
 const nothing = () => null
 
+vi.mock('$lib/shell', async (original) => ({
+  ...(await original<typeof import('$lib/shell')>()),
+  openPanel: vi.fn(),
+}))
+
 let project = 1300
-async function setup(of: Component<Record<string, never>>, more: MockHandlers = {}) {
+async function setup(of: Component<Record<string, never>>, more: MockHandlers = {}, view = 0) {
   await screen.viewport(900, 750)
   const lists = fakeLists({
     'map/list': [
@@ -169,7 +184,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
     ...more,
   })
   const id = ++project
-  render(Panel, { of, project: id })
+  render(Panel, { of, project: id, view })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   return { id, lists, mock, sent }
 }
@@ -177,6 +192,47 @@ const menuItem = (name: string | RegExp) => screen.getByRole('menuitem', { name 
 const openMenu = (row: string) => screen.getByText(row, { exact: true }).click({ button: 'right' })
 
 // ---- The list of maps ----
+
+test('Light Shell help follows the saved visibility choice even without a loaded map', async () => {
+  const settings = { MapEditor_LightShell_Help_Seen: true }
+  const { mock, sent } = await setup(LightShell, {
+    'map/light-shell/page': () => ({ active: null, assets: false, needs_instance: false, loaded: [] }),
+    'settings/get': () => ({ ...settings }),
+    'settings/set': ({ values }) => {
+      Object.assign(settings, values)
+      mock.emit({ kind: 'settings-changed', keys: Object.keys(values) })
+      return null
+    },
+  })
+  const help = screen.getByText('MAP_LightShell_Help', { exact: true })
+  const toggle = screen.getByRole('button', { name: 'KIT_Toggle_Section' })
+  await expect.element(help).toBeVisible()
+  await toggle.click()
+  await expect.element(help).not.toBeInTheDocument()
+  await toggle.click()
+  await expect.element(help).toBeVisible()
+  expect(sent('settings/set')).toEqual([
+    { values: { MapEditor_LightShell_Help_Seen: false } },
+    { values: { MapEditor_LightShell_Help_Seen: true } },
+  ])
+})
+
+test('map names and object aliases can wrap independently in the same tree', async ({ onTestFinished }) => {
+  const previous = {
+    Interface_Alias_Wordwrap_General: look.Interface_Alias_Wordwrap_General,
+    Interface_Alias_Wordwrap_Map_Editor: look.Interface_Alias_Wordwrap_Map_Editor,
+  }
+  onTestFinished(() => setLook(previous))
+  setLook({ Interface_Alias_Wordwrap_General: true, Interface_Alias_Wordwrap_Map_Editor: false })
+  await setup(Contents)
+  const map = screen.getByText('Castle', { exact: true })
+  const enemy = screen.getByText('Ape', { exact: true })
+  await expect.element(map).toHaveClass('full')
+  await expect.element(enemy).toHaveClass('wrap')
+  setLook({ Interface_Alias_Wordwrap_General: false, Interface_Alias_Wordwrap_Map_Editor: true })
+  await expect.element(map).toHaveClass('wrap')
+  await expect.element(enemy).toHaveClass('full')
+})
 
 test('maps show their state, and a double click loads one', async () => {
   const { sent } = await setup(Maps)
@@ -295,6 +351,160 @@ test('a save that failed because of a name can be repaired', async () => {
 
 // ---- The contents ----
 
+test('a cross-editor jump opens the owner tabs and reveals the row once, through a filter', async () => {
+  const view = 3
+  const { mock, sent, id, lists } = await setup(Contents, {}, view)
+  const old = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('map')
+  const tabs = vi.mocked(openPanel).mockClear()
+  try {
+    shell.selected = id
+    const search = screen.getByRole('textbox', { name: /search/ })
+    await search.fill('unrelated')
+    await vi.waitFor(() => expect(sent('map/contents/info').at(-1)).toMatchObject({ text: 'unrelated' }))
+    const jump = { object: 21, request: 42 }
+    mock.use({
+      'map/selection': () => ({ objects: [21], hasLights: false, hasOrder: true, jump }),
+      'map/contents/reveal': () => {
+        // Opening a folded group puts the requested row well outside the previous window.
+        const above = Array.from({ length: 500 }, (_, i) => ({
+          id: 1000 + i,
+          cells: [`other-${i}`, '', 'object', 'Part', '', '', '', '', 'other'],
+          depth: 3,
+        }))
+        lists.rows['map/contents']!.splice(4, 0, ...above)
+        mock.emit({ kind: 'view-changed', project: id, editor: 'map', view, change: 'Filter' })
+        return jump.object
+      },
+    })
+    const changed = () => mock.emit({ kind: 'view-changed', project: id, editor: 'map', view, change: 'Selection' })
+    changed()
+    await vi.waitFor(() => expect(tabs).toHaveBeenCalledTimes(4))
+    expect(tabs.mock.calls).toEqual([
+      ['map/maps', { view, focus: false }],
+      ['map/properties', { view, focus: false }],
+      ['map/viewport', { view, focus: false }],
+      ['map/contents', { view }],
+    ])
+    expect(sent('map/contents/reveal')).toEqual([{ ...jump, view, text: '', flat: false, exact: false }])
+    await expect.element(search).toHaveValue('')
+    await vi.waitFor(() => expect(sent('list/index')).toContainEqual(expect.objectContaining({ id: 21 })))
+    await vi.waitFor(() => {
+      const box = screen.getByText('c1000_9001').element().getBoundingClientRect()
+      expect(box.top).toBeGreaterThan(0)
+      expect(box.bottom).toBeLessThan(window.innerHeight)
+    })
+    const before = sent('map/selection').length
+    changed()
+    await vi.waitFor(() => expect(sent('map/selection').length).toBeGreaterThan(before))
+    expect(tabs).toHaveBeenCalledTimes(4)
+  } finally {
+    editor.mockRestore()
+    shell.selected = old
+  }
+})
+
+test.each(['editor', 'project'])('a jump can arrive ahead of the %s switch', async (late) => {
+  const { mock, sent, id } = await setup(Contents)
+  const { selected, chosen } = shell
+  const editor = vi.spyOn(shell, 'editor', 'get').mockImplementation(() => shell.chosen)
+  const tabs = vi.mocked(openPanel).mockClear()
+  try {
+    shell.selected = late === 'project' ? id + 1 : id
+    shell.chosen = late === 'editor' ? 'param' : 'map'
+    await expect.element(screen.getByText('c1000_9000')).toBeVisible()
+    const jump = { object: 21, request: 42 }
+    const before = sent('map/selection').length
+    mock.use({ 'map/selection': () => ({ objects: [21], hasLights: false, hasOrder: true, jump }) })
+    mock.emit({ kind: 'view-changed', project: id, editor: 'map', view: 0, change: 'Selection' })
+    await vi.waitFor(() => expect(sent('map/selection').length).toBeGreaterThan(before))
+    await userEvent.tab()
+    expect(sent('map/contents/reveal')).toEqual([])
+    expect(tabs).not.toHaveBeenCalled()
+
+    // Navigate makes this editor current. No second selection event follows.
+    shell.selected = id
+    shell.chosen = 'map'
+    await vi.waitFor(() => expect(tabs).toHaveBeenCalledTimes(4))
+    expect(sent('map/contents/reveal')).toEqual([{ ...jump, view: 0, text: '', flat: false, exact: false }])
+  } finally {
+    editor.mockRestore()
+    shell.selected = selected
+    shell.chosen = chosen
+  }
+})
+
+test('the same jump can arrive on Active and Selection while its reveal is pending', async () => {
+  const { mock, sent, id } = await setup(Contents)
+  const old = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('map')
+  const tabs = vi.mocked(openPanel).mockClear()
+  let resolve!: (value: number) => void
+  const promise = new Promise<number>((done) => (resolve = done))
+  try {
+    shell.selected = id
+    await expect.element(screen.getByText('c1000_9000')).toBeVisible()
+    const jump = { object: 21, request: 42 }
+    mock.use({
+      'map/selection': () => ({ objects: [21], hasLights: false, hasOrder: true, jump }),
+      'map/contents/reveal': () => promise,
+    })
+    const changed = (change: 'Active' | 'Selection') =>
+      mock.emit({ kind: 'view-changed', project: id, editor: 'map', view: 0, change })
+    changed('Active')
+    await vi.waitFor(() => expect(sent('map/contents/reveal')).toHaveLength(1))
+    const before = sent('map/selection').length
+    changed('Selection')
+    resolve(jump.object)
+    await vi.waitFor(() => expect(sent('map/selection').length).toBeGreaterThan(before))
+    await vi.waitFor(() => expect(tabs).toHaveBeenCalledTimes(4))
+    expect(sent('map/contents/reveal')).toHaveLength(1)
+  } finally {
+    editor.mockRestore()
+    shell.selected = old
+  }
+})
+
+const interruptions = ['selection', 'project', 'editor', 'tab', 'closure']
+test.each(interruptions)('a later %s supersedes a slow object jump', async (what) => {
+  const { mock, sent, id } = await setup(Contents)
+  const old = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('map')
+  const dock = new EditorDock('map', projectApi(id))
+  dock.views = [0, 1].map((view) => ({ slot: view, view, text: '' }))
+  dock.ready = true
+  const visible = vi.spyOn(shell, 'dock', 'get').mockReturnValue(dock)
+  const tabs = vi.mocked(openPanel).mockClear()
+  let resolve!: (value: number) => void
+  const promise = new Promise<number>((done) => (resolve = done))
+  try {
+    shell.selected = id
+    await expect.element(screen.getByText('c1000_9000')).toBeVisible()
+    const jump = { object: 21, request: 42 }
+    const changed = () => mock.emit({ kind: 'view-changed', project: id, editor: 'map', view: 0, change: 'Selection' })
+    mock.use({
+      'map/selection': () => ({ objects: [21], hasLights: false, hasOrder: true, jump }),
+      'map/contents/reveal': () => promise,
+    })
+    changed()
+    await vi.waitFor(() => expect(sent('map/contents/reveal')).toHaveLength(1))
+    if (what === 'selection') {
+      mock.use({ 'map/selection': () => ({ objects: [20], hasLights: false, hasOrder: true }) })
+      changed()
+    } else if (what === 'project') shell.selected = id + 1
+    else if (what === 'tab') dock.slot = 1
+    else if (what === 'closure') dock.views.shift()
+    else editor.mockReturnValue('model')
+    resolve(21)
+    await userEvent.tab()
+    expect(tabs).not.toHaveBeenCalled()
+  } finally {
+    visible.mockRestore()
+    editor.mockRestore()
+    shell.selected = old
+  }
+})
+
 test('the menu of an object has what can be done with the selection', async () => {
   const { sent } = await setup(Contents)
   await openMenu('c1000_9000')
@@ -355,6 +565,69 @@ test('a file row creates its light under that exact parent', async () => {
         target: { view: 0, instance: 18, map: 9, version: 2 },
         destination: { kind: 'Light', class: 'Light', parent: 70, file: 'm10_0000.btl' },
       },
+    ]),
+  )
+})
+
+test('create restores the category in C# precedence and keeps file-specific choices local', async () => {
+  const { sent } = await setup(Create, {
+    'settings/get': () => ({ Toolbar_Create_Light: true, Toolbar_Create_Region: true }),
+    'map/create/targets': () => [
+      { kind: 'Part', class: 'Enemy', parent: null, file: null },
+      { kind: 'Event', class: 'Treasure', parent: null, file: null },
+      { kind: 'Region', class: 'Sound', parent: null, file: null },
+      { kind: 'Light', class: 'Light', parent: 70, file: 'm10_0000.btl' },
+      { kind: 'FogVolume', class: 'Volume', parent: 71, file: 'm10.fvb' },
+    ],
+  })
+  const select = (value: string) => screen.getByRole('combobox', { name: 'Kind: ' + value })
+  await expect.element(screen.getByRole('button', { name: 'Add Light' })).toBeVisible()
+  await select('Light').click()
+  await screen.getByRole('option', { name: 'FogVolume' }).click()
+  await expect.element(screen.getByRole('button', { name: 'Add Volume' })).toBeVisible()
+  expect(sent('settings/set')).toHaveLength(0)
+  await select('FogVolume').click()
+  await screen.getByRole('option', { name: 'Event' }).click()
+  await expect.element(screen.getByRole('button', { name: 'Add Treasure' })).toBeVisible()
+  expect(sent('settings/set')).toEqual([
+    {
+      values: {
+        Toolbar_Create_Part: false,
+        Toolbar_Create_Region: false,
+        Toolbar_Create_Event: true,
+        Toolbar_Create_Light: false,
+      },
+    },
+  ])
+})
+
+test('tag visibility restores its target and remembers the submitted tag and direction', async () => {
+  const { sent } = await setup(Visibility, {
+    'settings/get': () => ({ Toolbar_Tag_Visibility_Target: 'LOD', Toolbar_Tag_Visibility_State_Disabled: true }),
+    'map/visibility/page': () => ({
+      focused: [],
+      dummy: false,
+      edition: false,
+      session: false,
+      selected: 1,
+      hidden: 0,
+      total: 5,
+    }),
+    'map/visibility/editor': () => 1,
+  })
+  const field = screen.getByRole('textbox', { name: 'Alias tag' })
+  await expect.element(field).toHaveValue('LOD')
+  await field.fill(' water ')
+  await screen.getByRole('button', { name: 'Show tagged' }).click()
+  await vi.waitFor(() =>
+    expect(sent('map/visibility/editor')).toEqual([{ view: 0, action: { Tag: { tag: 'water', visible: true } } }]),
+  )
+  await screen.getByRole('button', { name: 'Hide tagged' }).click()
+  await vi.waitFor(() =>
+    expect(sent('settings/set')).toEqual([
+      { values: { Toolbar_Tag_Visibility_Target: 'water' } },
+      { values: { Toolbar_Tag_Visibility_State_Enabled: true, Toolbar_Tag_Visibility_State_Disabled: false } },
+      { values: { Toolbar_Tag_Visibility_State_Enabled: false, Toolbar_Tag_Visibility_State_Disabled: true } },
     ]),
   )
 })

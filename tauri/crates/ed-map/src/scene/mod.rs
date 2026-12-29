@@ -38,7 +38,7 @@ use parking_lot::{Mutex, RwLock};
 use sb_contract::{AppError, DocId, Project, ProjectId, Registry, Result, TaskContext};
 use sb_io::Vector3;
 use sb_project::project_model::ProjectModel;
-use sb_render::debug_primitives::Markers;
+use sb_render::debug_primitives::{Markers, PrimitiveProxy};
 use sb_render::editor::{self, Assets};
 use sb_render::presenter::ViewportId;
 use sb_render::viewport_host::{LightOptions, Stage, ViewportOptions};
@@ -107,6 +107,9 @@ struct ShowRegion {
 pub struct MapPicture {
     pub docs: Vec<DocId>,
     pub active: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub alias: Option<String>,
     pub maps: u32,
     pub objects: u32,
     pub visible: u32,
@@ -149,6 +152,7 @@ struct Scene {
     assets: Arc<Assets>,
     lamp_counts: Mutex<(usize, u32)>,
     markers: Markers,
+    placement_orb: Mutex<Option<PrimitiveProxy>>,
     project: ProjectId,
     view: u32,
     loading: Mutex<Loader>,
@@ -190,6 +194,7 @@ fn open(cx: TaskContext, args: OpenMapViewport) -> Result<ViewportId> {
             playback: ed_preview::clips::Playback::default(),
             animation: ed_preview::animation::Controller::new(stage),
             markers: Markers::new(&assets.card.resources),
+            placement_orb: Mutex::default(),
             project,
             view: args.view,
             assets,
@@ -215,6 +220,7 @@ fn open(cx: TaskContext, args: OpenMapViewport) -> Result<ViewportId> {
         let panels = project.parts.get_or_default::<Views>().open.entry(args.view).or_default();
         panels.retain(|entry| entry.strong_count() > 0);
         panels.push(Arc::downgrade(&scene));
+        tools::attach_placement_orb(&scene);
         Ok(id)
     });
     if linked.is_err() {
@@ -240,11 +246,16 @@ fn clip_placement(project: &Project, viewport: ViewportId, wanted: Option<&str>)
 }
 
 fn sync(cx: TaskContext, args: DrawMap) -> Result<MapPicture> {
+    synchronize_scene(cx, args, false)
+}
+
+fn synchronize_scene(cx: TaskContext, args: DrawMap, capture: bool) -> Result<MapPicture> {
     let scene = cx.read(|project| editor::state::<Scene>(project, args.viewport))?;
+    scene.assets.refresh_materials(&cx, capture)?;
     let mut loader = scene.loading.lock();
     cx.check()?;
     let settings = cx.shared().get::<Settings>();
-    let (mut snapshot, marks) = cx.read(|project| {
+    let (mut snapshot, marks, jump) = cx.read(|project| {
         let mut snapshot = loader.environment.snapshot(project, scene.view)?;
         loader.grass.snapshot(project, &mut snapshot);
         loader.prefabs.snapshot(project, &snapshot);
@@ -255,7 +266,7 @@ fn sync(cx: TaskContext, args: DrawMap) -> Result<MapPicture> {
             &settings,
             scene.edge_highlight.read().as_ref(),
         );
-        Ok((snapshot, marks))
+        Ok((snapshot, marks, project.parts.get::<MapViews>()?.needs_frame(scene.view)))
     })?;
     if args.reload {
         scene.animation.clear_library();
@@ -272,10 +283,36 @@ fn sync(cx: TaskContext, args: DrawMap) -> Result<MapPicture> {
     snapshot.prefabs = loader.prefabs.prepare(&cx, &scene, &snapshot, &settings, args.reload)?;
     snapshot.sekiro = loader.sekiro.prepare(&cx, &scene, marks, &settings, args.reload)?;
     let picture = Changes::run(&scene, &cx, snapshot, &settings, args.reload, environment)?;
+    if let Some(jump) = jump {
+        cx.edit(|project| frame_jump(project, args.viewport, &scene, jump))?;
+    }
     if !opening.is_empty() {
         animation::apply(&cx, &scene, Some(&opening), animation::Scope::Assets, true)?;
     }
     Ok(picture)
+}
+
+/// ApplyViewportFrame runs after the linked object's geometry is ready. Other canvases, ordinary selections,
+/// repeated syncs and an old draw that finished after another click must leave the camera alone.
+fn frame_jump(project: &mut Project, viewport: ViewportId, scene: &Scene, jump: crate::page::MapJump) -> Result<()> {
+    if editor::lookup(project, EDITOR, scene.view).ok() != Some(viewport)
+        || project.parts.get::<MapViews>()?.needs_frame(scene.view) != Some(jump)
+    {
+        return Ok(());
+    }
+    let map = project.parts.get::<session::MapSession>()?.map_of(jump.object)?;
+    let bounds = if map.root() == jump.object {
+        let center = crate::entities::Places::of(project, map).world_matrix(jump.object)?.translation();
+        let extent = Vector3::new(10.0, 10.0, 10.0);
+        Some(sb_viewport::BoundingBox::new(center - extent, center + extent))
+    } else {
+        scene.drawn.read().objects.get(&jump.object).and_then(|held| held.bounds())
+    };
+    if let Some(bounds) = bounds {
+        editor::frame(&scene.stage.viewport, bounds);
+    }
+    project.parts.get_mut::<MapViews>()?.mark_framed();
+    Ok(())
 }
 
 /// Bring the open view up to date before requesting a settled capture.
@@ -283,7 +320,7 @@ fn sync(cx: TaskContext, args: DrawMap) -> Result<MapPicture> {
 /// finished by the viewport's capture queue.
 pub fn synchronize(cx: &TaskContext, view: u32) -> Result<Option<sb_viewport::BoundingBox>> {
     let viewport = cx.read(|p| editor::lookup(p, EDITOR, view))?;
-    sync(cx.clone(), DrawMap { viewport, reload: false })?;
+    synchronize_scene(cx.clone(), DrawMap { viewport, reload: false }, true)?;
     cx.read(|p| {
         let scene = editor::state::<Scene>(p, viewport)?;
         let bounds = scene.drawn.read().bounds(None, &[]);
@@ -293,8 +330,16 @@ pub fn synchronize(cx: &TaskContext, view: u32) -> Result<Option<sb_viewport::Bo
 
 fn focus(project: &mut Project, viewport: ViewportId) -> Result<()> {
     // Only the map editor can opt its canvases into explicit focus.
-    editor::state::<Scene>(project, viewport)?;
-    editor::focus(project, viewport)
+    let scene = editor::state::<Scene>(project, viewport)?;
+    editor::focus(project, viewport)?;
+    if project.shared.get::<Settings>().map_editor.DisplayPlacementOrb {
+        if let Some(panels) = project.parts.get::<Views>()?.open.get(&scene.view) {
+            for panel in panels.iter().filter_map(std::sync::Weak::upgrade) {
+                panel.stage.viewport.changed();
+            }
+        }
+    }
+    Ok(())
 }
 
 #[derive(Debug, Deserialize, TS)]

@@ -137,6 +137,78 @@ fn the_maps_of_the_view_are_drawn() {
 }
 
 #[test]
+fn live_colors_keep_the_selected_grouped_proxies_and_hidden_collision_layers() {
+    let Some(mut bench) = Bench::sekiro() else { return };
+    let [collision, region] = ["h000100", "Place"].map(|name| bench.object(name));
+    bench.set(|settings| settings.MapEditor_Display_High_Collision = true);
+    let groups = sb_viewport::DrawGroups { groups: Some(vec![3, 4]), ..Default::default() };
+    {
+        let mut drawn = bench.scene.drawn.write();
+        for id in [collision, region] {
+            drawn.overrides.insert(id, groups.clone());
+        }
+        drawn.hidden_layers.insert(collision, 1 << crate::havok_banks::Layer::High as u8);
+    }
+    bench.select(&[collision, region]);
+    let before = bench.scene.drawn.read().objects[&collision].mesh_proxy();
+    let position = bench.middle(region);
+    bench.world.host.shared.update(|settings: &mut Settings| {
+        let view = &mut settings.viewport;
+        view.Viewport_Collision_Color_By_Hit_Filter = false;
+        view.Viewport_Collision_Color = sb_settings::Vector3::new(31., 71., 201.);
+        view.Viewport_High_Collision_Color = sb_settings::Vector3::new(56., 82., 114.);
+        view.Viewport_Point_Region_Base_Color = sb_settings::Vector3::new(0., 1., 1.);
+        view.Viewport_Point_Region_Highlight_Color = sb_settings::Vector3::new(1., 0., 1.);
+        settings.graphics.GFX_Renderable_Default_Wireframe_Alpha = 100.;
+    });
+    bench.advance();
+    let drawn = bench.scene.drawn.read();
+    let mesh = drawn.objects[&collision].mesh_proxy();
+    assert!(Arc::ptr_eq(&before, &mesh));
+    let look = mesh.look();
+    assert!(look.selected);
+    assert_eq!(look.groups.as_deref(), Some(&groups));
+    assert!(look.collision_color.is_none());
+    let layers = [0, 1].map(|id| mesh.source_look(id).unwrap());
+    assert_eq!(layers.iter().find(|l| l.visible).unwrap().collision_color, Some([31, 71, 201, 255]));
+    assert_eq!(layers.iter().find(|l| !l.visible).unwrap().collision_color, Some([56, 82, 114, 255]));
+    let marker = drawn.objects[&region].marker().unwrap();
+    assert!(marker.selected);
+    assert_eq!(marker.world.translation(), position);
+    assert_eq!(marker.groups.as_deref(), Some(&groups));
+    assert_eq!(marker.material.color, [0, 255, 255, 255]);
+    assert_eq!(marker.highlight, [255, 0, 255, 255]);
+}
+
+#[test]
+fn recoloring_sculpted_collision_and_tool_markers_preserves_painted_faces() {
+    use crate::havok_banks::Layer as CollisionLayer;
+    use sb_render::debug_primitives::Marker;
+
+    let Some(mut bench) = Bench::sekiro() else { return };
+    let triangle = [Vector3::ZERO, Vector3::UNIT_X, Vector3::UNIT_Y];
+    let material = [211, 53, 12, 128];
+    let overlay = Overlay {
+        markers: vec![(Marker::PointRegion, sb_io::Matrix4x4::IDENTITY)],
+        triangles: vec![(triangle, material)],
+        collision: Some((CollisionLayer::High, vec![triangle])),
+        ..Default::default()
+    };
+    read(&bench.world, |project| set_overlay(project, 0, "sculpt", overlay).unwrap());
+    let before = bench.scene.overlays.read()["sculpt"].colors();
+    assert_eq!(before[1], material);
+    bench.world.host.shared.update(|settings: &mut Settings| {
+        settings.viewport.Viewport_High_Collision_Color = sb_settings::Vector3::new(17., 31., 127.);
+        settings.viewport.Viewport_Point_Region_Base_Color = sb_settings::Vector3::new(0., 1., 1.);
+        settings.graphics.GFX_Renderable_Default_Wireframe_Alpha = 100.;
+    });
+    bench.advance();
+    let after = bench.scene.overlays.read()["sculpt"].colors();
+    assert_eq!(after, [[0, 255, 255, 255], material, [17, 31, 127, 255]]);
+    assert_ne!(before, after);
+}
+
+#[test]
 fn regions_are_shown_by_their_type() {
     let Some(bench) = Bench::sekiro() else { return };
     let [a, b, c] = ["A", "B", "C"].map(|name| bench.object(name));

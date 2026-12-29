@@ -145,13 +145,16 @@ test('list follows a newly selected spell and exposes a dropdown override withou
   expect(listed(params, row)).toBe(spell)
   expect(listed(params, row, { doc: 7, active: 21 })).toBe(bullet)
   expect(listed(params, { ...row, row: 22 }, { doc: 7, active: 21 })).toBe(spell)
+  let active = row
   const lists = fakeLists({ 'projectile/rows': [{ id: 21, cells: ['210', 'Fire'] }] })
   lists.selected.add(21)
   lists.active = 21
   const mock = mockBackend({
     ...lists.handlers,
     ...playback,
+    'projectile/shown': () => ({ ...shown, row: active }),
     'projectile/params': () => ({ params, version: 1 }),
+    'projectile/rows/list': () => null,
     'projectile/rows/selection': ({ param }) => ({
       active: 21,
       rows: [21],
@@ -168,4 +171,32 @@ test('list follows a newly selected spell and exposes a dropdown override withou
     expect(mock.calls.find((c) => c.name === 'projectile/rows/selection')?.args).toEqual({ param: 8 }),
   )
   await expect.element(page.getByText('1 of 13')).toBeInTheDocument()
+  const combo = page.getByRole('combobox', { name: /PROJECTILE_Window_List/ })
+  const switchToBullet = async () => {
+    await combo.click()
+    await page.getByRole('option', { name: 'Bullet' }).click()
+    await expect.element(page.getByRole('combobox', { name: /Bullet/ })).toBeVisible()
+  }
+  const refresh = () =>
+    mock.emit({ kind: 'view-changed', project: 1254, editor: 'projectile', view: 0, change: 'Active' })
+  const navigate = (project: number) => mock.emit({ kind: 'navigate', project, command: 'projectile/select/Magic/210' })
+  await switchToBullet()
+  navigate(1255)
+  refresh()
+  await expect.element(page.getByRole('combobox', { name: /Bullet/ })).toBeVisible()
+  navigate(1254)
+  await expect.element(page.getByRole('combobox', { name: /Magic/ })).toBeVisible()
+  await vi.waitFor(() =>
+    expect(mock.calls.filter((c) => c.name === 'projectile/rows/selection').at(-1)?.args).toEqual({ param: 8 }),
+  )
+  await switchToBullet()
+  active = { ...row, row: 22 }
+  refresh()
+  await expect.element(page.getByRole('combobox', { name: /Magic/ })).toBeVisible()
+  active = row
+  refresh()
+  await vi.waitFor(() =>
+    expect(mock.calls.filter((c) => c.name === 'projectile/shown').length).toBeGreaterThanOrEqual(4),
+  )
+  await expect.element(page.getByRole('combobox', { name: /Magic/ })).toBeVisible()
 })

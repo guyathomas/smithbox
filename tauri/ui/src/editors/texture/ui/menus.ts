@@ -110,6 +110,8 @@ export function containerCog(
         onOff(settings, 'TextureViewer_File_List_Display_Character_Aliases', `${aliases}_Characters`),
         onOff(settings, 'TextureViewer_File_List_Display_Asset_Aliases', `${aliases}_Assets`),
         onOff(settings, 'TextureViewer_File_List_Display_Part_Aliases', `${aliases}_Parts`),
+        '-',
+        onOff(settings, 'TextureViewer_File_List_Truncate_Aliases', 'EDITOR_Alias_Truncate'),
       ],
     },
   ]

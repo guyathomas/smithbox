@@ -8,12 +8,14 @@ use sb_contract::{AppError, DocId, Host, Part, Project, ProjectId, Result};
 use sb_io::{Matrix4x4, Vector3};
 use sb_render::debug_primitives::{Marker, Primitive, PrimitiveLook, PrimitiveProxy, Shape};
 use sb_render::editor;
+use sb_render::presenter::Change;
 use sb_render::scene_core::{DrawOrder, RenderSet};
 use sb_render::viewport_host::{Stage, ToolFrame, Walk};
 use sb_settings::Settings;
-use sb_viewport::{DisplayGroups, DisplayMask, Ray};
+use sb_viewport::{DisplayGroups, DisplayMask, Ray, ViewportCamera};
 
 use super::{failed, MapLabel, Scene};
+use crate::havok_banks::Layer as CollisionLayer;
 use crate::session;
 
 /// Retained by the gizmo until mouse-up. A new selection must not inherit
@@ -140,13 +142,57 @@ pub(super) fn scene(project: &Project, view: u32) -> Result<Arc<Scene>> {
 /// paths, pasting, prefabs and part transfers.
 pub fn placement(project: &Project, view: u32) -> Result<Vector3> {
     let camera = stage(project, view)?.viewport.camera();
-    let world = camera.transform.view_matrix().invert().ok_or_else(|| AppError::invalid("Invalid placement camera"))?;
     let distance = project.shared.get::<Settings>().map_editor.PlacementOrb_Distance;
+    Ok(placement_transform(&camera, distance)?.translation())
+}
+
+fn placement_transform(camera: &ViewportCamera, distance: f32) -> Result<Matrix4x4> {
+    let mut world =
+        camera.transform.view_matrix().invert().ok_or_else(|| AppError::invalid("Invalid placement camera"))?;
     let point = camera.transform.position + Vector3::new(world.m31, world.m32, world.m33).normalize() * distance;
     if ![point.x, point.y, point.z].into_iter().all(f32::is_finite) {
         return Err(AppError::invalid("Invalid placement position"));
     }
-    Ok(point)
+    world.set_translation(point);
+    Ok(world)
+}
+
+/// Live camera hooks run after the frame's movement, before drawing. Use the same canvas as
+/// placement commands and keep a single non-pickable marker as the camera moves.
+pub(super) fn attach_placement_orb(scene: &Arc<Scene>) {
+    let weak = Arc::downgrade(scene);
+    scene.stage.viewport.set_camera_hook(
+        "map/placement",
+        Some(Arc::new(move |_, camera, _| {
+            let Some(scene) = weak.upgrade() else { return Change::None };
+            let host = &scene.stage.host;
+            let settings = host.shared.get::<Settings>();
+            let config = &settings.map_editor;
+            let active = config.DisplayPlacementOrb
+                && host
+                    .read_project(scene.project, |p| {
+                        Ok(scene.stage.viewport.id() == Some(editor::lookup(p, super::EDITOR, scene.view)?))
+                    })
+                    .unwrap_or(false);
+            let mut held = scene.placement_orb.lock();
+            let Some(world) = active.then(|| placement_transform(camera, config.PlacementOrb_Distance).ok()).flatten()
+            else {
+                return if held.take().is_some() { Change::Still } else { Change::None };
+            };
+            match held.as_ref() {
+                Some(proxy) if proxy.look().world == world => return Change::None,
+                Some(proxy) => proxy.change(|look| look.world = world),
+                None => match marker_proxy(&scene, &settings, Marker::Placement, world) {
+                    Ok(proxy) => *held = Some(proxy),
+                    Err(error) => {
+                        tracing::warn!("Could not show the placement orb: {error}");
+                        return Change::None;
+                    }
+                },
+            }
+            Change::Still
+        })),
+    );
 }
 
 /// For a camera order or an overlay that needs its own scene proxies. Keep only the viewport handle
@@ -331,12 +377,73 @@ pub struct Overlay {
     pub markers: Vec<(Marker, Matrix4x4)>,
     pub lines: Vec<(Vector3, Vector3, [u8; 4])>,
     pub triangles: Vec<([Vector3; 3], [u8; 4])>,
+    /// A sculpted collision preview follows its layer's live color. Painted materials keep their own.
+    pub collision: Option<(CollisionLayer, Vec<[Vector3; 3]>)>,
     pub labels: Vec<(Vector3, String)>,
 }
 
+enum OverlayColor {
+    Fixed,
+    Marker(Marker),
+    Collision(CollisionLayer),
+}
+
 pub(super) struct Layer {
-    _objects: Vec<PrimitiveProxy>,
+    objects: Vec<(PrimitiveProxy, OverlayColor)>,
     pub labels: Vec<MapLabel>,
+}
+
+fn layer_color(settings: &Settings, layer: CollisionLayer) -> [u8; 4] {
+    let cfg = &settings.viewport;
+    let color = match layer {
+        CollisionLayer::Low => cfg.Viewport_Collision_Color,
+        CollisionLayer::High => cfg.Viewport_High_Collision_Color,
+        CollisionLayer::FallProtection => cfg.Viewport_FallProtection_Collision_Color,
+    };
+    [color.x as u8, color.y as u8, color.z as u8, 255]
+}
+
+impl Layer {
+    pub(super) fn recolor(&self, settings: &Settings) {
+        for (proxy, color) in &self.objects {
+            let look = match color {
+                OverlayColor::Fixed => continue,
+                OverlayColor::Marker(marker) => marker.look(&settings.viewport, &settings.graphics).look,
+                OverlayColor::Collision(layer) => PrimitiveLook::new(layer_color(settings, *layer)),
+            };
+            proxy.recolor(&look);
+        }
+    }
+
+    #[cfg(test)]
+    pub(super) fn colors(&self) -> Vec<[u8; 4]> {
+        self.objects.iter().map(|(proxy, _)| proxy.look().material.color).collect()
+    }
+}
+
+fn marker_proxy(scene: &Scene, settings: &Settings, marker: Marker, world: Matrix4x4) -> Result<PrimitiveProxy> {
+    let stage = &scene.stage;
+    scene
+        .markers
+        .add(
+            |set| match set {
+                RenderSet::Scene => &stage.scene,
+                RenderSet::Overlay => &stage.overlay,
+            },
+            marker,
+            &settings.viewport,
+            &settings.graphics,
+            |look| {
+                look.world = world;
+                look.visible = true;
+                look.can_be_clicked = false;
+                if marker == Marker::Placement {
+                    // Captures that suppress editor helpers should not show the active camera's orb.
+                    look.filter = sb_settings::RenderFilter::Editor;
+                }
+            },
+        )
+        .map_err(failed)
 }
 
 /// Replaces one tool's overlay without affecting the others. An empty overlay clears it. The tool handles
@@ -348,31 +455,14 @@ pub fn set_overlay(project: &Project, view: u32, owner: &str, overlay: Overlay) 
     let mut objects = Vec::new();
     let labels = overlay.labels.into_iter().map(|(pos, text)| MapLabel::new(pos, text, false)).collect::<Vec<_>>();
     for (marker, world) in overlay.markers {
-        let proxy = scene
-            .markers
-            .add(
-                |set| match set {
-                    RenderSet::Scene => &stage.scene,
-                    RenderSet::Overlay => &stage.overlay,
-                },
-                marker,
-                &settings.viewport,
-                &settings.graphics,
-                |look| {
-                    look.world = world;
-                    look.visible = true;
-                    look.can_be_clicked = false;
-                },
-            )
-            .map_err(failed)?;
-        objects.push(proxy);
+        objects.push((marker_proxy(&scene, &settings, marker, world)?, OverlayColor::Marker(marker)));
     }
-    let mut add = |color: [u8; 4], shape: Shape, front: bool| -> Result<()> {
+    let mut add = |color: [u8; 4], shape: Shape, front: bool, source: OverlayColor| -> Result<()> {
         let primitive = Primitive::new(&stage.card.resources, &shape).map_err(failed)?;
         let order = if color[3] < 255 { DrawOrder::Transparent } else { DrawOrder::Opaque };
         let look = PrimitiveLook { order, can_be_clicked: false, ..PrimitiveLook::new(color) };
         let destination = if front { &stage.overlay } else { &stage.scene };
-        objects.push(PrimitiveProxy::new(destination, &primitive, look));
+        objects.push((PrimitiveProxy::new(destination, &primitive, look), source));
         Ok(())
     };
     for (front, edges) in [(false, overlay.lines), (true, overlay.front_lines)] {
@@ -381,7 +471,7 @@ pub fn set_overlay(project: &Project, view: u32, owner: &str, overlay: Overlay) 
             lines.entry(color).or_default().push([a, b]);
         }
         for (color, set) in lines {
-            add(color, Shape::lines(set), front)?;
+            add(color, Shape::lines(set), front, OverlayColor::Fixed)?;
         }
     }
     let mut faces = BTreeMap::<_, Vec<_>>::new();
@@ -389,7 +479,10 @@ pub fn set_overlay(project: &Project, view: u32, owner: &str, overlay: Overlay) 
         faces.entry(color).or_default().push(triangle);
     }
     for (color, set) in faces {
-        add(color, Shape::triangles(set), false)?;
+        add(color, Shape::triangles(set), false, OverlayColor::Fixed)?;
+    }
+    if let Some((layer, triangles)) = overlay.collision.filter(|(_, faces)| !faces.is_empty()) {
+        add(layer_color(&settings, layer), Shape::triangles(triangles), false, OverlayColor::Collision(layer))?;
     }
     if !objects.is_empty() {
         stage.card.resources.geometry.flush();
@@ -399,7 +492,7 @@ pub fn set_overlay(project: &Project, view: u32, owner: &str, overlay: Overlay) 
     if objects.is_empty() && labels.is_empty() {
         overlays.remove(owner);
     } else {
-        overlays.insert(owner.to_owned(), Layer { _objects: objects, labels });
+        overlays.insert(owner.to_owned(), Layer { objects, labels });
     }
     drop(overlays);
     if changed {

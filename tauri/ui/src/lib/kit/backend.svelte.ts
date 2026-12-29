@@ -13,6 +13,8 @@ export type Colors = Record<string, [number, number, number, number]>
 export interface Look {
   Interface_Vanilla_Highlight: boolean
   Interface_Alias_Wordwrap_General: boolean
+  Interface_Alias_Wordwrap_Map_Editor: boolean
+  Interface_Alias_Wordwrap_Model_Editor: boolean
   Interface_UI_Scale: number
   Interface_Font_Size: number
   Interface_Scale_by_DPI: boolean
@@ -27,6 +29,8 @@ let texts = $state.raw<Record<string, string>>({})
 const state = $state<Look>({
   Interface_Vanilla_Highlight: true,
   Interface_Alias_Wordwrap_General: true,
+  Interface_Alias_Wordwrap_Map_Editor: true,
+  Interface_Alias_Wordwrap_Model_Editor: true,
   Interface_UI_Scale: 1,
   Interface_Font_Size: 14,
   Interface_Scale_by_DPI: true,
@@ -36,6 +40,11 @@ const state = $state<Look>({
   Interface_Allow_Window_Movement: true,
 })
 export const look: Readonly<Look> = state
+
+/** GUI.DisplaySectionAlias truncates first. Only a wrapped alias needs a variable-height list. */
+export function aliasMode(truncate?: boolean, wrap = look.Interface_Alias_Wordwrap_General) {
+  return truncate ? 'cut' : wrap ? 'wrap' : 'full'
+}
 
 /** The text for a key in the user's language, with the .NET arguments filled in. An unknown key is its own text. */
 export function t(key: string, ...args: unknown[]): string {

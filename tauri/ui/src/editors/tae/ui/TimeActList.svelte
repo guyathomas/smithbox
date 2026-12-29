@@ -4,6 +4,7 @@
   import {
     afterSelecting,
     Alias,
+    aliasMode,
     EmptyState,
     ErrorPanel,
     IconButton,
@@ -53,6 +54,12 @@
     importFile: onShown((timeAct) => importTimeAct(api, view.view, timeAct)),
     exportFile: onShown((timeAct) => exportTimeAct(api, timeAct)),
   }
+  const aliasStyle = $derived(
+    aliasMode(
+      settings.values.TimeActEditor_TimeAct_List_Truncate_Aliases,
+      settings.values.Interface_Alias_Wordwrap_Model_Editor ?? true,
+    ),
+  )
 </script>
 
 {#snippet line(row: ListRow)}
@@ -61,7 +68,7 @@
     <VanillaMark status={row.vanilla} enabled={markers}>{name}{star}</VanillaMark>
   </span>
   {#if settings.values.TimeActEditor_TimeAct_List_Display_Aliases}
-    <Alias text={alias} mode={settings.values.TimeActEditor_TimeAct_List_Truncate_Aliases ? 'cut' : 'full'} />
+    <Alias text={alias} mode={aliasStyle} />
   {/if}
 {/snippet}
 
@@ -91,6 +98,7 @@
     </Header>
     {#if panel.warning}<p class="warning" role="status">{panel.warning}</p>{/if}
     <VirtualList
+      wrap={aliasStyle === 'wrap'}
       bind:this={list}
       source="tae/time-acts"
       args={{ view: view.view, source: panel.source, filter: filter.text, exact: filter.exact }}

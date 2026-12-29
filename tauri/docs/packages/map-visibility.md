@@ -4,6 +4,9 @@ Use **Visibility** to hide, show or invert a selection or all loaded maps. A tag
 
 **Property Actions → Game Visibility** changes game presence and converts supported parts to and from dummy entries. Those operations enter the map history. Low Detail can preview the candidates before changing their visibility. It measures loaded model bounds with the part scale and reports how many requested models have no usable geometry.
 
+The tag field restores the last target from the project editor settings. Show and Hide record the selected
+direction. Opening the panel leaves the current visibility of the objects alone.
+
 ## Nightreign
 
 **Session Preview** filters the loaded maps by their selected variation and a random-appearance slot. It supports both the extra ten variations and previewing absent parts as ghosts. Select an attach pattern to label loaded sites. **Show Bases in Place** loads the first site of each base, applies the corresponding variation and previews its position. Reset removes placements. Duplicating a part as a variation creates a real, undoable MSB edit. Following a link from a parameter row can also select a map variation.

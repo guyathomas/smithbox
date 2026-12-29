@@ -7,6 +7,8 @@ import { useViewport } from './active.svelte'
 interface Editor<T> {
   api: ProjectApi
   settings?: LiveSettings
+  /** The map and model editors consume Material Editor preview updates. */
+  materials?: boolean
   /** Reads the view now. Called once for every view the panel is assigned to. */
   open: () => Promise<ViewportId>
   draw: (viewport: ViewportId, reload: boolean) => Promise<T>
@@ -22,6 +24,7 @@ interface Editor<T> {
 export function editorViewport<T>({
   api,
   settings = liveSettings(),
+  materials = false,
   open,
   draw,
   outdated,
@@ -81,7 +84,24 @@ export function editorViewport<T>({
       reload ||= full
       void update()
     }
+    let preview: ReturnType<typeof setTimeout> | undefined
+    function previewWhenIdle() {
+      if (disposed || settings.value?.MaterialEditor_Live_Preview === false) return
+      if (document.querySelector(':active')) preview = setTimeout(previewWhenIdle, 50)
+      else refresh(false)
+    }
     const stop = onAnyEvent((event) => {
+      if (materials) {
+        const changed = event.kind === 'materials-changed' && event.project === api.id
+        if (changed && event.saved) {
+          refresh(false)
+          return
+        }
+        if (changed || (event.kind === 'settings-changed' && event.keys.includes('MaterialEditor_Live_Preview'))) {
+          clearTimeout(preview)
+          preview = setTimeout(previewWhenIdle, 350)
+        }
+      }
       // A replacement may already be reading a different document.
       const change = outdated(event, loading ? undefined : picture)
       if (change) refresh(change === 'reload')
@@ -99,6 +119,7 @@ export function editorViewport<T>({
     )
     return () => {
       disposed = true
+      clearTimeout(preview)
       stop()
       resume()
       if (viewport !== undefined) {
@@ -151,10 +172,12 @@ export function labelPosition(picture: PictureInfo, position: readonly number[])
   if (Math.abs(x) <= 1 && Math.abs(y) <= 1) return { x: (x + 1) * 50, y: (1 - y) * 50 }
 }
 
-interface Label {
+export interface Label {
   text: string
   position: number[]
   selected: boolean
+  /** Absent for map overlays. Bone names can be numbers, so the text cannot identify the kind. */
+  dummy?: boolean
 }
 
 /** Reserve a few screen rows around each marker, giving selected labels the first choice.

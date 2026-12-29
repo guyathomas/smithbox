@@ -1,6 +1,10 @@
 {
   "Entries": [
     {
+      "Key": "MAP_Companion_File_Changed",
+      "Text": "{0} changed outside Smithbox. Review the file on disk before saving your edits."
+    },
+    {
       "Key": "MAP_Filters_Navmesh_Models_Title",
       "Text": "Navmesh models"
     },

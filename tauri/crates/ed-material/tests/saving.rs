@@ -20,6 +20,7 @@ use sb_contract::*;
 use sb_edit::{automatic_save, Edit};
 use sb_io::SoulsFile;
 use sb_project::vfs::ProjectFiles;
+use sb_resources::material_definitions::MaterialPreview;
 use serde_json::json;
 
 const MATBINS: &str = "project/material/allmaterial.matbinbnd.dcx";
@@ -102,8 +103,82 @@ fn pairs<const N: usize>(pairs: [(&str, &str); N]) -> Vec<(String, String)> {
 }
 
 #[test]
+fn renderer_uses_the_last_preview_until_a_capture_or_save_publishes_the_change() {
+    use ed_material::material::MaterialSource;
+    use sb_resources::material_definitions::Definitions;
+
+    let world = project("er");
+    let file = world.read(|_, bank| bank.file_named(MaterialSource::Matbin, "Glow").unwrap());
+    let edited = || world.read(|_, bank| bank.definition("Glow").unwrap().shader_name);
+    let rendered = || world.read(|p, _| MaterialEditor.find(p, "Glow").unwrap().shader_name);
+    let flush = |capture| world.edit(|p| Ok(MaterialPreview::flush(p, capture))).unwrap();
+    let original = rendered();
+    set_shader(&world, file, r"N:\shader\Live.spx");
+    assert_eq!(edited(), "Live");
+    assert_eq!(rendered(), original);
+    assert!(flush(true).contains("glow"));
+    assert_eq!(rendered(), "Live");
+
+    world.settings(|s| s.material_editor.MaterialEditor_Live_Preview = false);
+    set_shader(&world, file, r"N:\shader\Deferred.spx");
+    assert_eq!(edited(), "Deferred");
+    assert!(flush(true).is_empty());
+    assert_eq!(rendered(), "Live");
+    assert!(world.save().failed.is_empty());
+    assert_eq!(rendered(), "Deferred");
+    assert!(flush(false).contains("glow"));
+    assert_eq!(rendered(), "Deferred");
+}
+
+#[test]
+fn live_preview_flushes_edits_and_undo_for_capture_but_disabled_waits_for_a_successful_save() {
+    let world = project("er");
+    let file = matbin(&world, "Glow");
+    let flush = |capture| {
+        let names = world.edit(|p| Ok(MaterialPreview::flush(p, capture))).unwrap();
+        names.into_iter().collect::<Vec<_>>()
+    };
+    let notifications = || {
+        world
+            .events()
+            .into_iter()
+            .filter_map(|event| match event {
+                Event::MaterialsChanged(change) if change.project == world.id => Some(change.saved),
+                _ => None,
+            })
+            .collect::<Vec<_>>()
+    };
+    set_shader(&world, file, "other");
+    assert_eq!(notifications(), [false]);
+    assert_eq!(flush(true), ["glow"]);
+    assert!(flush(true).is_empty());
+    rename(&world, file, "Torch");
+    assert_eq!(flush(true), ["glow", "torch"]);
+    world.undo();
+    assert_eq!(flush(true), ["glow", "torch"]);
+    notifications();
+
+    world.settings(|s| s.material_editor.MaterialEditor_Live_Preview = false);
+    set_shader(&world, file, "changed");
+    assert!(notifications().is_empty());
+    assert!(flush(true).is_empty());
+    hook(&world, |_| Err(AppError::refused("in use")));
+    assert_eq!(world.save().failed.len(), 1);
+    assert!(notifications().is_empty());
+    assert!(flush(true).is_empty());
+    hook(&world, |_| Ok(()));
+    assert_eq!(world.save().saved, ["material/allmaterial.matbinbnd.dcx"]);
+    assert_eq!(notifications(), [true]);
+    assert_eq!(flush(false), ["glow"]);
+    assert!(flush(true).is_empty());
+    assert!(world.save().saved.is_empty());
+    assert!(notifications().is_empty());
+}
+
+#[test]
 fn a_binder_with_an_error_is_not_saved() {
     let world = project("er");
+    world.settings(|s| s.material_editor.MaterialEditor_Live_Preview = false);
     let mtd = world.file(r"N:\GR\data\INTERROOT_win64\mtd\c1000_Body.mtd");
     let edit = |file: u32, field: Field, value: FieldValue| {
         let action = EditMaterials::of("Edit", file, vec![Change::Set(field, value)]).unwrap();
@@ -115,6 +190,8 @@ fn a_binder_with_an_error_is_not_saved() {
 
     let report = world.save();
     assert_eq!(report.saved, ["material/allmaterial.matbinbnd.dcx"]);
+    let names = world.edit(|p| Ok(MaterialPreview::flush(p, true))).unwrap();
+    assert_eq!(names.into_iter().collect::<Vec<_>>(), ["glow"]);
     let [failed] = &report.failed[..] else { panic!("{report:?}") };
     assert_eq!(failed.name, "mtd/allmaterialbnd.mtdbnd.dcx");
     assert_eq!(failed.error.code, ErrorCode::Refused);
@@ -182,6 +259,7 @@ fn a_save_that_fails_leaves_the_files_and_the_marks() {
 #[test]
 fn an_edit_during_a_save_stays_unsaved() {
     let world = project("er");
+    world.settings(|s| s.material_editor.MaterialEditor_Live_Preview = false);
     let (glow, rock, body) = (matbin(&world, "Glow"), matbin(&world, "M[AMSN]_Rock"), matbin(&world, "c1000_Body"));
     set_shader(&world, glow, "first");
     let saved = signature(&world.material(glow));
@@ -210,6 +288,7 @@ fn an_edit_during_a_save_stays_unsaved() {
     assert!(world.save().failed.is_empty());
 
     // On the disk is what was there when the save began
+    assert!(world.edit(|p| Ok(MaterialPreview::flush(p, true))).unwrap().is_empty());
     let written = |name: &str| signature(&common::read(&bytes_of(&world, name)));
     assert_eq!(written("Glow.matbin"), saved);
     assert_eq!(written("M[AMSN]_Rock.matbin"), original);

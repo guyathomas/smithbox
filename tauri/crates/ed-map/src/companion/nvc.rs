@@ -173,7 +173,7 @@ impl MapBank for Bank {
                 };
                 let bytes = document.nvc.to_bytes()?;
                 if let Some(original) = &next.original {
-                    files.write(&path, &original.pack(&writing, bytes)?)
+                    original.write(files, &path, &writing, bytes)
                 } else {
                     created.write(files, &path, writing.pack(bytes, next.compression)?)
                 }

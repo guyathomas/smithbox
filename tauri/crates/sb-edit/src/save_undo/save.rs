@@ -93,7 +93,7 @@ pub struct SaveFiles {
 }
 
 impl SaveFiles {
-    /// For reading, and for `remove`.
+    /// For reading and reviewing destinations before a conditional save.
     pub fn files(&self) -> &ProjectFiles {
         &self.files
     }
@@ -111,6 +111,16 @@ impl SaveFiles {
         self.files.write_new(path, data)?;
         self.has_changed.set(true);
         Ok(())
+    }
+
+    /// A successful move to backup changes the document on disk, just like
+    /// a write. If a later operation fails, undo alone cannot make it clean.
+    pub fn remove_reviewed(&self, review: WriteReview, path: &VfsPath) -> Result<Option<std::path::PathBuf>> {
+        let backup = self.files.remove_reviewed(review, path)?;
+        if backup.is_some() {
+            self.has_changed.set(true);
+        }
+        Ok(backup)
     }
 
     pub fn write_pair(&self, header: (&VfsPath, &[u8]), data: (&VfsPath, &[u8])) -> Result<()> {

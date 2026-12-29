@@ -29,6 +29,7 @@ pub(super) struct Snapshot {
     pub maps: Vec<Arc<MapObjects>>,
     pub docs: Vec<DocId>,
     pub active: Option<DocId>,
+    pub alias: Option<String>,
     pub selected: Vec<u32>,
     pub hidden: HashSet<u32>,
     pub mask: crate::visibility::Mask,
@@ -111,6 +112,7 @@ impl Snapshot {
             maps: vec![],
             docs: vec![],
             active: None,
+            alias: None,
             selected: current.objects().to_vec(),
             hidden: HashSet::new(),
             mask: crate::visibility::mask(project, view)?,
@@ -143,6 +145,8 @@ impl Snapshot {
             };
             if current.map() == Some(map.name()) {
                 result.active = Some(map.id());
+                let alias = sb_maps::read::map_alias(model, map.name());
+                result.alias = (!alias.is_empty()).then(|| alias.to_owned());
             }
             result.docs.extend(map.docs());
             result.hidden.extend(objects.items.keys().copied().filter(|id| is_hidden(project, *id)));

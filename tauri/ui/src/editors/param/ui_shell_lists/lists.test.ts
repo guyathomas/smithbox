@@ -50,6 +50,7 @@ const rows: RowsPanel = {
   inGroups: false,
   group: null,
   hasChances: false,
+  hasEditorLinks: false,
 }
 
 async function setup(which: 'params' | 'rows' | 'history', change: object = {}, more: MockHandlers = {}) {
@@ -171,6 +172,49 @@ test('the text of the game after the name, and what refers to a row', async () =
   await page.getByRole('button', { name: use.text }).click()
   expect(sent('param/references/uses')).toEqual([{ param: 'NpcParam', id: 2 }])
   await vi.waitFor(() => expect(sent('project/navigate')).toHaveLength(2))
+})
+
+test.each([
+  ['Bullet', 'Projectile', 'projectile/select/Bullet/2'],
+  ['CharaInitParam', 'FaceGen', 'facegen/select/FaceParam/700'],
+])('Jump from %s follows the clicked row and hides actions without a target', async (paramName, editor, command) => {
+  const label = `PARAM_RowWindow_Context_Action_Open_In_${editor}_Editor`
+  const { row, sent } = await setup(
+    'rows',
+    { paramName, hasEditorLinks: true },
+    {
+      'param/rows/jumps': (id) => (id === 12 ? [{ label, command }] : []),
+      'project/navigate': () => null,
+    },
+  )
+  const jump = screen.getByRole('menuitem', { name: 'PARAM_RowWindow_Context_Jump_Header' })
+  await row('Dog').click({ button: 'right' })
+  await jump.click()
+  await screen.getByRole('menuitem', { name: label }).click()
+  await vi.waitFor(() => expect(sent('project/navigate')).toEqual([command]))
+  expect(sent('param/rows/jumps')).toEqual([12, 12])
+  await row('Wolf').click({ button: 'right' })
+  await expect.element(screen.getByRole('menuitem', { name: 'PARAM_RowWindow_Context_Search_Header' })).toBeVisible()
+  expect(jump.query()).toBeNull()
+})
+
+test('Jump does not follow a face that changed while the menu was open', async () => {
+  let face = 100
+  const { row, sent } = await setup(
+    'rows',
+    { hasEditorLinks: true },
+    {
+      'param/rows/jumps': () => [{ label: 'Face', command: 'facegen/select/FaceParam/' + face }],
+      'project/navigate': () => null,
+    },
+  )
+  await row('Wolf').click({ button: 'right' })
+  await screen.getByRole('menuitem', { name: 'PARAM_RowWindow_Context_Jump_Header' }).click()
+  face = 200
+  await screen.getByRole('menuitem', { name: 'Face', exact: true }).click()
+  await vi.waitFor(() => expect(sent('param/rows/jumps')).toEqual([11, 11]))
+  expect(sent('project/navigate')).toHaveLength(0)
+  expect(sent('page/error')).toHaveLength(0)
 })
 
 test('a search that fails keeps every param and says why', async () => {

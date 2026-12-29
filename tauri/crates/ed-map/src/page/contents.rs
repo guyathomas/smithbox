@@ -472,13 +472,22 @@ struct Reveal {
     of: OfContents,
     /// Null for the last one that is selected.
     object: Option<u32>,
+    #[ts(optional)]
+    request: Option<u32>,
 }
 
 /// Shows the map of an object and opens what it is under. Gives the object, or null when there is none. With a search or a
 /// kind that isn't listed it can still have no row.
 fn reveal(project: &mut Project, args: Reveal) -> Result<Option<u32>> {
     let view = args.of.view;
-    let last = project.parts.get::<MapViews>()?.get(view)?.objects().last().copied();
+    let views = project.parts.get::<MapViews>()?;
+    if let Some(request) = args.request {
+        let current = views.jump(view).is_some_and(|jump| jump.request == request && Some(jump.object) == args.object);
+        if !current {
+            return Ok(None);
+        }
+    }
+    let last = views.get(view)?.objects().last().copied();
     let Some(object) = args.object.or(last) else { return Ok(None) };
     let map = project.parts.get::<MapSession>()?.map_of(object)?;
     if map.view() != view {

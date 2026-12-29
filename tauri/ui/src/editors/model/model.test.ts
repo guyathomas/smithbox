@@ -9,6 +9,8 @@ import { mockBackend, type MockHandlers } from '$lib/api/mock'
 import { setTexts } from '$lib/kit'
 import { fakeLists } from '$lib/kit/testing'
 import { fakeProps } from '$lib/props/testing'
+import { openPanel, shell } from '$lib/shell'
+import { openTools } from '$lib/shell/state.svelte'
 import type { PropertiesInfo } from '../../bindings/ed-model/ui_props'
 import Panel from './Panel.test.svelte'
 import Contents from './ui/Contents.svelte'
@@ -18,6 +20,12 @@ import Models from './ui/Models.svelte'
 import Properties from './ui/Properties.svelte'
 import { sharedOf } from './ui/shared.svelte'
 import './ui/panels'
+import './edge/panels'
+
+vi.mock('$lib/shell', async (original) => ({
+  ...(await original<typeof import('$lib/shell')>()),
+  openPanel: vi.fn(),
+}))
 
 setTexts({
   MODEL_Contents_Drop_Dummy_Attach: 'Attach to {0}',
@@ -117,7 +125,7 @@ async function setup(of: Component<Record<string, never>>, more: MockHandlers = 
   const page = await render(Panel, { of, project: id })
   const sent = (name: string) => mock.calls.filter((call) => call.name === name).map((call) => call.args)
   const changed = () => mock.emit({ kind: 'view-changed', project: id, editor: 'model', view: 0, change: 'Active' })
-  return { page, sent, changed, id }
+  return { page, sent, changed, id, lists, mock }
 }
 const item = (name: string | RegExp) => screen.getByRole('menuitem', { name })
 
@@ -212,6 +220,65 @@ test('objects are hidden one by one or by kind', async () => {
   await vi.waitFor(() => expect(seen()).toEqual({ view: 0, object: null, sameKind: false, visible: false }))
   // The eye is no click on its row
   expect(sent('list/select')).toEqual([])
+})
+
+test('a linked object is visible after its filtered branch opens beyond the row window', async () => {
+  const { page, id, lists, mock, sent, changed } = await setup(Contents)
+  const previous = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('model')
+  const tabs = vi.mocked(openPanel).mockClear()
+  try {
+    shell.selected = id
+    const search = page.getByRole('textbox')
+    await search.fill('Skin')
+    await vi.waitFor(() => expect(sent('list/refresh').at(-1)).toMatchObject({ args: { text: 'Skin' } }))
+    const above = Array.from({ length: 500 }, (_, i) => ({
+      id: 1000 + i,
+      cells: [`other-${i}`, 'Node', '', ''],
+      depth: 3,
+    }))
+    lists.rows['model/contents']!.splice(3, 0, ...above)
+    const link = { ...info, jump: { object: 21, request: 12 } }
+    mock.use({
+      'model/contents/info': () => link,
+      'model/view/state': () => ({ ...state, selection: [21] }),
+    })
+    changed()
+    await vi.waitFor(() => expect(tabs).toHaveBeenLastCalledWith('model/contents', { view: 0 }))
+    await expect.element(search).toHaveValue('')
+    await vi.waitFor(() => expect(sent('list/index')).toContainEqual(expect.objectContaining({ id: 21 })))
+    await vi.waitFor(() => {
+      const box = page.getByText('Hand', { exact: true }).element().getBoundingClientRect()
+      expect(box.top).toBeGreaterThan(0)
+      expect(box.bottom).toBeLessThan(window.innerHeight)
+    })
+    changed()
+    await vi.waitFor(() => expect(sent('model/contents/info').length).toBeGreaterThan(3))
+    expect(tabs).toHaveBeenCalledTimes(5)
+  } finally {
+    editor.mockRestore()
+    shell.selected = previous
+  }
+})
+
+test('a model object link superseded by a click never steals focus', async () => {
+  const { page, id, mock, changed, sent } = await setup(Contents)
+  const previous = shell.selected
+  const editor = vi.spyOn(shell, 'editor', 'get').mockReturnValue('model')
+  const tabs = vi.mocked(openPanel).mockClear()
+  try {
+    shell.selected = id
+    await expect.element(page.getByText('Hand', { exact: true })).toBeVisible()
+    let reads = 0
+    mock.use({ 'model/contents/info': () => (reads++ === 0 ? { ...info, jump: { object: 21, request: 12 } } : info) })
+    changed()
+    await vi.waitFor(() => expect(reads).toBe(2))
+    expect(tabs).not.toHaveBeenCalled()
+    expect(sent('list/index')).toEqual([])
+  } finally {
+    editor.mockRestore()
+    shell.selected = previous
+  }
 })
 
 test("what differs from the game's model is asked for once and coloured", async () => {
@@ -421,6 +488,32 @@ test('why there is nothing to edit', async () => {
   now = { ...now, collision: null }
   changed()
   await expect.element(page.getByText('MODEL_Properties_No_Selection')).toBeVisible()
+})
+
+test('the eye on a read-only EDGE property frames the displayed revision before revealing its markers', async () => {
+  const entry = { view: 0, id: 31, revision: 6, object: 20, index: 2 }
+  const edge = { collision: 'h001000', placements: ['m1 / h1'], placement: 0 }
+  const row = {
+    path: 'Edges[2]',
+    label: 'Edges: 2',
+    widget: { kind: 'Group' as const },
+    readOnly: true,
+    value: ['Edge'],
+    decorations: [{ kind: 'Custom' as const, name: 'model/frame-edge', data: entry }],
+  }
+  let accept = () => {}
+  const { page, sent } = await setup(Properties, {
+    ...fakeProps({ 20: [row] }).handlers,
+    'model/properties/info': () => ({ ...properties, edge }),
+    'model/edge/frame-entry': () => new Promise<null>((resolve) => (accept = () => resolve(null))),
+  })
+  await page.getByRole('button', { name: 'MODEL_Properties_Edge_Select_Entry_TT' }).click()
+  await vi.waitFor(() => expect(sent('model/edge/frame-entry')).toEqual([entry]))
+  expect(sent('settings/set')).toEqual([])
+  accept()
+  await vi.waitFor(() => expect(sent('settings/set')).toEqual([{ values: { ModelEditor_DisplayEdgePoints: true } }]))
+  await vi.waitFor(() => expect(openTools.get('model')).toBe('model/edge'))
+  openTools.delete('model')
 })
 
 test('the EDGE file of a map is shown at another map piece', async () => {

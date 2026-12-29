@@ -315,6 +315,40 @@ fn setting_and_reverting() {
 }
 
 #[test]
+fn param_row_jumps_follow_the_current_face_and_hide_negative_references() {
+    let world = World::new();
+    let links = |row| world.call("param/rows/jumps", json!(row)).unwrap();
+    let face = world.row("FaceParam", 200);
+    let expected = |row: u32| {
+        json!([{
+            "label": "PARAM_RowWindow_Context_Action_Open_In_FaceGen_Editor",
+            "command": format!("facegen/select/FaceParam/200/from-param/{row}")
+        }])
+    };
+    assert_eq!(links(face), expected(face));
+    let character = world.row("CharaInitParam", 0);
+    let previous = links(character);
+    world.call("facegen/assign", json!({ "face": 200, "rows": [character] })).unwrap();
+    let linked = links(character);
+    assert_eq!(linked, expected(character));
+    let command: Vec<_> = linked[0]["command"].as_str().unwrap().split('/').skip(1).collect();
+    let navigate = || world.host.edit_project(world.id, |project| FaceGenEditor.navigate(project, &command));
+    navigate().unwrap();
+    assert_eq!(world.call("facegen/shown", Json::Null).unwrap()["face"]["row"], face);
+    world.undo();
+    assert_eq!(links(character), previous);
+    assert_eq!(navigate().unwrap_err().code, ErrorCode::Conflict);
+    let without_face = world.read(|banks| {
+        let doc = banks.primary.get("CharaInitParam").unwrap();
+        let param = doc.param();
+        let field = param.column(FACE_FIELD).unwrap();
+        let index = (0..doc.rows().len()).find(|i| param.value(*i, field).unwrap().to_i32().unwrap() < 0).unwrap();
+        doc.row_uid(index)
+    });
+    assert_eq!(links(without_face), json!([]));
+}
+
+#[test]
 fn characters() {
     let world = World::new();
     let rows = [world.row("CharaInitParam", 0), world.row("CharaInitParam", 10)];

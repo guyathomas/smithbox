@@ -5,6 +5,7 @@
   import {
     afterSelecting,
     Alias,
+    aliasMode,
     confirm,
     EmptyState,
     ErrorPanel,
@@ -223,6 +224,7 @@
       ...fileMenu(settings, shownRow, () => shownRow && run(reload(shownRow))),
     ],
   })
+  const aliasStyle = $derived(aliasMode(settings.values.FxEditor_EffectList_Truncate_Aliases))
 </script>
 
 {#snippet line(row: ListRow)}
@@ -235,7 +237,7 @@
       <VanillaMark status={row.vanilla} enabled>{name}{isUnsaved && '*'}</VanillaMark>
       {#if count}<span class="muted">[{t('FX_EffectList_Binder_Count', count)}]</span>{/if}
     </span>
-    <Alias text={alias} mode={settings.values.FxEditor_EffectList_Truncate_Aliases ? 'cut' : 'full'} />
+    <Alias text={alias} mode={aliasStyle} />
   {/if}
 {/snippet}
 
@@ -326,6 +328,7 @@
       <EmptyState title={t('FX_EffectList_Empty')} />
     {:else}
       <VirtualList
+        wrap={aliasStyle === 'wrap'}
         bind:this={list}
         source="fx/effects"
         args={{ view: view.view, ...listed }}

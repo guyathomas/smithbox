@@ -108,11 +108,13 @@ fn pending(project: &Project, bank: &Bank, only: Option<DocId>) -> Result<Vec<Pe
         let text = sb_core::app_host::text(&project.shared);
         files.push(
             PendingFile::new(path.file_name().to_owned(), vec![doc], vec![path.clone()], move |writer| {
+                let review = writer.files().review_write(std::slice::from_ref(&path))?;
                 let bytes = writer.files().fs().read(&path)?;
                 let (fresh, pixels) = Template::read(&name, &bytes, &options)?;
                 let compression = save_compression(game, &settings, fresh.compression);
                 let merged = fresh.merge(&name, &template, &saved, &images, pixels)?;
-                writer.write(&path, &compress_for_save(merged, compression, &text)?)
+                let packed = compress_for_save(merged, compression, &text)?;
+                writer.write_reviewed(review, &[(&path, &packed)])
             })
             .on_saved(move |project| {
                 // A stroke may have changed the live images while the file was being written.
