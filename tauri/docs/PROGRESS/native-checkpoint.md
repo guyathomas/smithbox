@@ -50,6 +50,12 @@ passed 146 workflows. The Behavior test now checks the selected name in Properti
 Outline. The project merge test waits for conflict resolution to finish before replacing the suggested
 output folder. See [W70](to-verify.md#on-windows-with-the-program).
 
+The [Linux rerun on c097a7864](https://github.com/guyathomas/smithbox/actions/runs/52441593813/job/162225721664)
+passed 2,161 UI tests and all 147 browser workflows. A separate local run exposed a race after a map variant
+was made. Two panels reading the same list could report a save in progress and hide the success message.
+The reads now take turns. A real save still prevents the list from being read. See
+[W71](to-verify.md#on-windows-with-the-program).
+
 The [first packaging run](https://github.com/guyathomas/smithbox/actions/runs/52420285501) checked
 installation and audio decoding on Windows x64, Linux x64 and Apple silicon. The
 [Windows](https://github.com/guyathomas/smithbox/actions/runs/52435128047/job/162204188285) and

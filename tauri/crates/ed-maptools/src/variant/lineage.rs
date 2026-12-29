@@ -61,6 +61,11 @@ impl Lineage {
 
     pub fn load(model: &ProjectModel) -> Result<Self> {
         let file = Self::file()?;
+        // Selection and family queries can refresh together after a swap. Queue
+        // these short reads so their exclusive reservations don't look like saves
+        // to one another. Writers skip this lock so reads still reject a pending save.
+        static READS: parking_lot::Mutex<()> = parking_lot::Mutex::new(());
+        let _reader = READS.lock();
         let held = model
             .files
             .try_reserve(std::slice::from_ref(&file))

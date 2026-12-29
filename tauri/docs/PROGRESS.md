@@ -168,7 +168,7 @@ now check for external edits before replacing files.
 | renderer-animation, renderer-collision-navmesh, renderer-preview-capture | [Animated poses](packages/renderer-animation.md), [geometry](packages/renderer-collision-navmesh.md) and [capture](packages/renderer-preview-capture.md) |
 | map-scene, visual-model-scene | Integrated [map view](packages/map-scene.md) and [model view](packages/visual-model-scene.md). Software Vulkan tests. |
 | visual-material-merge, script-emevd-merge | [Material merge](packages/visual-material-merge.md) and [event script merge](packages/script-emevd-merge.md) |
-| maptools-asset-variant | Fork models and textures, apply HSV shifts, check lineage and revisions. [Variant](packages/map-variant.md) |
+| maptools-asset-variant | Fork models and textures, apply HSV shifts, check lineage and revisions. Selection and family queries can refresh together after a swap. [Variant](packages/map-variant.md) |
 | map-companion-banks, maptools-collision-world | Paired saves, undo guards and [companion formats](formats/map-companion-banks.md). [Walking and surface queries](formats/collision-world.md) compared with C#. |
 | maptools-nav-ui-view, maptools-nav-ui-edit, maptools-nav-ui-nvm, maptools-nav-ui-ngp | Map navigation tools, including the legacy graph and ladder editors. Fixture and command tests, plus browser edits on NVA data. |
 | maptools-first-person-ui, maptools-forbidden-regions | [Walking](packages/map-first-person.md) and [region editing](packages/map-forbidden.md), with an end-to-end test switching between them. |
