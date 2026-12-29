@@ -311,6 +311,34 @@ The Param Editor keeps duplicate and skipped entries separate across edits, extr
 undo and retry. A DS3 switch to loose files fills missing params on first use and respects
 later deletions. C# reopened all six row samples again and matched all 113 records.
 
+The display group test starts with the C# default, shows unused groups, then checks
+that automatic assignment sets group 0 on the collision and Undo clears it.
+
+Forbidden region actions wait for the edit and the updated page. Chromium verified
+that a resized box duplicates with its new size and a deletion can be undone.
+
+The map browser check replaces an MSB externally during an edit. It verifies that the
+other file survives and that a retry after restoration persists the edit on disk.
+
+Merge lists measure rows when a conflict choice wraps. The text merge workflow checks the
+conflict and the neighbouring checkbox independently before applying the plan.
+
+The Model Save Check workflow moves the floating window by its title to undo an invalid
+mesh edit in Edit History, then checks the model again and saves it.
+
+The Model Editor waits for the updated collision data before enabling another tab or layer.
+The Material to Create regression checks the version sent when requesting meshes.
+
+The ledge editor waits for both the mode change and the new selection before enabling
+point actions. A browser test checks that Pick End uses the current selection.
+
+The map and model ledge pickers remember the original entry and revision. A component test
+changes the selection while the picker is open and checks the target sent to Rust.
+
+The code editor test starts a hover over a second word and verifies that closing the editor
+one millisecond before the delay expires cancels the pending request. Synchronous mouse moves
+keep browser command latency out of the timing check.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

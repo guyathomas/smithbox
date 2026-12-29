@@ -2,6 +2,8 @@ import type { Component } from 'svelte'
 import { expect, test, vi } from 'vitest'
 import { page as screen } from 'vitest/browser'
 import { render } from 'vitest-browser-svelte'
+import type { Page as CollisionPage } from '../../bindings/ed-model/collision'
+import type { Page as EdgePage } from '../../bindings/ed-model/edge'
 import type { ModelViewState } from '../../bindings/ed-model/model_edits'
 import type { ViewedFile } from '../../bindings/ed-model/ui_lists'
 import { ApiError } from '$lib/api'
@@ -14,6 +16,8 @@ import { loadKeybinds } from '$lib/shell/shortcuts.svelte'
 import { openTools } from '$lib/shell/state.svelte'
 import type { PropertiesInfo } from '../../bindings/ed-model/ui_props'
 import Panel from './Panel.test.svelte'
+import Collision from './collision/Collision.svelte'
+import Edge from './edge/Edge.svelte'
 import Contents from './ui/Contents.svelte'
 import DisplayRotation from './ui/DisplayRotation.svelte'
 import Files from './ui/Files.svelte'
@@ -29,6 +33,10 @@ vi.mock('$lib/shell', async (original) => ({
 }))
 
 setTexts({
+  MAP_EdgeEditor_Mode_Select: 'Select and Move',
+  MAP_EdgeEditor_Field_End: 'End',
+  MAP_Ledges_SelectPoint: 'Pick {0}',
+  MAP_Ledges_Point: 'Move shared point',
   MODEL_Contents_Drop_Dummy_Attach: 'Attach to {0}',
   MODEL_Contents_Drop_Dummy_Parent: 'Move to {0}',
   MODEL_Contents_Visibility: 'Show or hide {0}',
@@ -508,6 +516,83 @@ test('bones and dummies are dropped on bones', async () => {
   await vi.waitFor(() => expect(sent('model/object/reparent').at(-1)).toEqual({ view: 0, object: 30, bone: 21 }))
 })
 
+test('collision waits for the Material page before switching to Create and reading meshes', async () => {
+  const collision: CollisionPage = {
+    id: shown.model,
+    version: 7,
+    display: { layer: 'Low', mode: 'Off', materials: false, hidden: [], create: false },
+    changed: false,
+    selected: null,
+    preview: null,
+    meshes: null,
+    layers: [
+      {
+        layer: 'Low',
+        name: 'aeg001_003_l',
+        path: null,
+        dirty: false,
+        exists: true,
+        error: null,
+        bodies: 1,
+        triangles: 50,
+        vertices: 40,
+        painted: 0,
+        moved: 0,
+        counts: [],
+        choices: [
+          {
+            name: null,
+            shape: null,
+            motion: null,
+            template: false,
+            current: 'CompressedMesh',
+            kinds: ['CompressedMesh'],
+            dynamic: false,
+          },
+        ],
+      },
+    ],
+  }
+  let release!: () => void
+  const hold = new Promise<void>((resolve) => (release = resolve))
+  let refreshing = false
+  const { page, sent } = await setup(Collision, {
+    'settings/keybinds': () => ({ keys: [], mouse: [] }),
+    'havok/collision/surfaces': () => [],
+    'model/collision/hide': nothing,
+    'model/collision/hover': nothing,
+    'model/collision/page': async () => {
+      if (collision.display.materials) {
+        refreshing = true
+        await hold
+      }
+      return collision
+    },
+    'model/collision/action': ({ action, version }) => {
+      if (version !== collision.version) throw new Error('Stale collision version')
+      if (action.kind === 'Display') collision.display = action.display
+      if (action.kind === 'Source') collision.meshes = [{ material: 'Stone', triangles: 2, parsed: null }]
+      collision.version += 2
+      return { faces: 0, template: null }
+    },
+  })
+  const tab = (name: string) => page.getByRole('tab', { name: 'MAP_CollisionEditor_Tab_' + name })
+  try {
+    await tab('Material').click()
+    await vi.waitFor(() => expect(refreshing).toBe(true))
+    expect(page.container.querySelector('[role="tablist"]')?.closest('[inert]')).toBeTruthy()
+  } finally {
+    release()
+  }
+  await tab('Create').click()
+  await expect.element(page.getByRole('button', { name: 'MODEL_CollisionTool_Create_Build' })).toBeEnabled()
+  expect(sent('model/collision/action').slice(0, 3)).toMatchObject([
+    { version: 7, action: { kind: 'Display', display: { materials: true, create: false } } },
+    { version: 9, action: { kind: 'Display', display: { materials: false, create: true } } },
+    { version: 11, action: { kind: 'Source' } },
+  ])
+})
+
 test('display rotation changes individual axes and turntable settings on this view', async () => {
   const { page, sent } = await setup(DisplayRotation, {
     'model/viewport/turntable': () => ({ angles: [0, 0, 0], spin: false, speed: 30 }),
@@ -585,6 +670,83 @@ test('why there is nothing to edit', async () => {
   now = { ...now, collision: null }
   changed()
   await expect.element(page.getByText('MODEL_Properties_No_Selection')).toBeVisible()
+})
+
+test('picking an edge point waits for the mode change and its fresh selection stamp', async () => {
+  const color = { X: 1, Y: 2, Z: 3 }
+  const edge: EdgePage = {
+    stamp: { view: 0, id: shown.model, revision: 1, sequence: 1 },
+    name: 'o000100',
+    file: 'o000100.edge',
+    id: 1,
+    collision: null,
+    editable: true,
+    created: false,
+    mode: 'DrawHang',
+    drawing: false,
+    first: false,
+    entries: [
+      {
+        kind: 'Hang',
+        a: [0, 0, 0],
+        b: [4, 0, 0],
+        pull: [0, 0, 0],
+        pull_flag: 0,
+        group: 0,
+        variation: 0,
+        unknown: 0,
+      },
+    ],
+    selected: 0,
+    picked: null,
+    wire: null,
+    params: false,
+    issues: [],
+    message: null,
+  }
+  let finish!: () => void
+  let refresh!: () => void
+  const { page, sent } = await setup(Edge, {
+    'settings/get': () => ({
+      Viewport_Edge_Point_Size: 1,
+      Viewport_Edge_Segment_Radius: 1,
+      Viewport_Edge_Grapple_Color: color,
+      Viewport_Edge_Pull_Color: color,
+      Viewport_Edge_Hang_Color: color,
+      Viewport_Edge_Hug_Color: color,
+      Viewport_Edge_Selected_Color: color,
+      Viewport_Edge_Hover_Color: color,
+    }),
+    'model/edge/hover': nothing,
+    'model/edge/hide': nothing,
+    'model/edge/page': async () => {
+      if (edge.mode === 'Select' && !edge.picked) await new Promise<void>((resolve) => (refresh = resolve))
+      return edge
+    },
+    'model/edge/action': async ({ action }) => {
+      if (action.kind === 'Mode') {
+        await new Promise<void>((resolve) => (finish = resolve))
+        edge.mode = action.mode
+        edge.stamp.sequence++
+      } else if (action.kind === 'Select') edge.picked = ['End', 2, 1]
+      return edge
+    },
+  })
+  const pick = page.getByRole('button', { name: 'Pick End', exact: true })
+  await page.getByRole('button', { name: 'Select and Move', exact: true }).click()
+  await vi.waitFor(() => expect(finish).toBeDefined())
+  await expect.element(pick).toBeDisabled()
+  finish()
+  await vi.waitFor(() => expect(refresh).toBeDefined())
+  await expect.element(pick).toBeDisabled()
+  refresh()
+  await expect.element(pick).toBeEnabled()
+  await pick.click()
+  await expect.element(page.getByRole('textbox', { name: 'Move shared point Y' })).toBeVisible()
+  expect(sent('model/edge/action').at(-1)).toEqual({
+    stamp: { view: 0, id: shown.model, revision: 1, sequence: 2 },
+    action: { kind: 'Select', index: 0, point: 2 },
+  })
 })
 
 test('the eye on a read-only EDGE property frames the displayed revision before revealing its markers', async () => {

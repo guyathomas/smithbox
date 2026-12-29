@@ -40,6 +40,7 @@
       <Checkbox checked={tool.showing} onchange={tool.show} tip={mt('Show_Collision')}>{m('Show_Collision')}</Checkbox>
       {#if page.layers.length > 1}
         <Select
+          disabled={tool.busy}
           label={m('Layer_Header')}
           value={chosen.layer}
           options={page.layers.map((v) => ({ value: v.layer, label: label(v.layer) }))}
@@ -71,7 +72,7 @@
     {:else if page.layers.some((v) => v.dirty)}<p role="status">{l('Unsaved')}</p>{/if}
     {#if tool.busy}<p role="status">{t('KIT_Loading')}</p>{/if}
     <div class="tabs" inert={tool.busy}>
-      <Tabs tabs={entries} selected={tool.tab} label={l('Header')} onselect={(id) => tool.choose(id as Tab)}>
+      <Tabs tabs={entries} bind:selected={() => tool.tab, (id) => tool.choose(id as Tab)} label={l('Header')}>
         {#snippet end()}
           {#if tool.tab !== 'Remap'}<HelpButton title={m('Tab_' + tool.tab)} texts={[l('Help_' + tool.tab)]} />{/if}
         {/snippet}

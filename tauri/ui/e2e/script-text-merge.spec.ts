@@ -38,8 +38,12 @@ test('the texts of a mod are merged', async ({ page }) => {
   await conflict.getByText('Conflict').click()
   await expect(row('entries', 'Blade').first()).toBeVisible()
   await project.picture(page, '1-plan')
-  await conflict.getByRole('radio', { name: 'Theirs' }).click()
-  await changes.filter({ hasText: 'Knife' }).getByRole('checkbox').click()
+  const theirs = conflict.getByRole('radio', { name: 'Theirs' })
+  await theirs.click()
+  await expect(theirs).toBeChecked()
+  const knife = changes.filter({ hasText: 'Knife' }).getByRole('checkbox')
+  await knife.click()
+  await expect(knife).not.toBeChecked()
   await button('Apply').click()
 
   await expect(row('entries', 'Claymore')).toBeVisible()
@@ -52,8 +56,8 @@ test('the texts of a mod are merged', async ({ page }) => {
 
   // Each was one step
   await row('entries', 'Bow').click()
-  await page.keyboard.press('Control+z')
-  await page.keyboard.press('Control+z')
+  await page.keyboard.press('ControlOrMeta+z')
+  await page.keyboard.press('ControlOrMeta+z')
   await expect(row('entries', 'Bow')).toHaveCount(0)
   await expect(row('entries', 'Claymore')).toHaveCount(0)
   expect(problems).toEqual([])

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tick } from 'svelte'
   import { resource } from '$lib/api'
   import { Button, EmptyState, ErrorPanel, HelpButton, NumberField, Section, t } from '$lib/kit'
   import { liveSettings } from '$lib/settings'
@@ -32,7 +33,9 @@
     new Set(page?.entries.filter((row) => row.kind !== 'Grapple').map((row) => row.kind + '/' + row.group)).size,
   )
   let position = $state<Point>([0, 0, 0])
-  let busy = $state(false)
+  let editing = $state(false)
+  // The old page stays visible during refresh, but its stamp no longer describes the selection.
+  const busy = $derived(editing || source.loading)
   $effect(() => {
     const index = view.view
     return () => {
@@ -46,16 +49,18 @@
   })
 
   async function edit(action: Action, stamp: Stamp | undefined = page?.stamp) {
-    if (!stamp || busy) return
-    busy = true
+    if (!stamp || editing) return
+    editing = true
     try {
       if ((action.kind === 'Mode' && action.mode !== 'Off') || action.kind === 'Frame') {
         await settings.change({ ModelEditor_DisplayEdgePoints: true })
       }
       await api.call('model/edge/action', { stamp, action })
     } finally {
-      busy = false
       source.refresh()
+      // Wait for the refresh effect to take over before unlocking the controls.
+      await tick()
+      editing = false
     }
   }
 </script>
@@ -142,7 +147,9 @@
     {/if}
   {/if}
   {#if page.id !== null}
-    <Entries {edit} file={page} stamp={page.stamp} readOnly={!page.editable} />
+    <fieldset disabled={busy}>
+      <Entries {edit} file={page} stamp={page.stamp} readOnly={!page.editable} />
+    </fieldset>
     {#if page.editable}<p>{model('Save_Note')}</p>{/if}
   {/if}
 {:else}
@@ -150,6 +157,9 @@
 {/if}
 
 <style>
+  fieldset {
+    display: contents;
+  }
   .row {
     display: flex;
     align-items: center;
