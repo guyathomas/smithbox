@@ -2,6 +2,7 @@
 //! first writes a list of what it is about to do, and the next start finishes the save.
 
 use std::fs::{self, File, Metadata, OpenOptions, TryLockError};
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, UNIX_EPOCH};
@@ -46,15 +47,24 @@ pub struct Publication {
     sha256: [u8; 32],
 }
 
+fn identity_hash(identity: &FileIdentity) -> u64 {
+    let mut hash = DefaultHasher::new();
+    identity.hash(&mut hash);
+    hash.finish()
+}
+
 impl Publication {
     pub fn new(file: &Watched, bytes: &[u8]) -> io::Result<Self> {
         let identity = file.regular_identity().ok_or_else(|| changed(&file.path))?;
-        Ok(Self { identity, sha256: Sha256::digest(bytes).into() })
+        Ok(Self { identity: identity_hash(&identity.for_rename()), sha256: Sha256::digest(bytes).into() })
     }
 
     /// Recheck bytes after a rename or when the file's change time is imprecise.
     pub(super) fn matches(&self, item: &Watched, size: u64) -> io::Result<bool> {
-        if item.regular_identity() != Some(self.identity) {
+        let Some(identity) = item.regular_identity() else { return Ok(false) };
+        // Earlier Windows journals included the creation time. Accept that exact
+        // identity too. Both paths still verify the open file and all its bytes.
+        if identity_hash(&identity.for_rename()) != self.identity && identity_hash(identity) != self.identity {
             return Ok(false);
         }
         let file = File::open(&item.path)?;

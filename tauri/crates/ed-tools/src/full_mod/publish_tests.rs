@@ -164,8 +164,10 @@ fn a_late_addition_changes_a_folder_already_walked() {
     let mut output = root.output();
     write(&mut output, "event/a").unwrap();
     let dir = output.staging.join("event");
-    // No clock resolution or sleep assumptions on filesystems with coarse timestamps.
-    File::open(&dir).unwrap().set_modified(SystemTime::UNIX_EPOCH).unwrap();
+    // Stay clear of coarse clocks. Backdating can also move the folder's
+    // creation time on macOS, invalidating its identity before the walk.
+    let future = SystemTime::now() + std::time::Duration::from_secs(86_400);
+    File::open(&dir).unwrap().set_modified(future).unwrap();
     let ready = output.verify(|| Ok(())).unwrap();
     let directories = ready.inventory().unwrap();
     fs::write(dir.join("added"), b"new").unwrap();

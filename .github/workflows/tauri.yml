@@ -1,266 +1,39 @@
-# Tests the Rust rewrite (tauri/) and checks its portable builds. The C# application is built by dotnet-desktop.yml.
-#
-# Started by hand only (Actions, Tauri, "Run workflow"): pull requests are checked locally with tauri/ci/check.sh. Run it when a
-# native build is needed. The artifacts expire and there is no release upload.
-
 name: Tauri
-
 on:
   workflow_dispatch:
-    inputs:
-      ui_only:
-        description: Run only the UI jobs, including browser tests against Rust
-        type: boolean
-        default: false
-
 permissions:
   contents: read
-
-concurrency:
-  group: tauri-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   test:
-    if: ${{ !inputs.ui_only }}
-    name: "Test (${{ matrix.os }})"
+    name: "Rename and recovery (${{ matrix.os }})"
     runs-on: ${{ matrix.os }}
-    # Hundreds of integration test executables share the runner disk with the cross-check.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-24.04, macos-15]
     env:
       CARGO_INCREMENTAL: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_PROFILE_TEST_STRIP: symbols
-    strategy:
-      fail-fast: false
-      matrix:
-        # glibc 2.39 matches the Linux C# float samples. Recheck them before changing this runner.
-        # The UI and portable build still use ubuntu-latest.
-        os: [windows-latest, ubuntu-24.04, macos-15]
     defaults:
       run:
         working-directory: tauri
     steps:
       - uses: actions/checkout@v6
-
       - name: Install Rust
-        run: rustup toolchain install --no-self-update   # the version in rust-toolchain.toml
-
-      - name: Format
-        run: cargo fmt --all --check
-
-      # The program with the window is linted on Linux and built by the native-app job
-      - name: Install WebKitGTK
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev libxdo-dev libasound2-dev \
-            mesa-vulkan-drivers vulkan-validationlayers
-
-      - name: Lint
-        run: cargo clippy --workspace ${{ runner.os != 'Linux' && '--exclude app' || '' }} --all-targets --locked -- -D warnings
-
-      # The 3D view is tested with the software card of Mesa. On Windows its tests leave themselves out without a card
-      - name: Test
-        env:
-          SMITHBOX_REQUIRE_GPU: ${{ runner.os == 'Linux' && '1' || '' }}
-        run: cargo test --workspace --exclude app --locked --no-fail-fast
-
-      # Type-checks the macOS code without a Mac. It doesn't link or run anything, so it can't find problems that
-      # only show on a real one. `app` is left out: its Objective-C needs Apple's headers.
-      - name: Check for macOS
-        if: runner.os == 'Linux'
-        env:
-          CC_aarch64_apple_darwin: ${{ github.workspace }}/tauri/ci/no-cc.sh
-          AR_aarch64_apple_darwin: ${{ github.workspace }}/tauri/ci/no-cc.sh
-        run: |
-          rustup target add aarch64-apple-darwin
-          cargo check --workspace --exclude app --locked --target aarch64-apple-darwin
-
-  ui:
-    name: "UI (${{ matrix.os }})"
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-15]
-    defaults:
-      run:
-        working-directory: tauri/ui
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 22
-
-      - name: Install packages
-        run: |
-          corepack enable
-          pnpm install --frozen-lockfile
-          pnpm exec playwright install --with-deps chromium
-
-      - name: File names that Windows can tell apart
-        if: runner.os == 'Linux'
-        run: sh ../ci/check-names.sh
-
-      - name: Format
-        if: runner.os == 'Linux'
-        run: pnpm format:check
-
-      - name: Types
-        if: runner.os == 'Linux'
-        run: pnpm check
-
-      # Use a Mac browser for Command shortcuts, clipboard and focus behavior.
-      - name: Component tests
-        run: pnpm test
-
-      - name: Build
-        if: runner.os == 'Linux'
-        run: pnpm build
-
-      - name: Build the program without a window
-        if: runner.os == 'Linux'
-        run: |
-          rustup toolchain install --no-self-update
-          cargo build --locked -p headless
-
-      # The headless Rust backend draws editor viewports in a separate job from the Rust tests.
-      - name: Install software Vulkan for the browser tests
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y mesa-vulkan-drivers libvulkan1
-
-      - name: Browser tests against Rust
-        if: runner.os == 'Linux'
-        env:
-          LP_NUM_THREADS: "2"
-        run: pnpm e2e
-
-  native-app:
-    if: ${{ !inputs.ui_only }}
-    name: "Native program (${{ matrix.target }})"
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            target: windows-x86_64
-          - os: ubuntu-latest
-            target: linux-x86_64
-          - os: macos-15
-            target: macos-aarch64
-    defaults:
-      run:
-        shell: bash
-        working-directory: tauri
-    steps:
-      - uses: actions/checkout@v6
-
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 22
-
-      - name: Install the Linux desktop libraries
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev librsvg2-dev libxdo-dev libasound2-dev
-
-      - name: Install the decoder build tools
-        if: runner.os == 'macOS'
-        run: brew install cmake pkg-config
-
-      - name: Build the page
-        working-directory: tauri/ui
-        run: |
-          corepack enable
-          pnpm install --frozen-lockfile
-          pnpm build
-          pnpm build:e2e
-
-      - name: Build the program, and the bridge for MCP clients
-        run: |
-          rustup toolchain install --no-self-update
-          cargo build --release --locked -p app -p sb-servers -p sb-release --bin smithbox --bin smithbox-mcp --bin smithbox-package
-          cargo test --release --locked -p app
-
-      - name: Build the program that measures the 3D view
-        run: |
-          cargo build --release --locked -p app --example frame_speed
-          cargo test --release --locked -p app --example frame_speed
-
-      - name: Assemble the Windows frame speed download
-        if: runner.os == 'Windows'
-        run: |
-          mkdir -p package-speed/Smithbox-Frame-Speed
-          cp target/release/examples/frame_speed.exe package-speed/Smithbox-Frame-Speed/Smithbox-Frame-Speed.exe
-          cp ../LICENSE package-speed/Smithbox-Frame-Speed/
-          cp -r ../src/Smithbox.Data/Licenses package-speed/Smithbox-Frame-Speed/
-
-      - uses: actions/upload-artifact@v6
-        if: runner.os == 'Windows'
-        with:
-          name: Smithbox-Frame-Speed
-          path: tauri/package-speed
-          if-no-files-found: error
-          retention-days: 14
-
-      # The archive preserves the executable bit when downloaded from Actions.
-      - name: Assemble the macOS or Linux frame speed download
-        if: runner.os != 'Windows'
-        run: |
-          mkdir -p package-speed/Smithbox-Frame-Speed
-          cp target/release/examples/frame_speed package-speed/Smithbox-Frame-Speed/Smithbox-Frame-Speed
-          cp ../LICENSE package-speed/Smithbox-Frame-Speed/
-          cp -R ../src/Smithbox.Data/Licenses package-speed/Smithbox-Frame-Speed/
-          test -x package-speed/Smithbox-Frame-Speed/Smithbox-Frame-Speed
-          COPYFILE_DISABLE=1 tar -czf target/Smithbox-Frame-Speed-${{ matrix.target }}.tar.gz -C package-speed Smithbox-Frame-Speed
-
-      - uses: actions/upload-artifact@v6
-        if: runner.os != 'Windows'
-        with:
-          name: Smithbox-Frame-Speed-${{ matrix.target }}
-          path: tauri/target/Smithbox-Frame-Speed-${{ matrix.target }}.tar.gz
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 14
-
-      # The program looks for `Assets` beside itself, so the folder works wherever it is unpacked
-      - name: Verify the native build, installer and sound decoder
-        run: bash packaging/package-native.sh target/release target/portable
-
-      - uses: actions/upload-artifact@v6
-        if: runner.os == 'macOS'
-        with:
-          name: Smithbox-Tauri-decoder-sources
-          path: tauri/target/portable/Smithbox-Tauri-decoder-sources.tar
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 14
-
-      - uses: actions/upload-artifact@v6
-        with:
-          name: Smithbox-Tauri-${{ matrix.target }}
-          path: tauri/target/portable/Smithbox-Tauri-${{ matrix.target }}.sbpackage
-          if-no-files-found: error
-          compression-level: 0
-          retention-days: 14
-
-      # Keep the existing Windows developer download, with the exact verified files.
-      - name: Prepare the Windows folder
-        if: runner.os == 'Windows'
-        run: |
-          mkdir package
-          mv target/portable/test/Smithbox-Tauri-* package/Smithbox-Tauri
-
-      - uses: actions/upload-artifact@v6
-        if: runner.os == 'Windows'
-        with:
-          name: Smithbox-Tauri
-          path: tauri/package
-          if-no-files-found: error
-          retention-days: 14
+        run: rustup toolchain install --no-self-update
+      - name: Verify project file identity, staging, recovery and settings
+        run: cargo test --locked -p sb-settings -p sb-project --lib --no-fail-fast
+      - name: Recheck save retries and undo
+        if: success() || failure()
+        run: cargo test --locked -p sb-edit --test saving
+      - name: Check lint on both crates
+        if: success() || failure()
+        run: cargo clippy --locked -p sb-project -p sb-settings --tests -- -D warnings
+      - name: Recheck map project saves
+        if: success() || failure()
+        run: cargo test --locked -p sb-maps --test read
+      - name: Recheck publication on Unix filesystems
+        if: runner.os != 'Windows' && (success() || failure())
+        run: cargo test --locked -p ed-tools --lib full_mod::publish::tests

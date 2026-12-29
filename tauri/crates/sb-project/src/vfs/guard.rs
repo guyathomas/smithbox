@@ -231,16 +231,10 @@ impl Watched {
         self.entry.as_ref().is_some_and(|entry| &entry.identity == identity)
     }
 
-    /// Moving a temporary into place can change its status-change timestamp.
-    /// Only an ordinary file with the original identity can be that publication.
-    pub fn regular_identity(&self) -> Option<u64> {
+    /// Only an ordinary file can be the publication of a temporary.
+    pub fn regular_identity(&self) -> Option<&FileIdentity> {
         let entry = self.entry.as_ref()?;
-        if entry.stamp.is_none() || entry.link.is_some() {
-            return None;
-        }
-        let mut hash = DefaultHasher::new();
-        entry.identity.hash(&mut hash);
-        Some(hash.finish())
+        (entry.stamp.is_some() && entry.link.is_none()).then_some(&entry.identity)
     }
 
     pub fn version(&self) -> Option<u64> {
@@ -311,9 +305,12 @@ impl Watched {
     pub fn moved_to(&self, target: &Self) -> io::Result<Self> {
         target.folder.check()?;
         let current = Self { entry: entry(&target.path)?.map(Arc::new), ..target.clone() };
-        if self.entry.is_none()
-            || self.entry.as_ref().map(|e| &e.identity) != current.entry.as_ref().map(|e| &e.identity)
-        {
+        let same = self
+            .entry
+            .as_ref()
+            .zip(current.entry.as_ref())
+            .is_some_and(|(before, after)| before.identity.for_rename() == after.identity.for_rename());
+        if !same {
             return Err(changed(&target.path));
         }
         Ok(current)

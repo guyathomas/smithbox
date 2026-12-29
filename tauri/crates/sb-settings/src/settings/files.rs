@@ -161,6 +161,19 @@ impl FileStamp {
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FileIdentity(u64, u128, Option<SystemTime>);
 
+impl FileIdentity {
+    /// Only for identifying a file across a rename. Windows can give a file
+    /// the creation time of a recently removed destination (NTFS tunneling).
+    /// Keep the full volume and file ID. Without a usable ID, stay strict.
+    pub fn for_rename(&self) -> Self {
+        if cfg!(windows) && self.1 != 0 {
+            Self(self.0, self.1, None)
+        } else {
+            self.clone()
+        }
+    }
+}
+
 /// A new file that may need to be moved to a backup if a companion write fails.
 /// Store its identity and the final timestamps, without keeping hundreds of files open.
 #[derive(Debug)]
@@ -369,7 +382,10 @@ impl StagedFile {
         self.commit(false)?;
         let meta = path.symlink_metadata().in_file(&path)?;
         let stamp = FileStamp::at(&path, &meta).in_file(&path)?;
-        if !meta.is_file() || identity != stamp.identity || Some((stamp.size, stamp.modified)) != original {
+        if !meta.is_file()
+            || identity.for_rename() != stamp.identity.for_rename()
+            || Some((stamp.size, stamp.modified)) != original
+        {
             return Err(AppError::conflict(format!("Changed during creation: {}", path.display())));
         }
         Ok(PublishedFile { path, parent, stamp })
@@ -738,6 +754,18 @@ mod staged_tests {
     use sb_contract::ErrorCode;
 
     #[test]
+    fn rename_identity_preserves_the_volume_and_full_file_id() {
+        let time = SystemTime::UNIX_EPOCH;
+        let file = FileIdentity(1, 2, Some(time));
+        let later = FileIdentity(1, 2, Some(time + Duration::from_secs(1)));
+        assert_ne!(file, later);
+        assert_eq!(file.for_rename() == later.for_rename(), cfg!(windows));
+        assert_ne!(file.for_rename(), FileIdentity(3, 2, Some(time)).for_rename());
+        assert_ne!(file.for_rename(), FileIdentity(1, 2 + (1 << 96), Some(time)).for_rename());
+        assert_ne!(FileIdentity(1, 0, Some(time)).for_rename(), FileIdentity(1, 0, None).for_rename());
+    }
+
+    #[test]
     fn a_missing_or_rounded_change_time_calls_for_a_content_check() -> Result<()> {
         let mut stamp = FileStamp::of(&tempfile::tempfile()?)?;
         #[cfg(windows)]
@@ -783,6 +811,8 @@ mod staged_tests {
         let root = tempfile::tempdir()?;
         let path = root.path().join("item.bin");
         let backup = root.path().join("backup.bin");
+        fs::write(&path, b"old")?;
+        fs::remove_file(&path)?;
         let published = stage_file(&path, b"new")?.publish_new()?;
         fs::write(&backup, b"prior")?;
         #[cfg(windows)]

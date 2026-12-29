@@ -3,6 +3,46 @@ use super::operations::fault::on_replace;
 use super::*;
 
 #[test]
+fn a_reused_name_accepts_its_publication_but_rejects_an_identical_replacement() {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+
+    let folder = project();
+    let destination = folder.path(HEADER);
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::FileTimesExt;
+        let times = fs::FileTimes::new().set_created(std::time::SystemTime::UNIX_EPOCH);
+        fs::File::options().write(true).open(&destination).unwrap().set_times(times).unwrap();
+    }
+    fs::remove_file(&destination).unwrap();
+    let target = guard::Watched::at(&destination).unwrap();
+    let staged = folder.path("project/map/staged");
+    let bytes = b"new header";
+    fs::write(&staged, bytes).unwrap();
+    let source = guard::Watched::at(&staged).unwrap();
+    let publication = journal::Publication::new(&source, bytes).unwrap();
+    // A journal written before this change stored the entire identity.
+    let mut hash = DefaultHasher::new();
+    source.regular_identity().unwrap().hash(&mut hash);
+    let mut old = serde_json::to_value(&publication).unwrap();
+    old["identity"] = hash.finish().into();
+    let old: journal::Publication = serde_json::from_value(old).unwrap();
+    assert!(old.matches(&source, bytes.len() as u64).unwrap());
+
+    source.install(&target).unwrap();
+    let published = source.moved_to(&target).unwrap();
+    assert!(publication.matches(&published, bytes.len() as u64).unwrap());
+
+    fs::write(&staged, bytes).unwrap();
+    fs::rename(&staged, &destination).unwrap();
+    assert!(published.check().is_err());
+    assert!(source.moved_to(&target).is_err());
+    let other = guard::Watched::at(&destination).unwrap();
+    assert!(!publication.matches(&other, bytes.len() as u64).unwrap());
+    assert!(!old.matches(&other, bytes.len() as u64).unwrap());
+}
+
+#[test]
 fn a_save_captures_the_destination_and_plain_twin_before_reading() {
     let folder = project();
     let files = open(&folder).0;
