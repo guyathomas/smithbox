@@ -88,11 +88,9 @@ impl Target {
                 Some(FileStamp::at(&resolved, &meta).in_file(&resolved)?)
             }
         };
-        let contents = stamp
-            .as_ref()
-            .filter(|stamp| !stamp.has_submillisecond_change_time())
-            .map(|stamp| digest(&resolved, stamp, words))
-            .transpose()?;
+        // Even a high-resolution change time can repeat for two writes. Bind
+        // overwrite approval to the bytes that were present at review time.
+        let contents = stamp.as_ref().map(|stamp| digest(&resolved, stamp, words)).transpose()?;
         Ok(Self { selected, resolved, ancestor, identity, stamp, contents })
     }
 
@@ -122,4 +120,22 @@ impl Target {
         }
         Ok(now)
     }
+}
+
+#[test]
+fn a_review_rejects_different_bytes_even_if_the_stamps_match() {
+    use std::io::Write;
+
+    let words = Localization::default();
+    let path = std::env::temp_dir().join(format!("param-merge-review-{}.bin", std::process::id()));
+    File::create_new(&path).unwrap().write_all(b"before").unwrap();
+    let mut reviewed = Target::at(&path, &words).unwrap();
+    reviewed.check(&words).unwrap();
+    fs::write(&path, b"edited").unwrap();
+    // Model an in-place edit in the same filesystem clock tick, regardless of
+    // how fast this machine runs or how precise its timestamps appear to be.
+    reviewed.stamp = Target::at(&path, &words).unwrap().stamp;
+    let result = reviewed.check(&words);
+    fs::remove_file(path).unwrap();
+    assert_eq!(result.unwrap_err().code, sb_contract::ErrorCode::Conflict);
 }
