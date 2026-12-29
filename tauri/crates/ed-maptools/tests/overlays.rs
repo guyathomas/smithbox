@@ -53,7 +53,7 @@ fn the_selection_can_place_a_ruler_before_opening_the_viewport() {
     assert_eq!(tooltip, json!([["Name", "c1000_9000"], ["ModelName", "c1000"]]));
     w.call("map/overlays/action", json!({"view":0,"action":{"Patrol":null}}));
     assert_eq!(overview()["patrol"], true);
-    if editor::with_card(&w.host) {
+    let viewport = if editor::with_card(&w.host) {
         let id: sb_render::presenter::ViewportId =
             serde_json::from_value(w.call("map/viewport/open", json!({"view":0}))).unwrap();
         let sync = |reload| w.call("map/viewport/sync", json!({"viewport":id,"reload":reload}));
@@ -66,11 +66,17 @@ fn the_selection_can_place_a_ruler_before_opening_the_viewport() {
             let _ = editor::draw(&w.host, id);
             assert_eq!(overview()["ruler"]["distance"], 5.);
         }
-    }
+        Some(id)
+    } else {
+        None
+    };
     act(json!("Clear"));
     assert_eq!(page()["active"], false);
     assert!(overview()["ruler"].is_null());
     assert_eq!(overview()["patrol"], true);
+    if let Some(id) = viewport {
+        editor::release(&w.host, id, || w.host.edit_project(w.id, |p| sb_render::editor::release(p, id))).unwrap();
+    }
 }
 
 #[test]

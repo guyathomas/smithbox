@@ -257,7 +257,7 @@ fn the_parts_tab_moves_the_copies_as_a_group_to_the_placement_orb() {
         return;
     }
     w.open(&[MAP, TARGET]);
-    w.call("map/viewport/open", json!({"view":0}));
+    let id = serde_json::from_value(w.call("map/viewport/open", json!({"view":0}))).unwrap();
     w.host.shared.update::<Settings, _>(|s| {
         s.map_editor.MapEditor_PartTransfer_Move_To_Orb = true;
         s.map_editor.PlacementOrb_Distance = 17.0;
@@ -298,6 +298,7 @@ fn the_parts_tab_moves_the_copies_as_a_group_to_the_placement_orb() {
     assert!(copies().is_empty());
     w.call("edit/redo", json!({"editor":"map","view":0}));
     assert_eq!(copies(), points);
+    editor::release(&w.host, id, || cx.edit(|p| sb_render::editor::release(p, id))).unwrap();
 }
 
 #[test]

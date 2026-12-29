@@ -118,7 +118,7 @@ fn the_graph_shares_playback_and_capture_restores_only_its_own_seek() {
     assert_eq!(status()["time"], 0.);
     let stale = json!({"viewport":id,"animation":null,"action":{"kind":"Stop"}});
     assert!(world.call("tae/viewport/control", stale).is_err());
-    world.call("viewport/release", json!(id)).unwrap();
+    gpu::release(&world.host, id, || world.call("viewport/release", json!(id)).unwrap());
     assert!(world.call("tae/viewport/status", json!(id)).is_err());
 }
 
@@ -230,6 +230,6 @@ fn repeated_combo_step_bake_and_single_undo() {
     verify(false);
     assert!(world.edit(|p| p.redo(history(0))).is_some());
     verify(true);
-    world.call("viewport/release", json!(id)).unwrap();
+    gpu::release(&world.host, id, || world.call("viewport/release", json!(id)).unwrap());
     world.check_new_clip_conflict(source, 4599);
 }

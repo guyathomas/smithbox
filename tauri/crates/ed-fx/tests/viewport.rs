@@ -89,6 +89,6 @@ fn preview_restores_particle_branches_rewinds_and_releases_the_scene() {
     assert_eq!(shapes["effect"], 1007);
     assert!(shapes["shapes"].as_u64().is_some_and(|count| count > 0), "{shapes}");
     assert_eq!(status()["time"], 0.);
-    w.edit(|p| sb_render::editor::release(p, id));
+    editor::release(&w.host, id, || w.edit(|p| sb_render::editor::release(p, id)));
     assert!(call(&w, "fx/viewport/status", json!(id)).is_err());
 }

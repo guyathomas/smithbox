@@ -125,11 +125,11 @@ fn collision_depth_preview_then_snap_has_one_undo_step() {
         })
         .unwrap();
     let position = || cx.read(|p| p.parts.get::<MapSession>()?.map_of(id)?.value(id, "Position")).unwrap();
-    let viewport = w.call("map/viewport/open", json!({"view":0}));
+    let viewport = serde_json::from_value(w.call("map/viewport/open", json!({"view":0}))).unwrap();
     let scene = w.call("map/viewport/sync", json!({"viewport":viewport,"reload":false}));
     assert!(scene["meshes"].as_u64().unwrap() >= 2, "{scene}");
     w.call("map/viewport/frame", json!({"viewport":viewport,"scope":"All"}));
-    let _ = editor::draw(&w.host, serde_json::from_value(viewport).unwrap());
+    let _ = editor::draw(&w.host, viewport);
     let snap = |preview: bool| w.call("map/transform/snap", json!({"view":0,"preview":preview}));
     assert_eq!(snap(true)["snapped"], 1);
     assert_eq!(position(), Value::Vector3(point));
@@ -140,6 +140,7 @@ fn collision_depth_preview_then_snap_has_one_undo_step() {
     assert!(result.y < point.y - 0.5 && result.y >= point.y - 50., "{point:?} -> {result:?}");
     w.call("edit/undo", json!({"editor":"map","view":0}));
     assert_eq!(position(), Value::Vector3(point));
+    editor::release(&w.host, viewport, || cx.edit(|p| sb_render::editor::release(p, viewport))).unwrap();
 }
 
 #[test]

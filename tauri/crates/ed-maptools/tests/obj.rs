@@ -32,9 +32,9 @@ fn extracting_the_loaded_selection_reopens_the_source_and_publishes_obj_and_mtl(
         s.map_editor.MapEditor_MapExtraction_FileName = "new #area.obj".into();
     });
     world.open(&[MAP]);
-    let id = world.call("map/viewport/open", json!({"view":0}));
+    let id = serde_json::from_value(world.call("map/viewport/open", json!({"view":0}))).unwrap();
     world.call("map/viewport/sync", json!({"viewport":id,"reload":false}));
-    let _ = editor::draw(&world.host, serde_json::from_value(id).unwrap());
+    let _ = editor::draw(&world.host, id);
     let map = world.call("map/selection/groups", json!({"view":0}))["map"].clone();
     world.call("map/selection/expand", json!({"view":0,"map":map,"by":"Commands","commands":["name:c1000_9000"]}));
     let selection = world.call("map/extract/selection", json!({"view":0}));
@@ -51,4 +51,6 @@ fn extracting_the_loaded_selection_reopens_the_source_and_publishes_obj_and_mtl(
     assert!(mtl.contains("newmtl c1000_"));
     assert!(world.try_call("map/extract/export", args).is_err());
     assert_eq!(fs::read_to_string(&file).unwrap(), contents);
+    editor::release(&world.host, id, || world.host.edit_project(world.id, |p| sb_render::editor::release(p, id)))
+        .unwrap();
 }

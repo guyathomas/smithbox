@@ -82,8 +82,8 @@ Shared by several areas:
 
 ## Local integration
 
-On macOS, saves check a backup's identity after copying the original file's modification time.
-The regression checks the dated backup, `.bak` and `.prev` ([W66](PROGRESS/to-verify.md)).
+On macOS, saves check backup identity after copying the original timestamp ([W66](PROGRESS/to-verify.md)).
+Editor viewport tests wait for the drawing and sending threads to exit ([W68](PROGRESS/to-verify.md)).
 
 [Earlier integration runs](PROGRESS/integration-checks.md#earlier-integration-runs) cover changes to
 lighting, camera framing, file ownership and merge tools. All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples)

@@ -135,7 +135,9 @@ fn a_live_cut_can_be_posed_captured_edited_and_undone() {
     assert_eq!(list(&camera()["keys"]).len(), 4);
     assert!(world.undo());
     assert!(world.unsaved().is_empty());
-    world.task("cutscene/viewport/finish", json!(id));
-    world.project(|p| editor::release(p, id)).unwrap();
+    gpu::release(&world.host, id, || {
+        world.task("cutscene/viewport/finish", json!(id));
+        world.project(|p| editor::release(p, id)).unwrap();
+    });
     assert!(viewport::pause(&cx, 0, None, true).is_err());
 }

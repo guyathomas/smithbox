@@ -85,5 +85,5 @@ fn selected_generators_and_the_catalog_share_a_pose_and_hold_when_requested() {
     sync();
     world.set(|options| options.behavior_editor.BehaviorEditor_Viewport_Auto_Load_Character = true);
     assert_eq!(sync()["character"], "c2010");
-    world.call::<()>("viewport/release", json!(id)).unwrap();
+    gpu::release(&world.host, id, || world.call::<()>("viewport/release", json!(id)).unwrap());
 }

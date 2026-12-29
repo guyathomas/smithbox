@@ -112,6 +112,6 @@ fn a_face_can_be_shaped_framed_and_released() {
         .is_err());
     w.call("facegen/select", json!({"row":null})).unwrap();
     assert_eq!(sync()["loaded"], 0);
-    w.host.edit_project(w.id, |p| sb_render::editor::release(p, id)).unwrap();
+    gpu::release(&w.host, id, || w.host.edit_project(w.id, |p| sb_render::editor::release(p, id)).unwrap());
     assert!(w.call("facegen/viewport/camera", json!(id)).is_err());
 }

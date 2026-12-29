@@ -82,7 +82,7 @@ fn bloodborne_preview_uses_the_selected_copy_when_both_files_are_open() {
         let row = info["channels"].as_array().unwrap().iter().find(|row| row[0] == "Exposure").unwrap();
         assert_eq!(row[1], expected, "binder={binder}");
     }
-    w.call("viewport/release", json!(id));
+    gpu::release(&w.host, id, || w.call("viewport/release", json!(id)));
 }
 
 #[test]
@@ -178,5 +178,5 @@ fn map_lighting_follows_the_open_field_and_capture_settings_are_temporary() {
     assert_eq!(exposure(), "1.000");
     choose(json!({"kind":"Load","map":SCENE})).unwrap();
     assert_eq!(sync()["map"], SCENE);
-    w.call("viewport/release", json!(id));
+    gpu::release(&w.host, id, || w.call("viewport/release", json!(id)));
 }

@@ -778,6 +778,8 @@ fn flight_volumes_load_through_their_own_archive_and_slice_without_editing_the_m
     assert_eq!(height(), y);
     slice(json!({"Enabled":false}));
     assert_eq!(status()["plane"]["enabled"], false);
+    editor::release(&world.host, id, || world.host.edit_project(world.id, |p| sb_render::editor::release(p, id)))
+        .unwrap();
     for (name, bytes) in files {
         assert_eq!(fs::read(world.folder.join(name)).unwrap(), bytes);
     }
