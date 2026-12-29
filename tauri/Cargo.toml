@@ -1,8 +1,8 @@
 [workspace]
 resolver = "2"
-members = ["crates/*", "headless", "app"]
+members = ["crates/*", "headless", "app", "packaging"]
 # `app` needs the libraries of the web view, so it is only built when it is named
-default-members = ["crates/*", "headless"]
+default-members = ["crates/*", "headless", "packaging"]
 
 [workspace.package]
 version = "3.0.0"
@@ -11,6 +11,7 @@ rust-version = "1.95"
 license = "GPL-3.0-or-later"
 
 [workspace.dependencies]
+sb-release = { path = "packaging" }
 sb-assets = { path = "crates/sb-assets" }
 sb-containers = { path = "crates/sb-containers" }
 sb-contract = { path = "crates/sb-contract" }

@@ -6,3 +6,6 @@ crates/*/tests/fixtures/** -text
 # Written by the tests of the crates, always with these line endings
 ui/src/bindings/** text eol=lf linguist-generated
 ui/pnpm-lock.yaml text eol=lf linguist-generated
+# Git Bash reads the native packaging scripts directly on Windows.
+packaging/*.sh text eol=lf
+packaging/tests/*.sh text eol=lf

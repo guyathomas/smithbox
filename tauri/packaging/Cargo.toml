@@ -1,0 +1,25 @@
+[package]
+name = "sb-release"
+description = "Build and check portable Smithbox packages"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "smithbox-package"
+path = "src/main.rs"
+
+[features]
+github = ["dep:reqwest"]
+
+[dependencies]
+sb-contract.workspace = true
+sb-settings.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ts-rs.workspace = true
+reqwest = { version = "0.13", optional = true, default-features = false, features = ["blocking", "native-tls-no-alpn"] }
+sha2 = "0.11"
+tempfile = "3"
+zip = { version = "9.10.1", default-features = false, features = ["deflate-flate2-zlib-rs"] }

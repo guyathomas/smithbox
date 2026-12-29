@@ -8,6 +8,7 @@ license.workspace = true
 
 [dependencies]
 sb-contract.workspace = true
+sb-release.workspace = true
 sb-core.workspace = true
 sb-edit.workspace = true
 sb-process.workspace = true

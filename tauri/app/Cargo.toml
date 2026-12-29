@@ -25,6 +25,7 @@ tauri-build.workspace = true
 
 [dependencies]
 sb-contract.workspace = true
+sb-release = { workspace = true, features = ["github"] }
 sb-core.workspace = true
 sb-servers.workspace = true
 sb-settings.workspace = true
