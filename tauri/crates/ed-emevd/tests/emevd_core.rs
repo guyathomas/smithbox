@@ -2,6 +2,9 @@
 //! event files, and what C# finds, reads, compares and saves there, and what each of its edits does and selects.
 //! What events mean is tested in `emevd_logic.rs`.
 
+#[path = "../../sb-project/tests/common/game_data.rs"]
+mod game_data;
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 use std::fs;
@@ -1535,24 +1538,15 @@ fn entities_come_from_the_open_map() {
 #[test]
 #[ignore = "needs installed games"]
 fn installed_games_survive_a_save() {
-    let list = fs::read_to_string(std::env::var("SMITHBOX_GAME_DATA").expect("SMITHBOX_GAME_DATA")).unwrap();
-    for line in list.lines() {
-        let Some((name, path)) = line.split_once('=').map(|(name, path)| (name.trim(), path.trim().trim_matches('"')))
-        else {
-            continue;
-        };
-        let game = ProjectType::GAMES.into_iter().find(|game| game.folder() == name);
-        let (Some(game), true) = (game, Path::new(path).is_dir()) else { continue };
-        oodle::set_folder(Some(path.into()));
-        let folder = std::env::temp_dir().join(format!("emevd-core-real-{}-{name}", std::process::id()));
+    for (game, path) in game_data::installed("emevd") {
+        let name = game.folder();
+        oodle::set_folder(Some(path.clone()));
+        let folder = game_data::scratch("emevd", name);
         fs::create_dir_all(folder.join("project")).unwrap();
         let none = None::<std::iter::Empty<&String>>;
-        let world = World::open(folder, |folder| World::model(game, folder, Path::new(path), none));
+        let world = World::open(folder, |folder| World::model(game, folder, &path, none));
         let start = Instant::now();
-        if let Err(error) = load(&world.cx()) {
-            println!("{name}: {error}");
-            continue;
-        }
+        load(&world.cx()).unwrap_or_else(|error| panic!("{name}: {error}"));
         world.read_all();
         let reading = start.elapsed();
         let states = |world: &World| -> BTreeMap<String, Vec<String>> {
@@ -1607,6 +1601,7 @@ fn installed_games_survive_a_save() {
             println!("{name}: {missing} files aren't there, lines that no layout fits: {unknown:?}");
             changes
         });
+        assert!(!changes.is_empty(), "{name}: no readable event with editable arguments");
         world.edit(|project| {
             let step = edits::set_args(project, &changes, "All".to_owned())?.unwrap();
             project.execute(HISTORY, Box::new(step))
@@ -1616,6 +1611,7 @@ fn installed_games_survive_a_save() {
         let report = world.save(SaveScope::All);
         println!("{name}: {} saved in {:?}", report.saved.len(), start.elapsed());
         assert!(report.failed.is_empty(), "{name}: {report:?}");
+        assert!(!report.saved.is_empty(), "{name}: no files saved");
         world.edit(unload);
         load(&world.cx()).unwrap();
         world.read_all();

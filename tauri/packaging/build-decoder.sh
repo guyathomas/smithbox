@@ -70,7 +70,8 @@ done
 cmake --build build --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-2}" --target vgmstream_cli
 cli=build/cli/vgmstream-cli
 if [[ $(uname -s) == Darwin ]]; then
-    lipo -verify_arch arm64 "$cli"
+    # Apple's lipo treats every argument after -verify_arch as an architecture.
+    lipo "$cli" -verify_arch arm64
     otool -L "$cli" | tee libraries.txt
     if grep -Ev '^[^[:space:]]|^[[:space:]]+(/usr/lib/|/System/Library/)' libraries.txt; then
         echo 'The decoder requires a non-system shared library.' >&2

@@ -1,6 +1,9 @@
 //! `tests/fixtures/text_core` is made by `parity-app/Generators/ScriptTextCore.cs`: small projects of every game with made-up
 //! texts, what C# loads, compares, finds and saves, and what each of its actions does.
 
+#[path = "../../sb-project/tests/common/game_data.rs"]
+mod game_data;
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -2488,18 +2491,12 @@ fn a_copy_of_the_last_id() {
 #[test]
 #[ignore = "needs installed games"]
 fn installed_games_survive_a_save() {
-    let list = fs::read_to_string(std::env::var("SMITHBOX_GAME_DATA").expect("SMITHBOX_GAME_DATA")).unwrap();
-    for line in list.lines() {
-        let Some((name, path)) = line.split_once('=').map(|(name, path)| (name.trim(), path.trim().trim_matches('"')))
-        else {
-            continue;
-        };
-        let game = (0..100).filter_map(ProjectType::from_number).find(|game| game.folder() == name);
-        let (Some(game), true) = (game, Path::new(path).is_dir()) else { continue };
-        oodle::set_folder(Some(path.into()));
-        let folder = std::env::temp_dir().join(format!("text-core-real-{}-{name}", std::process::id()));
+    for (game, path) in game_data::installed("text") {
+        let name = game.folder();
+        oodle::set_folder(Some(path.clone()));
+        let folder = game_data::scratch("text", name);
         fs::create_dir_all(folder.join("project")).unwrap();
-        let world = World::open(game, folder, Path::new(path), std::iter::empty(), |_| {});
+        let world = World::open(game, folder, &path, std::iter::empty(), |_| {});
         let start = Instant::now();
         load(&world.cx()).unwrap();
         let loading = start.elapsed();
@@ -2538,7 +2535,7 @@ fn installed_games_survive_a_save() {
                 Some((fmg.uids()[0], Some("changed 名".to_owned())))
             });
             let entries = entries.collect();
-            let action = SetTexts::new(project, entries)?.unwrap();
+            let action = SetTexts::new(project, entries)?.unwrap_or_else(|| panic!("{name}: no editable text entries"));
             project.execute(HISTORY, Box::new(action))
         });
         let edited = texts(&world);
@@ -2553,9 +2550,10 @@ fn installed_games_survive_a_save() {
             start.elapsed()
         );
         assert!(report.failed.is_empty(), "{name}: {report:?}");
+        assert!(!report.saved.is_empty(), "{name}: no files saved");
         load(&world.cx()).unwrap();
         world.read_all();
-        assert!(texts(&world) == edited, "{name}: something else than what was edited is changed");
+        assert!(texts(&world) == edited && edited != before, "{name}: something else than what was edited is changed");
     }
     oodle::set_folder(None);
 }

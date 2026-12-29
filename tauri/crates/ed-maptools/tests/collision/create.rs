@@ -94,14 +94,84 @@ fn pair(w: &World, layer: char) -> (Vec<u8>, Vec<u8>) {
     (read("hkxbhd"), read("hkxbdt"))
 }
 
+fn write_low(w: &World, (header, data): (Vec<u8>, Vec<u8>)) {
+    let folder = w.folder.join(format!("project/map/m10/{MAP}"));
+    fs::write(folder.join("l10_00_00_00.hkxbhd"), header).unwrap();
+    fs::write(folder.join("l10_00_00_00.hkxbdt"), data).unwrap();
+}
+
 fn replace_low(w: &World, index: usize, bytes: Vec<u8>) {
     let (header, data) = pair(w, 'l');
     let mut binder = Bxf4::read(&header, &data).unwrap();
     binder.files[index].bytes = bytes;
-    let (header, data) = binder.write().unwrap();
-    let folder = w.folder.join(format!("project/map/m10/{MAP}"));
-    fs::write(folder.join("l10_00_00_00.hkxbhd"), header).unwrap();
-    fs::write(folder.join("l10_00_00_00.hkxbdt"), data).unwrap();
+    write_low(w, binder.write().unwrap());
+}
+
+#[test]
+fn an_outside_addition_blocks_both_new_layers_and_a_mixed_overwrite() {
+    for overwrite in [false, true] {
+        let w = world();
+        display(&w, "Create", "Off");
+        if overwrite {
+            let mut high = primitive(&w, "000301");
+            high["layers"] = json!(["High"]);
+            high["shape"]["width"] = json!(12.);
+            let first = w.call(PREVIEW, high);
+            w.call(COMMIT, finish(&w, &first));
+            display(&w, "Create", "Off");
+        }
+        let plan = w.call(PREVIEW, primitive(&w, "000301"));
+        assert_eq!(plan["overwrite"], overwrite);
+        let counts = count(&w);
+        let (header, data) = pair(&w, 'l');
+        let mut outside = Bxf4::read(&header, &data).unwrap();
+        outside.files.push(BinderFile::new(
+            FileFlags::FLAG1,
+            801,
+            Some("data\\L10_00_00_00_000301.hkx.dcx".into()),
+            single_body(),
+        ));
+        write_low(&w, outside.write().unwrap());
+        let before = (pair(&w, 'h'), pair(&w, 'l'));
+        let error = w.try_call(COMMIT, finish(&w, &plan)).unwrap_err();
+        assert_eq!(error.code, sb_contract::ErrorCode::Conflict);
+        assert_eq!((pair(&w, 'h'), pair(&w, 'l')), before);
+        assert_eq!(count(&w), counts);
+        w.host
+            .read_project(w.id, |p| {
+                let map = &p.parts.get::<MapSession>()?.maps()[0];
+                assert!(p.parts.get::<HavokFiles>()?.of(map.id(), FileKind::Collision).all(|f| !f.is_unsaved()));
+                Ok(())
+            })
+            .unwrap();
+    }
+}
+
+#[test]
+fn recreating_after_undo_accepts_only_our_own_saved_collision() {
+    let w = world();
+    display(&w, "Create", "Off");
+    let first = w.call(PREVIEW, primitive(&w, "000301"));
+    w.call(COMMIT, finish(&w, &first));
+    let saved = pair(&w, 'l');
+    w.call("edit/undo", json!({"editor":"map","view":0}));
+    assert_eq!(count(&w), (3, 6));
+    display(&w, "Create", "Off");
+    let mut input = primitive(&w, "000301");
+    input["shape"]["width"] = json!(12.);
+    let plan = w.call(PREVIEW, input.clone());
+    replace_low(&w, 3, single_body());
+    let before = (pair(&w, 'h'), pair(&w, 'l'));
+    assert_ne!(before.1, saved);
+    let error = w.try_call(COMMIT, finish(&w, &plan)).unwrap_err();
+    assert_eq!(error.code, sb_contract::ErrorCode::Conflict);
+    assert_eq!((pair(&w, 'h'), pair(&w, 'l')), before);
+    assert_eq!(count(&w), (3, 6));
+
+    write_low(&w, saved);
+    let next = w.call(PREVIEW, input);
+    w.call(COMMIT, finish(&w, &next));
+    assert_eq!(count(&w), (4, 8));
 }
 
 #[test]

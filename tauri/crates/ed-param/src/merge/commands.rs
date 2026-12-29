@@ -190,6 +190,7 @@ impl Part for Active {}
 #[derive(Debug, Clone)]
 struct Finished {
     data: Arc<Analysis>,
+    include_project: bool,
     version: u32,
     docs: Vec<DocId>,
 }
@@ -213,6 +214,18 @@ fn current_mut(project: &mut Project, id: u32) -> Result<&mut Finished> {
 }
 
 impl Finished {
+    fn check_export(
+        &self,
+        project: &Project,
+        id: u32,
+        regulation: bool,
+        words: &Localization,
+        target: &Target,
+    ) -> Result<()> {
+        self.check_current(project, id)?;
+        regulation::check_output(regulation.then_some(project), self.include_project, words, &self.data.inputs, target)
+    }
+
     fn check_current(&self, project: &Project, id: u32) -> Result<()> {
         if !Arc::ptr_eq(&current(project, id)?.data, &self.data) {
             return Err(stale());
@@ -236,6 +249,7 @@ fn analyse(cx: &TaskContext, args: Analyse) -> Result<u32> {
         project.parts.insert(Active { id, result: None, review: None });
         Ok((id, project.version(), docs))
     })?;
+    let include_project = matches!(&args, Analyse::Direct { include_project: true, .. });
     let analysis = match args {
         Analyse::Direct { sources, include_project, auto_upgrade, strategy } => {
             regulation::analyse(cx, &sources, include_project, auto_upgrade, strategy)?
@@ -270,7 +284,7 @@ fn analyse(cx: &TaskContext, args: Analyse) -> Result<u32> {
         }
     };
     cx.edit(|project| {
-        let result = Finished { data: Arc::new(analysis), version, docs };
+        let result = Finished { data: Arc::new(analysis), include_project, version, docs };
         result.check(project)?;
         let active = project.parts.get_mut::<Active>()?;
         if id != active.id {
@@ -420,9 +434,7 @@ fn review_export(cx: &TaskContext, args: ReviewExport) -> Result<Review> {
     let question =
         target.exists().then(|| words.format("PARAM_Merge_Overwrite", &[&target.selected.display().to_string()]));
     cx.edit(|project| {
-        result.check_current(project, args.id)?;
-        let model = args.regulation.then(|| project.parts.get()).transpose()?;
-        regulation::check_output(model, &words, &result.data, &target)?;
+        result.check_export(project, args.id, args.regulation, &words, &target)?;
         let id = project.new_id();
         project.parts.get_mut::<Active>()?.review = Some(Pending { id, regulation: args.regulation, target });
         Ok(Review { id, question })
@@ -465,11 +477,8 @@ fn export(cx: &TaskContext, args: Export) -> Result<()> {
         }
         target
     };
-    let guard = |project: &Project, target: &Target| {
-        result.check_current(project, args.id)?;
-        let model = args.regulation.then(|| project.parts.get()).transpose()?;
-        regulation::check_output(model, &words, &result.data, target)
-    };
+    let guard =
+        |project: &Project, target: &Target| result.check_export(project, args.id, args.regulation, &words, target);
     cx.read(|project| guard(project, &target))?;
     let patch = result.data.plan.resolved()?;
     let bytes = if args.regulation { regulation::build(cx, &patch)? } else { patch.write()? };

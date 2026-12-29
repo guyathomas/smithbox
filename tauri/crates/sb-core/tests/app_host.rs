@@ -1042,9 +1042,12 @@ fn a_crash_saves_what_is_unsaved() {
     let (status, output) = child(NAME, &folder.0, false);
     assert_eq!(status, Some(101), "{output}");
     assert!(output.contains("BOX Smithbox Unhandled Error - 9.9: Smithbox has run into an issue."), "{output}");
-    assert!(output.contains("The unsaved changes of \"a\" were saved to"), "{output}");
+    let (_, path) = output.split_once("The recovery folder for \"a\" is \"").expect(&output);
+    let (path, _) = path.split_once('"').expect(&output);
+    assert!(output.contains("compare the recovered files with your current files"), "{output}");
     assert_eq!(folder.note("a"), "1", "the project itself isn't touched");
     let recovered = fs::read_dir(folder.0.join("a/.recovery")).unwrap().next().unwrap().unwrap().path();
+    assert_eq!(fs::canonicalize(path).unwrap(), recovered.canonicalize().unwrap());
     assert_eq!(fs::read_to_string(recovered.join("note.txt")).unwrap(), "42");
     let log = crash_log(&output);
     assert!(log.contains("the end") && log.contains("Version 9.9") && log.contains("a guarded panic"), "{log}");

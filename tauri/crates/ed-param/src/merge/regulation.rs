@@ -5,12 +5,12 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use sb_containers::{decrypt_regulation, encrypt_regulation};
-use sb_contract::{AppError, InFile, ProjectType, Result, TaskContext};
+use sb_contract::{AppError, InFile, Project, ProjectType, Result, TaskContext};
 use sb_core::merge::other_project;
 use sb_io::SoulsFile;
 use sb_params::{parse_integer, Param};
 use sb_project::project_model::{containers_game, ProjectModel};
-use sb_project::vfs::{ProjectFiles, Source as FileSource, VfsPath};
+use sb_project::vfs::{FileSystem, Source as FileSource, VfsPath};
 use sb_settings::{FileIdentity, Localization};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -166,13 +166,31 @@ pub(super) fn remember_input(inputs: &mut Vec<PathBuf>, path: &Path) -> Result<P
     Ok(real)
 }
 
-fn protect_regulation(inputs: &mut Vec<PathBuf>, files: &ProjectFiles, game: ProjectType) -> Result<()> {
-    if !supports_files(game) {
-        return Ok(());
+fn remember_source(inputs: &mut Vec<PathBuf>, source: FileSource) -> Result<()> {
+    match source {
+        FileSource::Project(file) | FileSource::GameFolder(file) => {
+            remember_input(inputs, &file)?;
+        }
+        FileSource::Archive(header) => {
+            // The VFS identifies the archive by its header. The actual param bytes are in the paired data file.
+            remember_input(inputs, &header)?;
+            remember_input(inputs, &header.with_extension("bdt"))?;
+        }
     }
-    let path = VfsPath::new(regulation_path(game))?;
-    if let Some(FileSource::Project(file) | FileSource::GameFolder(file)) = files.fs().source(&path) {
-        remember_input(inputs, &file)?;
+    Ok(())
+}
+
+/// Keep all backing files, even when the project overrides only one of the game's binders.
+/// Resolve names outside the project lock as the folders can be on a network drive.
+fn protect_inputs<'a>(
+    inputs: &mut Vec<PathBuf>,
+    files: &dyn FileSystem,
+    paths: impl IntoIterator<Item = &'a VfsPath>,
+) -> Result<()> {
+    for path in paths {
+        if let Some(source) = files.source(path) {
+            remember_source(inputs, source)?;
+        }
     }
     Ok(())
 }
@@ -185,16 +203,25 @@ pub fn analyse(
     auto_upgrade: bool,
     strategy: Strategy,
 ) -> Result<Analysis> {
-    let (base, context, own, files, own_params) = cx.read(|project| {
+    let (base, context, own, files, vanilla_paths, own_params) = cx.read(|project| {
         let model = project.parts.get::<ProjectModel>()?;
         let own = model.descriptor.project_guid.clone();
         let banks = project.parts.get::<ParamBanks>()?;
+        // A game that only exports JSON patches can't overwrite a param binder with a regulation.
+        let paths = |bank: &Bank| {
+            if supports_files(model.descriptor.project_type) {
+                bank.source_paths()
+            } else {
+                HashSet::new()
+            }
+        };
         Ok((
             Base::of(project)?,
             Context::of(project)?,
             own,
             model.files.clone(),
-            include_project.then(|| params_of(&banks.primary)),
+            paths(&banks.vanilla),
+            include_project.then(|| (params_of(&banks.primary), paths(&banks.primary))),
         ))
     })?;
     let words = &base.words;
@@ -202,9 +229,13 @@ pub fn analyse(
     let mut seen_projects = HashSet::new();
     let mut names = HashMap::new();
     let mut inputs = Vec::new();
-    if include_project {
-        protect_regulation(&mut inputs, &files, base.game)?;
-    }
+    protect_inputs(&mut inputs, files.vanilla(), &vanilla_paths)?;
+    let own_params = if let Some((params, paths)) = own_params {
+        protect_inputs(&mut inputs, files.fs(), &paths)?;
+        Some(params)
+    } else {
+        None
+    };
     let mut specs = Vec::new();
     for source in sources {
         match source {
@@ -249,10 +280,17 @@ pub fn analyse(
             Ok((v, params)) => (words.get("PARAM_DirectMerge_Project_Source").to_owned(), v, params),
             Err(Source::Project { guid }) => {
                 let model = other_project(cx, guid)?;
-                protect_regulation(&mut inputs, &model.files, base.game)?;
+                // Preserve the selected regulation name even if it moves while the other binders are being read.
+                if supports_files(base.game) {
+                    let path = VfsPath::new(regulation_path(base.game))?;
+                    protect_inputs(&mut inputs, model.files.fs(), [&path])?;
+                }
                 let name = model.descriptor.project_name.clone();
                 cx.message(&name);
                 let (bank, notes) = read_other(cx, &name, &model.files)?;
+                if supports_files(base.game) {
+                    protect_inputs(&mut inputs, model.files.fs(), &bank.source_paths())?;
+                }
                 warnings.extend(notes.into_iter().map(|note| note.message));
                 let (v, params) = params_of(&bank);
                 (name, v, params)
@@ -288,6 +326,8 @@ pub fn analyse(
     cx.message(words.get("PARAM_DirectMerge_Progress_Merge"));
     cx.progress(total, total + 1)?;
     let plan = base.analyse(entries, strategy)?;
+    inputs.sort();
+    inputs.dedup();
     Ok(Analysis { plan, sources: info, warnings, inputs })
 }
 
@@ -384,9 +424,10 @@ pub fn build(cx: &TaskContext, patch: &DeltaPatch) -> Result<Vec<u8>> {
 }
 
 pub(super) fn check_output(
-    model: Option<&ProjectModel>,
+    project: Option<&Project>,
+    include_project: bool,
     words: &Localization,
-    analysis: &Analysis,
+    inputs: &[PathBuf],
     output: &Target,
 ) -> Result<()> {
     // C# protects the source names case-insensitively, even when the
@@ -402,14 +443,50 @@ pub(super) fn check_output(
         }
         Ok(())
     };
-    for input in &analysis.inputs {
+    for input in inputs {
         guard(input)?;
     }
-    if let Some(model) = model {
+    if let Some(project) = project {
+        let model = project.parts.get::<ProjectModel>()?;
         let path = VfsPath::new(regulation_path(model.descriptor.project_type))?;
         if let Some(FileSource::GameFolder(path)) = model.files.game_folder().source(&path) {
             guard(&std::path::absolute(&path).in_file(&path)?)?;
         }
+        if supports_files(model.descriptor.project_type) {
+            let banks = project.parts.get::<ParamBanks>()?;
+            let mut current = Vec::new();
+            // A regulation built from delta patches uses the game's bank too.
+            protect_inputs(&mut current, model.files.vanilla(), &banks.vanilla.source_paths())?;
+            // Saving can create an override without advancing the document versions checked by the merge.
+            if include_project {
+                protect_inputs(&mut current, model.files.project(), &banks.primary.source_paths())?;
+            }
+            for file in current {
+                if !inputs.contains(&file) {
+                    guard(&file)?;
+                }
+            }
+        }
     }
     Ok(())
+}
+
+#[test]
+fn a_game_archive_protects_both_the_header_and_the_data_file() {
+    use std::fs;
+    let folder = std::env::temp_dir().join(format!("param-merge-archive-{}", std::process::id()));
+    fs::create_dir(&folder).unwrap();
+    let header = folder.join("Data0.bhd");
+    let payload = folder.join("Data0.bdt");
+    fs::write(&header, b"index").unwrap();
+    fs::write(&payload, b"data").unwrap();
+    let mut inputs = Vec::new();
+    remember_source(&mut inputs, FileSource::Archive(header.clone())).unwrap();
+    let words = Localization::default();
+    let check = |name: &Path| check_output(None, false, &words, &inputs, &Target::at(name, &words)?);
+    check(&folder.join("merged.bdt")).unwrap();
+    for path in [header, payload] {
+        assert_eq!(check(&path).unwrap_err().code, sb_contract::ErrorCode::Invalid);
+    }
+    fs::remove_dir_all(folder).unwrap();
 }

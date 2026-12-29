@@ -109,11 +109,33 @@ fn a_direct_regulation_export_cannot_inherit_an_unreviewed_binder_entry() {
     world.run("param/merge/export", delta).unwrap();
     let patch = DeltaPatch::read(&world.file("patches/reviewed.json")).unwrap();
     assert_eq!(patch.params[0].name, "EquipParamAccessory");
+
+    // A regulation built from two delta patches also relies on the game's param bank.
+    fs::copy(world.folder.join("patches/reviewed.json"), world.folder.join("patches/copy.json")).unwrap();
+    let args = json!({"kind":"Deltas","patches":["reviewed","copy"],"strategy":"StopOnConflict"});
+    let id = world.run("param/merge/analyse", args).unwrap();
+    let review = |name: &str| {
+        world.run("param/merge/review-export", json!({"id":id,"name":world.folder.join(name),"regulation":true}))
+    };
+    review("out.bin").unwrap();
+    let system = "game/param/systemparam/systemparam.parambnd.dcx";
+    assert_eq!(review(system).unwrap_err().code, ErrorCode::Invalid);
 }
 
 #[test]
 fn a_reviewed_export_protects_source_names_and_only_replaces_the_reviewed_regulation() {
-    let world = World::of(&new(), &new());
+    let game_system = "game/param/systemparam/systemparam.parambnd.dcx";
+    let project_system = "project/param/systemparam/systemparam.parambnd.dcx";
+    let system = system();
+    let world = World::with(
+        ProjectType::ER,
+        &[
+            ("game/regulation.bin", &new()),
+            ("project/regulation.bin", &new()),
+            (game_system, &system),
+            (project_system, &system),
+        ],
+    );
     let incoming = [(100, 13., 12), (200, 2., 20), (200, 2.5, 26), (250, 7., 7), (300, 3., 33)];
     let source = world.write("in.bin", &regulation(NEW, &[("EquipParamAccessory", accessories(NEW, &incoming))]));
     let args =
@@ -129,10 +151,12 @@ fn a_reviewed_export_protects_source_names_and_only_replaces_the_reviewed_regula
         )
     };
     fs::rename(world.folder.join("in.bin"), world.folder.join("moved.bin")).unwrap();
-    for path in ["in.bin", "IN.bin", "game/regulation.bin", "project/regulation.bin"] {
+    for path in ["in.bin", "IN.bin", "game/regulation.bin", "project/regulation.bin", game_system, project_system] {
         assert!(review(path).is_err(), "{path}");
         assert!(export(path, &Json::Null, true).is_err(), "{path}");
     }
+    assert_eq!(world.file(game_system), system);
+    assert_eq!(world.file(project_system), system);
     assert!(!world.folder.join("in.bin").exists());
 
     let name = "nested/output.bin";

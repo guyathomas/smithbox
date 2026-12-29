@@ -264,6 +264,33 @@ The undo test keeps two keys in the same time window. The hover test checks both
 tooltip request and teardown just before the next request. The 37 WebKit and 49 Chromium
 tests passed. The editor uses the original delays.
 
+Collision creation also checks layers missing from the preview. The test cases cover
+an external addition and a previously saved member removed by undo.
+
+All 26 app host tests passed. The crash test compares the reported recovery path with
+the folder on disk and checks the original and recovered copies separately.
+
+Param Merge protects the game and project binders used for comparison and export. Four DS3
+tests passed, including the first loose save without reopening. The Elden Ring regression
+also passed for both system binders.
+
+The browser workflow for project maintenance cancels cleanup and repeats it while two
+backup files change. It checks the result on disk. Separately, all 749 tests in the Linux
+WebKit selection passed across 40 files. Chromium covers the cases that need its developer tools.
+
+A first DS3 loose save after analysis now blocks overwriting its binder. Both archive files
+are protected. Regulations built from delta patches also check the game’s active binders.
+Five DS3 tests, two Elden Ring tests and the archive pair test passed.
+
+The five optional save checks accept C# game lists, including UTF-16. Each needs a compatible
+installation and an actual save. Synthetic DS3 samples passed in all five editors and AC6 GPARAM
+saved one file. The ten checks with missing or empty folders failed as expected. See G227 for
+checks on installations.
+
+Apple’s `lipo` reads all arguments after `-verify_arch` as CPU names. The decoder build now puts
+the path first. LLVM’s `lipo` accepted arm64 and universal Mach-O samples and rejected x86_64
+alone. W56 still needs the packaged Mac build.
+
 ## Integration and release
 
 The installer uses the manifest in the verified archive to name a new installation. It

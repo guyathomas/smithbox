@@ -109,6 +109,26 @@ impl CollisionReview {
         &self.document
     }
 
+    /// A preview can add one layer while overwriting another. Check the new
+    /// member before changing either layer. Undo can leave our own saved bytes
+    /// on disk even though the editor no longer lists the member.
+    pub fn check_new(cx: &TaskContext, map: DocId, name: &str) -> Result<()> {
+        let (place, disk, files, reading) = cx.read(|p| {
+            let kind = FileKind::Collision;
+            let archives = p.parts.get::<HavokFiles>()?.archives(map, kind);
+            let (_, archive, known) = super::steps::destination(&archives, kind, name)?;
+            let reading = reading(p)?;
+            let disk = match known {
+                Some(file) if file.is_there() => return Err(Fingerprint::changed(&reading.text, name)),
+                Some(file) => *file.disk.lock(),
+                None => Fingerprint::default(),
+            };
+            Ok((archive.place.clone(), disk, p.parts.get::<ProjectModel>()?.files.clone(), reading))
+        })?;
+        let source = Source::read(&files, &place, name, &reading)?;
+        disk.check(source.bytes.as_deref(), &reading.text, name)
+    }
+
     /// Recheck all targets before editing the map or queuing any writes.
     pub fn check(&self, cx: &TaskContext) -> Result<()> {
         let (place, files, reading) = cx.read(|p| {
