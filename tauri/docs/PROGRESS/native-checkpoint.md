@@ -17,8 +17,9 @@ identity from the open file after setting its time. The [macOS run](https://gith
 passed the held animation export and the regression covering all three backups. The separate folder test
 now sets a future modification time so it can exercise a file added after the folder was inspected.
 
-The [focused checks](https://github.com/guyathomas/smithbox/actions/runs/52433551137) exercise project files,
-settings, undo and map saves. The Unix jobs also test the full mod output folder. See
+The [focused checks](https://github.com/guyathomas/smithbox/actions/runs/52433551137) passed 118 tests on
+Windows and 148 each on macOS and Linux. They cover project files, settings, undo and map saves. The Unix
+jobs also test the full mod output folder. See
 [W66 and W69](to-verify.md#on-windows-with-the-program) for desktop checks on disposable copies.
 
 ## Remaining failures
@@ -40,7 +41,9 @@ settings, undo and map saves. The Unix jobs also test the full mod output folder
 The [Linux Rust job](https://github.com/guyathomas/smithbox/actions/runs/52426007102/job/162173560794)
 passed 5,416 tests with 22 ignored. The [macOS UI job](https://github.com/guyathomas/smithbox/actions/runs/52426007102/job/162173560304)
 passed 2,161 component tests. The [Linux browser rerun](https://github.com/guyathomas/smithbox/actions/runs/52429496290/job/162193624173)
-installs software Vulkan on the machine running the headless editor.
+with software Vulkan passed 145 of 147 workflows. The ESD test now waits for the saved file to appear and
+for its contents to change after undo and a second save. The Model test reopens the root menu if the
+character query was still loading when the menu opened. See [W70](to-verify.md#on-windows-with-the-program).
 
 The [native packaging jobs](https://github.com/guyathomas/smithbox/actions/runs/52420285501) built and
 checked installation and audio decoding on Windows x64, Linux x64 and Apple silicon. Those artifacts predate

@@ -86,6 +86,8 @@ See [native results](PROGRESS/native-checkpoint.md) for save checks on macOS and
 Viewport tests join both workers on exit ([W68](PROGRESS/to-verify.md)).
 
 The Linux browser job installs software Vulkan for 3D views.
+The [browser tests](PROGRESS/native-checkpoint.md#other-checks) wait for the saved ESD file and the
+character scaling action before continuing.
 All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples) passed with glibc 2.36
 and 2.41. See [earlier checks](PROGRESS/integration-checks.md#earlier-integration-runs).
 

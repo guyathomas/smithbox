@@ -76,6 +76,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W67 | On Windows, save an animation preset and export a Param delta patch. Compare both files with C# and check for CRLF line endings. On Linux and macOS the same files should use LF. | JSON files |
 | W68 | Run the Animation viewport test with Vulkan validation enabled. After the final frame the test should release the viewport and the process should exit successfully. | Editor viewport tests |
 | W69 | On Windows NTFS, move a copied project file aside and immediately save it again. Reopen it and check the original copy. Repeat with a pair of files. Verify that a competing replacement survives undo and recovery. | Saves and recovery |
+| W70 | Edit an ESD event flag, save a copy, undo and save again. Merge the copy and check the flag. Open a character in Model and check Scale Character on its root menu. | Editor tools |
 
 ## With real game files, for each game you have
 
