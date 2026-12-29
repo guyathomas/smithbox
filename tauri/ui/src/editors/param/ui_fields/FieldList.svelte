@@ -187,7 +187,9 @@
         highlightChanges={look.Interface_Vanilla_Highlight}
         background={settings.ParamEditor_Field_List_Display_Modified_Field_Bg}
         outdated={mine}
-        frozen={!panel.isStay && settings.ParamEditor_Field_List_Pinned_Stay_Visible
+        frozen={!panel.isStay &&
+        !settings.Param_PinGroups_ShowOnlyPinnedFields &&
+        settings.ParamEditor_Field_List_Pinned_Stay_Visible
           ? (row) => row.widget.kind !== 'Group'
           : undefined}
         menu={(row, onName) => menu(row, onName, panel, param)}

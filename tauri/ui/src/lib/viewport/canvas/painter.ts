@@ -2,6 +2,8 @@ import { toRgba, type Picture } from './picture'
 
 export interface Painter {
   readonly kind: 'webgl' | '2d'
+  /** A lost context can silently discard paint calls. */
+  available(): boolean
   /** Shows a picture over the whole canvas, which gets `size` pixels. */
   paint(picture: Picture, size: readonly [number, number]): void
   /** Waits until what was painted is done. Slow: only for measuring. */
@@ -111,6 +113,7 @@ function webglPainter(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext): Pa
   canvas.addEventListener('webglcontextrestored', prepare)
   return {
     kind: 'webgl',
+    available: () => !gl.isContextLost(),
     paint(picture, size) {
       resize(canvas, size)
       const { width, height, stride, pixels, format } = picture
@@ -142,8 +145,11 @@ function flatPainter(canvas: HTMLCanvasElement): Painter {
   const context = canvas.getContext('2d', { alpha: false })
   const buffer = document.createElement('canvas')
   const bufferContext = buffer.getContext('2d', { alpha: false })
+  const available = (ctx: CanvasRenderingContext2D | null) => !!ctx && !ctx.isContextLost?.()
+  let scaled = false
   return {
     kind: '2d',
+    available: () => available(context) && (!scaled || available(bufferContext)),
     paint(picture, size) {
       resize(canvas, size)
       const image = new ImageData(toRgba(picture), picture.width, picture.height)
@@ -151,6 +157,7 @@ function flatPainter(canvas: HTMLCanvasElement): Painter {
         context?.putImageData(image, 0, 0)
         return
       }
+      scaled = true
       resize(buffer, [picture.width, picture.height])
       bufferContext?.putImageData(image, 0, 0)
       context?.drawImage(buffer, 0, 0, canvas.width, canvas.height)

@@ -1,0 +1,6 @@
+{
+  "Entries": [
+    { "Key": "PARAM_RowWindow_Hidden_Selection", "Text": "{0} selected, {1} hidden. Row actions affect the entire selection." },
+    { "Key": "PARAM_RowWindow_Keep_Visible", "Text": "Deselect hidden rows" }
+  ]
+}

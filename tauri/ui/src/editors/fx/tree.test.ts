@@ -185,6 +185,45 @@ test('a part that has gone meanwhile is an empty row', async () => {
   await expect.element(screen.getByRole('menuitem')).not.toBeInTheDocument()
 })
 
+test('a node drag cannot reparent the same item number in another effect', async () => {
+  const { mock, info, sent } = await setup(EffectTree)
+  await screen.viewport(1300, 750)
+  await expect.element(row('Sparks')).toBeVisible()
+  mock.use({
+    'fx/tree/info': ({ view }) => ({ ...info, doc: 1300 + view }),
+    'fx/view/info': ({ view: id }) => ({ ...view, shown: { ...view.shown!, doc: 1300 + id } }),
+  })
+  const other = await render(Panel, { of: EffectTree, project, view: 1 })
+  other.container.style.cssText = 'position: fixed; top: 0; right: 0'
+  const there = screen.elementLocator(other.container).getByRole('treeitem').filter({ hasText: 'Proxy' })
+  await row('Sparks').first().dropTo(there)
+  await row('Sparks').first().dropTo(row('Proxy').first())
+  await vi.waitFor(() =>
+    expect(sent('fx/tree/edit')).toEqual([{ view: 0, doc: 1300, edit: { kind: 'reparent', node: 5, parent: 4 } }]),
+  )
+})
+
+test('changing the effect in the same view cancels a pending node drop', async () => {
+  const { info, change, sent } = await setup(EffectTree)
+  await expect.element(row('Sparks')).toBeVisible()
+  screen.getByRole('tree').element().setPointerCapture = () => {}
+  const source = row('Sparks').element()
+  const start = centre(source)
+  const target = centre(row('Proxy').element())
+  press('pointerdown', source, start.x, start.y, { buttons: 1 })
+  press('pointermove', source, target.x, target.y, { buttons: 1 })
+  await expect.element(row('Proxy')).toHaveClass('into')
+
+  // The new effect has the same node numbers and a variant picker.
+  info.doc = 1301
+  info.variants = 2
+  change()
+  await expect.element(screen.getByRole('combobox', { name: /^FX_EffectTree_Header/ })).toBeVisible()
+  const end = centre(row('Proxy').element())
+  press('pointerup', row('Proxy').element(), end.x, end.y)
+  expect(sent('fx/tree/edit')).toEqual([])
+})
+
 test('the menu of a node changes the tree', async () => {
   const { sent } = await setup(EffectTree)
   await row('Sparks').click({ button: 'right' })

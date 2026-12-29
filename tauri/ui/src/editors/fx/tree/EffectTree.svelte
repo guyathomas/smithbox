@@ -220,20 +220,31 @@
 
   // ---- Dragging a node onto another makes it the last child of that
 
+  // Item numbers start again in each effect. Keep a drag with its tree and document.
+  const dragOwner = Symbol()
+  interface Dragged {
+    owner: symbol
+    doc: number
+    node: number
+  }
   const drag = (row: ListRow) => {
     const part = partOf(row)
-    return part?.kind === 'Node' && part.isEditable
-      ? { data: part.item, label: t('FX_EffectTree_Drag', part.name) }
-      : undefined
+    if (!info || part?.kind !== 'Node' || !part.isEditable || part.item === null) return undefined
+    const data: Dragged = { owner: dragOwner, doc: info.doc, node: part.item }
+    return { data, label: t('FX_EffectTree_Drag', part.name) }
   }
-  const over = (data: unknown, row: ListRow | undefined, where: string) => {
-    if (!row || where !== 'into' || row.heading) return false
+  function reparent(data: unknown, row: ListRow | undefined): FxTreeEdit | undefined {
+    const from = data as Partial<Dragged> | null
+    if (!info || from?.owner !== dragOwner || from.doc !== info.doc || from.node === undefined) return
+    if (!row || row.heading) return
     const part = partOf(row)
-    return part?.kind === 'Node' && part.item !== data
+    if (part?.kind !== 'Node' || part.item === null || part.item === from.node) return
+    return { kind: 'reparent', node: from.node, parent: part.item }
   }
+  const over = (data: unknown, row: ListRow | undefined, where: string) => where === 'into' && !!reparent(data, row)
   const drop = (data: unknown, row: ListRow | undefined) => {
-    const parent = row && partOf(row)?.item
-    if (parent != null) actions.edit({ kind: 'reparent', node: data as number, parent })
+    const edit = reparent(data, row)
+    if (edit) actions.edit(edit)
   }
 </script>
 

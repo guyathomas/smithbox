@@ -3,6 +3,10 @@ import { check, choice, named, number, type Section } from './define'
 
 const reloadMeta = (project: ProjectId) => projectApi(project).startTask('settings/reload-param-meta').done
 
+// The DCX readers of these games have no ZSTD or Kraken decoder. ER and Sekiro
+// accept Kraken levels through 8 only (sb-gameread, GameReadProfile).
+const darkSouls = ['DS1', 'DS1R', 'DS2', 'DS2S', 'DS3']
+
 export const param: Section[] = [
   {
     title: 'PREF_Category_General',
@@ -47,15 +51,15 @@ export const param: Section[] = [
         'ZLIB',
         'DCP-EDGE',
         'DCP-DEFLATE',
-        'ZSTD [ER:SOTE]',
+        { text: 'ZSTD [ER:SOTE]', unavailableIn: darkSouls },
         'EDGE [DES]',
         'DEFLATE (10000.24.9) [DS1/DS2]',
         'DEFLATE (10000.44.9) [BB/DS3]',
         'DEFLATE (11000.44.8) [DS3]',
         'DEFLATE (11000.44.9) [SDT]',
         'DEFLATE (11000.44.9.15) [ER]',
-        'KRAK',
-        'KRAK-MAX',
+        { text: 'KRAK', unavailableIn: darkSouls },
+        { text: 'KRAK-MAX', unavailableIn: [...darkSouls, 'ER', 'SDT'] },
       ]),
       check('Project_Enable_Comprehensive_Backups', { title: 'PREF_Project_Enable_Timestamp_Backup_Saves' }),
       check('ParamEditor_Upgrader_Keep_Regulation_Snapshots'),

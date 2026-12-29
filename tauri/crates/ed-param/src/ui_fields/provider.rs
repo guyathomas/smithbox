@@ -292,9 +292,15 @@ impl PropertyProvider for ParamFields {
         };
         let mut all =
             vec![rows.of_row(NAME, &shown.values(&ParamField::Name)), rows.of_row(ID, &shown.values(&ParamField::Id))];
-        if settings.param_editor.ParamEditor_Field_List_Pinned_Stay_Visible {
+        let pins_only = shown.view.is_some() && settings.param_editor.Param_PinGroups_ShowOnlyPinnedFields;
+        if pins_only || settings.param_editor.ParamEditor_Field_List_Pinned_Stay_Visible {
             let pinned = fields.pinned(&pins(project, &doc.name)?, &found.shown);
             all.extend(pinned.into_iter().map(|column| rows.field(column)));
+        }
+        // Keep row name and ID as context. External property requests without an
+        // editor view still receive all fields, regardless of this display setting.
+        if pins_only {
+            return Ok(all);
         }
         let arranged = rows.arranged(fields.arrange(game(project)?, &found.shown, open, &own));
         if !arranged.is_empty() {

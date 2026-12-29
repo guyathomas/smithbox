@@ -13,7 +13,7 @@ use sb_project::project_model::ProjectModel;
 use sb_project::vfs::{ProjectFiles, Source, VfsPath};
 
 use super::container::Container;
-use super::reading::Reader;
+use super::reading::{data_path, Reader};
 use super::saving::{joined, pending_files};
 use super::vanilla::VanillaTextures;
 use super::{containers, TextureBank, EDITOR};
@@ -94,7 +94,11 @@ fn try_open(cx: &TaskContext, path: &VfsPath) -> Result<Option<DocId>> {
         Err(doc) => return Ok(Some(doc)),
     };
     cx.message(entry.name.clone());
-    let (kind, files) = reader.read(cx, reader.files.fs(), &entry)?;
+    // The editor's initial scan predates opening this container. A project
+    // override can appear in the meantime, including just a packed data half.
+    let own_header = reader.files.project().exists(path);
+    let own_data = data_path(path).is_some_and(|data| reader.files.project().exists(&data));
+    let read = reader.read(cx, reader.files.fs(), &entry)?;
     cx.edit(|project| {
         let bank = project.parts.get::<TextureBank>()?;
         if let Some(container) = bank.find(path) {
@@ -103,12 +107,16 @@ fn try_open(cx: &TaskContext, path: &VfsPath) -> Result<Option<DocId>> {
         if bank.generation != generation {
             return Ok(None);
         }
-        let is_own = bank.is_project_file(path);
+        let is_own = own_header || bank.is_project_file(path);
         let doc = project.open_doc(DocKey::new(EDITOR, path.as_str()), UnsavedRule::Differs)?;
         let ids = |count: usize| project.ids(count as u32).collect();
-        let mut container = Container::new(doc, entry, kind, files, ids);
-        container.is_own = is_own;
-        project.parts.get_mut::<TextureBank>()?.containers.push(container);
+        let mut container = Container::new(doc, entry, read, ids);
+        container.is_own = is_own || own_data;
+        let bank = project.parts.get_mut::<TextureBank>()?;
+        if own_header {
+            bank.own.insert(path.key().to_owned());
+        }
+        bank.containers.push(container);
         Ok(Some(doc))
     })
 }

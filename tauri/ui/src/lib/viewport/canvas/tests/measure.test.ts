@@ -46,6 +46,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers()
+  vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
 
@@ -94,6 +95,39 @@ test('an interrupted stream does not count as a slow orbit', async () => {
   FakeSocket.last.end()
   await vi.advanceTimersByTimeAsync(50)
   await broken
+})
+
+test.each(['webgl2', '2d'] as const)('a lost %s drawing context invalidates the orbit', async (type) => {
+  useDisplayClock()
+  const canvas = document.createElement('canvas')
+  const context = canvas.getContext(type)!
+  expect(context).not.toBeNull()
+  const setup = { ...setups[0]!, size: [64, 36] as [number, number] }
+  const pending = measure(1, canvas, setup, { warmUp: 20, duration: 300 })
+  const broken = expect(pending).rejects.toThrow('drawing context')
+  await vi.advanceTimersByTimeAsync(150)
+  if (context instanceof WebGL2RenderingContext) {
+    context.getExtension('WEBGL_lose_context')!.loseContext()
+  } else {
+    // A context restored before the next display tick still broke this run.
+    canvas.dispatchEvent(new Event('contextlost'))
+    canvas.dispatchEvent(new Event('contextrestored'))
+  }
+  await vi.advanceTimersByTimeAsync(600)
+  await broken
+  expect(FakeSocket.last.readyState).toBe(3)
+})
+
+test('an unavailable canvas cannot supply a frame rate', async () => {
+  useDisplayClock()
+  const canvas = document.createElement('canvas')
+  vi.spyOn(canvas, 'getContext').mockReturnValue(null)
+  const setup = { ...setups[0]!, size: [64, 36] as [number, number] }
+  const pending = measure(1, canvas, setup, { warmUp: 20, duration: 300 })
+  const broken = expect(pending).rejects.toThrow('drawing context')
+  await vi.advanceTimersByTimeAsync(750)
+  await broken
+  expect(FakeSocket.all).toHaveLength(0)
 })
 
 const report: Report = {
@@ -204,6 +238,7 @@ test('diagnostic, interrupted and unpaired samples cannot approve or reject the 
     { opened: { ...opened, objects: 100 } },
     { opened: { ...opened, adapterType: 'Cpu' } },
     { opened: { ...opened, adapterType: 'VirtualGpu' } },
+    { results: [{ setup: orbit.setup, error: 'The canvas lost its drawing context' }] },
     { results: [{ ...orbit, inputs: 0 }] },
     { results: [{ ...orbit, elapsed: 600 }] },
     { results: [{ ...orbit, setup: { ...orbit.setup, scale: 0.5 } }] },

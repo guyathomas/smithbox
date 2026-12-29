@@ -1,12 +1,10 @@
 import type { InputEvent, Modifiers } from '../../../bindings/sb-render/presenter'
 import type { MouseLook } from './mouse-look'
+import { NativeCursor } from './native-cursor'
 
 export interface InputOptions {
   add: (event: InputEvent) => void
-  /**
-   * While one of these buttons is held the pointer is hidden and can move without end, to look around. macOS refuses
-   * that, and there it ends at the edge of the screen.
-   */
+  /** Buttons that request relative movement while they are held. */
   lock?: () => readonly number[]
   look?: MouseLook | undefined
 }
@@ -33,7 +31,24 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [], look }
   }
   const isLocked = () => document.pointerLockElement === canvas
   const looksAround = () => lock().some((button) => buttons.has(button))
-  const detach = look?.attach(canvas, clear)
+  const center = (): [number, number] => [
+    (canvas.clientWidth * devicePixelRatio) / 2,
+    (canvas.clientHeight * devicePixelRatio) / 2,
+  ]
+  let keys: Modifiers = { ctrl: false, shift: false, alt: false }
+  const native = new NativeCursor(canvas, (by) => add({ kind: 'move', at: last ?? center(), by, modifiers: keys }))
+  const detach = look?.attach(canvas, clear, native)
+  let attempt = 0
+  function fallback() {
+    if (look?.active || !looksAround() || isLocked() || native.active) return
+    let started = false
+    // A browser outside the desktop app can still use its ordinary captured drag.
+    native.start(
+      () => (started = true),
+      () => started && letGo(),
+    )
+  }
+  document.addEventListener('pointerlockerror', fallback, { signal: stop.signal })
 
   on('pointerdown', (event) => {
     canvas.focus({ preventScroll: true })
@@ -50,13 +65,15 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [], look }
     }
     last = place(event)
     buttons.add(event.button)
-    add({ kind: 'down', button: event.button, at: last, modifiers: modifiers(event) })
-    if (!isLocked() && lock().includes(event.button) && canvas.requestPointerLock) {
-      // When a webview denies the lock, keep the ordinary captured drag.
+    keys = modifiers(event)
+    add({ kind: 'down', button: event.button, at: last, modifiers: keys })
+    if (!isLocked() && !native.active && lock().includes(event.button)) {
+      if (!canvas.requestPointerLock) return fallback()
+      const request = ++attempt
       try {
-        void Promise.resolve(canvas.requestPointerLock()).catch(() => {})
+        void Promise.resolve(canvas.requestPointerLock()).catch(() => request === attempt && fallback())
       } catch {
-        // Older implementations can throw before they return a promise.
+        fallback()
       }
     }
   })
@@ -65,23 +82,30 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [], look }
     release(event.button, event)
   })
   on('pointermove', (event) => {
-    if (!isLocked() && event.buttons === 0) {
+    keys = modifiers(event)
+    if (native.active && !native.relative) return
+    const relative = isLocked() || native.relative
+    if (!relative && event.buttons === 0) {
       // They were let go where nobody told us
       for (const button of buttons) release(button, event)
     }
     const at = place(event)
-    const by: [number, number] = isLocked()
+    const by: [number, number] = relative
       ? [event.movementX * devicePixelRatio, event.movementY * devicePixelRatio]
       : last
         ? [at[0] - last[0], at[1] - last[1]]
         : [0, 0]
     // A second button also comes as a move
     if (last && !by[0] && !by[1]) return
-    if (!isLocked()) last = at
-    add({ kind: 'move', at: last ?? at, by, modifiers: modifiers(event) })
+    if (!relative) last = at
+    add({ kind: 'move', at: last ?? at, by, modifiers: keys })
   })
   on('pointercancel', letGo)
+  on('lostpointercapture', () => {
+    if (native.active && !look?.active && !isLocked()) letGo()
+  })
   on('pointerleave', () => {
+    if (native.active) return
     last = undefined
     add({ kind: 'leave' })
   })
@@ -95,6 +119,12 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [], look }
   })
   on('keydown', (event) => {
     if (look?.key(event) || (look?.active && !look.captured)) return
+    if (event.code === 'Escape' && native.active) {
+      event.preventDefault()
+      event.stopPropagation()
+      letGo()
+      return
+    }
     // Ctrl slows the camera. Keep Ctrl+S and Ctrl+D away from Save and Duplicate,
     // including repeats and captured drags when the webview denies pointer lock.
     if (looksAround()) {
@@ -115,11 +145,19 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [], look }
     }
   })
   on('blur', letGo)
+  function cancel() {
+    if (look?.active || native.active || looksAround()) letGo()
+  }
+  window.addEventListener('blur', cancel, { signal: stop.signal })
+  window.addEventListener('pagehide', cancel, { signal: stop.signal })
+  document.addEventListener('visibilitychange', () => document.hidden && cancel(), { signal: stop.signal })
+  canvas.addEventListener('webglcontextlost', cancel, { signal: stop.signal })
   on('contextmenu', (event) => event.preventDefault())
   document.addEventListener(
     'pointerlockchange',
     () => {
       if (isLocked()) {
+        native.stop()
         // The button was let go before the pointer was locked
         if (!look?.active && !looksAround()) document.exitPointerLock()
       } else if (buttons.size && !capture()) {
@@ -142,17 +180,28 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [], look }
 
   function release(button: number, event: MouseEvent) {
     if (!buttons.delete(button)) return
-    add({ kind: 'up', button, at: (isLocked() && last) || place(event), modifiers: modifiers(event) })
-    if (isLocked() && !look?.active && !looksAround()) document.exitPointerLock()
+    add({
+      kind: 'up',
+      button,
+      at: ((isLocked() || native.active) && last) || place(event),
+      modifiers: modifiers(event),
+    })
+    if (!look?.active && !looksAround()) {
+      attempt++
+      native.stop()
+      if (isLocked()) document.exitPointerLock()
+    }
   }
 
   function letGo() {
-    if (look?.active && !look.captured) return
+    if (look?.active) return look.pause()
     if (isLocked()) document.exitPointerLock()
     clear()
   }
 
   function clear() {
+    attempt++
+    native.stop()
     held.clear()
     buttons.clear()
     last = undefined
@@ -171,6 +220,8 @@ export function listen(canvas: HTMLCanvasElement, { add, lock = () => [], look }
 
   return () => {
     stop.abort()
+    attempt++
+    native.stop()
     detach?.()
     if (isLocked()) document.exitPointerLock()
   }

@@ -260,7 +260,9 @@ test('a long list, and a second view', async ({ page }) => {
   await page.keyboard.press('Tab')
   await picture(page, '8-duplicate')
   await dialog.getByRole('button', { name: 'Duplicate' }).click()
-  await expect(panel('rows').getByRole('status')).toHaveText(/40\d \/ 40\d rows/)
+  const count = panel('rows').getByRole('status').filter({ hasText: /rows$/ })
+  await expect(count).toHaveText(/40\d \/ 40\d rows/)
+  const duplicated = await count.innerText()
 
   // A new row is scrolled to, wherever it is
   await expect(list.getByRole('option')).not.toHaveCount(406)
@@ -275,9 +277,13 @@ test('a long list, and a second view', async ({ page }) => {
   await page.keyboard.press('Enter')
   await expect(dialog).toHaveCount(0)
   await expect(row('1000')).toBeInViewport()
+  const activeId = panel('fields').locator('[data-path="ID"]').getByRole('textbox')
+  await expect(activeId).toHaveValue('1000')
   await page.keyboard.press('Control+z')
+  await expect(count).toHaveText(duplicated)
   await page.keyboard.press('Control+y')
   await expect(row('3401')).toBeInViewport()
+  await expect(activeId).toHaveValue('3401')
 
   // Compared by a field
   await panel('fields').locator('[data-path="iconId"]').getByRole('rowheader').click({ button: 'right' })
@@ -350,7 +356,8 @@ test('keys and dialogs reach the rows that were meant', async ({ page }) => {
   await page.keyboard.press('Enter')
   await page.keyboard.press('Control+a')
   await page.keyboard.press('Delete')
-  await expect(rows.getByRole('status')).toHaveText('0 / 3 rows')
+  await expect(rows.getByRole('status').filter({ hasText: /rows$/ })).toHaveText('0 / 3 rows')
+  await expect(rows.getByRole('status').filter({ hasText: '1 selected, 1 hidden' })).toBeVisible()
   await page.keyboard.press('Control+z')
   await expect.poll(() => shown(list)).toEqual(original.slice(1, 3))
   await search.fill('')

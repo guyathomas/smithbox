@@ -26,6 +26,7 @@ rayon = "1.10"
 roxmltree.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+sha2 = "0.11"
 tracing.workspace = true
 ts-rs.workspace = true
 

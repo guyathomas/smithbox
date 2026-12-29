@@ -1,5 +1,7 @@
-/** A walking viewport holds the pointer without holding a button. The browser owns
- * the lock, so only a pointerlockchange can start sending movement to the player. */
+import type { NativeCursor } from './native-cursor'
+
+/** A walking viewport holds the pointer without holding a button. Start moving
+ * only after the webview or the native window has confirmed the grab. */
 export interface LookSession {
   changed: (captured: boolean) => void
   exit: () => void
@@ -11,6 +13,8 @@ export class MouseLook {
   private canvas?: HTMLCanvasElement
   private session?: LookSession
   private clear?: () => void
+  private native?: NativeCursor
+  private attempt = 0
   private waiting = false
   private locked = false
 
@@ -22,29 +26,19 @@ export class MouseLook {
     return this.locked
   }
 
-  attach(canvas: HTMLCanvasElement, clear: () => void) {
+  attach(canvas: HTMLCanvasElement, clear: () => void, native: NativeCursor) {
     this.canvas = canvas
     this.clear = clear
+    this.native = native
     const controller = new AbortController()
     const { signal } = controller
-    const pause = () => this.pause()
-    window.addEventListener('blur', pause, { signal })
-    canvas.addEventListener('blur', pause, { signal })
-    canvas.addEventListener('pointercancel', pause, { signal })
-    canvas.addEventListener('webglcontextlost', pause, { signal })
-    document.addEventListener(
-      'visibilitychange',
-      () => {
-        if (document.hidden) pause()
-      },
-      { signal },
-    )
-    document.addEventListener('pointerlockerror', () => this.refused(), { signal })
+    document.addEventListener('pointerlockerror', () => this.fallback(), { signal })
     document.addEventListener(
       'pointerlockchange',
       () => {
         if (!this.session) return
         if (document.pointerLockElement === canvas) {
+          native.stop()
           if (!this.waiting && !this.locked) {
             document.exitPointerLock()
             return
@@ -54,7 +48,7 @@ export class MouseLook {
             this.locked = true
             this.session.changed(true)
           }
-        } else if (this.locked) {
+        } else if (this.locked && !native.active) {
           this.pause()
         }
       },
@@ -67,6 +61,7 @@ export class MouseLook {
       this.end()
       this.canvas = undefined
       this.clear = undefined
+      this.native = undefined
       old?.exit()
     }
   }
@@ -74,6 +69,7 @@ export class MouseLook {
   /** Call while the initiating click still has user activation. */
   begin(session: LookSession) {
     this.end()
+    if (this.native?.active) this.clear?.()
     this.session = session
     this.capture()
   }
@@ -82,11 +78,13 @@ export class MouseLook {
     const { canvas, session } = this
     if (!session || this.waiting || this.locked) return
     this.waiting = true
-    if (!canvas || !canvas.isConnected || !canvas.requestPointerLock) {
+    if (!canvas || !canvas.isConnected) {
       this.refused()
       return
     }
     canvas.focus({ preventScroll: true })
+    if (!canvas.requestPointerLock) return this.fallback()
+    const request = ++this.attempt
     try {
       void Promise.resolve(canvas.requestPointerLock()).then(
         () => {
@@ -94,12 +92,25 @@ export class MouseLook {
           if (this.canvas !== canvas && document.pointerLockElement === canvas) document.exitPointerLock()
         },
         () => {
-          if (this.session === session) this.refused()
+          if (this.session === session && request === this.attempt) this.fallback()
         },
       )
     } catch {
-      this.refused()
+      this.fallback()
     }
+  }
+
+  private fallback() {
+    if (!this.waiting || this.native?.active) return
+    if (!this.native) return this.refused()
+    this.native.start(
+      () => {
+        this.waiting = false
+        this.locked = true
+        this.session?.changed(true)
+      },
+      () => (this.locked ? this.pause() : this.refused()),
+    )
   }
 
   private refused() {
@@ -129,6 +140,8 @@ export class MouseLook {
 
   pause() {
     if (!this.session) return
+    this.attempt++
+    this.native?.stop()
     this.waiting = false
     const was = this.locked
     this.locked = false

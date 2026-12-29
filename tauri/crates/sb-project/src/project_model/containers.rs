@@ -31,12 +31,16 @@ pub fn read_options(game: Game, settings: &Settings) -> ReadOptions {
 }
 
 /// The compression that the user wants for all saved files (`ParamSaveCompression`, which isn't only for params). `None` for that of each file.
-/// Elden Ring and Sekiro can't read KRAK_MAX, and the setting may have been made for another game.
+/// The setting is shared between projects. Apply the same exclusions as the Param preferences
+/// even when it was selected in a different game. C# checks only the Kraken level on ER and SDT.
 pub fn compression_override(game: ProjectType, settings: &Settings) -> Option<DcxType> {
     use ParamSaveCompressionType as Setting;
     let setting = settings.param_editor.ParamEditor_CompressionOverride;
+    let dark_souls =
+        matches!(game, ProjectType::DS1 | ProjectType::DS1R | ProjectType::DS2 | ProjectType::DS2S | ProjectType::DS3);
     Some(match setting {
         Setting::Default => return None,
+        Setting::DCX_ZSTD | Setting::DCX_KRAK | Setting::DCX_KRAK_MAX if dark_souls => return None,
         Setting::None => DcxType::None,
         Setting::Zlib => DcxType::Zlib,
         Setting::DCP_EDGE => DcxType::DcpEdge,
@@ -92,6 +96,35 @@ mod tests {
         assert_eq!(of(&settings, ProjectType::AC6, DcxType::DcxZstd), DcxType::DcxKrakMax);
         assert_eq!(of(&settings, ProjectType::AC6, DcxType::None), DcxType::None);
         assert_eq!(of(&settings, ProjectType::ER, DcxType::DcxZstd), DcxType::DcxZstd, "its game can't read it");
+    }
+
+    #[test]
+    fn changing_games_ignores_only_the_incompatible_overrides() {
+        use ParamSaveCompressionType as Setting;
+        use ProjectType::*;
+        let mut settings = Settings::default();
+        let original = DcxType::DcxDflt10000_44_9;
+        for (setting, codec) in [
+            (Setting::DCX_ZSTD, DcxType::DcxZstd),
+            (Setting::DCX_KRAK, DcxType::DcxKrak),
+            (Setting::DCX_KRAK_MAX, DcxType::DcxKrakMax),
+        ] {
+            settings.param_editor.ParamEditor_CompressionOverride = setting;
+            for game in [DS1, DS1R, DS2, DS2S, DS3] {
+                // Regulations read the override directly. Other editors ask for the final codec.
+                assert_eq!(compression_override(game, &settings), None, "{game:?} {codec:?}");
+                assert_eq!(save_compression(game, &settings, original), original);
+            }
+            for game in [ER, SDT] {
+                let allowed = (codec != DcxType::DcxKrakMax).then_some(codec);
+                assert_eq!(compression_override(game, &settings), allowed, "{game:?} {codec:?}");
+            }
+            for game in [AC6, NR] {
+                assert_eq!(save_compression(game, &settings, original), codec);
+            }
+        }
+        settings.param_editor.ParamEditor_CompressionOverride = Setting::DCX_DFLT_11000_44_8;
+        assert_eq!(save_compression(DS3, &settings, original), DcxType::DcxDflt11000_44_8);
     }
 
     #[test]

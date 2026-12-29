@@ -5,9 +5,7 @@ use std::sync::Arc;
 
 use parking_lot::Mutex;
 use sb_contract::list::{ListContent, ListSelection};
-use sb_contract::{
-    AppError, DocId, ListRow, ListSource, Part, Project, ProjectId, Registry, Result, TaskContext, VanillaStatus,
-};
+use sb_contract::{AppError, DocId, ListRow, ListSource, Part, Project, Registry, Result, TaskContext, VanillaStatus};
 use sb_core::app_host;
 use sb_edit::Edit;
 use sb_io::SoulsFile;
@@ -24,7 +22,7 @@ use crate::edit_core::ParamViews;
 use crate::search_engine::ParamSearch;
 
 pub fn register(r: &mut Registry) {
-    r.list("param/params", Arc::new(ParamList::default()));
+    r.list("param/params", Arc::new(ParamList));
     r.query("param/params/panel", panel);
     r.edit("param/params/search", search);
     r.edit("param/params/pin", pin);
@@ -75,6 +73,11 @@ pub struct ParamsPanel {
     pub pins: Vec<String>,
     /// The param or stay param that the view shows.
     pub active: Option<DocId>,
+    /// The occurrence chosen in the main list if the same param is in several categories.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub active_copy: Option<u32>,
+    pub category_revision: u32,
     pub version: u32,
     pub docs: Vec<DocId>,
 }
@@ -114,6 +117,9 @@ fn panel(project: &Project, args: Of) -> Result<ParamsPanel> {
     let search = search_of(project, args.view);
     let (found, search_error) = found(project, args.view, &search)?;
     let version = bank.version();
+    let ids = project.parts.get::<ParamListIds>()?;
+    let active = view.stay().or(view.param());
+    let active_copy = ids.rows.lock().chosen(args.view, active);
     Ok(ParamsPanel {
         name_prompt: if bank.docs().len() == 0 { None } else { name_prompt(project)? },
         search,
@@ -125,7 +131,9 @@ fn panel(project: &Project, args: Of) -> Result<ParamsPanel> {
         stay_params: bank.stay_params().iter().map(|stay| stay.id).collect(),
         has_far_models: bank.docs().any(is_far_model),
         pins: pinned(project)?.into_iter().map(|doc| doc.name.clone()).collect(),
-        active: view.stay().or(view.param()),
+        active,
+        active_copy,
+        category_revision: ids.revision,
         version: project.version(),
         docs: bank.docs().map(|doc| doc.id).collect(),
     })
@@ -134,7 +142,12 @@ fn panel(project: &Project, args: Of) -> Result<ParamsPanel> {
 /// The params that pass a search, in the order of the bank. All of them when it doesn't work.
 fn found(project: &Project, view: u32, search: &str) -> Result<(Vec<DocId>, Option<String>)> {
     let bank = &project.parts.get::<ParamBanks>()?.primary;
-    let all = || bank.docs().map(|doc| doc.id);
+    let pins = if project.shared.get::<Settings>().param_editor.Param_PinGroups_ShowOnlyPinnedParams {
+        Some(pinned(project)?.into_iter().map(|doc| doc.id).collect::<HashSet<_>>())
+    } else {
+        None
+    };
+    let all = || bank.docs().map(|doc| doc.id).filter(|id| pins.as_ref().is_none_or(|set| set.contains(id)));
     if search.trim().is_empty() {
         return Ok((all().collect(), None));
     }
@@ -232,10 +245,25 @@ struct ListArgs {
     pinned: bool,
 }
 
+struct ParamList;
+
+/// Row IDs are unique within a project. Keep them across searches and new views,
+/// and discard them along with the bank when it is reloaded.
 #[derive(Default)]
-struct ParamList {
-    /// So that a heading keeps its id.
-    headings: Mutex<Vec<(ProjectId, Heading, u32)>>,
+pub(crate) struct ParamListIds {
+    pub revision: u32,
+    rows: Mutex<ExtraRows>,
+}
+
+impl Part for ParamListIds {}
+
+#[derive(Default)]
+struct ExtraRows {
+    headings: Vec<(Heading, u32)>,
+    copies: HashMap<(u32, DocId), u32>,
+    originals: HashMap<u32, DocId>,
+    /// View to the last selected occurrence. Pinned lists show only the document.
+    cursor: HashMap<u32, u32>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -260,6 +288,10 @@ fn groups(project: &Project, args: &ListArgs) -> Result<Vec<Group>> {
     }
     let (found, _) = found(project, args.view, &args.search)?;
     let found: HashSet<_> = found.into_iter().collect();
+    if settings.Param_PinGroups_ShowOnlyPinnedParams {
+        let params = pins.into_iter().filter(|id| found.contains(id)).collect();
+        return Ok(vec![Group { heading: None, params }]);
+    }
     let mut docs: Vec<_> = bank.docs().filter(|doc| found.contains(&doc.id)).collect();
     if settings.ParamEditor_Param_List_Sort_Alphabetically {
         docs.sort_by(|a, b| {
@@ -280,19 +312,17 @@ fn groups(project: &Project, args: &ListArgs) -> Result<Vec<Group>> {
     if settings.ParamEditor_Param_List_Display_Categories && !assets.categories.is_empty() {
         let categories = || assets.categories.iter();
         let assigned: HashSet<_> = categories().flat_map(|(_, category)| &category.params).collect();
-        let (mut rest, general): (Vec<_>, Vec<_>) = docs.into_iter().partition(|doc| assigned.contains(&doc.name));
-        // One that is in two categories is in the first, because a list has a row only once
-        let mut take = |(key, category): (&String, &ParamCategory)| {
-            let (params, others) = rest.drain(..).partition(|doc| category.params.contains(&doc.name));
-            rest = others;
-            Group { heading: Some(Heading::Category(key.clone())), params: ids(params) }
+        let (rest, general): (Vec<_>, Vec<_>) = docs.into_iter().partition(|doc| assigned.contains(&doc.name));
+        let take = |(key, category): (&String, &ParamCategory)| {
+            let params = rest.iter().filter(|doc| category.params.contains(&doc.name)).map(|doc| doc.id).collect();
+            Group { heading: Some(Heading::Category(key.clone())), params }
         };
-        groups.extend(categories().filter(|(_, category)| category.force_top).map(&mut take));
+        groups.extend(categories().filter(|(_, category)| category.force_top).map(take));
         groups.push(Group { heading: Some(Heading::General), params: ids(general) });
         let is_normal = |category: &ParamCategory| !category.force_top && !category.force_bottom;
-        groups.extend(categories().filter(|(_, category)| is_normal(category)).map(&mut take));
+        groups.extend(categories().filter(|(_, category)| is_normal(category)).map(take));
         let is_last = |category: &ParamCategory| !category.force_top && category.force_bottom;
-        groups.extend(categories().filter(|(_, category)| is_last(category)).map(&mut take));
+        groups.extend(categories().filter(|(_, category)| is_last(category)).map(take));
     } else {
         groups.push(Group { heading: None, params: ids(docs) });
     }
@@ -307,19 +337,35 @@ fn groups(project: &Project, args: &ListArgs) -> Result<Vec<Group>> {
     Ok(groups)
 }
 
-impl ParamList {
-    fn heading_id(&self, project: &Project, heading: Heading) -> u32 {
-        let mut headings = self.headings.lock();
-        let known = headings.iter().find(|(id, other, _)| *id == project.id && *other == heading);
-        known.map(|(_, _, id)| *id).unwrap_or_else(|| {
+impl ExtraRows {
+    fn heading_id(&mut self, project: &Project, heading: Heading) -> u32 {
+        if let Some((_, id)) = self.headings.iter().find(|(other, _)| *other == heading) {
+            return *id;
+        }
+        let id = project.new_id();
+        self.headings.push((heading, id));
+        id
+    }
+
+    fn copy(&mut self, project: &Project, group: u32, doc: DocId) -> u32 {
+        *self.copies.entry((group, doc)).or_insert_with(|| {
             let id = project.new_id();
-            headings.push((project.id, heading, id));
+            self.originals.insert(id, doc);
             id
         })
     }
 
     fn heading(&self, id: u32) -> Option<Heading> {
-        self.headings.lock().iter().find(|(_, _, other)| *other == id).map(|(_, heading, _)| heading.clone())
+        self.headings.iter().find(|(_, other)| *other == id).map(|(heading, _)| heading.clone())
+    }
+
+    fn doc(&self, row: u32) -> DocId {
+        self.originals.get(&row).copied().unwrap_or(DocId(row))
+    }
+
+    fn chosen(&self, view: u32, active: Option<DocId>) -> Option<u32> {
+        let row = *self.cursor.get(&view)?;
+        (self.doc(row) == active?).then_some(row)
     }
 }
 
@@ -382,15 +428,25 @@ impl ListSource for ParamList {
     fn build(&self, project: &Project, args: &Json) -> Result<ListContent> {
         let args: ListArgs = parsed(args)?;
         let mut rows = Vec::new();
-        for group in groups(project, &args)? {
+        let groups = groups(project, &args)?;
+        let mut seen = HashSet::new();
+        let mut extra = project.parts.get::<ParamListIds>()?.rows.lock();
+        for group in groups {
+            let mut section = 0;
             if let Some(heading) = group.heading {
-                let id = self.heading_id(project, heading);
+                let id = extra.heading_id(project, heading);
                 rows.push(id);
                 if args.closed.contains(&id) {
                     continue;
                 }
+                section = id;
             }
-            rows.extend(group.params.iter().map(|param| param.0));
+            for param in group.params {
+                rows.push(if seen.insert(param) { param.0 } else { extra.copy(project, section, param) });
+            }
+        }
+        if !args.pinned && extra.cursor.get(&args.view).is_some_and(|row| !rows.contains(row)) {
+            extra.cursor.remove(&args.view);
         }
         let bank = &project.parts.get::<ParamBanks>()?.primary;
         let docs = bank.docs().map(|doc| doc.id).chain(bank.stay_params().iter().map(|stay| stay.id)).collect();
@@ -407,19 +463,27 @@ impl ListSource for ParamList {
         };
         let view = project.parts.get::<ParamViews>()?.get(args.view)?;
         let shown = view.stay().or(view.param());
+        let extra = project.parts.get::<ParamListIds>()?.rows.lock();
+        let copy = extra.chosen(args.view, shown).filter(|_| !args.pinned);
         let row = |id: &u32| {
-            let mut row = if let Some(doc) = texts.banks.doc(DocId(*id)) {
+            let original = extra.doc(*id);
+            let mut row = if let Some(doc) = texts.banks.doc(original) {
                 texts.param(doc)
             } else if let Some(stay) = texts.banks.stay_param(*id) {
                 texts.stay(stay)
-            } else if let Some(heading) = self.heading(*id) {
+            } else if let Some(heading) = extra.heading(*id) {
                 let open = Some(!args.closed.contains(id));
                 return ListRow { heading: true, open, ..ListRow::new(*id, vec![texts.heading(&heading)]) };
             } else {
                 return ListRow::gone(*id);
             };
-            row.selected = shown == Some(DocId(*id));
-            row.active = row.selected;
+            if original.0 != *id {
+                // Marks and context actions use the document ID, not this occurrence's row ID.
+                row.cells.push(original.0.to_string());
+                row.id = *id;
+            }
+            row.selected = shown == Some(original);
+            row.active = row.selected && *id == copy.unwrap_or(original.0);
             row
         };
         Ok(ids.iter().map(row).collect())
@@ -427,11 +491,23 @@ impl ListSource for ParamList {
 
     fn select(&self, project: &mut Project, args: &Json, selection: ListSelection) -> Result<()> {
         let args: ListArgs = parsed(args)?;
-        let Some(param) = selection.active.or(selection.ids.first().copied()).map(DocId) else { return Ok(()) };
+        let Some(row) = selection.active.or(selection.ids.first().copied()) else { return Ok(()) };
+        let param = project.parts.get::<ParamListIds>()?.rows.lock().doc(row);
         let banks = project.parts.get::<ParamBanks>()?;
         let is_stay = banks.stay_param(param.0).is_some();
         if !is_stay && banks.doc(param).is_none() {
             return Ok(()); // a heading
+        }
+        let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+        let already_selected = view.stay().or(view.param()) == Some(param);
+        let ids = project.parts.get_mut::<ParamListIds>()?.rows.get_mut();
+        let before = ids.cursor.remove(&args.view);
+        let after = (row != param.0).then_some(row);
+        if let Some(copy) = after {
+            ids.cursor.insert(args.view, copy);
+        }
+        if already_selected && before != after {
+            filter_changed(project, args.view);
         }
         ParamViews::update(project, args.view, |view| match is_stay {
             true => view.select_stay(param),

@@ -10,6 +10,7 @@ use serde_json::Value as Json;
 
 use crate::edit_core::{ParamViews, HISTORY};
 
+pub(crate) use params::ParamListIds;
 pub use rows::{rows_text, RowJump, RowLink, RowText};
 
 pub fn register(r: &mut Registry) {
@@ -28,7 +29,7 @@ fn filter_changed(project: &Project, view: u32) {
 }
 
 /// Pins are the same in every view.
-fn pins_changed(project: &Project) -> Result<()> {
+pub(crate) fn pins_changed(project: &Project) -> Result<()> {
     for (view, _) in project.parts.get::<ParamViews>()?.open_views() {
         filter_changed(project, view);
     }

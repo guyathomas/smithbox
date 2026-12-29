@@ -17,7 +17,7 @@
   import ListSetting from './ListSetting.svelte'
   import PathSetting from './PathSetting.svelte'
   import { shell } from '$lib/shell'
-  import { nameOf } from './store.svelte'
+  import { nameOf, selectedGame } from './store.svelte'
 
   interface Props {
     item: Item
@@ -87,12 +87,22 @@
             onchange={(value) => save(control.set(value, settings))}
           />
         {:else}
+          {const game = $derived(selectedGame())}
+          {const current = $derived(control.get(settings))}
+          {const options = $derived(control.choices.filter((choice) => !game || !choice.unavailableIn?.includes(game)))}
+          {const incompatible = $derived(
+            control.choices.find((choice) => choice.value === current && !options.includes(choice)),
+          )}
           <Select
-            value={control.get(settings)}
-            options={control.choices.map(({ value, text }) => ({ value, label: t(text) }))}
+            value={current}
+            text={incompatible && t(incompatible.text)}
+            options={options.map(({ value, text }) => ({ value, label: t(text) }))}
             label={name}
             onselect={(value) => save(control.set(value, settings))}
           />
+          {#if incompatible && game}
+            <p class="warning" role="status">{t('PREF_Choice_Unsupported_Game', t(incompatible.text), game)}</p>
+          {/if}
         {/if}
       </div>
     {:else if control?.kind === 'color'}
@@ -161,5 +171,9 @@
     margin: 0;
     color: var(--kit-muted);
     white-space: pre-line;
+  }
+
+  .warning {
+    color: var(--kit-warning);
   }
 </style>

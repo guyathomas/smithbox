@@ -1,12 +1,28 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use super::reading::AnyBinder;
 use sb_assets::tpf::{Texture, Tpf};
 use sb_containers::binder::FileFlags;
 use sb_containers::DcxType;
 use sb_contract::DocId;
 use sb_project::project_model::FileEntry;
 use sb_project::vfs::VfsPath;
+use sha2::{Digest, Sha256};
+
+/// The bytes of a member include inner DCX compression, before TPF decoding.
+/// Key by the editor's unique file ID because names and binder IDs may repeat.
+#[derive(Debug, Default)]
+pub(super) struct Members {
+    /// Empty binder with the version, flags and encoding actually in use.
+    pub template: Option<(AnyBinder, DcxType)>,
+    pub hashes: HashMap<u32, [u8; 32]>,
+    pub untracked: bool,
+}
+
+pub(super) fn fingerprint(bytes: &[u8]) -> [u8; 32] {
+    Sha256::digest(bytes).into()
+}
 
 /// An open container: a binder with TPFs, such as `/chr/c2010_h.texbnd.dcx`, or a loose TPF, which counts as a binder with one
 /// file.
@@ -15,8 +31,11 @@ pub struct Container {
     pub doc: DocId,
     pub entry: FileEntry,
     pub kind: ContainerKind,
+    /// An ID-less binder can still assign numbers to pending insertions in memory.
+    pub(super) has_ids: bool,
     /// Whether it was read from the project, or saved to it, and not only from the game.
     pub(super) is_own: bool,
+    pub(super) members: Arc<Members>,
     files: Vec<ContainerFile>,
     /// Includes files deleted by an edit, so a save can verify which occurrence it would remove.
     pub(super) originals: Arc<HashMap<Place, Original>>,
@@ -218,6 +237,12 @@ impl ContainerFile {
     }
 }
 
+pub(super) struct ReadContainer {
+    pub kind: ContainerKind,
+    pub template: Option<(AnyBinder, DcxType)>,
+    pub files: Vec<ReadFile>,
+}
+
 /// A file as it was read. The ids come when it is put into the bank.
 #[derive(Debug, Clone)]
 pub(super) struct ReadFile {
@@ -230,7 +255,7 @@ pub(super) struct ReadFile {
 
 #[derive(Debug, Clone)]
 pub(super) enum ReadContent {
-    Tpf(Tpf, DcxType),
+    Tpf(Tpf, DcxType, Option<[u8; 32]>),
     Unreadable,
     Other,
 }
@@ -240,16 +265,21 @@ impl Container {
     pub(super) fn new(
         doc: DocId,
         entry: FileEntry,
-        kind: ContainerKind,
-        files: Vec<ReadFile>,
+        read: ReadContainer,
         mut new_ids: impl FnMut(usize) -> Vec<u32>,
     ) -> Self {
+        let ReadContainer { kind, template, files } = read;
+        let has_ids = template.as_ref().is_some_and(|(binder, _)| binder.has_ids());
         let mut places = Places::default();
         let mut originals = HashMap::with_capacity(files.len());
+        let mut members = Members { template, ..Members::default() };
         let ids = new_ids(files.len());
         let mut file = |(id, file): (u32, ReadFile)| {
             let content = match file.content {
-                ReadContent::Tpf(tpf, compression) => {
+                ReadContent::Tpf(tpf, compression, hash) => {
+                    if let Some(hash) = hash {
+                        members.hashes.insert(id, hash);
+                    }
                     let ids = new_ids(tpf.textures.len());
                     Content::Tpf(TpfContent::new(tpf, ids, compression))
                 }
@@ -270,7 +300,17 @@ impl Container {
             }
         };
         let files: Vec<_> = ids.into_iter().zip(files).map(&mut file).collect();
-        Self { doc, entry, kind, is_own: false, files, originals: Arc::new(originals), saves: 0 }
+        Self {
+            doc,
+            entry,
+            kind,
+            has_ids,
+            is_own: false,
+            members: Arc::new(members),
+            files,
+            originals: Arc::new(originals),
+            saves: 0,
+        }
     }
 
     /// The files that a save writes: two for a packed one.

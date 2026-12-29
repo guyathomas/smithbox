@@ -1,20 +1,28 @@
-# The plan for what is left
+# Remaining verification and integration
 
-The port has 47 packages left, including 31 in wave 5 and 16 in wave 6. See [PROGRESS.md](PROGRESS.md) for completed packages and outstanding checks.
+At `39e08f1bc`, main contained 206 of 262 packages. The tables preserve the remaining 31 wave 5 and 25 wave 6 packages
+and their dependencies at that point. The [local progress table](PROGRESS.md#local-integration) records the implementation
+and tests for each area. A local implementation still needs review, combined checks and integration on main.
+
+- Wave 5 has local implementations for the remaining map tools, model tools and editor viewports. Recheck
+  lighting, rendering controls, preview capture and map saves together with the incoming changes from #146.
+- Wave 6 has local implementations of the nine merge tools, the MCP and Soapstone integrations, the map ports,
+  character scaling, developer tools and release packaging. Review the checks for each package before merging it.
+- Five Windows reloaders have editor-side file checks only. They cannot apply changes to a running game.
+- The native surface decision depends on the hardware results for W13. Keep the WebView path until that decision.
 
 The size in the tables is in lines of C#. What each package has to do is in the table or list of its area (`map-<area>.md` or `map-<area>-2.md`), and what it needs in
 [packages.tsv](packages.tsv). [HANDOVER.md](HANDOVER.md) says how to work on one.
 
-## First, before any new package
+## Checks with real data
 
-The maintainer's tests (G1 to G4, O1 and O2 in [to-verify](PROGRESS/to-verify.md)): reading and saving with real game files and the real Oodle
-library. Everything so far was only tried with made-up files. A fault there is in every editor, and goes before the rest. `W13`, the speed of the 3D
-view, decides whether `renderer-native-surface` is needed at all.
+G1 to G4, O1 and O2 in [to-verify](PROGRESS/to-verify.md) cover reading and saving with real game files and the real
+Oodle library. Start there, since those checks apply to every editor. Use copies and compare untouched data after saving.
+Record the graphics adapter, backend and frame timings for W13.
 
 ## Step 1: maps and models can be worked on (wave 5)
 
-The Map Editor shows maps, but its tools in the 3D view are missing. These depend only on what is there, so they can be done in any order. The order
-here is by how much a user misses them.
+These tools build on the Map Editor and the viewport. Verify each against its C# counterpart, including undo and save/reopen where applicable.
 
 | Package | Size | What it brings |
 |---|---|---|
@@ -61,11 +69,15 @@ Then what builds on them:
 
 ## Step 3: merging mods (wave 6)
 
-Implemented in this step so far
+The single-editor merges follow the existing `script-text-merge` example. Verify the full-mod merge after the editors it depends on.
 
-[param-merge](packages/param-merge.md), [script-gparam-merge](packages/script-gparam-merge.md), [visual-material-merge](packages/visual-material-merge.md), [script-emevd-merge](packages/script-emevd-merge.md), [script-esd-merge](packages/script-esd-merge.md), [script-tae-merge](packages/script-tae-merge.md), [visual-fx-merge](packages/visual-fx-merge.md), [havok-behavior-merge](packages/havok-behavior-merge.md), [param-merge-full-mod](packages/param-merge-full-mod.md).
-
-All nine merge packages are implemented. See [the native checks](PROGRESS/to-verify.md) for work on real project copies.
+| Package | Size | After |
+|---|---|---|
+| script-emevd-merge, script-esd-merge, script-tae-merge, script-gparam-merge | 15,169 | nothing more |
+| visual-fx-merge, visual-material-merge | 4,761 | nothing more |
+| havok-behavior-merge | 3,040 | nothing more |
+| param-merge | 3,211 | nothing more |
+| param-merge-full-mod | 2,913 | all of the above but havok-behavior-merge |
 
 ## Step 4: the running game, other programs, ports (wave 6)
 

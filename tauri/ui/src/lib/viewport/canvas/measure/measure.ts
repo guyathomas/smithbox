@@ -83,6 +83,18 @@ export async function measure(
   const { size, planes, scale = 1, ahead, commands, desynchronized } = setup
   await callApp('frame-speed/quality', { viewport, planes, scale })
   const painter = createPainter(canvas, { desynchronized })
+  if (!painter.available()) {
+    painter.close()
+    throw new Error('No drawing context is available for the canvas')
+  }
+  // Even a context restored before the next display tick interrupted the orbit.
+  let lost = false
+  const lostContext = () => (lost = true)
+  canvas.addEventListener('webglcontextlost', lostContext)
+  canvas.addEventListener('contextlost', lostContext)
+  function checkCanvas() {
+    if (lost || !painter.available()) throw new Error('The canvas lost its drawing context during the orbit')
+  }
   /** When each input happened, and up to which one was shown. */
   const happened: number[] = []
   let shown = 0
@@ -127,6 +139,7 @@ export async function measure(
     client.resize(...size)
     const started = performance.now()
     while (!last) {
+      checkCanvas()
       if (performance.now() - started > 15_000) throw new Error('No picture came')
       await pause(20)
     }
@@ -136,6 +149,7 @@ export async function measure(
     const shownAt: number[] = []
     for (;;) {
       const now = await frame()
+      checkCanvas()
       if (client.interrupted) throw new Error('The connection broke during the orbit')
       if (isNew && isMeasured) shownAt.push(now)
       isNew = false
@@ -168,6 +182,7 @@ export async function measure(
       painter.paint(last, size)
       painter.finish()
       paints.push(performance.now() - start)
+      checkCanvas()
     }
     const marks = [first, ...shownAt, previous]
     return {
@@ -185,6 +200,8 @@ export async function measure(
     }
   } finally {
     moving = false
+    canvas.removeEventListener('webglcontextlost', lostContext)
+    canvas.removeEventListener('contextlost', lostContext)
     client.close()
     painter.close()
   }

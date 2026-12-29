@@ -20,6 +20,9 @@ use serde_json::{json, Value as Json};
 
 const PARAMS: &str = "param/gameparam/gameparam.parambnd.dcx";
 
+#[path = "ui_shell_lists/categories.rs"]
+mod categories;
+
 fn param(file: &str, rows: impl IntoIterator<Item = (i32, String)>) -> Vec<u8> {
     let xml = fs::read(Assets::path("PARAM").join(format!("SDT/Defs/{file}.xml"))).unwrap();
     let def = Arc::new(ParamDef::from_xml(&xml, true).unwrap());
@@ -488,6 +491,37 @@ fn the_most_rows_a_file_can_have() {
 }
 
 #[test]
+fn keep_visible_handles_search_duplicates_and_the_pinned_copy_even_before_a_list_refresh() {
+    for separate in [true, false] {
+        let world = World::new();
+        let name = "EquipParamWeapon";
+        world.show(name);
+        let search = |text| world.call("param/view/search", json!({ "view": 0, "rows": text })).unwrap();
+        let pin = || world.call("param/rows/pin", json!({ "view": 0, "change": "Pin" })).unwrap();
+        let keep = || world.call("param/rows/keep-visible", json!({ "view": 0 })).unwrap();
+        world.select(name, &[2]);
+        pin();
+        world.select(name, &[1, 2, 4]);
+        world.settings(|settings| settings.ParamEditor_Row_List_Pinned_Stay_Visible = separate);
+        search("id 3500");
+        let panel = world.panel("rows");
+        assert_eq!((panel["selected"].as_u64(), panel["hiddenSelected"].as_u64()), (Some(3), Some(1)));
+        keep();
+        assert_eq!(world.panel("rows")["selected"], 2);
+        assert_eq!(world.panel("rows")["hiddenSelected"], 0);
+        // Search matches and visible pins can refer to the same internal row.
+        search("id 2000");
+        assert_eq!(world.panel("rows")["hiddenSelected"], 1);
+        world.settings(|settings| settings.Param_PinGroups_ShowOnlyPinnedRows = true);
+        search("id 3500");
+        assert_eq!(world.panel("rows")["hiddenSelected"], 2);
+        keep();
+        assert_eq!(world.panel("rows")["selected"], 0);
+        assert_eq!(world.panel("rows")["hiddenSelected"], 0);
+    }
+}
+
+#[test]
 fn select_all_right_after_a_search_takes_only_what_it_finds() {
     let world = World::new();
     world.show("EquipParamWeapon");
@@ -537,4 +571,37 @@ fn nothing_moves_past_a_pinned_row_at_the_top() {
     world.select("EquipParamWeapon", &[3]);
     step(true);
     assert_eq!(world.ids("EquipParamWeapon", ""), ["3000", "1000", "2000", "3500", "2000"]);
+}
+
+#[test]
+fn pin_groups_only_shows_searchable_pins_without_unrelated_duplicates() {
+    let world = World::new();
+    world.show("EquipParamWeapon");
+    world.select("EquipParamWeapon", &[4, 2]);
+    world.call("param/rows/pin", json!({ "view": 0, "change": "Pin" })).unwrap();
+    world.call("param/params/pin", json!({ "param": "EquipParamWeapon", "pinned": true })).unwrap();
+    world.select("EquipParamWeapon", &[]);
+    for separate in [true, false] {
+        world.settings(|settings| {
+            settings.ParamEditor_Param_List_Pinned_Stay_Visible = separate;
+            settings.ParamEditor_Row_List_Pinned_Stay_Visible = separate;
+            settings.Param_PinGroups_ShowOnlyPinnedParams = true;
+            settings.Param_PinGroups_ShowOnlyPinnedRows = true;
+        });
+        assert_eq!(world.params(json!({ "view": 0 })), ["EquipParamWeapon"]);
+        assert_eq!(world.panel("params")["found"], 1);
+        assert!(world.params(json!({ "view": 0, "search": "lot" })).is_empty());
+        assert_eq!(world.ids("EquipParamWeapon", ""), ["3500", "2000"]);
+        assert_eq!(world.panel("rows")["found"], 2);
+        let rows = world.row_list("EquipParamWeapon", "id 2000").1;
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0]["cells"][1], "Mortal Blade");
+    }
+    world.call("param/rows/select-all", json!({ "view": 0 })).unwrap();
+    assert_eq!(world.panel("rows")["selected"], 2);
+    world.call("param/pin-groups/clear", json!({"kind":"Rows"})).unwrap();
+    assert!(world.ids("EquipParamWeapon", "").is_empty());
+    assert_eq!(world.panel("params")["found"], 1);
+    world.settings(|settings| settings.Param_PinGroups_ShowOnlyPinnedRows = false);
+    assert_eq!(world.ids("EquipParamWeapon", "").len(), 5);
 }

@@ -24,17 +24,41 @@ Written for someone who knows nothing of the earlier sessions. Paths are from `t
   one line at a time in `crates/sb-gameread/src/havok/hkx/`, run `GROUP=hkx cargo test -p sb-gameread --test readers`, and add a case where
   it still passes. A script did that; it is [break-lines.mjs](break-lines.mjs) beside this page. It is optional.
 
-## Next steps
+## Editor integration
 
-1. If they aren't merged yet: merge PR 47, then PR 60. The second conflicts in `headless/Cargo.toml` and `Cargo.lock`, where each adds one line
-   (`sb-gameread`, `sb-process`). Keep both, in this order.
-2. Only the Param Editor shows the game link yet. The packages that need it, besides param-reloader and
-   core-event-flags, which have it: script-text-reloader,
-   script-gparam-reloader, visual-material-reloader, visual-scaleform-reloader, visual-fx-reloader and maptools-browsers-validation (Reload World).
-   - The Character Reloader is a finished tool without props: `CharacterReloader` from `$lib/game-link`. In C# the Time Act Editor and the
-     Havok Editor have it. No package names it for them, so the pages of these two editors should register it with `defineTools`.
-3. An editor that saves through `sb_edit::save` gets the file check without doing anything. One that writes a header and its data (`.bhd`/`.bdt`)
+The Param, Map, Time Act and Havok pages include the applicable shared game controls. The Game File Check used during saves is separate from the read-only checks below.
+
+An editor that saves through `sb_edit::save` gets the file check without doing anything. One that writes a header and its data (`.bhd`/`.bdt`)
    has to use `write_pair`.
+
+## File checks in the game tools
+
+The Text, GPARAM, Material, FX and Texture editors have read-only file checks. The checks use the open
+project and its game profile. They do not require a running game. The five live reload actions remain
+unavailable. A successful check does not establish that the game has accepted an edit.
+
+Each editor sends a task for the active view with a source selector. The result describes the snapshot
+at the time of the request. Check again after editing or saving. Closing the panel cancels a pending
+request. Individual errors, including an unavailable original, do not turn into a successful zero-byte
+file. Empty results are separate from missing game profiles.
+
+| Tool | Where to check | What to try |
+|---|---|---|
+| FMG | Text Editor | Select an FMG, then check its container, the original and modified text. Check the entry ID range. The modified search uses the primary language and the item and menu binders for DS3, ER, AC6 or Nightreign. |
+| GPARAM | GPARAM Editor | Select a file, change a field and compare the serialization of the open file, the original and unsaved files. Profiles cover DS2, Scholar, DS3, Sekiro, ER, AC6 and Nightreign. |
+| MATBIN | Material Editor | Check an ER, AC6 or Nightreign material. Error-level diagnostics must prevent a successful serialization. Compare the original and modified records. MTD files are outside this profile. |
+| Effects | FX Editor | Inspect one loaded effect, compare its original and check all unsaved effects across the open binders. The profile covers DS3, Sekiro, ER, AC6 and Nightreign. |
+| Scaleform movies | Texture Editor | Check a saved ER or AC6 movie, then edit it and repeat. The task reads the actual GFX file in the project and warns about newer unsaved changes. Check the saved list after saving twice to the same path. |
+
+The shared result types live in `sb-core/src/game_files.rs`. The panels use `ui/src/lib/game-link/FileChecks.svelte`.
+Each editor owns the selection, file lookup, format checks and serialization in its `file_checks.rs`.
+The returned sizes describe the individual files before outer container compression.
+
+### Remaining work
+
+The C# versions of `script-text-reloader`, `script-gparam-reloader`, `visual-material-reloader`,
+`visual-fx-reloader` and `visual-scaleform-reloader` also change a running Windows game. These packages
+remain partial. The file checks leave game processes, files, undo history and dirty flags alone.
 
 ## Traps
 

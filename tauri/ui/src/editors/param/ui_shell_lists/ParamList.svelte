@@ -89,12 +89,19 @@
     }
   }
 
+  /** A second occurrence of a param in a category has its own list row and carries the original document ID. */
+  const documentRow = (row: ListRow) => (row.cells[4] ? { ...row, id: Number(row.cells[4]) } : row)
   const menu = (row: ListRow | undefined) =>
-    row && !row.heading && panel ? paramMenu(row, panel.pins, panel.stayParams.includes(row.id), actions) : []
+    row && !row.heading && panel
+      ? paramMenu(documentRow(row), panel.pins, panel.stayParams.includes(row.id), actions)
+      : []
   const toggle = ({ id }: ListRow) =>
     (closed = closed.includes(id) ? closed.filter((other) => other !== id) : [...closed, id])
 
-  const pinsApart = $derived(settings.values.ParamEditor_Param_List_Pinned_Stay_Visible !== false)
+  const pinsApart = $derived(
+    !settings.values.Param_PinGroups_ShowOnlyPinnedParams &&
+      settings.values.ParamEditor_Param_List_Pinned_Stay_Visible !== false,
+  )
 
   defineShortcuts([
     { id: 'ParamEditor_Focus_Searchbar', context: 'param/params', run: () => (field ? field.focus() : false) },
@@ -105,7 +112,7 @@
   {#if row.cells[3]}
     <span class="about" {@attach tooltip({ text: row.cells[3], wide: true })}><Icon name="QuestionCircle" /></span>
   {/if}
-  <span class="kit-cut"><Marked {marks} {row}>{row.cells[0]}</Marked></span>
+  <span class="kit-cut"><Marked {marks} row={documentRow(row)}>{row.cells[0]}</Marked></span>
 {/snippet}
 
 {#if answer.error && !panel}
@@ -183,6 +190,7 @@
         args={{
           view: view.view,
           search: panel.search,
+          categories: panel.categoryRevision,
           closed,
           pins: pinsApart ? [] : panel.pins,
           round: panel.search ? marks.round : 0,
@@ -190,7 +198,7 @@
         label={t('PARAM_Window_Params')}
         row={param}
         multiple={false}
-        active={panel.active ?? undefined}
+        active={panel.activeCopy ?? panel.active ?? undefined}
         {rowHeight}
         {outdated}
         ontoggle={toggle}

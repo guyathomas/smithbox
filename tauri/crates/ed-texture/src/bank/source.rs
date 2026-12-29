@@ -38,9 +38,9 @@ impl StoredTpfs {
 
     pub fn read(&self, file: &BinderFileHeader) -> Result<CopiedTpf> {
         let name = file.name.clone().unwrap_or_default();
-        let data = self.opened.data_of(file, &self.reader.options)?;
+        let (data, binder_compression) = self.opened.contents(file, &self.reader.options)?;
         let (data, compression) = unwrap_dcx(&data, &self.reader.options)?;
         let tpf = self.reader.tpf(&name, &data)?;
-        Ok(CopiedTpf { name, tpf, compression, binder_compression: file.compression_type })
+        Ok(CopiedTpf { name, tpf, compression, binder_compression })
     }
 }

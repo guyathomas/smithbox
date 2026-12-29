@@ -32,6 +32,7 @@ pub fn register(r: &mut Registry) {
     });
     r.edit("param/rows/pin", pin);
     r.edit("param/rows/select-all", select_all);
+    r.edit("param/rows/keep-visible", keep_visible);
     r.edit("param/rows/select-id", select_id);
     // Unlike `param/view/compare` it leaves the field that is compared
     r.edit("param/rows/compare", |project, args: CompareRow| {
@@ -64,6 +65,8 @@ pub struct RowsPanel {
     pub total: usize,
     pub active: Option<RowInfo>,
     pub selected: usize,
+    /// Selected rows missing from both the filtered list and the visible pins.
+    pub hidden_selected: usize,
     /// How many of the selected rows the game has too, for a reset.
     pub resettable: usize,
     pub compare_row: Option<RowInfo>,
@@ -194,7 +197,12 @@ fn panel(project: &Project, args: Of) -> Result<RowsPanel> {
     let words = project.shared.get::<Localization>();
     panel.compare_field = compared(project, doc, view, &settings, &words)?.map(|(fields, at)| fields.label(at, false));
     let ids = |row: &u32| doc.param().rows()[doc.index(*row)?].id.into();
-    panel.pins = pinned(project, doc)?.iter().filter_map(ids).collect();
+    let pins = pinned(project, doc)?;
+    panel.pins = pins.iter().filter_map(ids).collect();
+    if panel.selected > 0 && panel.found != panel.total {
+        let visible = visible_selection(view, &found, &pins, settings.param_editor.Param_PinGroups_ShowOnlyPinnedRows);
+        panel.hidden_selected = panel.selected.saturating_sub(visible.len());
+    }
     panel.has_pins = app_host::descriptor(project)?.pinned_rows.values().any(|pins| !pins.is_empty());
     panel.in_groups = ui_tables::has_groups(project, doc)?;
     if panel.in_groups {
@@ -230,6 +238,10 @@ fn found(project: &Project, view: u32, doc: &ParamDoc, search: &str) -> Result<(
         },
     };
     ui_tables::only_shown_group(project, view, doc, &mut rows)?;
+    if project.shared.get::<Settings>().param_editor.Param_PinGroups_ShowOnlyPinnedRows {
+        let shown: HashSet<_> = rows.into_iter().collect();
+        rows = pinned(project, doc)?.into_iter().filter(|row| shown.contains(row)).collect();
+    }
     Ok((rows, error))
 }
 
@@ -242,6 +254,9 @@ struct Shown {
 
 fn in_list(project: &Project, view: u32, doc: &ParamDoc, search: &str) -> Result<Shown> {
     let (mut others, _) = found(project, view, doc, search)?;
+    if project.shared.get::<Settings>().param_editor.Param_PinGroups_ShowOnlyPinnedRows {
+        return Ok(Shown { pins: others, others: Vec::new() });
+    }
     let mut pins = Vec::new();
     if !project.shared.get::<Settings>().param_editor.ParamEditor_Row_List_Pinned_Stay_Visible {
         pins = pinned(project, doc)?;
@@ -365,6 +380,26 @@ fn select_all(project: &mut Project, args: Of) -> Result<()> {
     let Some(doc) = shown(project, view)? else { return Ok(()) };
     let (rows, _) = found(project, args.view, doc, view.row_search())?;
     ParamViews::update(project, args.view, |view| view.select(&rows, SelectMode::Add, None))
+}
+
+fn visible_selection(view: &ParamView, found: &[u32], pins: &[u32], only_pinned: bool) -> HashSet<u32> {
+    let extra = pins.iter().filter(|_| !only_pinned);
+    found.iter().chain(extra).copied().filter(|row| view.is_selected(*row)).collect()
+}
+
+/// Filtering leaves the selection intact until the user narrows it. Use the
+/// current search and group, including a pinned row even when it fails the search.
+fn keep_visible(project: &mut Project, args: Of) -> Result<()> {
+    let view = project.parts.get::<ParamViews>()?.get(args.view)?;
+    let Some(doc) = shown(project, view)? else { return Ok(()) };
+    let (found, _) = found(project, args.view, doc, view.row_search())?;
+    let only_pinned = project.shared.get::<Settings>().param_editor.Param_PinGroups_ShowOnlyPinnedRows;
+    let visible = visible_selection(view, &found, &pinned(project, doc)?, only_pinned);
+    let rows: Vec<_> = view.rows().iter().copied().filter(|row| visible.contains(row)).collect();
+    if rows.len() == view.rows().len() {
+        return Ok(());
+    }
+    ParamViews::update(project, args.view, |view| view.select(&rows, SelectMode::Replace, None))
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, TS)]

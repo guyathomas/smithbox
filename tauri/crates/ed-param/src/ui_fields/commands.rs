@@ -121,6 +121,9 @@ fn panel(project: &Project, args: Of) -> Result<FieldsPanel> {
         let notice = fields.meta.map(|meta| meta.notice.as_str()).filter(|notice| !notice.is_empty());
         panel.notice = notice.map(|notice| words.get(notice).to_owned());
         panel.pins = pins(project, &doc.name)?;
+        if settings.param_editor.Param_PinGroups_ShowOnlyPinnedFields {
+            panel.found = fields.pinned(&panel.pins, &found.shown).len();
+        }
         panel.resettable = view.rows().iter().filter(|row| banks.vanilla_row(**row).is_some()).count();
         let field = view.compare_field().and_then(|field| object.def().ok()?.fields.get(field as usize));
         panel.compare_field = field.map(|field| field.internal_name.clone());

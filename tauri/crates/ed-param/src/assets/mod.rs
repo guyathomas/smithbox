@@ -185,15 +185,12 @@ impl ParamAssets {
                 |entry: &ParamEnum| entry.key.clone(),
             ),
             row_name_languages,
-            categories: first_by(
-                loader.read_both(
-                    CATEGORIES,
-                    None,
-                    s.Param_Editor_Enable_Param_Category_Addition,
-                    s.Param_Editor_Enable_Param_Category_Override,
-                ),
-                |entry: &ParamCategory| entry.key.clone(),
-            ),
+            categories: visible_categories(loader.read_both(
+                CATEGORIES,
+                None,
+                s.Param_Editor_Enable_Param_Category_Addition,
+                s.Param_Editor_Enable_Param_Category_Override,
+            )),
             commutativity_groups: first_by(
                 loader.read_both(
                     COMMUTATIVITY,
@@ -269,6 +266,23 @@ impl ParamAssets {
         let names = first_by(loader.read(kind, &files), |names: &RowNames| names.name.clone());
         (names, loader.warnings)
     }
+}
+
+/// Apply project overrides before filtering empty entries used to suppress a bundled category.
+pub(crate) fn visible_categories(items: impl IntoIterator<Item = ParamCategory>) -> IndexMap<String, ParamCategory> {
+    let mut entries = first_by(items, |entry| entry.key.clone());
+    entries.retain(|_, entry| !entry.hidden);
+    entries
+}
+
+pub(crate) fn bundled_categories(game: ProjectType, text: &Text) -> Vec<ParamCategory> {
+    let app = Assets::path("PARAM").join(game.folder());
+    let mut loader = Loader { app, project: None, project_folder: String::new(), text, warnings: Vec::new() };
+    let entries = loader.read_both(CATEGORIES, None, false, false);
+    for warning in loader.warnings {
+        tracing::warn!("{}", warning.message);
+    }
+    entries
 }
 
 /// Of equal keys the first one stays.

@@ -8,10 +8,10 @@ use sb_contract::{AppError, DocId, InFile, Project, ProjectType, Result, TaskCon
 use sb_edit::{DocKey, Edit, UnsavedRule};
 use sb_io::encoding::to_lower_invariant;
 use sb_project::project_model::{FileEntry, FileKind, ProjectModel};
-use sb_project::vfs::{Source, VfsPath};
+use sb_project::vfs::VfsPath;
 use sb_settings::Assets;
 
-use super::bank::{LayoutBank, LayoutContainer};
+use super::bank::{LayoutBank, LayoutContainer, SavedBinder};
 use super::edit::CellSelection;
 use super::layout::{sheet_of, Layout, LayoutSource};
 use super::PROJECT_KEY;
@@ -34,8 +34,8 @@ pub(crate) fn is_bundled(game: ProjectType) -> bool {
     matches!(game, ProjectType::DS3 | ProjectType::BB)
 }
 
-/// The layouts of a binder, or without an entry those of Smithbox and the project, and whether the project has the file.
-type ReadContainer = (Option<FileEntry>, Vec<Layout>, bool);
+/// The layouts of a binder, or without an entry those of Smithbox and the project.
+type ReadContainer = (Option<FileEntry>, Vec<Layout>, SavedBinder);
 
 /// Reads all layouts. Those that can't be read are in the log.
 fn read(cx: &TaskContext) -> Result<Vec<ReadContainer>> {
@@ -46,25 +46,24 @@ fn read(cx: &TaskContext) -> Result<Vec<ReadContainer>> {
     })?;
     let read = |entry: FileEntry| {
         cx.check()?;
-        let layouts = read_binder(&reader, &entry).unwrap_or_else(|error| {
+        let (layouts, binder) = read_binder(&reader, &entry).unwrap_or_else(|error| {
             log(&reader, &entry.name, &error);
-            Vec::new()
+            Default::default()
         });
-        let is_own = matches!(reader.files.fs().source(&entry.path), Some(Source::Project(_)));
-        Ok((Some(entry), layouts, is_own))
+        Ok((Some(entry), layouts, binder))
     };
     let mut read = entries.into_par_iter().map(read).collect::<Result<Vec<_>>>()?;
     if is_bundled(game) {
-        read.push((None, read_files(&reader, game)?, true));
+        read.push((None, read_files(&reader, game)?, SavedBinder::default()));
     }
     Ok(read)
 }
 
 /// The layouts as they are in the files, for who only looks at them: they are no documents and have no ids.
 pub(crate) fn read_only(cx: &TaskContext) -> Result<Vec<LayoutContainer>> {
-    let container = |(entry, layouts, is_own)| {
+    let container = |(entry, layouts, binder)| {
         let (doc, saved) = (DocId(0), HashMap::new());
-        LayoutContainer { doc, entry, layouts, saved, is_own }
+        LayoutContainer { doc, entry, layouts, saved, binder }
     };
     Ok(read(cx)?.into_iter().map(container).collect())
 }
@@ -78,13 +77,13 @@ pub(super) fn load(cx: &TaskContext) -> Result<()> {
         }
         unload(project)?;
         let mut bank = LayoutBank::default();
-        for (entry, mut layouts, is_own) in read {
+        for (entry, mut layouts, binder) in read {
             let path = entry.as_ref().map_or("Icon Layouts", |entry| entry.path.as_str());
             let doc = project.open_doc(DocKey::new(EDITOR, path), UnsavedRule::Differs)?;
             let mut ids = project.ids(layouts.iter().map(|layout| layout.document.count() as u32).sum());
             layouts.iter_mut().for_each(|layout| layout.document.number(&mut ids));
             let saved: HashMap<_, _> = layouts.iter().map(|layout| (layout.key.clone(), layout.bytes())).collect();
-            bank.containers.push(LayoutContainer { doc, entry, layouts, saved, is_own });
+            bank.containers.push(LayoutContainer { doc, entry, layouts, saved, binder });
         }
         project.parts.insert(bank);
         project.parts.insert(CellSelection::default());
@@ -116,16 +115,25 @@ fn add(layouts: &mut Vec<Layout>, reader: &Reader, key: String, source: LayoutSo
     }
 }
 
-fn read_binder(reader: &Reader, entry: &FileEntry) -> Result<Vec<Layout>> {
-    let (mut binder, _) = reader.binder(reader.files.fs(), &entry.path)?;
+fn read_binder(reader: &Reader, entry: &FileEntry) -> Result<(Vec<Layout>, SavedBinder)> {
+    let project_bytes = reader.files.project().try_read(&entry.path)?;
+    let (mut binder, _) = match &project_bytes {
+        Some(bytes) => reader.single_binder(bytes)?,
+        None => reader.binder(reader.files.fs(), &entry.path)?,
+    };
+    let has_ids = binder.has_ids();
+    let mut member_ids = HashMap::new();
     let mut layouts = Vec::new();
     for file in std::mem::take(binder.files_mut()) {
         let name = file.name.unwrap_or_default();
         if is_layout(&name) {
+            if has_ids {
+                member_ids.entry(name.clone()).or_insert(file.id);
+            }
             add(&mut layouts, reader, name, LayoutSource::Binder, file.bytes);
         }
     }
-    Ok(layouts)
+    Ok((layouts, SavedBinder { member_ids, project_bytes }))
 }
 
 /// The project's layouts, and those of Smithbox for the other sheets.

@@ -4,11 +4,14 @@ What is done, what is being worked on and what comes next. Every pull request of
 says where the work is. The order and content of the packages is in [waves.md](waves.md) and [packages.tsv](packages.tsv);
 how to continue the work is in [HANDOVER.md](HANDOVER.md).
 
-**Current progress**
+**Implementation status**
 
-This revision includes implementations for 256 of 262 packages. Native and installed-game checks are tracked separately.
+This checkout contains implementations for 256 of the 262 packages. Five live reloaders have editor-side checks
+only. The native surface is conditional on W13. These counts describe the source, separate from native validation
+and publication. See [local integration](#local-integration), [editor integration notes](PROGRESS/port-notes.md)
+and the [editor and viewport checks](PROGRESS/integration-checks.md).
 
-**Next:** [plan-remaining.md](plan-remaining.md) has what is left, in order. The maintainer's checks on Windows come later and hold up nothing
+**Next:** see "What comes next" in [HANDOVER.md](HANDOVER.md). The maintainer's checks on Windows come later and hold up nothing
 (2026-12-23); they are collected in [To verify](#to-verify-by-the-maintainer).
 
 ## Waves
@@ -23,8 +26,8 @@ This revision includes implementations for 256 of 262 packages. Native and insta
 | 2 | Engines, shared services, renderer core | 42 of 42 | |
 | 3 | Editor backends, param tools, first viewport | 59 of 59 | |
 | 4 | Editor interfaces, rest of the renderer | 66 of 66 | |
-| 5 | Everything with a viewport, map and model tools | 36 of 36 | |
-| 6 | Merges, running game, servers, game ports, release | 19 of 25 | |
+| 5 | Everything with a viewport, map and model tools | 36 of 36 | Native checks pending |
+| 6 | Merges, running game, servers, game ports, release | 19 of 25 | Five reloaders unavailable, one native surface conditional |
 
 ## Wave 1
 
@@ -55,24 +58,24 @@ This revision includes implementations for 256 of 262 packages. Native and insta
 
 | Area | Merged | Ready or unfinished, see below | Page |
 |---|---|---|---|
-| Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66, param-ui-mass-edit #75, param-weapon-generator #104, param-reloader #105, param-row-name-generator and param-map-links #138, param-merge, param-merge-full-mod | | [weapon generator](packages/param-weapon-generator.md), [row name generator](packages/param-row-name-generator.md), [map links](packages/param-map-links.md), [reloader](packages/param-reloader.md), [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md), [patch and regulation merges](packages/param-merge.md), [mod folders](packages/param-merge-full-mod.md) |
+| Param Editor | param-references #53, param-upgrader, param-delta-patcher and param-ac-assembly #39, param-finders-compare and param-data-transfer #61, param-mass-edit-engine and param-ui-tables #66, param-ui-mass-edit #75, param-weapon-generator #104, param-reloader #105, param-row-name-generator and param-map-links #138 | | [weapon generator](packages/param-weapon-generator.md), [row name generator](packages/param-row-name-generator.md), [map links](packages/param-map-links.md), [reloader](packages/param-reloader.md), [references](handover/references.md), [finders and CSV](handover/param-finders-data-transfer.md), [mass edit and tables](handover/param-mass-edit-tables.md) |
 | Shared interface | core-preferences-ui #16, core-metadata-ui #27, core-reference-helpers #32, core-code-editor and core-timeline #43, core-composition #92, core-file-browser #137, core-preview-tools #142 | | [code editor and timeline](handover/code-editor-and-timeline.md), [File Browser](packages/core-file-browser.md), [previews and recorded cameras](formats/core-preview-tools.md) |
 | Running game, file checks | core-game-link #47, core-event-flags #112, core-game-read-formats and core-game-read-havok #60 | | [game link](handover/game-link-and-file-checks.md), [event flags](packages/core-event-flags.md) |
 | Text, MCP server | script-text-core #31, script-text-ui #110, script-text-tools #111, script-text-merge #111, core-mcp-host #49 | | [page](packages/script-text-ui.md), [tools](packages/script-text-tools.md), [merge](packages/script-text-merge.md) |
 | 3D view | renderer-gpu-core #25, renderer-math-camera and renderer-material-definitions #26, renderer-locators #21, renderer-undo-selection #48, renderer-presenter #46, renderer-textures #58, renderer-animation-data #70, renderer-scene-core #78, renderer-resources #79, renderer-scene-pipeline #81, renderer-shaders-basic #82, renderer-flver-geometry #83, renderer-flver-materials #84, renderer-lighting #85, renderer-shaders-flver-base and -surfaces #86, renderer-mesh-proxies #87, renderer-debug-primitives #88, renderer-gizmos-grids #89, renderer-viewport-host #90, renderer-viewport-ui #91, renderer-shadows-depth, renderer-post-tonemap, renderer-post-screenspace, renderer-fog, renderer-fx, renderer-collision-navmesh, renderer-preview-capture and renderer-animation #142 | | [3D view](handover/3d-view.md) |
 | Maps | map-read and map-meta #17, map-query-core #33, map-session and map-entities #67, map-actions #77, map-placement-rules #96, map-check-search #97, map-havok-banks #98, map-ds2-generators #99, havok-break-data #100, map-shell-ui, map-list-ui and map-content-ui #139, map-properties-ui, map-data-ui and maptools-query-massedit #140, maptools-actions-selection #140, maptools-list-files, maptools-obj-export, maptools-asset-transfer and maptools-world-map #141, map-companion-banks and maptools-collision-world #144, map-scene and map-scene-dressing #145, map-lighting #146, renderer-rendering-tool #146 | | [maps](handover/map-editor.md), [the page](packages/map-page.md) |
 | Collision and navigation | havok-geometry-read #18, havok-geometry-build #30, maptools-collision-geometry #35, maptools-recast and maptools-nav-model #56, maptools-nav-rules, -nvm, -ngp and -generate #144 | | [navigation](handover/navigation-mesh.md) |
-| Event scripts, talk scripts | script-emevd-core #64, script-emevd-ui #111, script-emevd-code-tools #112, script-esd-dlse-edd #40, script-esd-core #62, script-esd-ui #113, script-esd-code #113, script-emevd-merge, script-esd-merge | | [event scripts](handover/event-scripts.md), [page](packages/script-emevd-ui.md), [tools](packages/script-emevd-code-tools.md), [talk scripts](handover/talk-scripts.md), [page](packages/script-esd-ui.md), [code](packages/script-esd-code.md), [event script merge](packages/script-emevd-merge.md), [talk script merge](packages/script-esd-merge.md) |
-| Time acts | script-tae-data #36, script-tae-edit #68, script-tae-ui-lists, script-tae-ui-timeline and script-tae-massedit-ui #114, script-tae-merge | | [packages/script-tae-edit.md](packages/script-tae-edit.md), [lists](packages/script-tae-ui-lists.md), [events](packages/script-tae-ui-timeline.md), [Mass Edit](packages/script-tae-massedit-ui.md), [merge](packages/script-tae-merge.md) |
+| Event scripts, talk scripts | script-emevd-core #64, script-emevd-ui #111, script-emevd-code-tools #112, script-esd-dlse-edd #40, script-esd-core #62, script-esd-ui #113, script-esd-code #113 | | [event scripts](handover/event-scripts.md), [page](packages/script-emevd-ui.md), [tools](packages/script-emevd-code-tools.md), [talk scripts](handover/talk-scripts.md), [page](packages/script-esd-ui.md), [code](packages/script-esd-code.md) |
+| Time acts | script-tae-data #36, script-tae-edit #68, script-tae-ui-lists, script-tae-ui-timeline and script-tae-massedit-ui #114 | | [packages/script-tae-edit.md](packages/script-tae-edit.md), [lists](packages/script-tae-ui-lists.md), [events](packages/script-tae-ui-timeline.md), [Mass Edit](packages/script-tae-massedit-ui.md) |
 | Cutscenes | script-cutscene-core #106, script-cutscene-ui #116 | | [core](packages/script-cutscene-core.md), [page](packages/script-cutscene-ui.md) |
-| GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108, script-gparam-transfer #109, script-gparam-merge | | [GPARAM](handover/gparam.md), [merge](packages/script-gparam-merge.md) |
+| GPARAM | script-gparam-core #57, script-gparam-ui #107, script-gparam-search-massedit #108, script-gparam-transfer #109 | | [GPARAM](handover/gparam.md) |
 | Lua | script-lua50-compiler #29, script-lua-lang #37, script-luadec-* and script-lua-sim #72, script-lua-editor #115 | | [Lua](handover/lua.md), [page](packages/script-lua-editor.md) |
 | Sound | script-sound-formats #11, script-sound-backend #38, script-sound-ui #115 | | [sound](handover/sound.md), [page](packages/script-sound-ui.md) |
 | Models | visual-model-core #23, visual-model-edits #54, visual-model-ui-lists #121, visual-model-ui-props #122, visual-model-check-diff #122, visual-model-search-massedit #122, visual-model-transfer-export #123, visual-model-scene #143 | | [models](handover/model-backend.md), [lists](packages/visual-model-ui-lists.md), [properties](packages/visual-model-ui-props.md), [changes and save check](packages/visual-model-check-diff.md), [search and mass edit](packages/visual-model-search-massedit.md), [transfer and export](packages/visual-model-transfer-export.md), [3D view](packages/visual-model-scene.md) |
-| Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71, visual-fx-edits #101, visual-fx-runtime #71 and #102, visual-fx-ui-list #123, visual-fx-ui-tree #124, visual-fx-merge | | [effects](handover/effects-fbx.md), [effect list](packages/visual-fx-ui-list.md), [effect tree](packages/visual-fx-ui-tree.md), [projectiles](handover/projectile-simulation.md), [FX merge](packages/visual-fx-merge.md) |
+| Effects, FBX, projectiles | visual-fbx #19, visual-projectile-sim #65, visual-fx-model and visual-fx-core #71, visual-fx-edits #101, visual-fx-runtime #71 and #102, visual-fx-ui-list #123, visual-fx-ui-tree #124 | | [effects](handover/effects-fbx.md), [effect list](packages/visual-fx-ui-list.md), [effect tree](packages/visual-fx-ui-tree.md), [projectiles](handover/projectile-simulation.md) |
 | Faces | visual-facegen-core #103, visual-facegen-ui #125 | | [faces](packages/visual-facegen-core.md), [pages](packages/visual-facegen-ui.md) |
-| Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70, havok-anim-clip #93, visual-texture-core #94, havok-anim-session #95, visual-material-ui #117, visual-texture-ui #118, visual-texture-layout #119, visual-texture-gfx-ui #119, renderer-icons #120, havok-anim-editor-ui #132, havok-anim-timeline-ui #133, havok-anim-tools-ui #135, havok-anim-fbx #136, visual-material-merge | | [animation and textures](handover/animation-textures.md), [Material Editor](packages/visual-material-ui.md), [Texture Editor](packages/visual-texture-ui.md), [icon sheets](packages/visual-texture-layout.md), [Scaleform movies](packages/visual-texture-gfx-ui.md), [icons of params](packages/renderer-icons.md), [Animation Editor](packages/havok-anim-editor-ui.md) and [its timeline](packages/havok-anim-timeline-ui.md), [material merge](packages/visual-material-merge.md) |
-| Havok files | havok-doc-model #69, havok-bank and havok-bhv-backend #73, havok-behavior-core and havok-behavior-ops #80, havok-editor-ui and havok-properties-ui #126, havok-bhv-ui and havok-behavior-views-ui #127, havok-behavior-actions-ui #128, havok-behavior-scripts #129, havok-behavior-tools #130, havok-node-graph #131, havok-behavior-merge | | [Havok files](handover/havok-files.md), [lists](packages/havok-editor-ui.md), [properties](packages/havok-properties-ui.md), [Armored Core VI](packages/havok-bhv-ui.md), [behavior views](packages/havok-behavior-views-ui.md), [behavior actions](packages/havok-behavior-actions-ui.md), [scripts](packages/havok-behavior-scripts.md), [tools](packages/havok-behavior-tools.md), [graphs](packages/havok-node-graph.md), [behavior merge](packages/havok-behavior-merge.md) |
+| Animation, textures, materials | havok-anim-codec, havok-pose-layers, visual-texture-codec and visual-material-core #70, havok-anim-clip #93, visual-texture-core #94, havok-anim-session #95, visual-material-ui #117, visual-texture-ui #118, visual-texture-layout #119, visual-texture-gfx-ui #119, renderer-icons #120, havok-anim-editor-ui #132, havok-anim-timeline-ui #133, havok-anim-tools-ui #135, havok-anim-fbx #136 | | [animation and textures](handover/animation-textures.md), [Material Editor](packages/visual-material-ui.md), [Texture Editor](packages/visual-texture-ui.md), [icon sheets](packages/visual-texture-layout.md), [Scaleform movies](packages/visual-texture-gfx-ui.md), [icons of params](packages/renderer-icons.md), [Animation Editor](packages/havok-anim-editor-ui.md) and [its timeline](packages/havok-anim-timeline-ui.md) |
+| Havok files | havok-doc-model #69, havok-bank and havok-bhv-backend #73, havok-behavior-core and havok-behavior-ops #80, havok-editor-ui and havok-properties-ui #126, havok-bhv-ui and havok-behavior-views-ui #127, havok-behavior-actions-ui #128, havok-behavior-scripts #129, havok-behavior-tools #130, havok-node-graph #131 | | [Havok files](handover/havok-files.md), [lists](packages/havok-editor-ui.md), [properties](packages/havok-properties-ui.md), [Armored Core VI](packages/havok-bhv-ui.md), [behavior views](packages/havok-behavior-views-ui.md), [behavior actions](packages/havok-behavior-actions-ui.md), [scripts](packages/havok-behavior-scripts.md), [tools](packages/havok-behavior-tools.md), [graphs](packages/havok-node-graph.md) |
 
 Shared by several areas:
 
@@ -80,198 +83,250 @@ Shared by several areas:
 - Additions of a crate without an editor to each project, the mark of automatic saves, and overlays above the editors: merged, #12
 - How every editor reads and compresses the games' files: `containers_game`, `read_options`, `save_compression` and `compress_for_save` in `sb_project::project_model`
 
-## Editor integration
+## Local integration
+
+The entries below record local checks, some of which ran before the merge of #140 through #145. Release builds and tests with game files are tracked separately.
+
+For the integration with `5285a76cf`, all 119 navigation and geometry tests passed. The model editor passed
+46 browser tests and eight scene tests with Mesa. The recorded animation sessions matched exactly using
+Debian 12's math library. Debian 13 rounded one value differently at step 27. File lists and the world map now use one document owner each. Their component and browser workflows passed with synthetic projects.
+
+The nine merge tools passed 89 focused Rust integration tests before #146.
+The first run passed Linux and Windows lint and found three browser failures. Separate runs passed after the overlay
+and animation tests waited for their panels and the viewport test counted the frames delivered in the measured interval.
+The second run passed the Linux, Windows and macOS code checks, UI types, browser unit tests and UI build.
+A subsequent check exposed three timing failures in Chromium and a slow edit of long event scripts. The three
+browser suites passed twice after the fixes, with 83 tests each time. The 13 event logic tests passed their original
+time limits with batched duplication and reused input sizes. On the next run all 1,797 Chromium tests in 129
+files passed on the merge tools branch at `6d8458a51`. Linux lint and the Windows and macOS cross-checks also passed.
+The Rust run on that branch had 4,200 passes, six failures and 23 ignored tests including
+documentation tests. The two Dark Souls II slope comparisons and two animation samples
+passed when rerun with Debian 12's math library. The navigation checks now compare
+slopes within two units in the last place. Height and mesh comparisons are unchanged.
+The fog tests distinguish Mesa versions. The exposure test measures the change and
+waits for redraws to stop when the exposure settles. With 510 ms between frames it
+settled in two samples, within 0.00022 EV of the target.
+On `6d8458a51`, 91 of 93 browser workflows passed. The Model test missed the selected bone
+and the Material test expected Search to be open. The current viewport passed the centering
+check. The Material test now selects Search. It checks that approval leaves the binder untouched
+and that repeating the save writes the edited file. Cutscene and merge tests also cover this
+two-step save when the editor needs to recheck the original inputs.
 
-The [integration notes](PROGRESS/port-notes.md) cover project loading and saves, editor and viewport changes,
-the MCP bridge and Soapstone. [Editor checks](PROGRESS/editor-checks.md) list steps to try with game files.
-
-The [editor and viewport checks](PROGRESS/integration-checks.md) cover saving, merging, rendering and navigation.
-
-## Saving new and restored Havok files
-
-For W52 open a file while its binder is being saved. Confirm you can keep editing it. Undo a deletion
-that removed a project override and compare it with the base game. A competing member with a reserved
-ID or name should stop an insertion. Earlier integration notes are in the linked checks above.
-
-## Checking the Behavior destination before saving
-
-For W52 change the binder externally while a save is waiting for Game File Check.
-Confirm that Smithbox leaves the external edit in place and the graph pending.
-
-## Opening duplicate graph names during a save
-
-With duplicate Havok names, delete the first member and open the second one while saving.
-Check that the surviving graph stays editable. A focused Rust test covers this sequence.
-
-## Behavior merge references
-
-For W52 merge two states that use transitions and variables, then close and reopen the project.
-Check the destination of each transition and the variables used in bindings.
-
-## Copy As in GPARAM
-
-For W46 save a loose GPARAM and a legacy binder, then repeat with an external change.
-A new file created by another program after Copy As opens must survive the copy attempt.
-
-## Event scripts and comment backups
-
-For W48 change an event or its comments while saving. Check that an external event edit blocks
-the save. Each replaced comment revision must remain available in an independent backup.
-
-## Empty entries in animation binders
-
-For W50 add a time act to an empty binder entry with its expected full name and ID. Emptying
-an existing time act from outside the editor should still cause a conflict when saving.
-
-## Merge help and project readiness
-
-The options help describes the current editor. Full Mod Merge waits for the editor list to arrive
-before reporting a disabled Param Editor. Check the loading message while switching projects.
-
-## Browser checks for W45 to W53
-
-All nine workflows passed together in Chromium with the headless host. The tests cover reviewing and
-applying changes, cancelling and confirming Param export replacement, undoing a talk script merge,
-undoing and redoing a Behavior merge before saving, and publishing a full mod in a separate folder.
-
-## Recovering a Behavior graph
-
-When an edited graph and a newer sibling share a binder, the separate recovery copy keeps both.
-Check W52 with two graphs in the same file. Missing, renamed or ambiguous entries should stop recovery.
-
-## Conflicts in a Havok file list
-
-Check W52 with an unopened entry. Inserting a duplicate should stop a pending deletion. Reassigning
-an ID to match a pending insertion should also stop the save. The 35 bank and 16 merge tests passed.
-
-## Protecting a backup during replacement
-
-Every save retry checks that the independent backup survives. A filesystem with coarse timestamps
-also needs a content check. All 51 VFS tests passed.
-
-## Recovery folders
-
-Recovery writes new files into a separate folder and uses the fallback when the project has moved.
-A pending deletion stays on the list of unrecovered changes. See G183.
-
-## GPARAM recovery
-
-For W46 edit one GPARAM and then move the loose file or change a binder member. A recovery copy
-can keep the edit. A missing binder member or a change of identity should stop it.
-
-## Material recovery
-
-For W47 edit a material, then select an unchanged sibling with forced saving enabled. Recovery must
-retain newer values in that sibling. Ambiguous names and damaged files still block it.
-
-## Time Act recovery
-
-Check W50 with a split clip. Recovery can replace a payload in a separate copy when the name and ID
-still match. Both original binders stay in place. All 16 merge cases passed.
-
-## Event script recovery
-
-W48 covers loose events and DS2 regulations. A pending comment stays listed even when the event was
-saved. Removing the last comment writes an empty object in the recovery folder.
-
-## Event script status and regulation backups
-
-The event file list and file queries use the same unsaved mark as the close dialog. A backup of an
-encrypted DS2 regulation must remain independent until the new regulation has been written.
-
-## FX resource recovery
-
-For W51 change a resource in a binder externally. Recovery can write a separate copy of a change
-to the same resource. Renamed or repeated members should stop it.
-
-## Native Demon’s Souls FX binders
-
-Try W51 with a raw BND3 or BND4 under a compressed filename. A checked save keeps the plain
-companion in sync. An independent project copy must block a conflicting save.
-
-## Undo and recovery in Talk Script
-
-For G184, try undoing a script edit after another program changes the same binder. Check the
-saved contents, comment markers and the list of unsaved files. All 41 bank tests passed.
-
-## Map and Param recovery
-
-Use G185 to check which files the recovery folder contains. The map generator and Param tests
-covered mixed sets of edited and untouched files, including retries after a failed save.
-
-## Havok changes to unopened files
-
-Check G186 and try undoing an insertion after another editor changes it. The 40 bank tests include
-a C# comparison, conflicting renames and retries with unchanged data.
-
-## Effect binder mirrors
-
-For G188, keep matching raw and compressed files. Check both after recovery, including a native
-DS2 binder stored under a DCX name. An independent copy should block an ordinary save.
-
-## Lua script saves
-
-Use G187 to check file creation, external changes and deletions. All 17 Lua editor tests passed.
-The recovery fixture checks both a new external script and an updated sibling.
-
-## Time Act imports and duplicates
-
-For W50, change the target slot after importing an animation, then try a duplicate and a bake.
-Check that each operation stops on conflict and keeps the unsaved edit.
-
-## Cutscene removal during recovery
-
-Try deleting one cutscene and editing a second. Recovery should keep the edit and report the
-pending removal. Four focused cases passed, including a comparison with C#.
-
-## Model save and recovery
-
-A missing edited CLM2 must leave its model unsaved even if the C# editor skipped it. All seven
-bank cases passed, including the byte comparisons for all eleven game fixture sets.
-
-## Restoring project files together
-
-Try restoring a set of files after one changes or disappears. All 55 file system checks passed,
-including backups of the originals and refusal during redirected recovery.
-
-## Sound recovery and incomplete banks
-
-Check recovery of a modified bank and an external stream. If an edited WEM has no matching file,
-its unsaved marker should remain. Five focused cases passed.
-
-## Animation recovery from the work folder
-
-Recover a project with two clips and edit only one of them. The 13 editing tests include reopening
-both clips without the original work folder and reporting an unreadable entry.
-
-## Camera and clip saves
-
-Change a camera file during a cutscene save and check that the binder stays unchanged. Preserve
-outside edits to unrelated Havok clips. All ten focused checks passed with the fixture math library.
-
-## Recovering scripts with a reused name
-
-Delete a script, save a replacement under the same name, then undo the changes. Recovery
-retains the restored script. The ESD project fixture and the Lua editor checks cover normal saves
-and recovery. G194 and G195 also cover the earlier changes to recovery across editors.
-
-## Local checks
-
-The overlay test waits for the first editor panel to mount. The animation retarget test checks the selected preset on both runs.
-The capture-mode test validates the elapsed time in the log, including runs taking ten seconds or more.
-The viewport test counts the frames the browser delivers during the measured interval, even when it skips a refresh.
-A Vulkan driver supplied through the environment enables the same required graphics tests as a system installation.
 The timeline drag test advances animation frames until the scroll limit and checks that scrolling stops on release.
 Game File Check waits for a fresh reply after a reload. The code editor checks nested folds, shortcuts and the menu
 separately and verifies the document remains unchanged after each.
 
-Editing long event scripts reuses the input size for repeated calls in a single check and preserves the
-selection order when duplicating blocks. The original time limits and C# parity assertions still apply.
+A map port switches between a source and a destination. Smithbox keeps their two most recent game dictionaries
+and the last two bundled versions of each alias list. Reuse requires identical contents. The file dictionary must
+also match the game and scan mode. Dark Souls checks unpacked names on each open. Each project still scans for
+additions when enabled, reads its own aliases and handles damaged overrides independently.
+The project tests cover two different Dark Souls III roots, equal names, changes to the dictionary and strict scanning.
+The C# file-list comparison passed for all 39 game and scan-mode combinations.
 
-## Still to integrate
+Project Release uses the row selected in Projects, including closed projects. All 23 Rust checks passed on Linux.
+They include replacing a reviewed directory, changing an input or ZIP while preserving length and last-write time,
+unexpected settings changes, and explicit exclusions for unreadable folders. The browser created and replaced
+an archive, switched to a closed project and checked that the original archive and settings remained intact.
+The Lua view keeps valid picker choices available across a battle refresh. Its Chromium workflow passed.
 
-Five Windows reloaders remain unavailable. A native surface depends on the hardware measurements in W13.
-Windows live reloads remain unavailable. The decision on a native viewport depends on W13.
+Map Data, selection and mass edit passed the browser scenarios for undo and cancellation. The transfer window supports both the active map and
+an explicit destination. The OBJ exporter has one panel and checks replacement approval again before writing.
+
+The DS3 Model Browser workflow copied a piece from another map, rejected an occupied ID and undid the switch
+while retaining the created model file. The map scene checks covered overlapping panels, pointer selection,
+camera framing and edited collision geometry. The navigation overlay and cutscene camera workflows passed in Chromium.
+
+The preview browser now shares a project refresh across windows and distinguishes a missing model from a graphics
+failure. Tests cover two browsers on one project, a third on a separate project, external changes to recorded camera
+clips, stopping and reloading a broken animation, and honouring the texture-copy setting in the port dialog.
+The rename summary in Map Properties shows which references would change, with a separate count of affected objects.
+All 25 [Properties](packages/map-properties-ui.md) browser tests passed, including bulk rename, saved transforms,
+frame selection, light atlas choices and retry after a failed game file read. The overlapping viewport test observes two connections for
+two canvases when focus moves between them. The Map Data, World Map and List Files suites passed 35 browser tests.
+The collision and object creation workflows passed with synthetic maps.
+
+Map Port now checks generated files, binder entries and asset param rows before replacing them. It reports progress in
+the tool and attempts to keep a diagnostic report even when conversion fails. Project recovery verifies the identity
+and contents of files published before an interruption. Mass delete checks the selected object again before removal.
+The [Game File Check](packages/core-game-read.md) window distinguishes an ordinary held save from approval
+to retry a tool action. See [editor checks G143–G149](PROGRESS/editor-checks.md) for real-project follow-up.
+
+The editor canvases respond to rendering and frame rate settings. The map overlay follows the active
+rotation and translation steps. The 48 canvas and Model Editor tests passed in Chromium. The map scene
+also resolves Dark Souls II generators to character models. Map creation and visibility restore the saved
+category and tag. All 17 Map Editor panel tests passed in Chromium.
+
+The texture container menu restores the alias truncation preference. All 23 Texture Editor panel tests
+passed. In the Param Editor, Jump opens bullet and spell rows in the Projectile Editor and follows face
+references into FaceGen. The 33 list tests include a character reassigned while its menu was open.
+
+The character-scaling and model snapshot suites passed 19 and 3 tests respectively. All 33 checks of
+held saves and recovery passed, along with the six GPARAM and Time Act viewport tests. The release
+crate passed 24 tests. The archive installation check needs the packaged desktop build.
+
+The [Material Editor](packages/visual-material-ui.md) can preview edits on models and maps.
+In [Model Properties](packages/visual-model-ui-props.md) the eye next to an EDGE entry selects the
+points and frames the entry. The [companion file](packages/map-companion-banks.md) and list writers
+now check for external edits before replacing files. Additional integration tests are running.
+
+| Packages | Local work and verification |
+|---|---|
+| core-project-ui | [Project Release](packages/core-project-release.md) scans loose files, saves settings and creates a ZIP with overwrite protection. The linked C# fixture and Rust checks cover exclusion rules and archive contents. |
+| script-gparam-viewport | [Map lighting preview](packages/script-gparam-viewport.md) uses the open GPARAM and weather settings. Browser and Vulkan preview tests passed. Real game and weather comparisons remain open. |
+| script-cutscene-viewport | [Cutscene viewport](packages/script-cutscene-viewport.md) includes actor and camera playback, picking, sound and subtitle controls. The browser workflow and focused camera and viewport tests passed. |
+| core-mcp-tools-scene | [Scene tools](packages/core-mcp-tools-scene.md) register map and model operations and editor captures. All 76 MCP host tests passed, including capture and checks that the current camera and viewport lease survive. |
+| map-shell-ui, map-list-ui, map-content-ui | Integrated #139, including the synthetic MSB project. Page, session and headless browser workflows passed. [Map page](packages/map-page.md) |
+| map-properties-ui, map-data-ui | Property grid, linked references, connection fields, packed asset masks, editable class tables, overview and comparison. Rust fixtures, component and browser checks. [Map tools](packages/map-data-tools.md) |
+| maptools-query-massedit, maptools-actions-selection | Search, guarded preview and apply, file claims, selection groups and grid alignment. Reviewed stale identity and value checks. Query, selection and C# fixture tests. [Map tools](packages/map-data-tools.md) |
+| maptools-nav-rules, maptools-nav-nvm | Recovered from the reference sources. Linked C# rule, graph, quadtree and face edit tests. [NVM](formats/nav-nvm.md) |
+| param-merge, script-gparam-merge | Reviewed merge plans, guarded output and editor integration. [Param](packages/param-merge.md), [GPARAM](packages/script-gparam-merge.md) |
+| maptools-list-files, maptools-obj-export | Integrated file tools, guarded saves, export from loaded models and associated regression tests. [File tools](packages/map-file-tools.md) |
+| maptools-asset-transfer | Map piece ports, part duplication, texture scan, paired writes and revision-bound confirmation. Linked C# checks and four integration tests. [Transfer](packages/map-transfer.md) |
+| maptools-world-map | Elden Ring and Nightreign menu sheets, tile selection, four information channels and separate undo. C# fixtures, Rust and browser checks. [World map](packages/map-world.md) |
+| maptools-nav-ngp, maptools-nav-generate | DS2 and Scholar graphs, collision to walkable meshes, Havok and DS2 rebuilds. [NGP](formats/nav-ngp.md), [generation](formats/nav-generate.md) |
+| renderer-animation, renderer-collision-navmesh, renderer-preview-capture | [Animated poses](packages/renderer-animation.md), [geometry](packages/renderer-collision-navmesh.md) and [capture](packages/renderer-preview-capture.md) |
+| map-scene, visual-model-scene | Integrated [map view](packages/map-scene.md) and [model view](packages/visual-model-scene.md). Software Vulkan tests. |
+| visual-material-merge, script-emevd-merge | [Material merge](packages/visual-material-merge.md) and [event script merge](packages/script-emevd-merge.md) |
+| maptools-asset-variant | Fork models and textures, apply HSV shifts, check lineage and revisions. [Variant](packages/map-variant.md) |
+| map-companion-banks, maptools-collision-world | Paired saves, undo guards and [companion formats](formats/map-companion-banks.md). [Walking and surface queries](formats/collision-world.md) compared with C#. |
+| maptools-nav-ui-view, maptools-nav-ui-edit, maptools-nav-ui-nvm, maptools-nav-ui-ngp | Map navigation tools, including the legacy graph and ladder editors. Fixture and command tests, plus browser edits on NVA data. |
+| maptools-first-person-ui, maptools-forbidden-regions | [Walking](packages/map-first-person.md) and [region editing](packages/map-forbidden.md), with an end-to-end test switching between them. |
+| maptools-display-groups | [Display groups](packages/map-display.md), inherited masks, presets, collision assignment, preview and undo. |
+| core-preview-tools, visual-model-preview-tools | Shared [candidate browser](packages/core-preview-tools.md), clips and [model previews](packages/visual-model-preview-tools.md). |
+| renderer-post-tonemap, renderer-post-screenspace, renderer-shadows-depth, renderer-fog | [Tonemapping](packages/renderer-post-tonemap.md), [screen effects](packages/renderer-post-screenspace.md), [depth and shadows](packages/renderer-shadows-depth.md), [fog](packages/renderer-fog.md). Software Vulkan checks. |
+| map-lighting, map-scene-dressing | [Lighting data and previews](packages/map-lighting.md), [grass, costume and Sekiro layers](packages/map-scene-dressing.md). |
+| script-esd-merge, script-tae-merge, visual-fx-merge, havok-behavior-merge | Synthetic projects exercise [ESD](packages/script-esd-merge.md), [TAE](packages/script-tae-merge.md), [FX](packages/visual-fx-merge.md) and [behavior](packages/havok-behavior-merge.md) merges. |
+| param-merge-full-mod | [Full mod merge](packages/param-merge-full-mod.md), conflict choices and output checks. |
+| maptools-edge-walls | [Sekiro edge and wall editing](packages/map-ledges.md), including split, duplicate, repair and undo in the browser. |
+| maptools-create-prefab | [Blank entries, placement templates, grids and prefabs](packages/map-creation.md). Ten game formats checked in both directions with the C# library. Chromium exercised creation, export, insertion and undo. |
+| maptools-collision-ui, maptools-collision-create | Layer and body editing, painting, creation from geometry, outlines and models. Command and browser tests on synthetic projects. |
+| renderer-rendering-tool, renderer-fx | [Rendering controls](packages/renderer-rendering-tool.md) and [FX rendering](packages/renderer-fx.md), with software Vulkan readback tests. |
+| maptools-port-core, maptools-port-ds3, maptools-port-ernr | [Port planning](packages/maptools-port-core.md), [DS3](packages/maptools-port-ds3.md) and [Elden Ring and Nightreign](packages/maptools-port-ernr.md). Linked C# fixtures and integration projects. |
+| visual-character-scale | [Character scaling](packages/visual-character-scale.md), including auxiliary files, parameter updates and conflicts. |
+| maptools-light-shell | Shadow-only map pieces and Break Data. Four C# comparisons, four command tests and a DS3 browser workflow. |
+| maptools-transform | [Movement, duplication, property actions and snapping](packages/map-transform.md). C# motion comparisons, software Vulkan depth, undo, browser and keyboard checks. |
+| maptools-visibility-overlays | [Visibility and viewport guides](packages/map-visibility.md). Nightreign placement, low detail, measurements, compass and enemy ranges. Session, Vulkan and browser tests. |
+| visual-model-collision | Collision model editing with undo and protection against stale geometry. Synthetic binder and browser tests. |
+| visual-model-edge-grass | Sekiro EDGE and grass editing in the Model Editor. Five unit tests, ten file and viewport checks, and browser tests saving both file types. |
+| visual-model-snapshots | Batch snapshots and their command line options. Five unit tests, three Vulkan integration tests and three UI tests. |
+| visual-fx-viewport | FX playback with live edits. Four unit tests, two Vulkan integration tests and 18 UI tests. |
+| visual-projectile-ui | Projectile properties and trajectory preview. Flight comparisons, unit tests, Vulkan rendering and a browser workflow. |
+| visual-facegen-viewport | Face shaping, colors, equipment and turntable controls. Rust fixtures, Vulkan and browser checks including rendered pixels. |
+| maptools-live-preview | [Placed effects, lights and animation](packages/map-live-preview.md). Playback, visibility, missing IDs and source selection in software Vulkan and Chromium. |
+| maptools-browsers-validation | [Model Browser, identifiers, connections and vanilla comparison](packages/map-browsers.md). Linked C# ranges, Rust selection and undo tests, and Chromium workflows. |
+| core-mcp-tools-data | [Data and media tools](packages/core-mcp-tools-data.md). Checked linked C# calls, image comparisons, permissions, rollback and history. |
+| core-mcp-tools-scripts | [Script and animation tools](packages/core-mcp-tools-scripts.md). Rust checks and loopback calls including edits, permission checks and undo. |
+| core-soapstone | [Opt-in local gRPC service](packages/core-soapstone.md). Tested 14 linked C# wire exchanges, five HTTP/2 integrations and the editor preference in Chromium. Reloading parameters in a running game is unavailable. |
+| havok-behavior-viewer | [Behavior clip preview](packages/havok-behavior-viewer.md). Animation catalog and generated character tests with Vulkan, clip resolution and playback in Chromium. |
+| script-lua-viewport | [Lua battle simulation and viewport](packages/script-lua-viewport.md). Checked actor and target selection, rendering, walking and simulation with Rust, Vulkan and browser tests. |
+| havok-dev-tools | [Developer commands](packages/havok-dev-tools.md). Tested the opt-in guard, protected output paths, a synthetic map, project isolation and stale file pickers. |
+| havok-anim-viewport | [Animation viewport](packages/havok-anim-viewport.md). Nine Rust unit tests, the Vulkan fixture, and timeline, opacity and transition checks in Chromium. |
+| script-tae-playback | Playback controls, TAE timeline and animation preview. Checked 48 linked C# simulation samples, Vulkan capture, component tests and both headless browser workflows. |
+| script-tae-effects-combo | Combo Builder, event effects and clip baking. Rust and Vulkan tests and linked Dark Souls III and Elden Ring bake comparisons passed. The combined browser workflow played a two-entry queue, baked a clip and undid the result. |
+| core-updater-release | [Portable builds and updater](packages/core-updater-release.md). The C# release fixtures cover 24 choices. Both the official Linux decoder and the r2168 source recipe reproduced a synthetic two-track FSB sample for sample on Linux. Native packaging checks are pending. |
+
+The resource tests now cover changes in newly selected documents during a pending request. Param and Text reloads retry when a write overlaps their file reads. Save, reload and conflict tests passed.
+
+[Param follow-up](handover/param-finders-data-transfer.md) includes the first-use row-name prompt, inheritance from rows and texts, one-step renaming, field reveal, rule menus and bounds on stale searches. Tested with synthetic projects, the C# search fixtures and the component tests.
+
+Duskbloods projects can recover a binder written under the network-test filename by C#. The next save uses the full game filename and preserves the old binder. Param bank tests passed against the C# save fixtures.
+
+The Time Act scan now has a single owner even across overlapping loads (f50cd5a4b3). The alias browser test waits for the new row before editing it (76983073e). Both fixes were already on main.
+
+The optional project load log records load steps and memory use. The application host tests cover disabled and inaccessible logs, failed loads, and memory sampling while a loader waits.
+
+The [map viewport](packages/map-scene.md) lists the collision layers supported by the game and updates the Model Editor's preferred detail level when the visible layers change.
+
+Desktop preferences now apply bundled and custom fonts, DPI scaling, panel locking, search widths and title headers. Browser checks include script-specific font selection, resizing and removal, and explanations for the Save All and Cancel buttons.
+
+[GPU Crash Diagnostics](formats/renderer-viewport-host.md) can be switched on while editing to identify a failing GPU submission in the log. It remains off by default.
+
+Partial binder saves mark only completed documents as saved. Tests cover concurrent reloads and retrying a missing model sidecar. Changes that have not reached disk remain visible.
+
+The [file checks](handover/game-link-and-file-checks.md) in Text, GPARAM, Material, FX and Texture validate project data. The five corresponding Windows live reload actions remain unavailable. The [native viewport](map-renderer.md) is conditional on measured performance on representative hardware. [Frame Speed](packages/renderer-native-surface.md) saves external browser and unfocused runs as diagnostics and leaves W13 unverified for those runs.
+
+When the webview refuses Pointer Lock, the desktop app and Frame Speed can use the native window
+for camera movement. See [the fallback checks](PROGRESS/integration-checks.md#camera-movement-without-pointer-lock)
+and W20 for the remaining Windows and Mac checks.
+
+The Mac changes from #134 are on main. See [On a Mac](#on-a-mac) for what was verified there.
+
+The Param merge export confirmation is tied to a specific output and plan. The six focused merge tests,
+27 upgrade tests and 19 delta tests passed in a local harness. Full Mod Merge checks the inventory of
+the staging folder again after checking the inputs. The 15 publication tests passed on two Linux
+filesystems. W45 and W53 cover changes made by another program while the output is being prepared.
+
+Navigation now waits for the requested document and its selection and respects a later change of project.
+The combined Map, Model, Time Act and shell run passed 144 browser tests. A subsequent fix guards
+the model choice while a binder is being read. The archive dictionary warning filter passed the two
+shell and log suites with 38 tests. See [G172 to G177](PROGRESS/editor-checks.md).
+
+The linked FaceGen and Projectile workflows passed in Chromium. Two bullets can have the same ID.
+The second now opens its own row in Param. The late project response check and the Time Act
+copy and retry tests cover newer selections, a closed tab and an owner that changed while the copy
+was loading. Seven Time Act edit cases, three command cases and 21 browser tests passed.
+See [G178 to G182](PROGRESS/editor-checks.md).
+
+The merge panels for GPARAM, event scripts, materials, time acts and effects each applied and
+saved fixture changes through the editor. The tests checked that both inputs were unchanged.
+The ESD panel took a changed event flag from another talk binder and undid the merge.
+Project Merge resolved two versions of a file, kept the other files, wrote a report with the
+selected version and left both input folders intact. These were headless Chromium runs on Linux.
+
+A save now checks the event data and the time act members that the editor loaded. DS2 regulations
+may contain duplicate names on first load. The five regulation cases include selecting the original
+member and reporting a change to its identity. The ESD comments checks cover an external edit,
+a deletion, separate copies for damaged data and a backup path that is a symbolic link.
+
+### File recovery and Param tools
+
+The [editor checks](PROGRESS/editor-checks.md) include G183 through G196. The nine merge
+workflows passed together in headless Chromium. In the file system tests, a changed target
+can stop a group of writes or a restore, and the backup keeps the original data.
+Recovery tests check that only edited maps and Param binders are copied, that both
+animation clips needed by a work folder reopen, and that a missing WEM remains unsaved.
+An edited model sidecar that disappeared stays unsaved with an error. This differs from
+the C# save loop, which skips the missing member.
+
+Param tools read and write named pin groups in the three C# folders. The category editor
+writes one file per category to the folder the loader reads. It can import the C# single-file
+export without removing the original. Removing a bundled category creates an empty
+project override so that restoring the base list can bring it back. An open list updates
+after a change. A param can appear in several categories, all referring to the same
+document. Arrow keys keep their place across these occurrences and stop at collapsible
+headings. Hidden rows stay selected until the user narrows the selection. Filters on
+the selection also work inside a semijoin. Edits in another view of the same project
+refresh joins, references and saved filter results. The 26 list and category tests include
+retaining additional fields on translated names and duplicate languages.
+
+A drag in the Param or FX editor stays with the view and document where it began.
+The browser checks reproduce the earlier failures with overlapping IDs in two views
+and with a different effect opened before the drop.
+
+The first language choice follows the system locale, including the fallback from
+`zh-CN` to `zh`. An existing choice stays in effect. Preferences filter incompatible
+compression formats for the selected game. A stored override is shared, and the page
+warns when the active game cannot use it. In that case the writer keeps the file's
+original compression. The choice still applies to other compatible games.
+
+Script recovery keeps the original script after deleting it, saving a different script with
+the same name and undoing both operations. All 19 targeted ESD tests passed, including the
+C# project fixture, along with 18 Lua editor tests. All 39 sound tests passed, including the
+real vgmstream decoder on synthetic sound banks.
+
+Texture saves check both halves of a split binder. Restore a missing half before retrying.
+If both halves are missing, the editor needs every original member to reconstruct the file.
+Changed ID tables and name collisions are reported before replacing the target.
+
+## Integration and release
+
+The installer uses the manifest in the verified archive to name a new installation. It
+checks written bytes against the extracted files, checks the directory contents and asks
+again about cancellation before moving the folder. Linux verification passed 19 unit
+tests and 11 distribution tests with synthetic packages. The native package is a separate check.
+
+The integration follows #146 (`39e08f1bc`). The [remaining work](plan-remaining.md)
+includes native builds and checks with installed games.
 
 ## To verify by the maintainer
 
@@ -288,13 +343,14 @@ Pull requests are checked on Linux only. The code for Windows and macOS is type-
 - the program with its window, and the C and C++ libraries built with Microsoft's compiler
 - DirectX 12, WebView2 and the real Oodle library
 
-Last run on Windows that passed: 2026-12-23, #10.
+[Run 31](https://github.com/guyathomas/smithbox/actions/runs/51411092686) passed on 2026-12-23 at `6727fc3af`,
+including the Windows tests and Windows program build. That revision predates this integration.
 
 ### On a Mac
 
-First built and opened on 2026-12-25 (Apple M chip, macOS 27, by hand; no workflow does it). All tests in Rust pass, and the window opens,
-closes and opens again. All editors that have a page were opened there with made-up files. Not tried: files of a game, sound, and
-dragging in the real window (a test in WebKit, the engine of that window, covers the fix for it).
+The first manual Mac check was on 2026-12-25 on Apple silicon with macOS 27. The Rust tests passed on that revision.
+The window opened, closed and reopened. The available editors opened with synthetic files. Installed game files, sound
+and dragging in the desktop window still need to be checked on the current revision.
 
 What differs there, for who writes tests:
 
@@ -313,28 +369,4 @@ on a Mac.
 | What | Where it belongs |
 |---|---|
 | Saving a large regulation takes 5 to 9 seconds, nearly all of it compression on one thread. Several threads would take about 2; try the result in a game first | sb-containers |
-| The compression setting offers ZSTD and Kraken for Dark Souls games that can't read them, as in C# | core-project-ui |
-| Params that the C# saved to `gameparam_nt.parambnd.dcx` for Duskbloods aren't picked up, and nothing says so | param-bank |
-| A Windows set to Simplified Chinese (`zh-CN`) starts in English, as in C# | core-settings |
-| Text typed in the field search less than 150 ms before another param is chosen may land on that param | param-ui-fields |
-| When a binder is written only in part, all its models stay marked as unsaved. A reload that ends between a save's write and its note has the same effect; the contents are right | sb-edit |
 | When the check for unsaved changes fails at exit, the program asks before it closes; C# closes. **For the maintainer to confirm** | core-shell-ui |
-| The tooltips of Save All and Cancel in that question are missing | core-ui-kit |
-| The Edit dialog of a row makes two undo steps when both ID and name change | param-ui-shell-lists |
-| Selected rows that a search hides stay selected, so Delete removes them too, as in C#. The row menu shows the count | param-ui-shell-lists |
-| Settings that have a page but no effect yet: project load log, fonts, Scale by DPI, locking the panels, the search field's minimise button and fixed width, title headers | core-app-host, core-ui-kit, core-shell-ui |
-| Settings of the lists without effect yet: row name wrapping (on by default in C#), compact mode, table borders. Vanilla Highlight off affects the lists but not the fields | param-ui-shell-lists, param-ui-fields |
-| The tooltip mode "Click on the Icon" and the Information part of the field menu are missing | param-ui-fields |
-| The row name tool's page doesn't offer names from referenced rows and texts; the command `param/references/take-names` is there | param-data-transfer |
-| Elden Ring, Sekiro, Armored Core VI and Nightreign need Oodle, and a Mac can't load the DLL of the game. The program looks for `liboo2coremac64`, which no game brings along | release on macOS |
-| There is no `vgmstream-cli` for macOS in the repository, so sounds don't play there | sound pages, release on macOS |
-| On a Mac no key opens the menu of a row: Shift+F10 does nothing there | core-ui-kit |
-| The mouse in the 3D view (locked pointer, wheel) wasn't tried in the window of a Mac, though pages show a 3D view now | renderer-viewport-host |
-| `vgmstream-cli.exe`, which decodes sounds, isn't in the repository (`*.exe` is ignored by git), so a build made from git can't play or export sounds. The maintainer has to add it (vgmstream r2168) | sound pages, release |
-| A `doc-changed` that comes while the first request for a newly selected object is on its way may be dropped, and a link then stays at "---". Found by reading `ui/src/lib/api/resource.svelte.ts` | core-app-host |
-| A save that begins and ends while the params or texts are being read goes unnoticed, and the old contents would be shown as saved. Found by reading `ed-param` `bank/loading.rs` and `ed-text` `text_core/loading.rs`; `ed-model` (`read_then`) has the way to do it | param-bank, script-text-core |
-| The npm package `codemirror` is no longer imported and can go | core-code-editor |
-| `modifiedfilter` and `fmg` don't work inside a mass edit | param-mass-edit-engine |
-| The question on first opening a project whether to import row names is asked nowhere | core-project-ui, param-data-transfer |
-| `loading_again_starts_over` in `ed-tae` failed once on a busy machine: each source was there twice. Perhaps a race between two loads of a project; nobody has looked into it | script-tae-data |
-| `core-metadata-ui.spec.ts` failed twice at line 140, a new alias saved under its old name. Not seen again since #63, which may be the cure | core-metadata-ui |

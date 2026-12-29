@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-svelte'
 import { ApiError } from '$lib/api'
 import { fit, parse, setTexts, startKit, type Colors } from '$lib/kit'
 import { themes } from '$lib/kit/gallery/assets'
-import { startShell } from '$lib/shell'
+import { shell, startShell } from '$lib/shell'
 import { fakeProgram, type FakeProgram } from '$lib/shell/testing'
 import type { McpStatus } from '../../../bindings/sb-servers/mcp_host'
 import type { Settings } from '../../../bindings/sb-settings/settings'
@@ -138,6 +138,37 @@ test('a setting of other games is left out', async () => {
   await tab('Param Editor').click()
   await expect.element(checkbox('PREF_ParamEditor_Stripped_Row_Name_Load_ER')).toBeInTheDocument()
   await expect.element(checkbox('PREF_ParamEditor_Loose_Param_Mode_DS3')).not.toBeInTheDocument()
+})
+
+test('compression choices follow the game and preserve the saved codes when a project changes', async () => {
+  await start(() => {
+    program.addProject('Mine', ['param'])
+    program.settings.ParamEditor_CompressionOverride = 5
+  })
+  await tab('Param Editor').click()
+  const key = 'PREF_ParamEditor_CompressionOverride'
+  const option = (name: string) => page.getByRole('option', { name, exact: true })
+  const setGame = (gameFolder: string) => {
+    shell.projects = shell.projects.map((project) => ({ ...project, gameFolder }))
+  }
+  await chosen(key, 'ZSTD [ER:SOTE]').click()
+  await expect.element(option('KRAK')).toBeInTheDocument()
+  await expect.element(option('KRAK-MAX')).not.toBeInTheDocument()
+  await userEvent.keyboard('{Escape}')
+  setGame('DS3')
+  await expect.element(page.getByText(/PREF_Choice_Unsupported_Game|cannot read ZSTD/)).toBeVisible()
+  expect(program.settings.ParamEditor_CompressionOverride).toBe(5)
+  await chosen(key, 'ZSTD [ER:SOTE]').click()
+  await expect.element(option('ZSTD [ER:SOTE]')).not.toBeInTheDocument()
+  await expect.element(option('KRAK')).not.toBeInTheDocument()
+  await expect.element(option('KRAK-MAX')).not.toBeInTheDocument()
+  await option('DEFLATE (10000.44.9) [BB/DS3]').click()
+  await vi.waitFor(() => expect(program.settings.ParamEditor_CompressionOverride).toBe(8))
+  await expect.element(page.getByText(/PREF_Choice_Unsupported_Game|cannot read ZSTD/)).not.toBeInTheDocument()
+  setGame('AC6')
+  await list(key).click()
+  await option('KRAK-MAX').click()
+  await vi.waitFor(() => expect(program.settings.ParamEditor_CompressionOverride).toBe(13))
 })
 
 test('the search looks at names and explanations, and opens the sections', async () => {

@@ -311,6 +311,55 @@ fn clicks_select_what_is_there() {
 }
 
 #[test]
+fn pictures_go_on_until_the_exposure_stands_still() {
+    let Some(gpu) = gpu() else { return };
+    let mut bench = Bench::new(&gpu, Options { adapts: true, ..Default::default() });
+    let set = |bench: &mut Bench, mode: i32, light: f32| {
+        bench.host.shared.update(|settings: &mut Settings| {
+            let cfg = &mut settings.viewport;
+            cfg.Viewport_Render_Mode = mode;
+            cfg.Viewport_Map_Lighting_Background = false;
+            cfg.Viewport_Bg_Color = sb_settings::Vector3::new(light, light, light);
+            // Only the meter should request more pictures.
+            cfg.Viewport_Enable_Material_Animation = false;
+            cfg.Viewport_Post_Taa = false;
+        });
+        assert_eq!(bench.act(&[]), Change::Still);
+        bench.draw(SIZE);
+    };
+    assert_eq!(bench.stage.viewport.exposure(), None);
+    set(&mut bench, 1, 0.2);
+    let effects = bench.stage.viewport.drawn().effects;
+    assert_eq!(effects, ["SSAO", "SSR", "Auto Exposure", "Light Shafts", "Bloom", "FXAA"]);
+    let before = bench.stage.viewport.exposure().unwrap();
+    assert_eq!(before.ev, before.target_ev);
+    assert_eq!(bench.act(&[]), Change::None);
+
+    set(&mut bench, 1, 1.0);
+    let mut reading = bench.stage.viewport.exposure().unwrap();
+    // The meter caps elapsed time at 0.5 s. At 25% per 1/30 s even the slowest
+    // frame leaves at least 0.75^15 of the gap, well above the live EV tolerance.
+    assert!(reading.ev < before.ev && reading.ev - reading.target_ev > 0.005, "{before:?} -> {reading:?}");
+    let end = Instant::now() + Duration::from_secs(60);
+    while reading.ev - reading.target_ev > 0.005 {
+        assert_eq!(bench.act(&[]), Change::Moving, "{reading:?}");
+        bench.draw(SIZE);
+        let previous = reading;
+        reading = bench.stage.viewport.exposure().unwrap();
+        assert!(reading.ev <= previous.ev, "{previous:?} -> {reading:?}");
+        assert!(Instant::now() < end, "exposure never settled: {reading:?}");
+    }
+    assert!(reading.target_ev < before.target_ev - 1.0, "{before:?} -> {reading:?}");
+    assert!((reading.ev - reading.target_ev).abs() < 0.006, "{reading:?}");
+    assert_eq!(bench.act(&[]), Change::None);
+
+    set(&mut bench, 0, 1.0);
+    assert_eq!(bench.stage.viewport.exposure(), None);
+    assert!(bench.stage.viewport.drawn().effects.is_empty());
+    assert_eq!(bench.act(&[]), Change::None);
+}
+
+#[test]
 fn temporal_refinement_finishes_when_the_camera_is_still() {
     let Some(gpu) = gpu() else { return };
     let mut bench = Bench::new(&gpu, Options::default());

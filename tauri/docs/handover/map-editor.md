@@ -19,23 +19,14 @@ the design that all editors share is in `architecture.md`.
 | map-havok-banks | `crates/ed-map/src/havok_banks` | merged, #98. Collision and nav mesh files, and the NVA files that place them. [Its own page](../packages/map-havok-banks.md) |
 | map-ds2-generators | `crates/ed-map/src/generators` | merged, #99. Generators, events and object instances of Dark Souls II. [Its own page](../packages/map-ds2-generators.md) |
 | havok-break-data | `crates/ed-map/src/break_data` | What the objects of a map break into. [Its own page](../packages/havok-break-data.md) |
-| map-companion-banks | `crates/ed-map/src/companion_banks` | The other files of a map: invade points, fog volumes, walls, light, older nav meshes. [Its own page](../packages/map-companion-banks.md) |
 | map-shell-ui, map-list-ui, map-content-ui | `crates/ed-map/src/page`, `ui/src/editors/map` | The list of maps, the contents, the check before a save. [Their own page](../packages/map-page.md) |
-| map-properties-ui | `crates/ed-map/src/props`, `ui/src/editors/map/ui` | The properties of an object and what it is connected to. [Its own page](../packages/map-properties-ui.md) |
-| map-data-ui | `crates/ed-map/src/page/data`, `ui/src/editors/map/ui/data` | The entries of a type as a table. [Its own page](../packages/map-data-ui.md) |
-| maptools-query-massedit | `crates/ed-maptools/src/query`, `ui/src/editors/map/query` | Search and Mass Edit. [Its own page](../packages/maptools-query-massedit.md) |
-| maptools-actions-selection | `crates/ed-maptools/src/selection`, `ui/src/editors/map/selection` | Selection, Selection Groups, Adjust to Grid. [Its own page](../packages/maptools-actions-selection.md) |
-| maptools-list-files | `crates/ed-maptools/src/list_files`, `ui/src/editors/map/list-files` | Load lists, entry file lists, part tokens, AI threads. [Its own page](../packages/maptools-list-files.md) |
-| maptools-obj-export | `crates/ed-maptools/src/obj_export`, `ui/src/editors/map/obj-export` | Selected parts as an OBJ with textures. [Its own page](../packages/maptools-obj-export.md) |
-| maptools-asset-transfer | `crates/ed-maptools/src/asset_transfer`, `ui/src/editors/map/asset-transfer` | Parts, map piece models and textures from another map. [Its own page](../packages/maptools-asset-transfer.md) |
-| maptools-collision-world | `crates/ed-maptools/src/collision_world` | The collision of the open maps to walk on. [Its own page](../packages/maptools-collision-world.md) |
-| maptools-world-map | `crates/ed-maptools/src/world_map`, `ui/src/editors/map/world-map` | The world map with its maps, and painting map information. [Its own page](../packages/maptools-world-map.md) |
-| map-scene | `crates/ed-map/src/scene`, `ui/src/editors/map/scene` | The maps in 3D. [Its own page](../packages/map-scene.md) |
-| map-scene-dressing | `crates/ed-map/src/dressing`, `src/scene/dress.rs` | Grass, walls, ledges and fog in it, and hiding types of regions. [Its own page](../packages/map-scene-dressing.md) |
+| map-companion-banks | `crates/ed-map/src/companion` | [Object banks, navigation, markings and prefabs](../packages/map-companion-banks.md) |
+| map-properties-ui, map-data-ui | `crates/ed-map/src/properties`, `crates/ed-map/src/data` | [Property grid](../packages/map-properties-ui.md) and [Map Data](../packages/map-data-ui.md) |
 | map-lighting | `crates/ed-map/src/lighting`, `src/scene/light.rs` | The light of maps in Game mode. [Its own page](../packages/map-lighting.md) |
+| map-scene, map-scene-dressing | `crates/ed-map/src/scene` | [Viewport integration](../packages/map-scene.md) and [grass, prefabs and Sekiro geometry](../packages/map-scene-dressing.md) |
 
 A second agent checked those up to map-actions against the C#. Commands and types are in `ui/src/bindings/ed-map/`.
-`packages.tsv` has the next ones: what else the 3D view shows, and the map tools.
+The [local property, table and tool changes](../packages/map-data-tools.md) share the map history. See [progress](../PROGRESS.md#local-integration) for verification and remaining work.
 
 ## map-actions
 
@@ -79,9 +70,8 @@ What is there:
 
 ## Before you build on it
 
-**Files beside the MSB.** Only the MSB and the lights (BTL) are loaded. Each other kind of file needs a `MapBank`, registered once per
-`FileKind`: AIP, MPW, FVB, irradiance volumes, MSLD, BTAB, BTPB, ACB, NVA, NVVA, collisions and nav meshes.
-`session/lights.rs` is the example.
+**Files beside the MSB.** The session loads a map through registered `MapBank` services. See `session/lights.rs` for BTL,
+`companion` for object banks and navigation, and `havok_banks` for collision and nav mesh handling.
 - The fields of these files are described already (`map_fields.rs` in sb-assets, sb-mapfiles and sb-nav).
 - Read on the thread of the task. A panic on a thread of your own starts crash recovery.
 - In Dark Souls II, lights, atlases and probes share one `gibhd`. A bank reads the binder again when it writes, and replaces only its own
@@ -91,6 +81,10 @@ What is there:
   lookups by field name differ from C#, and the edges exist twice.
 
 **Saving.**
+- Direct writers such as mass edit acquire a `MapWriteClaim` before writing closed maps. Open or pending maps
+  refuse the claim, and loads check the claim before starting. Dropping a claim releases its maps on errors too.
+- `map/load` registers a queued cancellation handler. Cancelling a task before its worker starts releases the
+  load slot and starts the next queued map without waiting for another user action.
 - Ctrl+S and the automatic save write every open map, like C#. `map/save` writes only the named ones.
 - A save doesn't check the map first: the page calls `map/check` before it (map-check-search).
 - `SaveError.missing` says which object and fields have a name that nobody has. `fields` is empty when it is the name of the part's model.
@@ -123,7 +117,6 @@ undo step and without marking the map unsaved.
 
 | What | Where |
 |---|---|
-| A load that was cancelled before its task began holds the queue until the next request | needs a change in `sb-contract` |
 | Loads and open maps have no event of their own; `ViewChange::Active` is sent for them | `session/views.rs`, `sb-contract` |
 | `enemy_by_id`, `asset_by_id`, `region_by_id`, `collision_by_id` and `next_unique` may go: nothing in C# calls their originals | `entities/find.rs` |
 | Light probe groups show their name where C# shows `Entry n`; `ListRow.active` isn't set | `entities/names.rs`, `entities/commands.rs` |
@@ -141,7 +134,7 @@ undo step and without marking the map unsaved.
 
 Real game files, the real Oodle library, Windows and macOS. Lights were compared with C# in five cases only. For the maintainer:
 
-- A map of each game, opened and saved without a change, is the same as the original (already G6 in `PROGRESS.md`).
+- A map of each game, opened and saved without a change, is the same as the original (G6 in [the verification list](../PROGRESS/to-verify.md)).
 - With the first Map Editor window: change an object and a light in a map of each game, save, and open it in the C# program. Rests on it:
   everything that edits maps. Sekiro, Elden Ring, Armored Core VI and Nightreign need the real Oodle library.
 - Dark Souls II: change one light and save. Only the file with that light changes. C# writes the lights of all matching files into each.

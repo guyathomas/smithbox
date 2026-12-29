@@ -1,0 +1,5 @@
+{
+  "Entries": [
+    { "Key": "PREF_Choice_Unsupported_Game", "Text": "{1} cannot read {0}. Smithbox will keep each file’s original compression for this game. Your choice still applies to compatible games." }
+  ]
+}

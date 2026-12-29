@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use rayon::prelude::*;
 use sb_assets::Tpf;
-use sb_containers::binder::FileFlags;
+use sb_containers::binder::{FileFlags, Format};
 use sb_containers::{
     unwrap_dcx, BinderFileHeader, Bnd3, Bnd3Reader, Bnd4, Bnd4Reader, Bxf3, Bxf3Reader, Bxf4, Bxf4Reader, DcxType,
     ReadOptions,
@@ -16,7 +16,7 @@ use sb_project::project_model::{containers_game, read_options, FileEntry, Projec
 use sb_project::vfs::{FileSystem, ProjectFiles, VfsPath};
 use sb_settings::{Localization, Settings};
 
-use super::container::{ContainerKind, ReadContent, ReadFile};
+use super::container::{fingerprint, ContainerKind, ReadContainer, ReadContent, ReadFile};
 
 /// How containers are read. Cheap to clone, for a task.
 #[derive(Clone)]
@@ -27,11 +27,27 @@ pub struct Reader {
 }
 
 /// A binder with TPFs, with the data of its files.
+#[derive(Debug, Clone)]
 pub(crate) enum AnyBinder {
     Bnd3(Bnd3),
     Bnd4(Bnd4),
     Bxf3(Bxf3),
     Bxf4(Bxf4),
+}
+
+// Keep the container metadata without retaining a second copy of its files.
+// The reader and writer have different element types for the files vector.
+macro_rules! empty_binder {
+    ($kind:ident, $reader:ident $(, $field:ident)*) => {
+        AnyBinder::$kind($kind {
+            files: Vec::new(),
+            version: $reader.version.clone(),
+            format: $reader.format,
+            big_endian: $reader.big_endian,
+            bit_big_endian: $reader.bit_big_endian,
+            $($field: $reader.$field,)*
+        })
+    };
 }
 
 /// A container with the names of its files, which are read one by one.
@@ -40,7 +56,11 @@ pub(crate) enum Opened {
     Loose(Vec<u8>, DcxType),
     Bnd3(Bnd3Reader),
     Bnd4(Bnd4Reader),
-    Packed(Vec<BinderFileHeader>, Arc<[u8]>),
+    Packed {
+        files: Vec<BinderFileHeader>,
+        data: Arc<[u8]>,
+        template: AnyBinder,
+    },
 }
 
 /// The files of a container: the data file of a packed one comes with its header file.
@@ -86,7 +106,7 @@ impl Reader {
     pub(crate) fn open(&self, fs: &dyn FileSystem, path: &VfsPath) -> Result<Opened> {
         let opened = if let Some(other) = data_path(path) {
             let [data, packed] = self.files.read_pair(path, &other, |file| self.data(fs, file))?;
-            packed_files(&data, &packed, &self.options).map(|files| Opened::Packed(files, packed))
+            packed_files(&data, packed, &self.options)
         } else {
             self.open_single(self.data(fs, path)?.as_ref())
         };
@@ -103,58 +123,51 @@ impl Reader {
     }
 
     /// All TPFs of a container. One that can't be read is in the log and doesn't hide the others, unlike in C#.
-    pub(super) fn read(
-        &self,
-        cx: &TaskContext,
-        fs: &dyn FileSystem,
-        entry: &FileEntry,
-    ) -> Result<(ContainerKind, Vec<ReadFile>)> {
+    pub(super) fn read(&self, cx: &TaskContext, fs: &dyn FileSystem, entry: &FileEntry) -> Result<ReadContainer> {
         let opened = self.open(fs, &entry.path)?;
-        let headers = match &opened {
+        let (kind, template, compression) = match &opened {
             Opened::Loose(data, compression) => {
                 let content = match data.is_empty() {
                     true => ReadContent::Other,
-                    false => ReadContent::Tpf(self.tpf(&entry.name, data)?, *compression),
+                    false => ReadContent::Tpf(self.tpf(&entry.name, data)?, *compression, None),
                 };
                 let name = entry.name.as_str().into();
                 let (flags, compression) = (FileFlags::FLAG1, DcxType::Zlib);
-                return Ok((ContainerKind::Loose, vec![ReadFile { name, number: 0, flags, compression, content }]));
+                let file = ReadFile { name, number: 0, flags, compression, content };
+                return Ok(ReadContainer { kind: ContainerKind::Loose, template: None, files: vec![file] });
             }
-            opened => opened.headers(),
+            Opened::Packed { template, .. } => (ContainerKind::Packed, template.clone(), DcxType::None),
+            Opened::Bnd3(reader) => (ContainerKind::Binder, empty_binder!(Bnd3, reader, unk18), reader.compression()),
+            Opened::Bnd4(reader) => {
+                let template = empty_binder!(Bnd4, reader, unk04, unk05, unicode, extended);
+                (ContainerKind::Binder, template, reader.compression())
+            }
         };
-        let files = headers.par_iter().map(|header| {
+        let files = opened.headers().par_iter().map(|header| {
             cx.check()?;
             let name = header.name.as_deref().unwrap_or_default();
-            Ok(ReadFile {
-                name: name.into(),
-                number: header.id,
-                flags: header.flags,
-                compression: header.compression_type,
-                content: self.content(&opened, header).unwrap_or_else(|error| {
-                    tracing::error!("{error} {}", error.details.as_deref().unwrap_or_default());
-                    ReadContent::Unreadable
-                }),
-            })
+            let (content, compression) = self.content(&opened, header).unwrap_or_else(|error| {
+                tracing::error!("{error} {}", error.details.as_deref().unwrap_or_default());
+                (ReadContent::Unreadable, header.compression_type)
+            });
+            Ok(ReadFile { name: name.into(), number: header.id, flags: header.flags, compression, content })
         });
-        let kind = match opened {
-            Opened::Packed(..) => ContainerKind::Packed,
-            _ => ContainerKind::Binder,
-        };
-        Ok((kind, files.collect::<Result<_>>()?))
+        Ok(ReadContainer { kind, template: Some((template, compression)), files: files.collect::<Result<_>>()? })
     }
 
-    fn content(&self, opened: &Opened, header: &BinderFileHeader) -> Result<ReadContent> {
+    fn content(&self, opened: &Opened, header: &BinderFileHeader) -> Result<(ReadContent, DcxType)> {
         let name = header.name.as_deref().unwrap_or_default();
         if !is_tpf_name(name) {
-            return Ok(ReadContent::Other);
+            return Ok((ReadContent::Other, header.compression_type));
         }
         let failed = |error: AppError| self.failed("TEXVIEW_DataSetup_Log_Failed_TPF_Read", name, error);
-        let data = opened.data_of(header, &self.options).map_err(failed)?;
+        let (data, member_codec) = opened.contents(header, &self.options).map_err(failed)?;
         if data.is_empty() {
-            return Ok(ReadContent::Other);
+            return Ok((ReadContent::Other, member_codec));
         }
+        let hash = fingerprint(&data);
         let (data, compression) = unwrap_dcx(&data, &self.options).map_err(|error| failed(error.into()))?;
-        Ok(ReadContent::Tpf(self.tpf(name, &data)?, compression))
+        Ok((ReadContent::Tpf(self.tpf(name, &data)?, compression, Some(hash)), member_codec))
     }
 
     /// `data` isn't compressed any more.
@@ -176,24 +189,34 @@ impl Reader {
                 return Ok((binder, DcxType::None));
             }
             let data = self.data(fs, path)?;
-            let (plain, compression) = unwrap_dcx(&data, &self.options)?;
-            let binder = match plain.starts_with(b"BND3") {
-                true => AnyBinder::Bnd3(sb_containers::read_file_with(&plain, &self.options)?.0),
-                false => AnyBinder::Bnd4(sb_containers::read_file_with(&plain, &self.options)?.0),
-            };
-            Ok((binder, compression))
+            self.single_binder(&data)
         };
         read().map_err(|error| self.failed("TEXVIEW_DataSetup_Log_Failed_BND4_Read", path.as_str(), error))
+    }
+
+    /// Also used to recover an icon layout binder from its last complete project copy.
+    pub(crate) fn single_binder(&self, data: &[u8]) -> Result<(AnyBinder, DcxType)> {
+        let (plain, compression) = unwrap_dcx(data, &self.options)?;
+        let binder = match plain.starts_with(b"BND3") {
+            true => AnyBinder::Bnd3(sb_containers::read_file_with(&plain, &self.options)?.0),
+            false => AnyBinder::Bnd4(sb_containers::read_file_with(&plain, &self.options)?.0),
+        };
+        Ok((binder, compression))
     }
 }
 
 /// The files that a `.tpfbhd` lists. Only the start of the data file is copied for that.
-fn packed_files(header: &[u8], data: &[u8], options: &ReadOptions) -> Result<Vec<BinderFileHeader>> {
+fn packed_files(header: &[u8], data: Arc<[u8]>, options: &ReadOptions) -> Result<Opened> {
     let start = data[..data.len().min(0x40)].to_vec();
-    Ok(match Bxf3::is_bhd(header, options) {
-        true => Bxf3Reader::new(header, start, options)?.files.clone(),
-        false => Bxf4Reader::new(header, start, options)?.files.clone(),
-    })
+    let (files, template) = if Bxf3::is_bhd(header, options) {
+        let mut reader = Bxf3Reader::new(header, start, options)?;
+        (std::mem::take(&mut reader.files), empty_binder!(Bxf3, reader))
+    } else {
+        let mut reader = Bxf4Reader::new(header, start, options)?;
+        let template = empty_binder!(Bxf4, reader, unk04, unk05, unicode, extended, pad_header_end);
+        (std::mem::take(&mut reader.files), template)
+    };
+    Ok(Opened::Packed { files, data, template })
 }
 
 impl Opened {
@@ -202,29 +225,40 @@ impl Opened {
             Self::Loose(..) => &[],
             Self::Bnd3(reader) => &reader.files,
             Self::Bnd4(reader) => &reader.files,
-            Self::Packed(files, _) => files,
+            Self::Packed { files, .. } => files,
         }
     }
 
     pub fn data_of(&self, header: &BinderFileHeader, options: &ReadOptions) -> Result<Cow<'_, [u8]>> {
+        Ok(self.contents(header, options)?.0)
+    }
+
+    pub(super) fn contents(
+        &self,
+        header: &BinderFileHeader,
+        options: &ReadOptions,
+    ) -> Result<(Cow<'_, [u8]>, DcxType)> {
         Ok(match self {
-            Self::Loose(data, _) => data.into(),
-            Self::Bnd3(reader) => reader.read_file(header)?,
-            Self::Bnd4(reader) => reader.read_file(header)?,
-            Self::Packed(_, data) => header.contents(data, options)?.0,
+            Self::Loose(data, compression) => (Cow::Borrowed(data.as_slice()), *compression),
+            Self::Bnd3(reader) => header.unpack(reader.stored_bytes(header)?, options)?,
+            Self::Bnd4(reader) => header.unpack(reader.stored_bytes(header)?, options)?,
+            Self::Packed { data, .. } => header.contents(data, options)?,
         })
     }
 }
 
 impl AnyBinder {
-    pub(super) fn has_ids(&self) -> bool {
+    pub(crate) fn has_ids(&self) -> bool {
+        self.format().has_ids()
+    }
+
+    pub(super) fn format(&self) -> Format {
         match self {
             Self::Bnd3(binder) => binder.format,
             Self::Bnd4(binder) => binder.format,
             Self::Bxf3(binder) => binder.format,
             Self::Bxf4(binder) => binder.format,
         }
-        .has_ids()
     }
 
     pub fn files_mut(&mut self) -> &mut Vec<sb_containers::BinderFile> {

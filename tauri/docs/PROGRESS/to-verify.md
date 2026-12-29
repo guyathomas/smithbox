@@ -26,7 +26,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W17 | With the first viewport: undo of a step that changes several objects puts everything back. On purpose different from C# where that gets it wrong, see [undo-order.md](../undo-order.md) | every combined step in those editors |
 | W18 | Settings > System > MCP Server, turned on: the status says that it runs at `http://127.0.0.1:22730/mcp`, and the firewall doesn't ask. An assistant connects with "Copy Address", and one with "Copy Command Setup" | all MCP tools |
 | W19 | A project whose params are older than the game: the menu bar says so in one line, and the line goes away after the upgrade | nothing |
-| W20 | In the window of `Smithbox-Frame-Speed`: drag with the right and the left button and compare the feel with the C# program, also at a display scale other than 100% | renderer-presenter |
+| W20 | In `Smithbox-Frame-Speed`, drag with both mouse buttons at 100% and a second display scale. Compare turning past screen edges with C#. In WebView2 and WKWebView, check that losing focus, pausing first-person mode and switching windows all release the pointer. | renderer-presenter |
 | W21 | With the first script editor: text is applied on switching tabs, hiding the panel and Ctrl+S, and not on going to another program and back. Copy, cut and paste whole lines, also from the right-click menu; Find and Replace All with an expression | every script editor |
 | W22 | A German keyboard: `{` with AltGr, then Enter at once. An input method such as Japanese, in a script and in a text field | script editors, Text Editor |
 | W23 | Arabic game text with tags: caret, selection and wrapping | Text Editor |
@@ -68,6 +68,10 @@ what would have to change if the check fails. Each pull request adds its own lin
 | W59 | Switch between monitors with different scale factors. Check the DPI toggle, custom and bundled fonts, panel locking and headers, fixed and expanding searches, and the tooltips on the unsaved changes prompt. | Preferences |
 | W60 | In a scratch project, check original and edited files from each of the five game file tools. Check a missing original, a changed entry and a saved Scaleform movie. Verify checks leave the file, undo history and selection alone. | File checks |
 | W61 | Review the same project copy in both Release tabs. Try a custom root folder, exclusions and an existing archive. Cancel a replacement, verify the old ZIP and then extract the new release. Select a different, closed project with a single click and check its name, input files and destination before creating its ZIP. | [Project Release](../packages/core-project-release.md) |
+| W62 | Open two Param views. Put a param under two categories, change its English label, save a pin group and reopen the project. Check both headings, the other translations and the saved pins. | Param organization |
+| W63 | Select different rows in two Param views. Filter on the selection through a semijoin, then switch the selection and check Select All. Try dragging a selection to the other view. Only a drop in the source list should reorder rows. | Param searches and row moves |
+| W64 | Open two effects with similarly named nodes. Drag one node onto a parent in the same tree, undo, then try the other tree and switch effects mid-drag. Only the first drop should change a parent. | FX tree |
+| W65 | In a disposable installation folder, cancel during extraction, then retry and add an unrelated text file to the staging folder while extraction is running. Check that no incomplete version appears and that the extra file stays in place. | Installer |
 
 ## With real game files, for each game you have
 
@@ -123,7 +127,7 @@ what would have to change if the check fails. Each pull request adds its own lin
 | G48 | Once an editor shows the tools, without EAC: Reload World, Quit Out and reloading characters in Elden Ring, Nightreign, Armored Core VI, Sekiro and Dark Souls III. The table is in `packages/core-game-link.md` | every tool that changes the running game |
 | G49 | Reload World at the title screen, close Smithbox at once, then load a save: the game neither quits nor loads by itself | the same |
 | G50 | One file of each kind in `packages/core-game-read.md`, saved without a change: the Game File Check window stays closed | every save of every editor: a wrong rule holds good files back |
-| G51 | A Dark Souls III project with "Param Save Compression" on "ZSTD [ER:SOTE]": saving a param opens the Game File Check window, and the file stays as it was until Save Anyway. With the setting "Check Saved Files for Game Problems" off it saves | the same |
+| G51 | In a disposable Dark Souls III project whose source Data0.bdt already uses ZSTD, save a param with Default compression. Game File Check holds the write until Save Anyway. With "Check Saved Files for Game Problems" off it saves. See the [test fixture](../packages/core-game-read.md). | the same |
 | G52 | The sides of a cube map of Bloodborne, Dark Souls III or Sekiro fit together, also in its smaller levels. Can be tried once textures can be seen | reflections in the 3D view |
 | G53 | GPARAM: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-gparam --test gparam_core -- --ignored --nocapture installed` | GPARAM Editor |
 | G54 | Talk scripts: `SMITHBOX_GAME_DATA=<game_data.txt> cargo test --release -p ed-esd --test esd_core_whole -- --ignored --nocapture installed` | ESD Editor, links to talk scripts |

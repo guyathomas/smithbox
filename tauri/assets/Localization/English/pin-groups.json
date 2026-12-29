@@ -1,0 +1,14 @@
+{
+  "Entries": [
+    { "Key": "PARAM_PinGroups_Action_Load", "Text": "Load pins" },
+    { "Key": "PARAM_PinGroups_Choose", "Text": "Select a group to preview its pins." },
+    { "Key": "PARAM_PinGroups_Empty", "Text": "No groups saved here yet." },
+    { "Key": "PARAM_PinGroups_Empty_Pins", "Text": "This group contains no pins." },
+    { "Key": "PARAM_PinGroups_Confirm_Delete", "Text": "Delete “{0}” from {1}? Your active pins will stay in place." },
+    { "Key": "PARAM_PinGroups_Confirm_Overwrite", "Text": "Replace “{0}” in {1} with your current pins?" },
+    { "Key": "PARAM_PinGroups_Loaded", "Text": "Loaded “{0}”." },
+    { "Key": "PARAM_PinGroups_Deleted", "Text": "Deleted “{0}”." },
+    { "Key": "PARAM_PinGroups_Saved", "Text": "Saved “{0}”." },
+    { "Key": "PARAM_PinGroups_Cleared", "Text": "Cleared the active pins. Saved groups are unchanged." }
+  ]
+}
