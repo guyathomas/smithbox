@@ -82,8 +82,8 @@ Shared by several areas:
 
 ## Local integration
 
-On macOS, saves check backup identity after copying the original timestamp ([W66](PROGRESS/to-verify.md)).
-Editor viewport tests wait for the drawing and sending threads to exit ([W68](PROGRESS/to-verify.md)).
+See [native results](PROGRESS/native-checkpoint.md) for save checks on macOS and Windows and open issues.
+Viewport tests join both workers on exit ([W68](PROGRESS/to-verify.md)).
 
 The Linux browser job installs software Vulkan for 3D views.
 All 44 [animation checks](packages/renderer-animation.md#linux-animation-samples) passed with glibc 2.36
